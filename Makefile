@@ -8,7 +8,6 @@ roms_h := \
 
 rom_obj := \
 	home.o \
-	overdump.o \
 	ram.o \
 	wip.o
 # 	audio.o \
@@ -26,7 +25,8 @@ rom_obj := \
 # Distinguish asm files which are game-exclusive for building (*_[gold|silver].asm)
 gs_excl_asm := \
 	data/pokemon/dex_entries \
-	gfx/pics
+	gfx/pics \
+	overdump/overdump
 
 gold_sw99_h_excl_obj   := $(addsuffix _gold_sw99_h.o,$(gs_excl_asm))
 silver_sw99_h_excl_obj := $(addsuffix _silver_sw99_h.o,$(gs_excl_asm))
@@ -205,10 +205,6 @@ $(foreach pic, $(wildcard gfx/pokemon/*/front_gold.png),\
 gfx/trainers/%.2bpp: RGBGFXFLAGS += --columns
 gfx/trainers/%.2bpp: gfx/trainers/%.png gfx/trainers/%.gbcpal
 	$(RGBGFX) $(RGBGFXFLAGS) --colors gbc:$(word 2,$^) -o $@ $<
-
-# A few back sprites have different compression settings for Gold and Silver
-gfx/pokemon/%/back_gold.2bpp: gfx/pokemon/%/back.2bpp ; cp -f $^ $@
-gfx/pokemon/%/back_silver.2bpp: gfx/pokemon/%/back.2bpp ; cp -f $^ $@
 
 # Egg does not have a back sprite, so it only uses egg.gbcpal
 gfx/pokemon/egg/egg.2bpp: gfx/pokemon/egg/egg.png gfx/pokemon/egg/egg.gbcpal

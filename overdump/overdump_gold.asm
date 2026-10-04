@@ -1,0 +1,46 @@
+SECTION "Bank 00 Overdump", ROM0[$3d70]
+
+INCLUDE "overdump/bank_00.asm"
+
+
+SECTION "Bank 01 Overdump", ROMX[$7efb], BANK[1]
+
+INCLUDE "overdump/bank_01.asm"
+
+
+SECTION "Bank 02 Overdump", ROMX[$7b5d], BANK[2]
+
+INCLUDE "overdump/bank_02.asm"
+
+
+SECTION "Bank 16 Overdump", ROMX[$7ff2], BANK[22]
+
+; partial duplicate of Skier's pic
+INCBIN "gfx/trainers/skier.2bpp.lz", 329
+
+
+SECTION "Bank 17 Overdump", ROMX[$7fd1], BANK[23]
+
+; partial duplicate of Mew's back pic
+INCBIN "gfx/pokemon/mew/back.2bpp.lz", 288
+
+
+SECTION "Bank 18 Overdump", ROMX[$7fe7], BANK[24]
+
+; partial duplicate of Xatu's back pic
+INCBIN "gfx/pokemon/xatu/back.2bpp.lz", 295
+
+
+SECTION "Bank 19 Overdump", ROMX[$7fed], BANK[25]
+
+; partial duplicate of Igglybuff's back pic
+INCBIN "gfx/pokemon/igglybuff/back.2bpp.lz", 239
+
+
+SECTION "Bank 1b Overdump", ROMX[$7fff], BANK[27]
+
+	db $ff
+
+SECTION "Bank 1c Overdump", ROMX[$7fff], BANK[28]
+
+	db $ff

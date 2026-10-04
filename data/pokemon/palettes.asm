@@ -14,7 +14,7 @@ PokemonPalettes:
 ; 000 shiny
 	RGB 30, 22, 17
 	RGB 16, 14, 19
-/*
+
 INCBIN "gfx/pokemon/bulbasaur/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/bulbasaur/shiny.pal"
 INCBIN "gfx/pokemon/ivysaur/normal.gbcpal", middle_colors
@@ -353,10 +353,10 @@ INCBIN "gfx/pokemon/ariados/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/ariados/shiny.pal"
 INCBIN "gfx/pokemon/crobat/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/crobat/shiny.pal"
+INCBIN "gfx/pokemon/yanma/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/yanma/shiny.pal"
 INCBIN "gfx/pokemon/chinchou/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/chinchou/shiny.pal"
-INCBIN "gfx/pokemon/lanturn/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/lanturn/shiny.pal"
 INCBIN "gfx/pokemon/pichu/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/pichu/shiny.pal"
 INCBIN "gfx/pokemon/cleffa/normal.gbcpal", middle_colors
@@ -393,18 +393,18 @@ INCBIN "gfx/pokemon/skiploom/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/skiploom/shiny.pal"
 INCBIN "gfx/pokemon/jumpluff/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/jumpluff/shiny.pal"
-INCBIN "gfx/pokemon/aipom/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/aipom/shiny.pal"
+INCBIN "gfx/pokemon/quagsire/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/quagsire/shiny.pal"
 INCBIN "gfx/pokemon/sunkern/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/sunkern/shiny.pal"
 INCBIN "gfx/pokemon/sunflora/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/sunflora/shiny.pal"
-INCBIN "gfx/pokemon/yanma/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/yanma/shiny.pal"
+INCBIN "gfx/pokemon/lanturn/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/lanturn/shiny.pal"
+INCBIN "gfx/pokemon/aipom/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/aipom/shiny.pal"
 INCBIN "gfx/pokemon/wooper/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/wooper/shiny.pal"
-INCBIN "gfx/pokemon/quagsire/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/quagsire/shiny.pal"
 INCBIN "gfx/pokemon/espeon/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/espeon/shiny.pal"
 INCBIN "gfx/pokemon/umbreon/normal.gbcpal", middle_colors
@@ -423,8 +423,8 @@ INCBIN "gfx/pokemon/girafarig/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/girafarig/shiny.pal"
 INCBIN "gfx/pokemon/pineco/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/pineco/shiny.pal"
-INCBIN "gfx/pokemon/forretress/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/forretress/shiny.pal"
+INCBIN "gfx/pokemon/shuckle/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/shuckle/shiny.pal"
 INCBIN "gfx/pokemon/dunsparce/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/dunsparce/shiny.pal"
 INCBIN "gfx/pokemon/gligar/normal.gbcpal", middle_colors
@@ -439,8 +439,8 @@ INCBIN "gfx/pokemon/qwilfish/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/qwilfish/shiny.pal"
 INCBIN "gfx/pokemon/scizor/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/scizor/shiny.pal"
-INCBIN "gfx/pokemon/shuckle/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/shuckle/shiny.pal"
+INCBIN "gfx/pokemon/forretress/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/forretress/shiny.pal"
 INCBIN "gfx/pokemon/heracross/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/heracross/shiny.pal"
 INCBIN "gfx/pokemon/sneasel/normal.gbcpal", middle_colors
@@ -449,16 +449,16 @@ INCBIN "gfx/pokemon/teddiursa/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/teddiursa/shiny.pal"
 INCBIN "gfx/pokemon/ursaring/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/ursaring/shiny.pal"
-INCBIN "gfx/pokemon/slugma/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/slugma/shiny.pal"
 INCBIN "gfx/pokemon/magcargo/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/magcargo/shiny.pal"
+INCBIN "gfx/pokemon/corsola/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/corsola/shiny.pal"
 INCBIN "gfx/pokemon/swinub/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/swinub/shiny.pal"
 INCBIN "gfx/pokemon/piloswine/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/piloswine/shiny.pal"
-INCBIN "gfx/pokemon/corsola/normal.gbcpal", middle_colors
-INCLUDE "gfx/pokemon/corsola/shiny.pal"
+INCBIN "gfx/pokemon/slugma/normal.gbcpal", middle_colors
+INCLUDE "gfx/pokemon/slugma/shiny.pal"
 INCBIN "gfx/pokemon/remoraid/normal.gbcpal", middle_colors
 INCLUDE "gfx/pokemon/remoraid/shiny.pal"
 INCBIN "gfx/pokemon/octillery/normal.gbcpal", middle_colors
@@ -521,22 +521,16 @@ INCLUDE "gfx/pokemon/celebi/shiny.pal"
 	assert_table_length NUM_POKEMON + 1
 
 ; 252
-	RGB 30, 26, 11
-	RGB 23, 16, 00
+	RGB 21, 21, 21
+	RGB 08, 11, 11
 ; 252 shiny
-	RGB 30, 26, 11
-	RGB 23, 16, 00
+	RGB 21, 21, 21
+	RGB 08, 11, 11
 
 INCBIN "gfx/pokemon/egg/egg.gbcpal", middle_colors ; not normal.gbcpal
 INCLUDE "gfx/pokemon/egg/shiny.pal"
 
 	assert_table_length EGG + 1
-*/
-IF DEF(_GOLD)
-	INCBIN "baserom_sw99_g.bin", $ac64, $7e8
-ELIF DEF(_SILVER)
-	INCBIN "baserom_sw99_s.bin", $ac64, $7e8
-ENDC
 
 ; 254
 	RGB 21, 21, 21

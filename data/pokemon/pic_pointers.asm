@@ -172,8 +172,8 @@ PokemonPicPointers::
 	dba_pics SpinarakFrontpic, SpinarakBackpic
 	dba_pics AriadosFrontpic, AriadosBackpic
 	dba_pics CrobatFrontpic, CrobatBackpic
+	dba_pics YanmaFrontpic, YanmaBackpic
 	dba_pics ChinchouFrontpic, ChinchouBackpic
-	dba_pics LanturnFrontpic, LanturnBackpic
 	dba_pics PichuFrontpic, PichuBackpic
 	dba_pics CleffaFrontpic, CleffaBackpic
 	dba_pics IgglybuffFrontpic, IgglybuffBackpic
@@ -192,12 +192,12 @@ PokemonPicPointers::
 	dba_pics HoppipFrontpic, HoppipBackpic
 	dba_pics SkiploomFrontpic, SkiploomBackpic
 	dba_pics JumpluffFrontpic, JumpluffBackpic
-	dba_pics AipomFrontpic, AipomBackpic
+	dba_pics QuagsireFrontpic, QuagsireBackpic
 	dba_pics SunkernFrontpic, SunkernBackpic
 	dba_pics SunfloraFrontpic, SunfloraBackpic
-	dba_pics YanmaFrontpic, YanmaBackpic
+	dba_pics LanturnFrontpic, LanturnBackpic
+	dba_pics AipomFrontpic, AipomBackpic
 	dba_pics WooperFrontpic, WooperBackpic
-	dba_pics QuagsireFrontpic, QuagsireBackpic
 	dba_pics EspeonFrontpic, EspeonBackpic
 	dba_pics UmbreonFrontpic, UmbreonBackpic
 	dba_pics MurkrowFrontpic, MurkrowBackpic
@@ -207,7 +207,7 @@ PokemonPicPointers::
 	dba_pics WobbuffetFrontpic, WobbuffetBackpic
 	dba_pics GirafarigFrontpic, GirafarigBackpic
 	dba_pics PinecoFrontpic, PinecoBackpic
-	dba_pics ForretressFrontpic, ForretressBackpic
+	dba_pics ShuckleFrontpic, ShuckleBackpic
 	dba_pics DunsparceFrontpic, DunsparceBackpic
 	dba_pics GligarFrontpic, GligarBackpic
 	dba_pics SteelixFrontpic, SteelixBackpic
@@ -215,16 +215,16 @@ PokemonPicPointers::
 	dba_pics GranbullFrontpic, GranbullBackpic
 	dba_pics QwilfishFrontpic, QwilfishBackpic
 	dba_pics ScizorFrontpic, ScizorBackpic
-	dba_pics ShuckleFrontpic, ShuckleBackpic
+	dba_pics ForretressFrontpic, ForretressBackpic
 	dba_pics HeracrossFrontpic, HeracrossBackpic
 	dba_pics SneaselFrontpic, SneaselBackpic
 	dba_pics TeddiursaFrontpic, TeddiursaBackpic
 	dba_pics UrsaringFrontpic, UrsaringBackpic
-	dba_pics SlugmaFrontpic, SlugmaBackpic
 	dba_pics MagcargoFrontpic, MagcargoBackpic
+	dba_pics CorsolaFrontpic, CorsolaBackpic
 	dba_pics SwinubFrontpic, SwinubBackpic
 	dba_pics PiloswineFrontpic, PiloswineBackpic
-	dba_pics CorsolaFrontpic, CorsolaBackpic
+	dba_pics SlugmaFrontpic, SlugmaBackpic
 	dba_pics RemoraidFrontpic, RemoraidBackpic
 	dba_pics OctilleryFrontpic, OctilleryBackpic
 	dba_pics DelibirdFrontpic, DelibirdBackpic

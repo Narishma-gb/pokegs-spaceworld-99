@@ -28,9 +28,6 @@ gfx/pokegear/pokegear.2bpp.lz: LZFLAGS += --align 4
 gfx/pokegear/pokegear_sprites.2bpp.lz: LZFLAGS += --align 4
 gfx/pokegear/town_map.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 
-gfx/pokemon/hitmontop/back_gold.2bpp.lz: LZFLAGS += --no-lookback-3
-gfx/pokemon/miltank/back_gold.2bpp.lz: LZFLAGS += --no-lookback-3
-
 gfx/slots/slots_1.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 gfx/slots/slots_2.2bpp.lz: LZFLAGS += --align 4
 gfx/slots/slots_3.2bpp.lz: LZFLAGS += --align 4

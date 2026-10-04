@@ -1,0 +1,5 @@
+; partial overdump of SlotMachinePals
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 00, 00, 00
+	RGB 00, 00, 00

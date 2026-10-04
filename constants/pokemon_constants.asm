@@ -184,8 +184,8 @@ DEF JOHTO_POKEMON EQU const_value
 	const SPINARAK   ; a7
 	const ARIADOS    ; a8
 	const CROBAT     ; a9
-	const CHINCHOU   ; aa
-	const LANTURN    ; ab
+	const YANMA      ; aa
+	const CHINCHOU   ; ab
 	const PICHU      ; ac
 	const CLEFFA     ; ad
 	const IGGLYBUFF  ; ae
@@ -204,12 +204,12 @@ DEF JOHTO_POKEMON EQU const_value
 	const HOPPIP     ; bb
 	const SKIPLOOM   ; bc
 	const JUMPLUFF   ; bd
-	const AIPOM      ; be
+	const QUAGSIRE   ; be
 	const SUNKERN    ; bf
 	const SUNFLORA   ; c0
-	const YANMA      ; c1
-	const WOOPER     ; c2
-	const QUAGSIRE   ; c3
+	const LANTURN    ; c1
+	const AIPOM      ; c2
+	const WOOPER     ; c3
 	const ESPEON     ; c4
 	const UMBREON    ; c5
 	const MURKROW    ; c6
@@ -232,11 +232,11 @@ DEF JOHTO_POKEMON EQU const_value
 	const SNEASEL    ; d7
 	const TEDDIURSA  ; d8
 	const URSARING   ; d9
-	const SLUGMA     ; da
-	const MAGCARGO   ; db
+	const MAGCARGO   ; da
+	const CORSOLA    ; db
 	const SWINUB     ; dc
 	const PILOSWINE  ; dd
-	const CORSOLA    ; de
+	const SLUGMA     ; de
 	const REMORAID   ; df
 	const OCTILLERY  ; e0
 	const DELIBIRD   ; e1

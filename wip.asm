@@ -208,10 +208,6 @@ SECTION "rom17", ROMX[$4000], BANK[17]
 	drd DeletePartyMonMail, $7c8f
 
 
-;SECTION "rom18", ROMX[$4000], BANK[18]
-; ROM $12 : $48000 - $4BFFF
-
-
 ;SECTION "rom19", ROMX[$4000], BANK[19]
 ; ROM $13 : $4C000 - $4FFFF
 
@@ -241,54 +237,6 @@ SECTION "rom20", ROMX[$4000], BANK[20]
 	dr DecompressGet2bpp, $57f5
 	dr BaseData, $59ba
 	dr PokemonNames, $791a
-
-
-;SECTION "rom21", ROMX[$4000], BANK[21]
-; ROM $15 : $54000 - $57FFF
-
-
-;SECTION "rom22", ROMX[$4000], BANK[22]
-; ROM $16 : $58000 - $5BFFF
-
-
-;SECTION "rom23", ROMX[$4000], BANK[23]
-; ROM $17 : $5C000 - $5FFFF
-
-
-;SECTION "rom24", ROMX[$4000], BANK[24]
-; ROM $18 : $60000 - $63FFF
-
-
-;SECTION "rom25", ROMX[$4000], BANK[25]
-; ROM $19 : $64000 - $67FFF
-
-
-;SECTION "rom26", ROMX[$4000], BANK[26]
-; ROM $1a : $68000 - $6BFFF
-
-
-;SECTION "rom27", ROMX[$4000], BANK[27]
-; ROM $1b : $6C000 - $6FFFF
-
-
-;SECTION "rom28", ROMX[$4000], BANK[28]
-; ROM $1c : $70000 - $73FFF
-
-
-;SECTION "rom29", ROMX[$4000], BANK[29]
-; ROM $1d : $74000 - $77FFF
-
-
-;SECTION "rom30", ROMX[$4000], BANK[30]
-; ROM $1e : $78000 - $7BFFF
-
-
-;SECTION "rom31", ROMX[$4000], BANK[31]
-; ROM $1f : $7C000 - $7FFFF
-
-
-;SECTION "rom32", ROMX[$4000], BANK[32]
-; ROM $20 : $80000 - $83FFF
 
 
 SECTION "rom33", ROMX[$4000], BANK[33]
