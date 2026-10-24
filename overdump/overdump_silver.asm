@@ -97,6 +97,106 @@ Overdump2_HappinessData_YoungerHaircutBrother:
 	db -1,             4, HAPPINESS_YOUNGCUT3
 
 
+SECTION "Bank 03 Overdump", ROMX[$7f60], BANK[3]
+
+INCLUDE "overdump/bank_03.asm"
+
+; partial overdump of GetPokeBallWobble
+Overdump_GetPokeBallWobble_partial:
+	inc a
+	ld [wThrownBallWobbleCount], a
+
+	cp 3 + 1
+	jr z, .finished
+
+	ld a, [wWildMon]
+	and a
+	ld c, 0
+	ret nz
+
+	ld hl, Overdump_WobbleProbabilities
+	ld a, [wFinalCatchRate]
+	ld b, a
+.loop
+	ld a, [hli]
+	cp b
+	jr nc, .checkwobble
+	inc hl
+	jr .loop
+
+.checkwobble
+	ld b, [hl]
+	call $30bc ; Random
+	cp b
+	ld c, 0
+	ret c
+	ld c, 2
+	ret
+
+.finished
+	ld a, [wWildMon]
+	and a
+	ld c, 1
+	ret nz
+	ld c, 2
+	ret
+
+Overdump_WobbleProbabilities:
+	db   1,  63
+	db   2,  75
+	db   3,  84
+	db   4,  90
+	db   5,  95
+	db   7, 103
+	db  10, 113
+	db  15, 126
+	db  20, 134
+	db  30, 149
+	db  40, 160
+	db  50, 169
+	db  60, 177
+	db  80, 191
+	db 100, 201
+	db 120, 211
+	db 140, 220
+	db 160, 227
+	db 180, 234
+	db 200, 240
+	db 220, 246
+	db 240, 251
+	db 254, 253
+	db 255, 255
+
+Overdump_KnowsMove:
+	ld a, MON_MOVES
+	call $3a43 ; GetPartyParamLocation
+	ld a, [wPutativeTMHMMove]
+	ld b, a
+	ld c, NUM_MOVES
+.loop
+	ld a, [hli]
+	cp b
+	jr z, .knows_move
+	dec c
+	jr nz, .loop
+	and a
+	ret
+
+.knows_move
+	ld hl, .KnowsMoveText
+	call $0f84 ; PrintText
+	scf
+	ret
+
+.KnowsMoveText:
+	text_ram wStringBuffer1
+	text "は　すでに"
+	line "@"
+	text_ram wStringBuffer2
+	text "を　おぼえています"
+	prompt
+
+
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
 ; partial duplicate of Gold's ElectabuzzFrontpic

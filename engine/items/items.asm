@@ -144,15 +144,6 @@ GetPocketCapacity:
 
 .not_bag
 	ld c, MAX_PC_ITEMS
-	ld a, e
-	cp LOW(wNumPCItems)
-	jr nz, .not_pc
-	ld a, d
-	cp HIGH(wNumPCItems)
-	ret z
-
-.not_pc
-	ld c, MAX_BALLS
 	ret
 
 PutItemInPocket:
@@ -316,7 +307,7 @@ CheckTheItem:
 ReceiveKeyItem:
 	ld hl, wNumKeyItems
 	ld a, [hli]
-	cp MAX_KEY_ITEMS
+	cp MAX_ITEMS
 	jr nc, .nope
 	ld c, a
 	ld b, 0
@@ -430,7 +421,6 @@ TossTMHM:
 	jr c, .nope
 	ld [hl], a
 	ld [wItemQuantity], a
-	jr nz, .yup
 	ld a, [wTMHMPocketScrollPosition]
 	and a
 	jr z, .yup

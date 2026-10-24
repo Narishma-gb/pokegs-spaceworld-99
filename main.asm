@@ -27,7 +27,7 @@ INCLUDE "engine/math/sine.asm"
 INCLUDE "engine/predef.asm"
 INCLUDE "engine/gfx/color.asm"
 
-/*
+
 SECTION "bank3", ROMX
 
 INCLUDE "engine/events/checktime.asm"
@@ -49,7 +49,7 @@ INCLUDE "engine/items/item_effects.asm"
 INCLUDE "engine/battle_anims/pokeball_wobble.asm"
 INCLUDE "engine/pokemon/knows_move.asm"
 
-
+/*
 SECTION "bank4", ROMX
 
 INCLUDE "engine/overworld/player_movement.asm"

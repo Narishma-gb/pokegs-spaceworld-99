@@ -92,7 +92,6 @@ SpecialsPointers::
 	add_special ToggleDecorationsVisibility
 	add_special GiveShuckle
 	add_special ReturnShuckie
-	add_special BillsGrandfather
 	add_special CheckPokerus
 	add_special DisplayCoinCaseBalance
 	add_special DisplayMoneyAndCoinBalance
@@ -105,7 +104,6 @@ SpecialsPointers::
 	add_special NameRater
 	add_special DisplayLinkRecord
 	add_special GetFirstPokemonHappiness
-	add_special CheckFirstMonIsEgg
 	add_special RandomUnseenWildMon
 	add_special RandomPhoneWildMon
 	add_special RandomPhoneMon
@@ -114,7 +112,6 @@ SpecialsPointers::
 	add_special SnorlaxAwake
 	add_special OlderHaircutBrother
 	add_special YoungerHaircutBrother
-	add_special DaisysGrooming
 	add_special PlayCurMonCry
 	add_special ProfOaksPCBoot
 	add_special GameboyCheck

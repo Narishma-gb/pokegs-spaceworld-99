@@ -787,7 +787,7 @@ ENDM
 MACRO refreshmap
 	db refreshmap_command
 ENDM
-
+/*
 	const writecmdqueue_command ; $7c
 MACRO writecmdqueue
 	db writecmdqueue_command
@@ -827,85 +827,86 @@ ENDM
 MACRO dontrestartmapmusic
 	db dontrestartmapmusic_command
 ENDM
-
-	const cry_command ; $83
+*/
+	const_next $82
+	const cry_command ; $82
 MACRO cry
 	db cry_command
 	dw \1 ; cry_id
 ENDM
 
-	const playsound_command ; $84
+	const playsound_command ; $83
 MACRO playsound
 	db playsound_command
 	dw \1 ; sound_pointer
 ENDM
 
-	const waitsfx_command ; $85
+	const waitsfx_command ; $84
 MACRO waitsfx
 	db waitsfx_command
 ENDM
 
-	const warpsound_command ; $86
+	const warpsound_command ; $85
 MACRO warpsound
 	db warpsound_command
 ENDM
 
-	const specialsound_command ; $87
+	const specialsound_command ; $86
 MACRO specialsound
 	db specialsound_command
 ENDM
 
-	const autoinput_command ; $88
+	const autoinput_command ; $87
 MACRO autoinput
 	db autoinput_command
 	dba \1
 ENDM
 
-	const newloadmap_command ; $89
+	const newloadmap_command ; $88
 MACRO newloadmap
 	db newloadmap_command
 	db \1 ; which_method
 ENDM
 
-	const pause_command ; $8a
+	const pause_command ; $89
 MACRO pause
 	db pause_command
 	db \1 ; length
 ENDM
 
-	const deactivatefacing_command ; $8b
+	const deactivatefacing_command ; $8a
 MACRO deactivatefacing
 	db deactivatefacing_command
 	db \1 ; time
 ENDM
 
-	const sdefer_command ; $8c
+	const sdefer_command ; $8b
 MACRO sdefer
 	db sdefer_command
 	dw \1 ; pointer
 ENDM
 
-	const warpcheck_command ; $8d
+	const warpcheck_command ; $8c
 MACRO warpcheck
 	db warpcheck_command
 ENDM
 
-	const stopandsjump_command ; $8e
+	const stopandsjump_command ; $8d
 MACRO stopandsjump
 	db stopandsjump_command
 	dw \1 ; pointer
 ENDM
 
-	const endcallback_command ; $8f
+	const endcallback_command ; $8e
 MACRO endcallback
 	db endcallback_command
 ENDM
 
-	const end_command ; $90
+	const end_command ; $8f
 MACRO end
 	db end_command
 ENDM
-
+/*
 	const reloadend_command ; $91
 MACRO reloadend
 	db reloadend_command
@@ -1011,5 +1012,5 @@ MACRO warpfacing
 	db \3 ; x
 	db \4 ; y
 ENDM
-
+*/
 DEF NUM_EVENT_COMMANDS EQU const_value

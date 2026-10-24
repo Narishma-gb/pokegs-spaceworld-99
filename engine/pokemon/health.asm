@@ -1,7 +1,6 @@
 HealParty:
-	xor a
-	ld [wCurPartyMon], a
 	ld hl, wPartySpecies
+	ld de, wPartyMon1
 .loop
 	ld a, [hli]
 	cp -1
@@ -10,24 +9,37 @@ HealParty:
 	jr z, .next
 
 	push hl
+	push de
 	call HealPartyMon
+	pop de
 	pop hl
 
 .next
-	ld a, [wCurPartyMon]
-	inc a
-	ld [wCurPartyMon], a
+	push hl
+	ld hl, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
 	jr .loop
 
 .done
+	xor a
+	ld [wCurPartyMon], a
+	ld [wUsePPUp], a
+	ld a, [wPartyCount]
+	ld b, a
+.ppup
+	push bc
+	call ApplyPPUp
+	pop bc
+	ld hl, wCurPartyMon
+	inc [hl]
+	dec b
+	jr nz, .ppup
 	ret
 
 HealPartyMon:
-	ld a, MON_SPECIES
-	call GetPartyParamLocation
-	ld d, h
-	ld e, l
-
 	ld hl, MON_STATUS
 	add hl, de
 	xor a
@@ -49,7 +61,37 @@ HealPartyMon:
 	ld a, [hl]
 	ld [bc], a
 
-	farcall RestoreAllPP
+	ld hl, MON_MOVES
+	add hl, de
+	ld b, NUM_MOVES
+.pp
+	push hl
+	push bc
+	ld a, [hl]
+	and a
+	jr z, .nextmove
+	dec a
+	push hl
+	ld hl, Moves + MOVE_PP
+	ld bc, MOVE_LENGTH
+	call AddNTimes
+	ld a, BANK(Moves)
+	call GetFarByte
+	pop hl
+	ld bc, MON_PP - MON_MOVES
+	add hl, bc
+	ld b, a
+	ld a, [hl]
+	and PP_UP_MASK
+	add b
+	ld [hl], a
+
+.nextmove
+	pop bc
+	pop hl
+	inc hl
+	dec b
+	jr nz, .pp
 	ret
 
 ComputeHPBarPixels:

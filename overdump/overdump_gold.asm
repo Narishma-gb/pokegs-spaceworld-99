@@ -13,6 +13,11 @@ SECTION "Bank 02 Overdump", ROMX[$7b5d], BANK[2]
 INCLUDE "overdump/bank_02.asm"
 
 
+SECTION "Bank 03 Overdump", ROMX[$7f60], BANK[3]
+
+INCLUDE "overdump/bank_03.asm"
+
+
 SECTION "Bank 16 Overdump", ROMX[$7ff2], BANK[22]
 
 ; partial duplicate of Skier's pic

@@ -13,5 +13,6 @@ HealingHPAmounts:
 	dbw ENERGYPOWDER,  50
 	dbw ENERGY_ROOT,  200
 	dbw RAGECANDYBAR,  20
-	dbw BERRY_JUICE,   20
+	; bug: a missing byte in the next entry breaks the rest of the table
+	db  BERRY_JUICE,   20
 	dbw -1, 0 ; end

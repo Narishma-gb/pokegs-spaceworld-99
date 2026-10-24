@@ -58,7 +58,7 @@ ItemEffects:
 	dw SuperRepelEffect    ; SUPER_REPEL
 	dw MaxRepelEffect      ; MAX_REPEL
 	dw DireHitEffect       ; DIRE_HIT
-	dw NoEffect            ; ITEM_2D
+	dw BitterBerryEffect   ; ITEM_2D
 	dw RestoreHPEffect     ; FRESH_WATER
 	dw RestoreHPEffect     ; SODA_POP
 	dw RestoreHPEffect     ; LEMONADE
@@ -109,8 +109,8 @@ ItemEffects:
 	dw NoEffect            ; GRN_APRICORN
 	dw NoEffect            ; CLEANSE_TAG
 	dw NoEffect            ; MYSTIC_WATER
-	dw NoEffect            ; WHT_APRICORN
 	dw NoEffect            ; TWISTEDSPOON
+	dw NoEffect            ; WHT_APRICORN
 	dw NoEffect            ; BLACKBELT_I
 	dw NoEffect            ; BLK_APRICORN
 	dw NoEffect            ; ITEM_64
@@ -163,13 +163,13 @@ ItemEffects:
 	dw NoEffect            ; ITEM_93
 	dw NoEffect            ; ITEM_94
 	dw NoEffect            ; ITEM_95
-	dw RestorePPEffect     ; MYSTERYBERRY
+	dw NoEffect            ; MYSTERYBERRY
 	dw NoEffect            ; DRAGON_SCALE
 	dw NoEffect            ; BERSERK_GENE
 	dw NoEffect            ; ITEM_99
 	dw NoEffect            ; ITEM_9A
 	dw NoEffect            ; ITEM_9B
-	dw SacredAshEffect     ; SACRED_ASH
+	dw NoEffect            ; SACRED_ASH
 	dw PokeBallEffect      ; HEAVY_BALL
 	dw NoEffect            ; FLOWER_MAIL
 	dw PokeBallEffect      ; LEVEL_BALL
@@ -516,6 +516,9 @@ PokeBallEffect:
 
 	call ClearSprites
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_CONTEST
+	jp z, .catch_bug_contest_mon
 	ld a, [wTempSpecies]
 	dec a
 	call CheckCaughtMon
@@ -542,9 +545,6 @@ PokeBallEffect:
 	predef NewPokedexEntry
 
 .skip_pokedex
-	ld a, [wBattleType]
-	cp BATTLETYPE_CONTEST
-	jp z, .catch_bug_contest_mon
 	ld a, [wPartyCount]
 	cp PARTY_LENGTH
 	jr z, .SendToPC
@@ -614,6 +614,7 @@ PokeBallEffect:
 
 	ld a, [sBoxCount]
 	cp MONS_PER_BOX
+	call CloseSRAM
 	jr nz, .BoxNotFullYet
 	ld hl, wBattleResult
 	set BATTLERESULT_BOX_FULL, [hl]
@@ -624,9 +625,8 @@ PokeBallEffect:
 	; The captured mon is now first in the box
 	ld a, FRIEND_BALL_HAPPINESS
 	ld [sBoxMon1Happiness], a
-.SkipBoxMonFriendBall:
-	call CloseSRAM
 
+.SkipBoxMonFriendBall:
 	ld hl, AskGiveNicknameText
 	call PrintText
 
@@ -1104,13 +1104,6 @@ EvoStoneEffect:
 
 	jp c, .DecidedNotToUse
 
-	ld a, MON_ITEM
-	call GetPartyParamLocation
-
-	ld a, [hl]
-	cp EVERSTONE
-	jr z, .NoEffect
-
 	ld a, TRUE
 	ld [wForceEvolution], a
 	farcall EvolvePokemon
@@ -1162,7 +1155,8 @@ VitaminEffect:
 	ld bc, ITEM_NAME_LENGTH
 	call CopyBytes
 
-	call Play_SFX_FULL_HEAL
+	ld de, SFX_FULL_HEAL
+	call WaitPlaySFX
 
 	ld hl, ItemStatRoseText
 	call PrintText
@@ -1378,37 +1372,20 @@ UseStatusHealer:
 	call GetPartyParamLocation
 	ld a, [hl]
 	and c
-	jr nz, .good
-	call IsItemUsedOnConfusedMon
 	ld a, TRUE
-	ret nc
-	ld b, PARTYMENUTEXT_HEAL_CONFUSION
-.good
+	ret z
 	xor a
 	ld [hl], a
 	ld a, b
 	ld [wPartyMenuActionText], a
 	call HealStatus
-	call Play_SFX_FULL_HEAL
+	push de
+	ld de, SFX_FULL_HEAL
+	call WaitPlaySFX
+	pop de
 	call ItemActionTextWaitButton
 	call UseDisposableItem
 	ld a, FALSE
-	ret
-
-IsItemUsedOnConfusedMon:
-	call IsItemUsedOnBattleMon
-	jr nc, .nope
-	ld a, [wPlayerSubStatus3]
-	bit SUBSTATUS_CONFUSED, a
-	jr z, .nope
-	ld a, c
-	cp $ff
-	jr nz, .nope
-	scf
-	ret
-
-.nope
-	and a
 	ret
 
 BattlemonRestoreHealth:
@@ -1431,16 +1408,7 @@ HealStatus:
 	res SUBSTATUS_TOXIC, [hl]
 	ld hl, wPlayerSubStatus1
 	res SUBSTATUS_NIGHTMARE, [hl]
-	call GetItemHealingAction
-	ld a, c
-	cp %11111111
-	jr nz, .not_full_heal
-	ld hl, wPlayerSubStatus3
-	res SUBSTATUS_CONFUSED, [hl]
-.not_full_heal
-	push bc
 	farcall CalcPlayerStats
-	pop bc
 	ret
 
 GetItemHealingAction:
@@ -1458,9 +1426,7 @@ GetItemHealingAction:
 	inc hl
 	ld b, [hl]
 	inc hl
-	ld a, [hl]
-	ld c, a
-	cp %11111111
+	ld c, [hl]
 	pop hl
 	ret
 
@@ -1597,6 +1563,7 @@ BitterBerryEffect:
 
 	ld hl, ConfusedNoMoreText
 	call StdBattleTextbox
+	call UseDisposableItem
 
 	ld a, 0
 
@@ -2110,18 +2077,21 @@ XItemEffect:
 .loop
 	cp [hl]
 	jr z, .got_it
-	inc hl
+	; bug: two extra 'inc hl' are needed
 	inc hl
 	jr .loop
 
 .got_it
 	inc hl
-	ld b, [hl]
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	xor a
 	ldh [hBattleTurn], a
 	ld [wAttackMissed], a
 	ld [wEffectFailed], a
-	farcall RaiseStat
+	ld a, BANK(BattleCommand_StatUp)
+	rst FarCall
 	call WaitSFX
 
 	farcall BattleCommand_StatUpMessage
@@ -2278,6 +2248,8 @@ RestorePPEffect:
 	cp ELIXER
 	jp z, Elixer_RestorePPofAllMoves
 
+	ld a, $2
+	ld [wMoveSelectionMenuType], a
 	ld hl, RaiseThePPOfWhichMoveText
 	ld a, [wTempRestorePPItem]
 	cp PP_UP
@@ -2291,8 +2263,6 @@ RestorePPEffect:
 	push af
 	xor a
 	ld [wCurMoveNum], a
-	ld a, $2
-	ld [wMoveSelectionMenuType], a
 	farcall MoveSelectionScreen
 	pop bc
 
@@ -2314,17 +2284,12 @@ RestorePPEffect:
 	cp PP_UP
 	jp nz, Not_PP_Up
 
-	ld a, [hl]
-	cp SKETCH
-	jr z, .CantUsePPUpOnSketch
-
 	ld bc, MON_PP - MON_MOVES
 	add hl, bc
 	ld a, [hl]
 	cp PP_UP_MASK
 	jr c, .do_ppup
 
-.CantUsePPUpOnSketch:
 	ld hl, PPIsMaxedOutText
 	call PrintText
 	jr .loop2
@@ -2336,13 +2301,13 @@ RestorePPEffect:
 	ld a, TRUE
 	ld [wUsePPUp], a
 	call ApplyPPUp
-	call Play_SFX_FULL_HEAL
 
 	ld hl, PPsIncreasedText
 	call PrintText
 
 FinishPPRestore:
 	call ClearPalettes
+	call GetMemSGBLayout
 	jp UseDisposableItem
 
 BattleRestorePP:
@@ -2360,7 +2325,8 @@ BattleRestorePP:
 	call .UpdateBattleMonPP
 
 .not_in_battle
-	call Play_SFX_FULL_HEAL
+	ld de, SFX_FULL_HEAL
+	call WaitPlaySFX
 	ld hl, PPRestoredText
 	call PrintText
 	jr FinishPPRestore
@@ -2406,6 +2372,47 @@ Not_PP_Up:
 	jr nz, BattleRestorePP
 	jp PPRestoreItem_NoEffect
 
+RestorePP:
+	xor a ; PARTYMON
+	ld [wMonType], a
+	call GetMaxPPOfMove
+	ld hl, wPartyMon1Moves
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call GetMthMoveOfNthPartymon
+	ld bc, MON_PP - MON_MOVES
+	add hl, bc
+	ld a, [wTempPP]
+	ld b, a
+
+	ld a, [wTempRestorePPItem]
+	cp MAX_ELIXER
+	jr z, .restore_all
+	cp MAX_ETHER
+	jr z, .restore_all
+
+	ld a, [hl]
+	and PP_MASK
+	cp b
+	ret z
+	add 10
+	cp b
+	jr nc, .restore_some
+	ld b, a
+
+.restore_some
+	ld a, [hl]
+	and PP_UP_MASK
+	add b
+	ld [hl], a
+	ret
+
+.restore_all
+	ld a, [hl]
+	cp b
+	ret z
+	jr .restore_some
+
+
 Elixer_RestorePPofAllMoves:
 	xor a
 	ld hl, wMenuCursorY
@@ -2441,53 +2448,9 @@ PPRestoreItem_NoEffect:
 
 PPRestoreItem_Cancel:
 	call ClearPalettes
+	call GetMemSGBLayout
 	xor a
 	ld [wItemEffectSucceeded], a
-	ret
-
-RestorePP:
-	xor a ; PARTYMON
-	ld [wMonType], a
-	call GetMaxPPOfMove
-	ld hl, wPartyMon1PP
-	ld bc, PARTYMON_STRUCT_LENGTH
-	call GetMthMoveOfNthPartymon
-	ld a, [wTempPP]
-	ld b, a
-	ld a, [hl]
-	and PP_MASK
-	cp b
-	jr nc, .dont_restore
-
-	ld a, [wTempRestorePPItem]
-	cp MAX_ELIXER
-	jr z, .restore_all
-	cp MAX_ETHER
-	jr z, .restore_all
-
-	ld c, 5
-	cp MYSTERYBERRY
-	jr z, .restore_some
-
-	ld c, 10
-
-.restore_some
-	ld a, [hl]
-	and PP_MASK
-	add c
-	cp b
-	jr nc, .restore_all
-	ld b, a
-
-.restore_all
-	ld a, [hl]
-	and PP_UP_MASK
-	or b
-	ld [hl], a
-	ret
-
-.dont_restore
-	xor a
 	ret
 
 RaiseThePPOfWhichMoveText:
@@ -2517,26 +2480,6 @@ PPRestoredText:
 	line "かいふくした！"
 	prompt
 
-SquirtbottleEffect:
-	farcall _Squirtbottle
-	ret
-
-CardKeyEffect:
-	farcall _CardKey
-	ret
-
-BasementKeyEffect:
-	farcall _BasementKey
-	ret
-
-SacredAshEffect:
-	farcall _SacredAsh
-	ld a, [wItemEffectSucceeded]
-	cp $1
-	ret nz
-	call UseDisposableItem
-	ret
-
 NormalBoxEffect:
 	ld c, DECOFLAG_SILVER_TROPHY_DOLL
 	jr OpenBox
@@ -2561,20 +2504,26 @@ OpenBox:
 	para "いえに　おくった"
 	prompt
 
+SquirtbottleEffect:
+	farcall _Squirtbottle
+	ret
+
+CardKeyEffect:
+	farcall _CardKey
+	ret
+
+BasementKeyEffect:
+	farcall _BasementKey
+	ret
+
 NoEffect:
 	jp IsntTheTimeMessage
-
-Play_SFX_FULL_HEAL:
-	push de
-	ld de, SFX_FULL_HEAL
-	call WaitPlaySFX
-	pop de
-	ret
 
 UseItemText:
 	ld hl, ItemUsedText
 	call PrintText
-	call Play_SFX_FULL_HEAL
+	ld de, SFX_FULL_HEAL
+	call WaitPlaySFX
 	call WaitPressAorB_BlinkCursor
 UseDisposableItem:
 	ld hl, wNumItems
@@ -2749,7 +2698,6 @@ ApplyPPUp:
 .use
 	ld a, [hl]
 	and PP_UP_MASK
-	ld a, [de] ; wasted cycle
 	call nz, ComputeMaxPP
 
 .skip
@@ -2778,9 +2726,6 @@ ComputeMaxPP:
 	srl a
 	srl a
 	ld c, a
-	; If this value is 0, we are done
-	and a
-	jr z, .NoPPUp
 
 .loop
 	; Normally, a move with 40 PP would have 64 PP with three PP Ups.
@@ -2806,47 +2751,7 @@ ComputeMaxPP:
 	pop bc
 	ret
 
-RestoreAllPP:
-	ld a, MON_PP
-	call GetPartyParamLocation
-	push hl
-	ld a, MON_MOVES
-	call GetPartyParamLocation
-	pop de
-	xor a ; PARTYMON
-	ld [wMenuCursorY], a
-	ld [wMonType], a
-	ld c, NUM_MOVES
-.loop
-	ld a, [hli]
-	and a
-	ret z
-	push hl
-	push de
-	push bc
-	call GetMaxPPOfMove
-	pop bc
-	pop de
-	ld a, [de]
-	and PP_UP_MASK
-	ld b, a
-	ld a, [wTempPP]
-	add b
-	ld [de], a
-	inc de
-	ld hl, wMenuCursorY
-	inc [hl]
-	pop hl
-	dec c
-	jr nz, .loop
-	ret
-
 GetMaxPPOfMove:
-	ld a, [wStringBuffer1 + 0]
-	push af
-	ld a, [wStringBuffer1 + 1]
-	push af
-
 	ld a, [wMonType]
 	and a
 
@@ -2907,16 +2812,10 @@ GetMaxPPOfMove:
 	ld [hl], a
 	xor a
 	ld [wTempPP], a
-	ld a, b ; this gets lost anyway
 	call ComputeMaxPP
 	ld a, [hl]
 	and PP_MASK
 	ld [wTempPP], a
-
-	pop af
-	ld [wStringBuffer1 + 1], a
-	pop af
-	ld [wStringBuffer1 + 0], a
 	ret
 
 GetMthMoveOfNthPartymon:

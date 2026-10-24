@@ -36,10 +36,6 @@ GetPartyNickname:
 CheckEngineFlag:
 ; Check engine flag de
 ; Return carry if flag is not set
-IF DEF(_DEBUG)
-	call CheckFieldDebug
-	jr nz, .isset
-ENDC
 	ld b, CHECK_FLAG
 	farcall EngineFlagAction
 	ld a, c
@@ -82,8 +78,6 @@ CheckPartyMove:
 	jr z, .no
 	cp -1
 	jr z, .no
-	cp EGG
-	jr z, .next
 
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld hl, wPartyMon1Moves
@@ -619,6 +613,7 @@ FlyFunction:
 	newloadmap MAPSETUP_TELEPORT
 	callasm FlyToAnim
 	special WaitSFX
+	callasm HideSprites
 	special UpdatePlayerSprite
 	callasm LoadWalkingSpritesGFX
 	end
@@ -725,6 +720,8 @@ Script_CantDoWaterfall:
 .HugeWaterfallText:
 	text "おおきな　おとを　たてて"
 	line "みずが　ながれおちている！"
+
+	para "ふつうじゃ　のぼれなさそうだ<⋯>"
 	done
 
 Script_AskWaterfall:
@@ -966,9 +963,9 @@ StrengthFunction:
 	ld de, ENGINE_PLAINBADGE
 	call CheckBadge
 	jr c, .Failed
-	jr .UseStrength
-
-.AlreadyUsingStrength: ; unreferenced
+	ld hl, wBikeFlags
+	bit BIKEFLAGS_STRENGTH_ACTIVE_F, [hl]
+	jr z, .UseStrength
 	ld hl, .AlreadyUsingStrengthText
 	call MenuTextboxBackup
 	ld a, JUMPTABLE_EXIT
@@ -1227,7 +1224,8 @@ Script_MightyWhirlpool:
 	jumptext .MayPassWhirlpoolText
 
 .MayPassWhirlpoolText:
-	text "はげしく　うずまいている！"
+	text "はげしくうみが"
+	line "うずまいている！"
 
 	para "<⋯>#のわざで"
 	line "どうにか　できるかも"
@@ -1245,7 +1243,8 @@ AskWhirlpoolText:
 	text "ゆくてを　はげしいうずが"
 	line "ふさいでいる！"
 
-	para "うずしおを　つかいますか？"
+	para "ひでんわざ　うずしおを"
+	line "#に　つかわせますか？"
 	done
 
 HeadbuttFunction:
@@ -1611,7 +1610,6 @@ Fishing_CheckFacingUp:
 
 Script_FishCastRod:
 	refreshmap
-	loadmem hBGMapMode, $0
 	special UpdateTimePals
 	loademote EMOTE_ROD
 	callasm LoadFishingGFX
@@ -1625,13 +1623,10 @@ MovementData_CastRod:
 	step_end
 
 PutTheRodAway:
-	xor a
-	ldh [hBGMapMode], a
+	call UpdatePlayerSprite
 	ld a, $1
 	ld [wPlayerAction], a
-	call UpdateSprites
-	call UpdatePlayerSprite
-	ret
+	jp UpdateSprites
 
 RodBiteText:
 	text "お！"
@@ -1684,15 +1679,11 @@ BikeFunction:
 .GetOffBike:
 	ld hl, wBikeFlags
 	bit BIKEFLAGS_ALWAYS_ON_BIKE_F, [hl]
-	jr nz, .CantGetOffBike
+	jr nz, .CannotUseBike
 	ld hl, Script_GetOffBike
 	ld de, Script_GetOffBike_Register
 	call .CheckIfRegistered
 	ld a, BANK(Script_GetOffBike)
-	jr .done
-
-.CantGetOffBike:
-	ld hl, Script_CantGetOffBike
 	jr .done
 
 .CannotUseBike:
@@ -1749,10 +1740,6 @@ Script_GetOnBike_Register:
 	special UpdatePlayerSprite
 	end
 
-Overworld_DummyFunction: ; unreferenced
-	nop
-	ret
-
 Script_GetOffBike:
 	refreshmap
 	special UpdateTimePals
@@ -1769,16 +1756,6 @@ FinishGettingOffBike:
 Script_GetOffBike_Register:
 	loadvar VAR_MOVEMENT, PLAYER_NORMAL
 	sjump FinishGettingOffBike
-
-Script_CantGetOffBike:
-	writetext .CantGetOffBikeText
-	waitbutton
-	closetext
-	end
-
-.CantGetOffBikeText:
-	text "ここでは　おりられない！"
-	done
 
 GotOnBikeText:
 	text "<PLAYER>は"

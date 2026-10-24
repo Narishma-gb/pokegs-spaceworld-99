@@ -1,6 +1,6 @@
 XItemStats:
-	;  item,      stat
-	db X_ATTACK,  ATTACK
-	db X_DEFEND,  DEFENSE
-	db X_SPEED,   SPEED
-	db X_SPECIAL, SP_ATTACK
+	;   item,      stat function
+	dbw X_ATTACK,  BattleCommand_AttackUp
+	dbw X_DEFEND,  BattleCommand_DefenseUp
+	dbw X_SPEED,   BattleCommand_SpeedUp
+	dbw X_SPECIAL, BattleCommand_SpecialAttackUp

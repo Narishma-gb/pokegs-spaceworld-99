@@ -113,9 +113,6 @@ GeneratePartyMonStats:
 	ld a, [wBattleMode]
 	and a
 	jr z, .randomlygeneratemoves
-	ld a, [wMonType]
-	and a
-	jr nz, .randomlygeneratemoves
 	ld de, wEnemyMonMoves
 rept NUM_MOVES - 1
 	ld a, [de]
@@ -709,7 +706,12 @@ CloseSRAM_And_SetCarryFlag:
 	ret
 
 RestorePPOfDepositedPokemon:
-	ld a, b
+	push bc
+	ld hl, wStringBuffer1
+	ld de, wMonOrItemNameBuffer
+	ld bc, NAME_LENGTH
+	call CopyBytes
+	pop af
 	ld hl, sBoxMons
 	ld bc, BOXMON_STRUCT_LENGTH
 	call AddNTimes
@@ -717,20 +719,10 @@ RestorePPOfDepositedPokemon:
 	ld c, l
 	ld hl, MON_PP
 	add hl, bc
-	push hl
-	push bc
-	ld de, wTempMonPP
-	ld bc, NUM_MOVES
-	call CopyBytes
-	pop bc
+	ld d, h
+	ld e, l
 	ld hl, MON_MOVES
 	add hl, bc
-	push hl
-	ld de, wTempMonMoves
-	ld bc, NUM_MOVES
-	call CopyBytes
-	pop hl
-	pop de
 
 	ld a, [wMenuCursorY]
 	push af
@@ -741,7 +733,6 @@ RestorePPOfDepositedPokemon:
 	ld a, [hli]
 	and a
 	jr z, .done
-	ld [wTempMonMoves], a
 	ld a, BOXMON
 	ld [wMonType], a
 	ld a, b
@@ -770,14 +761,15 @@ RestorePPOfDepositedPokemon:
 	ld [wMonType], a
 	pop af
 	ld [wMenuCursorY], a
-	ret
+	ld hl, wMonOrItemNameBuffer
+	ld de, wStringBuffer1
+	ld bc, NAME_LENGTH
+	jp CopyBytes
 
 RetrieveMonFromDayCareMan:
 	ld a, [wBreedMon1Species]
 	ld [wCurPartySpecies], a
-	ld de, SFX_TRANSACTION
-	call PlaySFX
-	call WaitSFX
+	call PlayMonCry
 	call GetBreedMon1LevelGrowth
 	ld a, b
 	ld [wPrevPartyLevel], a
@@ -790,9 +782,7 @@ RetrieveMonFromDayCareMan:
 RetrieveMonFromDayCareLady:
 	ld a, [wBreedMon2Species]
 	ld [wCurPartySpecies], a
-	ld de, SFX_TRANSACTION
-	call PlaySFX
-	call WaitSFX
+	call PlayMonCry
 	call GetBreedMon2LevelGrowth
 	ld a, b
 	ld [wPrevPartyLevel], a
@@ -866,7 +856,6 @@ RetrieveBreedmon:
 	ld e, l
 	ld hl, MON_EXP + 2
 	add hl, bc
-	push bc
 	ld b, TRUE
 	call CalcMonStats
 	ld hl, wPartyMon1Moves
@@ -879,23 +868,8 @@ RetrieveBreedmon:
 	ld a, TRUE
 	ld [wSkipMovesBeforeLevelUp], a
 	predef FillMoves
-; BUG: Pokémon deposited in the Day-Care might lose experience (see docs/bugs_and_glitches.md)
-	ld a, [wPartyCount]
-	dec a
-	ld [wCurPartyMon], a
+	call GetLastPartyMon
 	farcall HealPartyMon
-	ld a, [wCurPartyLevel]
-	ld d, a
-	callfar CalcExpAtLevel
-	pop bc
-	ld hl, MON_EXP
-	add hl, bc
-	ldh a, [hMultiplicand]
-	ld [hli], a
-	ldh a, [hMultiplicand + 1]
-	ld [hli], a
-	ldh a, [hMultiplicand + 2]
-	ld [hl], a
 	and a
 	ret
 
@@ -1328,9 +1302,6 @@ RemoveMonFromPartyOrBox:
 	ld a, [wPokemonWithdrawDepositParameter]
 	and a
 	jp nz, CloseSRAM
-	ld a, [wLinkMode]
-	and a
-	ret nz
 	; Shift mail
 	ld a, BANK(sPartyMail)
 	call OpenSRAM
@@ -1365,35 +1336,6 @@ RemoveMonFromPartyOrBox:
 	jr nz, .loop2
 .close_sram
 	jp CloseSRAM
-
-ComputeNPCTrademonStats:
-	ld a, MON_LEVEL
-	call GetPartyParamLocation
-	ld a, [hl]
-	ld [MON_LEVEL], a ; should be "ld [wCurPartyLevel], a"
-	ld a, MON_SPECIES
-	call GetPartyParamLocation
-	ld a, [hl]
-	ld [wCurSpecies], a
-	call GetBaseData
-	ld a, MON_MAXHP
-	call GetPartyParamLocation
-	ld d, h
-	ld e, l
-	push de
-	ld a, MON_STAT_EXP - 1
-	call GetPartyParamLocation
-	ld b, TRUE
-	call CalcMonStats
-	pop de
-	ld a, MON_HP
-	call GetPartyParamLocation
-	ld a, [de]
-	inc de
-	ld [hli], a
-	ld a, [de]
-	ld [hl], a
-	ret
 
 CalcMonStats:
 ; Calculates all 6 Stats of a mon
@@ -1726,9 +1668,10 @@ GivePoke::
 	ld hl, wPartyMon1ID
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
-	ld a, HIGH(RANDY_OT_ID)
+	call Random
 	ld [hli], a
-	ld [hl], LOW(RANDY_OT_ID)
+	call Random
+	ld [hl], a
 	jr .skip_nickname
 
 .send_to_box

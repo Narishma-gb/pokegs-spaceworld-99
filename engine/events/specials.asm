@@ -159,7 +159,7 @@ GetMysteryGiftItem:
 
 .ReceiveItemText:
 	text_ram wPlayerName
-	text "は　はいたついんから"
+	text "は　マサキから"
 	line "@"
 	text_ram wStringBuffer1
 	text "を　もらった！@"
