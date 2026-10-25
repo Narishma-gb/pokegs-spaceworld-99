@@ -34,39 +34,26 @@ MACRO drd
 	dr \1, (\2) + gs_diff
 ENDM
 
-; Predefs
-MACRO drp
-	dr \1Predef, (\2) * 3 + $4b5b
+; StdScripts
+MACRO drs
+	dr \1StdScript, (\2) * 3 + $4000
 ENDM
 
 
 EXPORT DEF EggPic        EQU $7e32
 EXPORT DEF DummyPredef2F EQU $4000
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_1A  EQU $6fd
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_2A  EQU $6fe
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_3A  EQU $6ff
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_4A  EQU $700
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_5A  EQU $701
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_6A  EQU $702
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_7A  EQU $703
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_8A  EQU $704
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_9A  EQU $705
+EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_10A EQU $706
 
 INCLUDE "main.asm"
-
-SECTION "rom4", ROMX[$4000], BANK[4]
-; ROM $04 : $10000 - $13FFF
-
-	dr _InitializeStartDay, $578b
-	dr CheckUnusedTwoDayTimer, $5864
-	dr RestartLuckyNumberCountdown, $5883
-	dr _CheckLuckyNumberShowFlag, $589a
-	dr DoMysteryGiftIfDayHasPassed, $58a0
-	dr CanLearnTMHMMove, $5991
-	dr GetTMHMMove, $59bb
-	dr _NamingScreen, $5a08
-	dr NamingScreen, $5a12
-	dr Script_AbortBugContest, $64b0
-	dr HealMachineAnim, $6535
-	dr ItemFinder, $67a8
-	dr PartyMonItemName, $6d2a
-	dr GiveParkBalls, $79bc
-	dr _BugContestJudging, $7acd
-	dr SelectRandomBugContestContestants, $7e35
-	dr ContestDropOffMons, $7e9f
-	dr ContestReturnMons, $7ebe
-
 
 SECTION "rom5", ROMX[$4000], BANK[5]
 ; ROM $05 : $14000 - $17FFF
@@ -87,6 +74,7 @@ SECTION "rom5", ROMX[$4000], BANK[5]
 	dr CheckWarpFacingDown, $4a10
 	dr CheckCutCollision, $4a3f
 	dr EmptyAllSRAMBanks, $4a64
+	dr SaveMenu, $4a8a
 	dr StartMoveMonWOMail_SaveGame, $4b98
 	dr TryLoadSaveFile, $4e1c
 	dr TryLoadSaveData, $4e78
@@ -135,12 +123,20 @@ SECTION "rom9", ROMX[$4000], BANK[9]
 	dr _PushWindow, $42a0
 	dr _ExitMenu, $4307
 	dr _InitVerticalMenuCursor, $43a6
+	dr UpdateItemDescription, $43fc
 	dr _InitScrollingMenu, $44e8
 	dr _ScrollingMenu, $4504
+	dr SwitchItemsInBag, $4842
+	dr PlaceMenuItemName, $49ea
+	dr PlaceMenuItemQuantity, $49f9
 	dr PlaceMoneyTopRight, $4a36
 	dr DisplayCoinCaseBalance, $4a76
 	dr DisplayMoneyAndCoinBalance, $4a9f
+	dr StartMenu_PrintBugContestStatus, $4b3a
 	dr Kurt_SelectApricorn, $4bb9
+	dr MonSubmenu, $4cae
+	dr SelectQuantityToToss, $4f44
+	dr TrainerCard, $5087
 	dr ProfOaksPCBoot, $67f9
 	dr InitDecorations, $6c47
 	dr SetSpecificDecorationFlag, $73ec
@@ -175,6 +171,7 @@ SECTION "rom10", ROMX[$4000], BANK[10]
 	dr DoMysteryGift, $5e41
 	dr CopyMysteryGiftReceivedDecorationsToPC, $6529
 	dr UnlockMysteryGift, $6551
+	dr ResetDailyMysteryGiftLimitIfUnlocked, $655d
 	dr InitRoamMons, $6855
 	dr JumpRoamMons, $6958
 	dr RandomUnseenWildMon, $6a6f
@@ -187,6 +184,10 @@ SECTION "rom11", ROMX[$4000], BANK[11]
 
 	dr TrainerClassNames, $55b3
 	dr MoveDeletion, $5779
+	dr TMHMPocket, $5a27
+	dr AskTeachTMHM, $5a77
+	dr ChooseMonToLearnTMHM, $5aa9
+	dr TeachTMHM, $5b07
 	dr PrintMoveDescription, $5e53
 	dr MoveDescriptions, $5e67
 
@@ -214,7 +215,9 @@ SECTION "rom14", ROMX[$4000], BANK[14]
 ; ROM $0e : $38000 - $3BFFF
 BattleText::
 
+	dr GetTrainerClassName, $554a
 	dr Battle_GetTrainerName, $5982
+	dr GetTrainerName, $598a
 	dr ConfusedNoMoreText, $7763
 
 
@@ -242,6 +245,7 @@ SECTION "Evolutions and Attacks", ROMX[$4000], BANK[16]
 SECTION "rom16", ROMX[$4000], BANK[16]
 ; ROM $10 : $40000 - $43FFF
 
+	dr Pokedex, $4000
 	dr MoveNames, $56a0
 	dr Moves, $5ccd
 	dr EvolvePokemon, $63aa
@@ -260,6 +264,7 @@ SECTION "rom17", ROMX[$4000], BANK[17]
 	set_gs_diff -$20
 	drd PokedexDataPointerTable2, $584e
 	set_gs_diff $53
+	drd SendMailToPC, $7a98
 	drd DeletePartyMonMail, $7c8f
 	drd IsAnyMonHoldingMail, $7cab
 
@@ -276,10 +281,12 @@ SECTION "rom20", ROMX[$4000], BANK[20]
 	dr WritePartyMenuTilemap, $405f
 	dr InitPartyMenuGFX, $4346
 	dr InitPartyMenuWithCancel, $436b
+	dr InitPartyMenuNoCancel, $4393
 	dr PartyMenuSelect, $43bd
 	dr PlacePartyMenuText, $4400
 	dr PrintPartyMenuActionText, $44c5
 	dr LoadFishingGFX, $45bb
+	dr SweetScentFromMenu, $4787
 	dr _Squirtbottle, $480b
 	dr _CardKey, $4866
 	dr _BasementKey, $48a1
@@ -299,6 +306,7 @@ SECTION "rom20", ROMX[$4000], BANK[20]
 	dr ListMoves, $53a9
 	dr CalcLevel, $5455
 	dr CalcExpAtLevel, $547c
+	dr _SwitchPartyMons, $5547
 	dr GetUnownLetter, $5675
 	dr GetMonFrontpic, $56ac
 	dr GetMonBackpic, $5713
@@ -341,9 +349,15 @@ SECTION "rom35", ROMX[$4000], BANK[35]
 	dr FlyToAnim, $4a3b
 	dr MagnetTrain, $4af0
 	dr ClearSpriteAnims, $4dce
+	dr PlaySpriteAnimationsAndDelayFrame, $4ddd
 	dr PlaySpriteAnimations, $4de4
 	dr _InitSpriteAnimStruct, $4e51
 	dr _ReinitSpriteAnimFrame, $4f87
+	set_gs_diff $1a
+	drd ClearSpriteAnims2, $63b1
+	drd LoadMenuMonIcon, $63dc
+	drd UnfreezeMonIcons, $6548
+	drd HoldSwitchmonIcon, $6563
 
 
 SECTION "rom36", ROMX[$4000], BANK[36]
@@ -352,6 +366,7 @@ SECTION "rom36", ROMX[$4000], BANK[36]
 	dr InitClock, $466f
 	dr SetDayOfWeek, $4943
 	dr PrintHour, $4a7e
+	dr PokeGear, $4ad2
 	dr _TownMap, $5976
 	dr PlayRadio, $5a7f
 	dr PokegearMap, $5b05
@@ -408,9 +423,10 @@ SECTION "rom45", ROMX[$4000], BANK[45]
 	dr Predef42, $54ff
 
 
-SECTION "rom46", ROMX[$6378], BANK[46]
+SECTION "rom46", ROMX[$6300], BANK[46]
 ; ROM $2e : $B8000 - $BBFFF
 
+	dr CheckForHiddenItems, $6300
 	dr TreeMonEncounter, $6378
 	dr RockMonEncounter, $63a1
 	dr _CheckPokerus, $65bd
@@ -418,6 +434,8 @@ SECTION "rom46", ROMX[$6378], BANK[46]
 	dr PrintTodaysLuckyNumber, $6754
 	dr CheckPartyFullAfterContest, $6766
 	dr GiveANickname_YesNo, $6877
+	dr ReadPartyMonMail, $7507
+	dr ItemIsMail, $7fd4
 
 
 ;SECTION "rom47", ROMX[$4000], BANK[47]
@@ -428,10 +446,14 @@ SECTION "rom48", ROMX[$4000], BANK[48]
 ; ROM $30 : $C0000 - $C3FFF
 
 	dr ChrisSpriteGFX, $4000
+	dr RivalSpriteGFX, $43c0
+	dr MomSpriteGFX, $4fc0
 
 
-;SECTION "rom49", ROMX[$4000], BANK[49]
+SECTION "rom49", ROMX[$4000], BANK[49]
 ; ROM $31 : $C4000 - $C7FFF
+
+	dr PokeBallSpriteGFX, $7500
 
 
 SECTION "rom50", ROMX[$4000], BANK[50]
@@ -457,8 +479,18 @@ BattleAnimCommands::
 ; ROM $35 : $D4000 - $D7FFF
 
 
-;SECTION "rom54", ROMX[$4000], BANK[54]
+SECTION "rom54", ROMX[$4000], BANK[54]
 ; ROM $36 : $D8000 - $DBFFF
+StdScripts::
+	drs MagazineBookshelfScript, $3
+	drs IncenseBurnerScript, $5
+	drs MerchandiseShelfScript, $6
+	drs TownMapScript, $7
+	drs WindowScript, $8
+	drs TVScript, $9
+	drs Radio1Script, $b
+	drs BugContestResultsWarpScript, $16
+	drs PCScript, $2b
 
 
 ;SECTION "rom55", ROMX[$4000], BANK[55]
@@ -526,6 +558,7 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr _LoadStandardFont, $4000
 	dr _LoadFontsExtra, $400c
 	dr _LoadFontsBattleExtra, $4032
+	dr LoadStatsScreenPageTilesGFX, $40d9
 	dr CollisionPermissionTable, $734a
 	dr Shrink1Pic, $744a
 	dr Shrink2Pic, $74da

@@ -11,8 +11,6 @@ CanLearnTMHMMove:
 	ld hl, TMHMMoves
 .loop
 	ld a, [hli]
-	and a
-	jr z, .end
 	cp b
 	jr z, .found
 	inc c
@@ -25,11 +23,6 @@ CanLearnTMHMMove:
 	ld d, 0
 	predef SmallFarFlagAction
 	pop de
-	ret
-
-.end
-	pop hl
-	ld c, 0
 	ret
 
 GetTMHMMove:

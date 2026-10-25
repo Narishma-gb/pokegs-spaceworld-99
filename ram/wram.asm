@@ -2250,11 +2250,7 @@ wTimeCyclesSinceLastCall:: db
 wReceiveCallDelay_MinsRemaining:: db
 wReceiveCallDelay_StartTime:: ds 3
 
-	ds 4
-
-wBugContestSecsRemaining:: db
-
-	ds 2
+	ds 7
 
 wMapStatusEnd::
 
@@ -2581,18 +2577,16 @@ wTimerEventStartDay:: db
 
 ;wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 wBugContestMinsRemaining:: db
-	ds 3
+wBugContestStartTime:: ds 3 ; day, hour, min
 
 wLuckyNumberDayTimer:: dw
 wUnusedTwoDayTimerOn:: db
 wUnusedTwoDayTimer:: db
-	ds 5
-wSpecialPhoneCallID:: db
-;wBugContestStartTime:: ds 4 ; day, hour, min, sec
-	ds 4
 wUnusedTwoDayTimerStartDate:: db
+	ds 4
+wSpecialPhoneCallID:: db
 
-	ds 55
+	ds 60
 
 wStepCount:: db
 wPoisonStepCount:: db

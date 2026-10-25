@@ -36,16 +36,7 @@ ContestJudging_FirstPlaceText:
 	text "を　つかまえた"
 	line "@"
 	text_ram wBugContestWinnerName
-	text "さん！@"
-	text_asm
-	ld de, SFX_1ST_PLACE
-	call PlaySFX
-	call WaitSFX
-	ld hl, ContestJudging_FirstPlaceScoreText
-	ret
-
-ContestJudging_FirstPlaceScoreText:
-	text_start
+	text "さん！"
 
 	para "とくてん<WA>@"
 	text_decimal wBugContestFirstPlaceScore, 2, 3
@@ -58,16 +49,7 @@ ContestJudging_SecondPlaceText:
 	text "を　つかまえた"
 	line "@"
 	text_ram wBugContestWinnerName
-	text "さん@"
-	text_asm
-	ld de, SFX_2ND_PLACE
-	call PlaySFX
-	call WaitSFX
-	ld hl, ContestJudging_SecondPlaceScoreText
-	ret
-
-ContestJudging_SecondPlaceScoreText:
-	text_start
+	text "さん"
 
 	para "とくてん<WA>@"
 	text_decimal wBugContestSecondPlaceScore, 2, 3
@@ -80,16 +62,7 @@ ContestJudging_ThirdPlaceText:
 	text "を　つかまえた"
 	line "@"
 	text_ram wBugContestWinnerName
-	text "さん@"
-	text_asm
-	ld de, SFX_3RD_PLACE
-	call PlaySFX
-	call WaitSFX
-	ld hl, ContestJudging_ThirdPlaceScoreText
-	ret
-
-ContestJudging_ThirdPlaceScoreText:
-	text_start
+	text "さん"
 
 	para "とくてん<WA>@"
 	text_decimal wBugContestThirdPlaceScore, 2, 3

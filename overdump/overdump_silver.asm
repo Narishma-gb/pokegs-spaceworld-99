@@ -197,6 +197,33 @@ Overdump_KnowsMove:
 	prompt
 
 
+SECTION "Bank 04 Overdump", ROMX[$7ed4], BANK[4]
+
+INCLUDE "overdump/bank_04.asm"
+
+; another partial overdump of ContestDropOffMons
+	dw wScriptVar
+	ret
+
+Overdump2_ContestReturnMons:
+; Restore the species of the second mon.
+	ld hl, wPartySpecies + 1
+	ld a, [wBugContestSecondPartySpecies]
+	ld [hl], a
+; Restore the party count, which must be recomputed.
+	ld b, 1
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .done
+	inc b
+	jr .loop
+
+.done
+	ld a, b
+	ld [wPartyCount], a
+	ret
+
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
 ; partial duplicate of Gold's ElectabuzzFrontpic

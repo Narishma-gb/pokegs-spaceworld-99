@@ -906,18 +906,18 @@ ENDM
 MACRO end
 	db end_command
 ENDM
-/*
-	const reloadend_command ; $91
+
+	const reloadend_command ; $90
 MACRO reloadend
 	db reloadend_command
 	db \1 ; which_method
 ENDM
 
-	const endall_command ; $92
+	const endall_command ; $91
 MACRO endall
 	db endall_command
 ENDM
-
+/*
 	const pokemart_command ; $93
 MACRO pokemart
 	db pokemart_command

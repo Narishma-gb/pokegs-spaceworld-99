@@ -25,7 +25,6 @@ StartMenu::
 	ld [wMenuCursorPosition], a
 	call .DrawMenuAccount
 	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatusBox
 	call SafeUpdateSprites
 	call HDMATransferTilemapAndAttrmap_Menu
 	farcall LoadFonts_NoOAMUpdate
@@ -34,8 +33,8 @@ StartMenu::
 	jr .Select
 
 .Reopen:
-	call UpdateSprites
 	call UpdateTimePals
+	call UpdateSprites
 	call .SetUpMenuItems
 	ld a, [wBattleMenuCursorPosition]
 	ld [wMenuCursorPosition], a
@@ -72,13 +71,7 @@ StartMenu::
 	dw .ReturnRedraw
 
 .Exit:
-	ldh a, [hOAMUpdate]
-	push af
-	ld a, 1
-	ldh [hOAMUpdate], a
 	call LoadFontsExtra
-	pop af
-	ldh [hOAMUpdate], a
 .ReturnEnd:
 	call ExitMenu
 .ReturnEnd2:
@@ -291,8 +284,10 @@ endr
 .no_pokemon
 
 	ld a, [wLinkMode]
-	and a
-	jr nz, .no_pack
+	cp LINK_TIMECAPSULE
+	jr z, .no_pack
+	cp LINK_TRADECENTER
+	jr z, .no_pack
 	ld hl, wStatusFlags2
 	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
 	jr nz, .no_pack
@@ -381,13 +376,6 @@ endr
 	and 1 << MENU_ACCOUNT
 	ret
 
-.DrawBugContestStatusBox:
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	ret z
-	farcall StartMenu_DrawBugContestStatusBox
-	ret
-
 .DrawBugContestStatus:
 	ld hl, wStatusFlags2
 	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
@@ -427,7 +415,6 @@ StartMenu_Quit:
 StartMenu_Save:
 ; Save the game.
 
-	call BufferScreen
 	farcall SaveMenu
 	jr nc, .saved
 	ld a, 0
