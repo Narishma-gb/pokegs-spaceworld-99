@@ -8,7 +8,6 @@ Overdump_OlderHaircutBrother:
 
 Overdump_YoungerHaircutBrother:
 	ld hl, Overdump_HappinessData_YoungerHaircutBrother
-	; fallthrough
 
 Overdump_HaircutOrGrooming:
 	push hl

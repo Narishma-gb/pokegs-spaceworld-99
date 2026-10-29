@@ -16,12 +16,15 @@ DEF COLL_TALL_GRASS_10     EQU $10 ; unused
 DEF COLL_CUT_TREE          EQU $12
 DEF COLL_LONG_GRASS        EQU $14
 DEF COLL_HEADBUTT_TREE     EQU $15
+DEF COLL_16                EQU $16
+DEF COLL_17                EQU $17
 DEF COLL_TALL_GRASS        EQU $18
 DEF COLL_CUT_TREE_1A       EQU $1a ; unused
 DEF COLL_LONG_GRASS_1C     EQU $1c ; unused
 DEF COLL_HEADBUTT_TREE_1D  EQU $1d ; unused
 DEF COLL_1E                EQU $1e ; garbage
 DEF COLL_1F                EQU $1f ; garbage
+DEF COLL_20                EQU $20
 DEF COLL_WATER_21          EQU $21 ; unused
 DEF COLL_ICE               EQU $23
 DEF COLL_WHIRLPOOL         EQU $24
@@ -39,6 +42,8 @@ DEF COLL_CURRENT_RIGHT     EQU $38 ; unused
 DEF COLL_CURRENT_LEFT      EQU $39 ; unused
 DEF COLL_CURRENT_UP        EQU $3a ; unused
 DEF COLL_CURRENT_DOWN      EQU $3b ; unused
+DEF COLL_3E                EQU $3e
+DEF COLL_3F                EQU $3f
 DEF COLL_BRAKE             EQU $40 ; unused
 DEF COLL_WALK_RIGHT        EQU $41 ; unused
 DEF COLL_WALK_LEFT         EQU $42 ; unused

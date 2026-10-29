@@ -120,8 +120,7 @@ RestartClock:
 	done
 
 .joy_loop
-	call JoyTextDelay_ForcehJoyDown
-	ld c, a
+	call .JoyTextDelay_ForcehJoyDown
 	push af
 	call .PrintTime
 	pop af
@@ -191,6 +190,25 @@ RestartClock:
 
 .done_scroll
 	xor a ; FALSE
+	ret
+
+.JoyTextDelay_ForcehJoyDown:
+	call DelayFrame
+
+	ldh a, [hInMenu]
+	push af
+	ld a, $1
+	ldh [hInMenu], a
+	call JoyTextDelay
+	pop af
+	ldh [hInMenu], a
+
+	ldh a, [hJoyLast]
+	and PAD_CTRL_PAD
+	ld c, a
+	ldh a, [hJoyPressed]
+	and PAD_BUTTONS
+	or c
 	ret
 
 .PrintTime:

@@ -42,75 +42,13 @@ ENDM
 
 EXPORT DEF EggPic        EQU $7e32
 EXPORT DEF DummyPredef2F EQU $4000
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_1A  EQU $6fd
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_2A  EQU $6fe
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_3A  EQU $6ff
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_4A  EQU $700
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_5A  EQU $701
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_6A  EQU $702
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_7A  EQU $703
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_8A  EQU $704
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_9A  EQU $705
-EXPORT DEF EVENT_BUG_CATCHING_CONTESTANT_10A EQU $706
 
 INCLUDE "main.asm"
 
-SECTION "rom5", ROMX[$4000], BANK[5]
-; ROM $05 : $14000 - $17FFF
-
-	dr GetTimeOfDay, $4032
-	dr StartClock, $4089
-	dr ClockContinue, $40ae
-	dr _InitTime, $40d1
-	dr _UpdatePlayerSprite, $410e
-	dr LoadStandingSpritesGFX, $411d
-	dr LoadWalkingSpritesGFX, $412e
-	dr RefreshSprites, $413f
-	dr LoadUsedSpritesGFX, $41f8
-	dr _DoesSpriteHaveFacings, $42e9
-	dr _GetSpritePalette, $4306
-	dr CheckWarpCollision, $49e4
-	dr CheckDirectionalWarp, $49f9
-	dr CheckWarpFacingDown, $4a10
-	dr CheckCutCollision, $4a3f
-	dr EmptyAllSRAMBanks, $4a64
-	dr SaveMenu, $4a8a
-	dr StartMoveMonWOMail_SaveGame, $4b98
-	dr TryLoadSaveFile, $4e1c
-	dr TryLoadSaveData, $4e78
-	dr _LoadOverworldTilemap, $52e2
-	dr IsSpawnPoint, $53ba
-	dr RunMapSetupScript, $53d9
-	dr SkipUpdateMapSprites, $557a
-	dr CheckUpdatePlayerSprite, $5580
-	dr Tilesets, $5621
-	dr PokemonCenterPC, $57c5
-	dr _PlayersHousePC, $5932
-	dr BankOfMom, $6734
-	dr DayCareMan, $6cad
-	dr DayCareLady, $6d01
-	dr DayCareManOutside, $715b
-	dr _UnownPrinter, $749c
-	dr PhotoStudio, $763e
-	dr CheckBreedmonCompatibility, $76f7
-	dr DayCareMon1, $7bf6
-	dr DayCareMon2, $7c15
-
-
-;SECTION "rom6", ROMX[$4000], BANK[6]
-; ROM $06 : $18000 - $1BFFF
-
-
-SECTION "rom7", ROMX[$4000], BANK[7]
-; ROM $07 : $1C000 - $1FFFF
-
-	dr LoadMapGroupRoof, $4000
-
-
-SECTION "rom8", ROMX[$4000], BANK[8]
+SECTION "Egg Moves", ROMX[$78c7], BANK[8]
 ; ROM $08 : $20000 - $23FFF
 
-	dr RestartClock, $4021
+	dr EggMovePointers, $78c7
 
 
 SECTION "rom9", ROMX[$4000], BANK[9]
@@ -124,21 +62,29 @@ SECTION "rom9", ROMX[$4000], BANK[9]
 	dr _ExitMenu, $4307
 	dr _InitVerticalMenuCursor, $43a6
 	dr UpdateItemDescription, $43fc
+	dr LoadObjectMasks, $4488
 	dr _InitScrollingMenu, $44e8
 	dr _ScrollingMenu, $4504
+	dr ScrollingMenu_ClearLeftColumn, $463f
 	dr SwitchItemsInBag, $4842
 	dr PlaceMenuItemName, $49ea
 	dr PlaceMenuItemQuantity, $49f9
 	dr PlaceMoneyTopRight, $4a36
+	dr PlaceMoneyTopLeft, $4a3e
+	dr PlaceMoneyWindowTopLeft, $4a46
 	dr DisplayCoinCaseBalance, $4a76
 	dr DisplayMoneyAndCoinBalance, $4a9f
 	dr StartMenu_PrintBugContestStatus, $4b3a
 	dr Kurt_SelectApricorn, $4bb9
 	dr MonSubmenu, $4cae
 	dr SelectQuantityToToss, $4f44
+	dr SelectQuantityToBuy, $4f4e
+	dr SelectQuantityToSell, $4f66
 	dr TrainerCard, $5087
+	dr ProfOaksPC, $67de
 	dr ProfOaksPCBoot, $67f9
 	dr InitDecorations, $6c47
+	dr _PlayerDecorationMenu, $6c52
 	dr SetSpecificDecorationFlag, $73ec
 	dr ToggleMaptileDecorations, $7520
 	dr ToggleDecorationsVisibility, $7578
@@ -172,7 +118,11 @@ SECTION "rom10", ROMX[$4000], BANK[10]
 	dr CopyMysteryGiftReceivedDecorationsToPC, $6529
 	dr UnlockMysteryGift, $6551
 	dr ResetDailyMysteryGiftLimitIfUnlocked, $655d
+	dr BackupMysteryGift, $656e
+	dr RestoreMysteryGift, $657f
+	dr LoadWildMonData, $65e7
 	dr InitRoamMons, $6855
+	dr UpdateRoamMons, $68d1
 	dr JumpRoamMons, $6958
 	dr RandomUnseenWildMon, $6a6f
 	dr RandomPhoneWildMon, $6b10
@@ -190,10 +140,6 @@ SECTION "rom11", ROMX[$4000], BANK[11]
 	dr TeachTMHM, $5b07
 	dr PrintMoveDescription, $5e53
 	dr MoveDescriptions, $5e67
-
-
-;SECTION "rom12", ROMX[$4000], BANK[12]
-; ROM $0c : $30000 - $33FFF
 
 
 SECTION "rom13", ROMX[$4000], BANK[13]
@@ -265,8 +211,11 @@ SECTION "rom17", ROMX[$4000], BANK[17]
 	drd PokedexDataPointerTable2, $584e
 	set_gs_diff $53
 	drd SendMailToPC, $7a98
+	drd BackupPartyMonMail, $7c4f
+	drd RestorePartyMonMail, $7c6f
 	drd DeletePartyMonMail, $7c8f
 	drd IsAnyMonHoldingMail, $7cab
+	drd _PlayerMailBoxMenu, $7cca
 
 
 ;SECTION "rom19", ROMX[$4000], BANK[19]
@@ -277,6 +226,7 @@ SECTION "rom20", ROMX[$4000], BANK[20]
 ; ROM $14 : $50000 - $53FFF
 
 	dr SelectMonFromParty, $4000
+	dr SelectTradeOrDayCareMon, $401d
 	dr LoadPartyMenuGFX, $404f
 	dr WritePartyMenuTilemap, $405f
 	dr InitPartyMenuGFX, $4346
@@ -320,7 +270,10 @@ SECTION "rom33", ROMX[$4000], BANK[33]
 ; ROM $21 : $84000 - $87FFF
 
 	dr _PrinterReceive, $42d5
+	dr PrintUnownStamp, $4521
+	dr PrintPartymon, $45ba
 	dr _PrintDiploma, $45f2
+	dr _HallOfFamePC, $6827
 
 
 ;SECTION "rom34", ROMX[$4000], BANK[34]
@@ -355,6 +308,7 @@ SECTION "rom35", ROMX[$4000], BANK[35]
 	dr _ReinitSpriteAnimFrame, $4f87
 	set_gs_diff $1a
 	drd ClearSpriteAnims2, $63b1
+	drd LoadOverworldMonIcon, $63c8
 	drd LoadMenuMonIcon, $63dc
 	drd UnfreezeMonIcons, $6548
 	drd HoldSwitchmonIcon, $6563
@@ -442,20 +396,6 @@ SECTION "rom46", ROMX[$6300], BANK[46]
 ; ROM $2f : $BC000 - $BFFFF
 
 
-SECTION "rom48", ROMX[$4000], BANK[48]
-; ROM $30 : $C0000 - $C3FFF
-
-	dr ChrisSpriteGFX, $4000
-	dr RivalSpriteGFX, $43c0
-	dr MomSpriteGFX, $4fc0
-
-
-SECTION "rom49", ROMX[$4000], BANK[49]
-; ROM $31 : $C4000 - $C7FFF
-
-	dr PokeBallSpriteGFX, $7500
-
-
 SECTION "rom50", ROMX[$4000], BANK[50]
 ; ROM $32 : $C8000 - $CBFFF
 BattleAnimations::
@@ -501,6 +441,7 @@ SECTION "rom56", ROMX[$4000], BANK[56]
 ; ROM $38 : $E0000 - $E3FFF
 
 	dr _Diploma, $4002
+	dr RotateUnownFrontpic, $46b9
 	dr _CardFlip, $47a7
 	dr _UnownPuzzle, $587f
 	dr _MemoryGame, $6564
@@ -577,3 +518,31 @@ SECTION "rom63", ROMX[$4000], BANK[63]
 
 	dr FightDebugMenu, $4001
 	dr _AnimateTileset, $4003
+	dr Tileset0Anim, $401e
+TilesetJohtoModernAnim::
+TilesetKantoAnim::
+TilesetParkAnim::
+	dr TilesetJohtoAnim, $404a
+	dr TilesetPortAnim, $40aa
+	dr TilesetEliteFourRoomAnim, $40d6
+	dr TilesetCaveAnim, $415e
+TilesetDarkCaveAnim::
+	dr TilesetIcePathAnim, $41aa
+	dr TilesetTowerAnim, $41f6
+	dr TilesetHouseAnim, $425e
+TilesetPlayersHouseAnim::
+TilesetPokecenterAnim::
+TilesetGateAnim::
+TilesetLabAnim::
+TilesetFacilityAnim::
+TilesetMartAnim::
+TilesetMansionAnim::
+TilesetGameCornerAnim::
+TilesetTraditionalHouseAnim::
+TilesetTrainStationAnim::
+TilesetChampionsRoomAnim::
+TilesetLighthouseAnim::
+TilesetPlayersRoomAnim::
+TilesetRuinsOfAlphAnim::
+TilesetRadioTowerAnim::
+TilesetUndergroundAnim::

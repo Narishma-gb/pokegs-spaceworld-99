@@ -1,5 +1,5 @@
 	tilecoll WALL, WALL, WALL, WALL ; 00
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 01
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 01
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 02
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 03
 	tilecoll WALL, WALL, WALL, FLOOR ; 04
@@ -29,12 +29,12 @@
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 1c
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 1d
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 1e
-	tilecoll WALL, WALL, WALL, WALL ; 1f
+	tilecoll ICE, WALL, ICE, WALL ; 1f
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 20
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 21
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 22
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 23
-	tilecoll WALL, WALL, WALL, WALL ; 24
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 24
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 25
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 26
 	tilecoll WALL, WALL, WALL, WALL ; 27
@@ -50,15 +50,15 @@
 	tilecoll FLOOR, ICE, ICE, ICE ; 31
 	tilecoll ICE, FLOOR, ICE, ICE ; 32
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 33
-	tilecoll WALL, WALL, FLOOR, FLOOR ; 34
+	tilecoll ICE, WALL, ICE, WALL ; 34
 	tilecoll ICE, WALL, ICE, WALL ; 35
 	tilecoll WALL, ICE, WALL, ICE ; 36
 	tilecoll WALL, WALL, WALL, WALL ; 37
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 38
+	tilecoll ICE, WALL, ICE, WALL ; 38
 	tilecoll ICE, ICE, ICE, ICE ; 39
 	tilecoll WALL, FLOOR, FLOOR, WALL ; 3a
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 3b
-	tilecoll DOOR, DOOR, FLOOR, FLOOR ; 3c
+	tilecoll STAIRCASE, STAIRCASE, FLOOR, FLOOR ; 3c
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 3d
 	tilecoll WALL, WALL, WALL, WALL ; 3e
 	tilecoll WALL, WALL, WALL, WALL ; 3f

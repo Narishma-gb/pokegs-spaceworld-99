@@ -206,11 +206,9 @@ INCLUDE "overdump/bank_04.asm"
 	ret
 
 Overdump2_ContestReturnMons:
-; Restore the species of the second mon.
 	ld hl, wPartySpecies + 1
 	ld a, [wBugContestSecondPartySpecies]
 	ld [hl], a
-; Restore the party count, which must be recomputed.
 	ld b, 1
 .loop
 	ld a, [hli]
@@ -223,6 +221,279 @@ Overdump2_ContestReturnMons:
 	ld a, b
 	ld [wPartyCount], a
 	ret
+
+
+SECTION "Bank 05 Overdump", ROMX[$7d03], BANK[5]
+
+INCLUDE "overdump/bank_05.asm"
+
+; this appears to be garbage data
+	ds 30, $ff
+	db $76
+	ds 79, $ff
+
+Overdump_GetEggFrontpic:
+	push de
+	ld [wCurPartySpecies], a
+	ld [wCurSpecies], a
+	call $39a3 ; GetBaseData
+	ld hl, wBattleMonDVs
+	ld a, $2d ; GetUnownLetterPredef
+	call $2e70 ; Predef
+	pop de
+	ld a, $3c ; GetMonFrontpicPredef
+	jp $2e70 ; Predef
+
+Overdump_Hatch_UpdateFrontpicBGMapCenter:
+	push af
+	call $1474 ; WaitTop
+	push hl
+	push bc
+	hlcoord 0, 0
+	ld bc, SCREEN_AREA
+	ld a, '　'
+	call $3166 ; ByteFill
+	pop bc
+	pop hl
+	ld a, b
+	ldh [hBGMapAddress + 1], a
+	ld a, c
+	ldh [hGraphicStartTile], a
+	lb bc, 7, 7
+	ld a, $13 ; PlaceGraphicPredef
+	call $2e70 ; Predef
+	pop af
+	call Overdump_Hatch_LoadFrontpicPal
+	call $349a ; SetDefaultBGPAndOBP
+	jp $3404 ; WaitBGMap
+
+Overdump_EggHatch_DoAnimFrame:
+	push hl
+	push de
+	push bc
+	callfar PlaySpriteAnimations
+	call DelayFrame
+	pop bc
+	pop de
+	pop hl
+	ret
+
+Overdump_EggHatch_AnimationSequence:
+	ld a, [wNamedObjectIndex]
+	ld [wJumptableIndex], a
+	ld a, [wCurSpecies]
+	push af
+	ld de, MUSIC_NONE
+	call $3c42 ; PlayMusic
+	farcall BlankScreen
+	call $04c5 ; DisableLCD
+	ld hl, Overdump_EggHatchGFX
+	ld de, vTiles0 tile $00
+	ld bc, 1 tiles
+	ld a, BANK(Overdump_EggHatchGFX)
+	call $0e0a ; FarCopyBytes
+	farcall ClearSpriteAnims
+	ld de, vTiles2 tile $00
+	ld a, [wJumptableIndex]
+	call Overdump_GetEggFrontpic
+	ld de, vTiles2 tile $31
+	ld a, EGG
+	call Overdump_GetEggFrontpic
+	ld de, MUSIC_EVOLUTION
+	call $3c42 ; PlayMusic
+	call $04e7 ; EnableLCD
+	hlcoord 7, 4
+	ld b, HIGH(vBGMap0)
+	ld c, $31 ; Egg tiles start here
+	ld a, EGG
+	call Overdump_Hatch_UpdateFrontpicBGMapCenter
+	ld c, 80
+	call DelayFrames
+	xor a
+	ld [wFrameCounter], a
+	ldh a, [hSCX]
+	ld b, a
+.outerloop
+	ld hl, wFrameCounter
+	ld a, [hl]
+	inc [hl]
+	cp 8
+	jr nc, .done
+	ld e, [hl]
+.loop
+	ld a, 2
+	ldh [hSCX], a
+	ld a, -2
+	ld [wGlobalAnimXOffset], a
+	call Overdump_EggHatch_DoAnimFrame
+	ld c, 2
+	call DelayFrames
+	ld a, -2
+	ldh [hSCX], a
+	ld a, 2
+	ld [wGlobalAnimXOffset], a
+	call Overdump_EggHatch_DoAnimFrame
+	ld c, 2
+	call DelayFrames
+	dec e
+	jr nz, .loop
+	ld c, 16
+	call DelayFrames
+	call Overdump_EggHatch_CrackShell
+	jr .outerloop
+
+.done
+	ld de, SFX_EGG_HATCH
+	call $3ca7 ; PlaySFX
+	xor a
+	ldh [hSCX], a
+	ld [wGlobalAnimXOffset], a
+	call $3119 ; ClearSprites
+	hlcoord 6, 3
+	ld b, HIGH(vBGMap0)
+	ld c, $00 ; Hatchling tiles start here
+	ld a, [wJumptableIndex]
+	call Overdump_Hatch_UpdateFrontpicBGMapCenter
+	call $3cd9 ; WaitSFX
+	ld a, [wJumptableIndex]
+	call $3931 ; PlayMonCry
+	pop af
+	ld [wCurSpecies], a
+	ret
+
+Overdump_Hatch_LoadFrontpicPal:
+	ld [wPlayerHPPal], a
+	ld b, SCGB_EVOLUTION
+	ld c, $0
+	jp $34d7 ; GetSGBLayout
+
+Overdump_EggHatch_CrackShell:
+	ld a, [wFrameCounter]
+	dec a
+	and $7
+	cp $7
+	ret z
+	srl a
+	ret nc
+	swap a
+	srl a
+	add 9 * TILE_WIDTH
+	ld d, a
+	ld e, 11 * TILE_WIDTH
+	ld a, SPRITE_ANIM_OBJ_EGG_CRACK
+	call $3bd5 ; InitSpriteAnimStruct
+	ld hl, SPRITEANIMSTRUCT_TILE_ID
+	add hl, bc
+	ld [hl], $0
+	ld de, SFX_EGG_CRACK
+	jp $3ca7 ; PlaySFX
+
+Overdump_EggHatchGFX:
+INCBIN "gfx/evo/egg_hatch.2bpp"
+
+Overdump_DayCareMon1:
+	ld hl, Overdump_LeftWithDayCareManText
+	call $0f84 ; PrintText
+	ld a, [wBreedMon1Species]
+	call $3931 ; PlayMonCry
+	ld a, [wDayCareLady]
+	bit DAYCARELADY_HAS_MON_F, a
+	jr z, Overdump_DayCareMonCursor
+	call $0aa2 ; PromptButton
+	ld hl, wBreedMon2Nickname
+	call Overdump_DayCareMonCompatibilityText
+	jp $0f84 ; PrintText
+
+Overdump_DayCareMon2:
+	ld hl, Overdump_LeftWithDayCareLadyText
+	call $0f84 ; PrintText
+	ld a, [wBreedMon2Species]
+	call $3931 ; PlayMonCry
+	ld a, [wDayCareMan]
+	bit DAYCAREMAN_HAS_MON_F, a
+	jr z, Overdump_DayCareMonCursor
+	call $0aa2 ; PromptButton
+	ld hl, wBreedMon1Nickname
+	call Overdump_DayCareMonCompatibilityText
+	jp $0f84 ; PrintText
+
+Overdump_DayCareMonCursor:
+	jp $0a73 ; WaitPressAorB_BlinkCursor
+
+Overdump_LeftWithDayCareLadyText:
+	text "そだてや　ばあさんに　あずけた"
+	line "@"
+	text_ram wBreedMon2Nickname
+	text "だ"
+	done
+
+Overdump_LeftWithDayCareManText:
+	text "そだてや　じいさんに　あずけた"
+	line "@"
+	text_ram wBreedMon1Nickname
+	text "だ"
+	done
+
+Overdump_DayCareMonCompatibilityText:
+	push bc
+	ld de, wStringBuffer1
+	ld bc, NAME_LENGTH
+	call $3134 ; CopyBytes
+	call $76e4 ; CheckBreedmonCompatibility
+	pop bc
+	ld a, [wBreedingCompatibility]
+	ld hl, .BreedBrimmingWithEnergyText
+	cp -1
+	jr z, .done
+	ld hl, .BreedNoInterestText
+	and a
+	jr z, .done
+	ld hl, .BreedAppearsToCareForText
+	cp 230
+	jr nc, .done
+	cp 70
+	ld hl, .BreedFriendlyText
+	jr nc, .done
+	ld hl, .BreedShowsInterestText
+
+.done
+	ret
+
+.BreedBrimmingWithEnergyText:
+	text "げんき　いっぱいだ！"
+	prompt
+
+.BreedNoInterestText:
+	text_ram wStringBuffer1
+	text "には　ぜんぜん"
+	line "きょうみ<GA>なさそう"
+	prompt
+
+.BreedAppearsToCareForText:
+	text_ram wStringBuffer1
+	text "を　とっても"
+	line "きにいっている　ようだ！"
+	prompt
+
+.BreedFriendlyText:
+	text_ram wStringBuffer1
+	text "とは　なかなか"
+	line "あいしょうがいいようだ"
+	prompt
+
+.BreedShowsInterestText:
+	text_ram wStringBuffer1
+	text "を　すこし"
+	line "きにしている　ようだ"
+	prompt
+
+Overdump2_DayCareMonPrintEmptyString:
+	ld hl, .string
+	ret
+
+.string
+	db "@"
+
 
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 

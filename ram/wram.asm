@@ -3,11 +3,19 @@ SECTION "Audio RAM", WRAM0
 ; nonzero if playing
 wMusicPlaying:: db
 
+UNION
 wAudio::
 ; wChannel1 - wChannel8
 for n, 1, NUM_CHANNELS + 1
 wChannel{d:n}:: channel_struct wChannel{d:n}
 endr
+
+NEXTU
+; SRAM overflow
+	ds 12
+sBackupChecksum:: dw
+sBackupCheckValue2:: db
+ENDU
 
 	ds 1
 

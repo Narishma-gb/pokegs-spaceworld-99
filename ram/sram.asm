@@ -140,8 +140,18 @@ SECTION "Boxes 1-6", SRAM
 
 SECTION "Boxes 7-9", SRAM
 
+UNION
 ; sBox7 - sBox9
 	boxes 3
+
+NEXTU
+	ds 9
+sBrokenBackupGameData::
+sBrokenBackupPlayerData:: ds wPlayerDataEnd - wPlayerData
+	ds wCurMapDataEnd - wCurMapData
+	ds wPokemonDataEnd - wPokemonData
+sBrokenBackupGameDataEnd::
+ENDU
 
 ; All 9 boxes fit within 2 SRAM banks
 	assert box_n == NUM_BOXES, \
@@ -149,6 +159,8 @@ SECTION "Boxes 7-9", SRAM
 
 
 SECTION "Backup Save", SRAM
+
+	ds $100
 
 sBackupOptions:: ds wOptionsEnd - wOptions
 sBackupCheckValue1:: db ; loaded with SAVE_CHECK_VALUE_1, used to check save corruption
@@ -158,9 +170,5 @@ sBackupPlayerData::  ds wPlayerDataEnd - wPlayerData
 sBackupCurMapData::  ds wCurMapDataEnd - wCurMapData
 sBackupPokemonData:: ds wPokemonDataEnd - wPokemonData
 sBackupGameDataEnd::
-
-	ds $81
-sBackupChecksum:: dw
-sBackupCheckValue2:: db ; loaded with SAVE_CHECK_VALUE_2, used to check save corruption
 
 ENDSECTION

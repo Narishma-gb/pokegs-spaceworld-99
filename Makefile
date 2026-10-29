@@ -9,6 +9,8 @@ roms_h := \
 rom_obj := \
 	home.o \
 	ram.o \
+	gfx/sprites.o \
+	gfx/tilesets.o \
 	wip.o
 # 	audio.o \
 # 	garbage.o \
@@ -19,8 +21,6 @@ rom_obj := \
 # 	engine/movie/credits.o \
 # 	engine/overworld/events.o \
 # 	gfx/misc.o \
-# 	gfx/sprites.o \
-# 	gfx/tilesets.o
 
 # Distinguish asm files which are game-exclusive for building (*_[gold|silver].asm)
 gs_excl_asm := \

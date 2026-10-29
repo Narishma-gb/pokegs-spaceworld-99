@@ -10,6 +10,14 @@ PhotoStudio:
 	ld hl, .HoldStillText
 	call PrintText
 	call DisableSpriteUpdates
+	ld a, LOW(MUSIC_NONE)
+	ld [wMusicFadeID], a
+	ld a, LOW(MUSIC_NONE)
+	ld [wMusicFadeID + 1], a
+	ld a, 2
+	ld [wMusicFade], a
+	ld c, 16
+	call DelayFrames
 	farcall PrintPartymon
 	call ReturnToMapWithSpeechTextbox
 	ldh a, [hPrinter]

@@ -58,12 +58,32 @@ ReadMapSetupScript:
 	pop hl
 	jr .loop
 
-INCLUDE "data/maps/setup_script_pointers.asm"
+FarCall_hl_copy: ; unreferenced
+	ld [wTempBank], a
+	ldh a, [hROMBank]
+	push af
+	ld a, [wTempBank]
+	rst Bankswitch
+	call .jp_hl
 
-EnableTextAcceleration:
-	xor a
-	ld [wDisableTextAcceleration], a
+	ld a, b
+	ld [wFarCallBC], a
+	ld a, c
+	ld [wFarCallBC + 1], a
+
+	pop bc
+	ld a, b
+	rst Bankswitch
+	ld a, [wFarCallBC]
+	ld b, a
+	ld a, [wFarCallBC + 1]
+	ld c, a
 	ret
+
+.jp_hl:
+	jp hl
+
+INCLUDE "data/maps/setup_script_pointers.asm"
 
 DuplicateActivateMapAnims: ; unreferenced
 	ld a, TRUE
@@ -154,14 +174,8 @@ CheckUpdatePlayerSprite::
 .CheckSurfing:
 	call CheckOnWater
 	jr nz, .nope2
-	ld a, [wPlayerState]
-	cp PLAYER_SURF
-	jr z, .is_surfing
-	cp PLAYER_SURF_PIKA
-	jr z, .is_surfing
 	ld a, PLAYER_SURF
 	ld [wPlayerState], a
-.is_surfing
 	scf
 	ret
 

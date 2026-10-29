@@ -41,6 +41,7 @@ gfx/tilesets/players_room.2bpp.lz: LZFLAGS += --no-lookback-3 --align 4
 gfx/tilesets/radio_tower.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 gfx/tilesets/ruins_of_alph.2bpp.lz: LZFLAGS += --odd-alternate --no-lookback-3 --align 4
 gfx/tilesets/tower.2bpp.lz: LZFLAGS += --odd-alternate --align 4
+gfx/tilesets/train_station.2bpp.lz: LZFLAGS += --odd-alternate --align 4
 
 gfx/title/hooh_gold.2bpp.lz: LZFLAGS += --align 3
 gfx/title/logo_gold.2bpp.lz: LZFLAGS += --align 1

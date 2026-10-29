@@ -27,7 +27,6 @@
 	const TILESET_UNDERGROUND          ; 19
 	const TILESET_ICE_PATH             ; 1a
 	const TILESET_DARK_CAVE            ; 1b
-	const TILESET_FOREST               ; 1c
 DEF NUM_TILESETS EQU const_value - 1
 
 ; wTileset struct size

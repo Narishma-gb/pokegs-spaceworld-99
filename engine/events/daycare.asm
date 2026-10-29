@@ -167,8 +167,6 @@ DayCareAskDepositPokemon:
 DayCare_DepositPokemonText:
 	ld a, DAYCARETEXT_DEPOSIT
 	call PrintDayCareText
-	ld a, [wCurPartySpecies]
-	call PlayMonCry
 	ld a, DAYCARETEXT_COME_BACK_LATER
 	call PrintDayCareText
 	ret
@@ -225,8 +223,6 @@ DayCare_GetBackMonForMoney:
 	farcall TakeMoney
 	ld a, DAYCARETEXT_WITHDRAW
 	call PrintDayCareText
-	ld a, [wCurPartySpecies]
-	call PlayMonCry
 	ld a, DAYCARETEXT_GOT_BACK
 	call PrintDayCareText
 	ret
@@ -297,14 +293,13 @@ PrintDayCareText:
 	text "わしは　そだてや　じいさんじゃ"
 	line "タマゴの　はなし　しっとるかい？"
 
-	para "ばあさんと　#　そだてていたら"
+	para "２ひきの#を　そだてていたら"
 	line "⋯⋯⋯びっくり！"
 
 	para "なんと！　タマゴ<GA>あったんじゃ！"
-	line "ふしぎな　ことも　あるのう"
 
 	para "どうじゃ？"
-	line "なにか　そだててみるかい？"
+	line "なにか　そだてたく　なったろう？"
 	done
 
 .DayCareLadyIntroText:
@@ -316,14 +311,13 @@ PrintDayCareText:
 	text "わしは　そだてや　ばあさんじゃ"
 	line "タマゴの　はなし　しっとるかい？"
 
-	para "じいさんと　#　そだてていたら"
+	para "２ひきの#を　そだてていたら"
 	line "⋯⋯⋯びっくり！"
 
-	para "なんと！　タマゴ<GA>あったんじゃ！"
-	line "ふしぎな　ことも　あるのう"
+	para "なんと！タマゴ<GA>あったんじゃ！"
 
 	para "どうじゃ？"
-	line "なにか　そだててみるかい？"
+	line "なにか　そだてたく　なったろう？"
 	done
 
 .WhatShouldIRaiseText:
@@ -478,17 +472,13 @@ DayCareManOutside:
 	ret
 
 .FoundAnEggText:
-	text "おお！　あんたか"
+	text "ほれ　タマゴ<GA>あるぞい！"
 
-	para "あずかっていた　#を"
-	line "そだてていたら<⋯>なんと！"
+	para "どうやら　２ひきの　#の"
+	line "あいしょう<GA>よかったようじゃの"
 
-	para "#が　タマゴを"
-	line "もっておったんじゃ！"
-
-	para "どこから　もってきたか　わからんが"
-	line "あんたの　#<GA>もってたんじゃ"
-	cont "やっぱり　ほしいじゃろ？"
+	para "あんたの#の　ものじゃからのう"
+	line "やっぱり　ほしいじゃろ？"
 	done
 
 .ReceivedEggText:
@@ -705,7 +695,8 @@ DayCare_InitBreeding:
 	ld b, wEggMonDVs - wEggMonStatExp
 	ld hl, wEggMonStatExp
 .loop2
-	ld [hli], a
+	ld [de], a
+	inc de
 	dec b
 	jr nz, .loop2
 	ld hl, wEggMonDVs
@@ -775,7 +766,12 @@ DayCare_InitBreeding:
 	ld de, wStringBuffer1
 	ld bc, NAME_LENGTH
 	call CopyBytes
+	ld a, [wDebugFlags]
+	bit DEBUG_FIELD_F, a
+	ld a, 1
+	jr nz, .setHappiness
 	ld a, [wBaseEggSteps]
+.setHappiness
 	ld hl, wEggMonHappiness
 	ld [hli], a
 	xor a

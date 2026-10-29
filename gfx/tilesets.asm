@@ -167,9 +167,6 @@ INCBIN "data/tilesets/train_station_metatiles.bin"
 TilesetTrainStationColl::
 INCLUDE "data/tilesets/train_station_collision.asm"
 
-TilesetForestMeta::
-INCBIN "data/tilesets/forest_metatiles.bin"
-
 
 SECTION "Tileset Data 4", ROMX
 
@@ -230,9 +227,6 @@ INCLUDE "data/tilesets/ice_path_collision.asm"
 TilesetDarkCaveGFX::
 INCBIN "gfx/tilesets/dark_cave.2bpp.lz"
 
-TilesetForestGFX::
-INCBIN "gfx/tilesets/forest.2bpp.lz"
-
 
 SECTION "Tileset Data 5", ROMX
 
@@ -271,6 +265,3 @@ INCBIN "data/tilesets/players_room_metatiles.bin"
 
 TilesetPlayersRoomColl::
 INCLUDE "data/tilesets/players_room_collision.asm"
-
-TilesetForestColl::
-INCLUDE "data/tilesets/forest_collision.asm"

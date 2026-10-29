@@ -31,7 +31,7 @@ Overdump_SpecialMapMusic:
 	and a
 	ret
 
-.bike ; unreferenced
+.bike
 	ld de, MUSIC_BICYCLE
 	scf
 	ret

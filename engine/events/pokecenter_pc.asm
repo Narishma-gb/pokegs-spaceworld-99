@@ -23,8 +23,6 @@ PokemonCenterPC:
 	ld hl, .TopMenu
 	call LoadMenuHeader
 .loop
-	xor a
-	ldh [hBGMapMode], a
 	call .ChooseWhichPCListToUse
 	ld [wWhichIndexSet], a
 	call DoNthMenu
@@ -174,6 +172,17 @@ HallOfFamePC:
 	and a
 	ret
 
+Function158e2:
+	ld hl, .CannotEstablishConnectionText
+	call MenuTextboxBackup
+	and a
+	ret
+
+.CannotEstablishConnectionText
+	text "かいせん　が　こみあっていて"
+	line "せつぞくできません"
+	prompt
+
 TurnOffPC:
 	ld hl, PokecenterPCOaksClosedText
 	call PrintText
@@ -241,9 +250,6 @@ _PlayersPC:
 	ret
 
 .PlayersPC:
-	xor a
-	ld [wPCItemsCursor], a
-	ld [wPCItemsScrollPosition], a
 	ld hl, PlayersPCMenuData
 	call LoadMenuHeader
 .loop
@@ -499,15 +505,7 @@ PlayerDepositItemMenu:
 	ret
 
 .tossable
-	ld a, [wPCItemQuantityChange]
-	push af
-	ld a, [wPCItemQuantity]
-	push af
 	call .DepositItem
-	pop af
-	ld [wPCItemQuantity], a
-	pop af
-	ld [wPCItemQuantityChange], a
 	ret
 
 .DepositItem:
@@ -530,19 +528,12 @@ PlayerDepositItemMenu:
 	jr c, .DeclinedToDeposit
 
 .ContinueDeposit:
-	ld a, [wItemQuantityChange]
-	ld [wPCItemQuantityChange], a
+	ld hl, wNumItems
 	ld a, [wCurItemQuantity]
-	ld [wPCItemQuantity], a
+	call TossItem
 	ld hl, wNumPCItems
 	call ReceiveItem
 	jr nc, .NoRoomInPC
-	ld a, [wPCItemQuantityChange]
-	ld [wItemQuantityChange], a
-	ld a, [wPCItemQuantity]
-	ld [wCurItemQuantity], a
-	ld hl, wNumItems
-	call TossItem
 	predef PartyMonItemName
 	ld hl, .PlayersPCDepositItemsText
 	call PrintText
@@ -551,6 +542,8 @@ PlayerDepositItemMenu:
 .NoRoomInPC:
 	ld hl, .PlayersPCNoRoomDepositText
 	call PrintText
+	ld hl, wNumItems
+	call ReceiveItem
 	ret
 
 .DeclinedToDeposit:
@@ -593,15 +586,15 @@ PCItemsJoypad:
 	ld b, 10
 	ld c, 18
 	call Textbox
-	ld a, [wPCItemsCursor]
+	ld a, [wKeyItemsPocketCursor]
 	ld [wMenuCursorPosition], a
-	ld a, [wPCItemsScrollPosition]
+	ld a, [wKeyItemsPocketScrollPosition]
 	ld [wMenuScrollPosition], a
 	call ScrollingMenu
 	ld a, [wMenuScrollPosition]
-	ld [wPCItemsScrollPosition], a
+	ld [wKeyItemsPocketScrollPosition], a
 	ld a, [wMenuCursorY]
-	ld [wPCItemsCursor], a
+	ld [wKeyItemsPocketCursor], a
 	pop af
 	ld [wSpriteUpdatesEnabled], a
 	ld a, [wSwitchItem]

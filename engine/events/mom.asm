@@ -131,7 +131,6 @@ BankOfMom:
 	ld [wMomBankDigitCursorPosition], a
 	call LoadStandardMenuHeader
 	call Mom_SetUpDepositMenu
-	call Mom_Wait10Frames
 	call Mom_WithdrawDepositMenuJoypad
 	call CloseWindow
 	jr c, .CancelDeposit
@@ -197,7 +196,6 @@ BankOfMom:
 	ld [wMomBankDigitCursorPosition], a
 	call LoadStandardMenuHeader
 	call Mom_SetUpWithdrawMenu
-	call Mom_Wait10Frames
 	call Mom_WithdrawDepositMenuJoypad
 	call CloseWindow
 	jr c, .CancelWithdraw
@@ -319,11 +317,6 @@ Mom_ContinueMenuSetup:
 	ld [hl], '円'
 	call UpdateSprites
 	call CGBOnly_CopyTilemapAtOnce
-	ret
-
-Mom_Wait10Frames:
-	ld c, 10
-	call DelayFrames
 	ret
 
 Mom_WithdrawDepositMenuJoypad:

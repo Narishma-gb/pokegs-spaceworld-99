@@ -37,20 +37,17 @@ ROMX $03
 	"bank3"
 ROMX $04
 	"bank4"
-; 	; "Garbage 4"
-; ROMX $05
-; 	"bank5"
-; 	; "Garbage 5"
-; ROMX $06
-; 	"Tileset Data 1"
-; ROMX $07
-; 	"Roofs"
-; 	"Tileset Data 2"
-; 	"Extra Songs 1"
-; ROMX $08
-; 	"Clock Reset"
-; 	"Tileset Data 3"
-; 	"Catch Tutorial"
+ROMX $05
+	"bank5"
+ROMX $06
+	"Tileset Data 1"
+ROMX $07
+	"Roofs"
+	"Tileset Data 2"
+ROMX $08
+	"Clock Reset"
+	"Tileset Data 3"
+	"Catch Tutorial"
 ; 	"Egg Moves"
 ; ROMX $09
 ; 	"bank9"
@@ -60,8 +57,8 @@ ROMX $04
 ; ROMX $0b
 ; 	"bankB"
 ; 	; "Garbage 11"
-; ROMX $0c
-; 	"Tileset Data 4"
+ROMX $0c
+	"Tileset Data 4"
 ; ROMX $0d
 ; 	"Effect Commands"
 ; ROMX $0e
@@ -147,12 +144,10 @@ ROMX $2e
 ; 	"bank2E"
 ; ROMX $2f
 ; 	"Map Scripts 9"
-; ROMX $30
-; 	"Sprites 1"
-; ROMX $31
-; 	"Sprites 2"
-; 	org $7a40
-; 	"bank31"
+ROMX $30
+	"Sprites 1"
+ROMX $31
+	"Sprites 2"
 ; ROMX $32
 ; 	"bank32"
 ; 	"The End"
@@ -167,9 +162,10 @@ ROMX $2e
 ; 	"Standard Scripts"
 ; 	"Phone Scripts"
 ; 	"Map Scripts 12"
-; ROMX $37
+ROMX $37
 ; 	"Map Blocks 3"
-; 	"Tileset Data 5"
+	org $5764
+	"Tileset Data 5"
 ; ROMX $38
 ; 	"bank38"
 ; ROMX $39

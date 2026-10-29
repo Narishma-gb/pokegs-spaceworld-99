@@ -43,17 +43,17 @@
 	tilecoll WALL, WALL, WALL, WALL ; 2a
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WALL ; 2b
 	tilecoll FLOOR, FLOOR, WALL, WARP_CARPET_DOWN ; 2c
-	tilecoll 88, FLOOR, 88, FLOOR ; 2d
-	tilecoll 88, FLOOR, 88, FLOOR ; 2e
-	tilecoll 89, FLOOR, 89, FLOOR ; 2f
-	tilecoll 1E, FLOOR, GRASS_4A, FLOOR ; 30
-	tilecoll 1F, FLOOR, GRASS_4B, FLOOR ; 31
-	tilecoll GRASS_48, FLOOR, CUT_28, FLOOR ; 32
-	tilecoll GRASS_49, FLOOR, WATER, FLOOR ; 33
-	tilecoll 1E, FLOOR, GRASS_4A, FLOOR ; 34
-	tilecoll 1F, FLOOR, GRASS_4B, FLOOR ; 35
-	tilecoll GRASS_48, FLOOR, CUT_28, FLOOR ; 36
-	tilecoll GRASS_49, FLOOR, WATER, FLOOR ; 37
+	tilecoll 88, FLOOR, WARP_CARPET_RIGHT, FLOOR ; 2d
+	tilecoll 88, FLOOR, WARP_CARPET_RIGHT, FLOOR ; 2e
+	tilecoll 89, FLOOR, WARP_7F, FLOOR ; 2f
+	tilecoll 88, FLOOR, LONG_GRASS, FLOOR ; 30
+	tilecoll 89, FLOOR, HEADBUTT_TREE, FLOOR ; 31
+	tilecoll 3E, FLOOR, 16, FLOOR ; 32
+	tilecoll 3F, FLOOR, 17, FLOOR ; 33
+	tilecoll BRAKE, FLOOR, 20, FLOOR ; 34
+	tilecoll WALK_RIGHT, FLOOR, WATER_21, FLOOR ; 35
+	tilecoll WALK_LEFT, FLOOR, LONG_GRASS_1C, FLOOR ; 36
+	tilecoll WALK_UP, FLOOR, HEADBUTT_TREE_1D, FLOOR ; 37
 	tilecoll 1E, FLOOR, GRASS_4A, FLOOR ; 38
 	tilecoll 1F, FLOOR, GRASS_4B, FLOOR ; 39
 	tilecoll GRASS_48, FLOOR, CUT_28, FLOOR ; 3a

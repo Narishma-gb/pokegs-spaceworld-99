@@ -73,19 +73,18 @@ MartAzalea:
 	db CHARCOAL
 	db POKE_BALL
 	db POTION
-	db SUPER_POTION
 	db ESCAPE_ROPE
 	db REPEL
 	db ANTIDOTE
 	db PARLYZ_HEAL
+	db AWAKENING
 	db FLOWER_MAIL
 	db -1 ; end
 
 MartCianwood:
-	db 5 ; # items
+	db 4 ; # items
 	db POTION
 	db SUPER_POTION
-	db HYPER_POTION
 	db FULL_HEAL
 	db REVIVE
 	db -1 ; end
@@ -166,30 +165,27 @@ MartGoldenrod5F4:
 	db -1 ; end
 
 MartOlivine:
-	db 9 ; # items
+	db 8 ; # items
 	db GREAT_BALL
 	db SUPER_POTION
-	db HYPER_POTION
+	db SUPER_REPEL
 	db ANTIDOTE
 	db PARLYZ_HEAL
 	db AWAKENING
 	db ICE_HEAL
-	db SUPER_REPEL
 	db SURF_MAIL
 	db -1 ; end
 
 MartEcruteak:
-	db 10 ; # items
-	db POKE_BALL
+	db 8 ; # items
 	db GREAT_BALL
 	db POTION
 	db SUPER_POTION
+	db REPEL
 	db ANTIDOTE
 	db PARLYZ_HEAL
 	db AWAKENING
 	db BURN_HEAL
-	db ICE_HEAL
-	db REVIVE
 	db -1 ; end
 
 MartMahogany1:
@@ -201,11 +197,10 @@ MartMahogany1:
 	db -1 ; end
 
 MartMahogany2:
-	db 9 ; # items
+	db 8 ; # items
 	db RAGECANDYBAR
 	db GREAT_BALL
 	db SUPER_POTION
-	db HYPER_POTION
 	db ANTIDOTE
 	db PARLYZ_HEAL
 	db SUPER_REPEL
@@ -214,11 +209,10 @@ MartMahogany2:
 	db -1 ; end
 
 MartBlackthorn:
-	db 9 ; # items
-	db GREAT_BALL
+	db 8 ; # items
 	db ULTRA_BALL
+	db SUPER_POTION
 	db HYPER_POTION
-	db MAX_POTION
 	db FULL_HEAL
 	db REVIVE
 	db MAX_REPEL
@@ -284,7 +278,7 @@ MartVermilion:
 	db PARLYZ_HEAL
 	db AWAKENING
 	db BURN_HEAL
-	db LITEBLUEMAIL
+	db SURF_MAIL
 	db -1 ; end
 
 MartCeladon2F1:
@@ -322,9 +316,11 @@ MartCeladon3F:
 	db -1 ; end
 
 MartCeladon4F:
-	db 3 ; # items
+	db 5 ; # items
 	db POKE_DOLL
-	db LOVELY_MAIL
+	db CHARCOAL
+	db RAGECANDYBAR
+	db FLOWER_MAIL
 	db SURF_MAIL
 	db -1 ; end
 
@@ -378,17 +374,16 @@ MartMtMoon:
 	db SODA_POP
 	db LEMONADE
 	db REPEL
-	db PORTRAITMAIL
+	db FLOWER_MAIL
 	db -1 ; end
 
 MartIndigoPlateau:
-	db 7 ; # items
+	db 6 ; # items
 	db ULTRA_BALL
 	db MAX_REPEL
 	db HYPER_POTION
 	db MAX_POTION
 	db FULL_RESTORE
-	db REVIVE
 	db FULL_HEAL
 	db -1 ; end
 

@@ -39,7 +39,7 @@
 	tilecoll WALL, WALL, WALL, WALL ; 26
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 27
 	tilecoll FLOOR, FLOOR, PIT, PIT ; 28
-	tilecoll WALL, WALL, WINDOW, WINDOW ; 29
+	tilecoll 9C, FLOOR, COUNTER, FLOOR ; 29
 	tilecoll WALL, WALL, WALL, WALL ; 2a
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 2b
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 2c

@@ -97,7 +97,8 @@ CatchTutorial::
 	db NO_INPUT,  $ff
 	db NO_INPUT,  $ff
 	db NO_INPUT,  $ff
-	db NO_INPUT,  $c0
+	db NO_INPUT,  $ff
+	db NO_INPUT,  $e0
 	db PAD_A,     $00
 	db NO_INPUT,  $ff
 	db NO_INPUT,  $ff
@@ -147,6 +148,8 @@ CatchTutorial::
 	db NO_INPUT,  $ff
 	db NO_INPUT,  $ff
 	db NO_INPUT,  $ff
-	db NO_INPUT,  $a0
+	db NO_INPUT,  $ff
+	db NO_INPUT,  $ff
+	db NO_INPUT,  $50
 	db PAD_A,     $00
 	db -1 ; end

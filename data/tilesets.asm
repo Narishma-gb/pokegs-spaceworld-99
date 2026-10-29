@@ -41,5 +41,4 @@ Tilesets::
 	tileset TilesetUnderground
 	tileset TilesetIcePath
 	tileset TilesetDarkCave
-	tileset TilesetForest
 	assert_table_length NUM_TILESETS + 1

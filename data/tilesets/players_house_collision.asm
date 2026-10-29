@@ -1,8 +1,8 @@
-	tilecoll WALL, WALL, WALL, WALL ; 00
+	tilecoll FF, FF, FF, FF ; 00
 	tilecoll WINDOW, WALL, FLOOR, FLOOR ; 01
 	tilecoll WALL, WALL, FLOOR, TV ; 02
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 03
-	tilecoll WALL, WALL, WALL, WALL ; 04
+	tilecoll FF, FF, FF, FF ; 04
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 05
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 06
 	tilecoll WALL, WALL, WALL, WALL ; 07

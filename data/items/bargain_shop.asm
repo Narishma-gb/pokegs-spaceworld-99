@@ -1,8 +1,8 @@
 BargainShopData:
 	db 5
 	dbw NUGGET,     4500
-	dbw PEARL,       650
-	dbw BIG_PEARL,  3500
-	dbw STARDUST,    900
-	dbw STAR_PIECE, 4600
+	dbw PEARL,      4000
+	dbw BIG_PEARL,  8400
+	dbw STARDUST,   4000
+	dbw STAR_PIECE, 8400
 	db -1

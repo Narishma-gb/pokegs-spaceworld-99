@@ -74,7 +74,7 @@ INCLUDE "engine/events/bug_contest/judging.asm"
 INCLUDE "engine/events/pokerus/apply_pokerus_tick.asm"
 INCLUDE "engine/events/bug_contest/contest_2.asm"
 
-/*
+
 SECTION "bank5", ROMX
 
 INCLUDE "engine/rtc/rtc.asm"
@@ -95,7 +95,6 @@ INCLUDE "engine/events/mom.asm"
 INCLUDE "engine/events/daycare.asm"
 INCLUDE "engine/events/print_unown.asm"
 INCLUDE "engine/events/print_photo.asm"
-INCLUDE "engine/link/mystery_gift_gfx.asm"
 INCLUDE "engine/pokemon/breeding.asm"
 
 
@@ -113,7 +112,7 @@ SECTION "Catch Tutorial", ROMX
 
 INCLUDE "engine/events/catch_tutorial.asm"
 
-
+/*
 SECTION "bank9", ROMX
 
 INCLUDE "data/text_buffers.asm"

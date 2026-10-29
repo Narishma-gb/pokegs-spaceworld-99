@@ -1,4 +1,7 @@
 CheckBreedmonCompatibility:
+	call .CheckDVs
+	ld c, 255
+	jp z, .done
 	call .CheckBreedingGroupCompatibility
 	ld c, $0
 	jp nc, .done
@@ -11,7 +14,8 @@ CheckBreedmonCompatibility:
 	ld a, TEMPMON
 	ld [wMonType], a
 	predef GetGender
-	jr c, .genderless
+	ld b, $0
+	jr c, .breedmon2
 	ld b, $1
 	jr nz, .breedmon2
 	inc b
@@ -27,17 +31,16 @@ CheckBreedmonCompatibility:
 	ld a, TEMPMON
 	ld [wMonType], a
 	predef GetGender
-	pop bc
-	jr c, .genderless
+	ld a, 0
+	jr c, .compare_gender
 	ld a, $1
 	jr nz, .compare_gender
 	inc a
 
 .compare_gender
+	pop bc
 	cp b
 	jr nz, .compute
-
-.genderless
 	ld c, $0
 	ld a, [wBreedMon1Species]
 	cp DITTO
@@ -53,9 +56,6 @@ CheckBreedmonCompatibility:
 	jr z, .done
 
 .compute
-	call .CheckDVs
-	ld c, 255
-	jp z, .done
 	ld a, [wBreedMon2Species]
 	ld b, a
 	ld a, [wBreedMon1Species]
@@ -106,27 +106,14 @@ CheckBreedmonCompatibility:
 ; If either mon is in the No Eggs group,
 ; they are not compatible.
 	ld a, [wBreedMon2Species]
-	ld [wCurSpecies], a
-	call GetBaseData
-	ld a, [wBaseEggGroups]
-	cp EGG_NONE * $11
-	jr z, .Incompatible
-
-	ld a, [wBreedMon1Species]
-	ld [wCurSpecies], a
-	call GetBaseData
-	ld a, [wBaseEggGroups]
-	cp EGG_NONE * $11
-	jr z, .Incompatible
-
-; Ditto is automatically compatible with everything.
-; If not Ditto, load the breeding groups into b/c and d/e.
-	ld a, [wBreedMon2Species]
 	cp DITTO
 	jr z, .Compatible
 	ld [wCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseEggGroups]
+	cp EGG_NONE * $11
+	jr z, .Incompatible
+
 	push af
 	and $f
 	ld b, a
@@ -134,15 +121,17 @@ CheckBreedmonCompatibility:
 	and $f0
 	swap a
 	ld c, a
-
+	push bc
 	ld a, [wBreedMon1Species]
 	cp DITTO
 	jr z, .Compatible
 	ld [wCurSpecies], a
-	push bc
 	call GetBaseData
-	pop bc
 	ld a, [wBaseEggGroups]
+	cp EGG_NONE * $11
+	pop bc
+	jr z, .Incompatible
+
 	push af
 	and $f
 	ld d, a
@@ -169,6 +158,19 @@ CheckBreedmonCompatibility:
 
 .Compatible:
 	scf
+	ret
+
+Function17804:
+	call CheckBreedmonCompatibility
+	ld a, [wBreedingCompatibility]
+	ld b, a
+	call Random
+	cp b
+	ld a, 0
+	jr nc, .asm_17816
+	ld a, [wBreedMon2Species]
+.asm_17816
+	ld [wStepsToEgg], a
 	ret
 
 DoEggStep::
@@ -396,9 +398,12 @@ HatchEggs:
 	done
 
 InitEggMoves:
-	call GetHeritableMoves
-	ld d, h
-	ld e, l
+	ld de, wBreedMon2Moves
+	ld a, [wBreedMotherOrNonDitto]
+	and a
+	jr z, .got_pointer
+	ld de, wBreedMon1Moves
+.got_pointer
 	ld b, NUM_MOVES
 .loop
 	ld a, [de]
@@ -449,7 +454,13 @@ GetEggMove:
 	jr .loop
 
 .reached_end
-	call GetBreedmonMovePointer
+	ld hl, wBreedMon1Moves
+	ld a, [wBreedMotherOrNonDitto]
+	and a
+	jr z, .got_pointer
+	ld hl, wBreedMon2Moves
+
+.got_pointer
 	ld b, NUM_MOVES
 .loop2
 	ld a, [de]
@@ -521,7 +532,6 @@ GetEggMove:
 
 LoadEggMove:
 	push de
-	push bc
 	ld a, [de]
 	ld b, a
 	ld hl, wEggMonMoves
@@ -549,81 +559,7 @@ LoadEggMove:
 	ld hl, wEggMonMoves
 	ld de, wEggMonPP
 	predef FillPP
-	pop bc
 	pop de
-	ret
-
-GetHeritableMoves:
-	ld hl, wBreedMon2Moves
-	ld a, [wBreedMon1Species]
-	cp DITTO
-	jr z, .ditto1
-	ld a, [wBreedMon2Species]
-	cp DITTO
-	jr z, .ditto2
-	ld a, [wBreedMotherOrNonDitto]
-	and a
-	ret z
-	ld hl, wBreedMon1Moves
-	ret
-
-.ditto1
-	ld a, [wCurPartySpecies]
-	push af
-	ld a, [wBreedMon2Species]
-	ld [wCurPartySpecies], a
-	ld a, [wBreedMon2DVs]
-	ld [wTempMonDVs], a
-	ld a, [wBreedMon2DVs + 1]
-	ld [wTempMonDVs + 1], a
-	ld a, TEMPMON
-	ld [wMonType], a
-	predef GetGender
-	jr c, .inherit_mon2_moves
-	jr nz, .inherit_mon2_moves
-	jr .inherit_mon1_moves
-
-.ditto2
-	ld a, [wCurPartySpecies]
-	push af
-	ld a, [wBreedMon1Species]
-	ld [wCurPartySpecies], a
-	ld a, [wBreedMon1DVs]
-	ld [wTempMonDVs], a
-	ld a, [wBreedMon1DVs + 1]
-	ld [wTempMonDVs + 1], a
-	ld a, TEMPMON
-	ld [wMonType], a
-	predef GetGender
-	jr c, .inherit_mon1_moves
-	jr nz, .inherit_mon1_moves
-
-.inherit_mon2_moves
-	ld hl, wBreedMon2Moves
-	pop af
-	ld [wCurPartySpecies], a
-	ret
-
-.inherit_mon1_moves
-	ld hl, wBreedMon1Moves
-	pop af
-	ld [wCurPartySpecies], a
-	ret
-
-GetBreedmonMovePointer:
-	ld hl, wBreedMon1Moves
-	ld a, [wBreedMon1Species]
-	cp DITTO
-	ret z
-	ld a, [wBreedMon2Species]
-	cp DITTO
-	jr z, .ditto
-	ld a, [wBreedMotherOrNonDitto]
-	and a
-	ret z
-
-.ditto
-	ld hl, wBreedMon2Moves
 	ret
 
 GetEggFrontpic:
@@ -681,7 +617,7 @@ EggHatch_AnimationSequence:
 	call DisableLCD
 	ld hl, EggHatchGFX
 	ld de, vTiles0 tile $00
-	ld bc, 2 tiles
+	ld bc, 1 tiles
 	ld a, BANK(EggHatchGFX)
 	call FarCopyBytes
 	farcall ClearSpriteAnims
@@ -742,13 +678,11 @@ EggHatch_AnimationSequence:
 	ldh [hSCX], a
 	ld [wGlobalAnimXOffset], a
 	call ClearSprites
-	call Hatch_InitShellFragments
 	hlcoord 6, 3
 	ld b, HIGH(vBGMap0)
 	ld c, $00 ; Hatchling tiles start here
 	ld a, [wJumptableIndex]
 	call Hatch_UpdateFrontpicBGMapCenter
-	call Hatch_ShellFragmentLoop
 	call WaitSFX
 	ld a, [wJumptableIndex]
 	call PlayMonCry
@@ -785,78 +719,6 @@ EggHatch_CrackShell:
 
 EggHatchGFX:
 INCBIN "gfx/evo/egg_hatch.2bpp"
-
-Hatch_InitShellFragments:
-	farcall ClearSpriteAnims
-	ld hl, .SpriteData
-.loop
-	ld a, [hli]
-	cp -1
-	jr z, .done
-	ld e, a
-	ld a, [hli]
-	ld d, a
-	ld a, [hli]
-	ld c, a
-	ld a, [hli]
-	ld b, a
-	push hl
-	push bc
-
-	ld a, SPRITE_ANIM_OBJ_EGG_HATCH
-	call InitSpriteAnimStruct
-
-	ld hl, SPRITEANIMSTRUCT_TILE_ID
-	add hl, bc
-	ld [hl], $0
-
-	pop de
-	ld a, e
-	ld hl, SPRITEANIMSTRUCT_FRAMESET_ID
-	add hl, bc
-	add [hl]
-	ld [hl], a
-
-	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
-	add hl, bc
-	ld [hl], d
-
-	pop hl
-	jr .loop
-.done
-	ld de, SFX_EGG_HATCH
-	call PlaySFX
-	call EggHatch_DoAnimFrame
-	ret
-
-MACRO shell_fragment
-; y tile, y pxl, x tile, x pxl, frameset, angle
-	db (\1) * TILE_WIDTH + (\2) ; y coord
-	db (\3) * TILE_WIDTH + (\4) ; x coord
-	db (\5) - SPRITE_ANIM_FRAMESET_EGG_HATCH_1 ; frameset offset
-	db \6 ; angle (6 bits)
-ENDM
-
-.SpriteData:
-	shell_fragment 10, 4,  9, 0, SPRITE_ANIM_FRAMESET_EGG_HATCH_1, $3c
-	shell_fragment 11, 4,  9, 0, SPRITE_ANIM_FRAMESET_EGG_HATCH_2, $04
-	shell_fragment 10, 4, 10, 0, SPRITE_ANIM_FRAMESET_EGG_HATCH_1, $30
-	shell_fragment 11, 4, 10, 0, SPRITE_ANIM_FRAMESET_EGG_HATCH_2, $10
-	shell_fragment 10, 4, 11, 0, SPRITE_ANIM_FRAMESET_EGG_HATCH_3, $24
-	shell_fragment 11, 4, 11, 0, SPRITE_ANIM_FRAMESET_EGG_HATCH_4, $1c
-	shell_fragment 10, 0,  9, 4, SPRITE_ANIM_FRAMESET_EGG_HATCH_1, $36
-	shell_fragment 12, 0,  9, 4, SPRITE_ANIM_FRAMESET_EGG_HATCH_2, $0a
-	shell_fragment 10, 0, 10, 4, SPRITE_ANIM_FRAMESET_EGG_HATCH_3, $2a
-	shell_fragment 12, 0, 10, 4, SPRITE_ANIM_FRAMESET_EGG_HATCH_4, $16
-	db -1
-
-Hatch_ShellFragmentLoop:
-	ld c, 129
-.loop
-	call EggHatch_DoAnimFrame
-	dec c
-	jr nz, .loop
-	ret
 
 DayCareMon1:
 	ld hl, LeftWithDayCareManText
@@ -945,7 +807,7 @@ DayCareMonCompatibilityText:
 .BreedFriendlyText:
 	text_ram wStringBuffer1
 	text "とは　なかなか"
-	line "なかがよい　ようだ"
+	line "あいしょうがいいようだ"
 	prompt
 
 .BreedShowsInterestText:

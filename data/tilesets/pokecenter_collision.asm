@@ -22,7 +22,7 @@
 	tilecoll WALL, DOOR, FLOOR, FLOOR ; 15
 	tilecoll WALL, WALL, FLOOR, WALL ; 16
 	tilecoll WALL, WALL, WALL, WALL ; 17
-	tilecoll WALL, WALL, WALL, WALL ; 18
+	tilecoll WALL, 04, WALL, WALL ; 18
 	tilecoll WALL, WALL, WALL, WALL ; 19
 	tilecoll WALL, WALL, WALL, WALL ; 1a
 	tilecoll WALL, WALL, WALL, WALL ; 1b
@@ -32,7 +32,7 @@
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 1f
 	tilecoll WALL, WALL, WALL, WALL ; 20
 	tilecoll WALL, WALL, FLOOR, PC ; 21
-	tilecoll WALL, WALL, WALL, FLOOR ; 22
+	tilecoll WALL, WALL, WALL, 03 ; 22
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 23
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WARP_CARPET_DOWN ; 24
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 25
@@ -42,17 +42,17 @@
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 29
 	tilecoll WALL, WALL, WALL, FLOOR ; 2a
 	tilecoll WALL, DOOR, FLOOR, FLOOR ; 2b
-	tilecoll WALL, WALL, WALL, WALL ; 2c
+	tilecoll WALL, WALL, MART_SHELF, MART_SHELF ; 2c
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 2d
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 2e
 	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 2f
-	tilecoll COUNTER, COUNTER, FLOOR, FLOOR ; 30
-	tilecoll WALL, WALL, FLOOR, WALL ; 31
-	tilecoll PC, WALL, FLOOR, WALL ; 32
+	tilecoll WARP_PANEL, FLOOR, FLOOR, FLOOR ; 30
+	tilecoll WARP_PANEL, FLOOR, FLOOR, FLOOR ; 31
+	tilecoll WARP_PANEL, WARP_PANEL, FLOOR, FLOOR ; 32
 	tilecoll FLOOR, WARP_PANEL, FLOOR, FLOOR ; 33
 	tilecoll WARP_PANEL, FLOOR, FLOOR, FLOOR ; 34
 	tilecoll WARP_PANEL, FLOOR, FLOOR, FLOOR ; 35
-	tilecoll WARP_PANEL, WARP_PANEL, WARP_PANEL, WARP_PANEL ; 36
+	tilecoll WARP_PANEL, WARP_PANEL, FLOOR, FLOOR ; 36
 	tilecoll FLOOR, WARP_PANEL, FLOOR, FLOOR ; 37
 	tilecoll WARP_PANEL, FLOOR, FLOOR, FLOOR ; 38
 	tilecoll WARP_PANEL, FLOOR, FLOOR, FLOOR ; 39

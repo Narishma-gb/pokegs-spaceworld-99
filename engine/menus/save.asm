@@ -4,7 +4,7 @@ SaveMenu:
 	farcall DisplayNormalContinueData
 	call SpeechTextbox
 	call UpdateSprites
-	farcall SaveMenu_CopyTilemapAtOnce
+	call CGBOnly_CopyTilemapAtOnce
 	ld hl, WouldYouLikeToSaveTheGameText
 	call SaveTheGame_yesorno
 	jr nz, .refused
@@ -20,19 +20,19 @@ SaveMenu:
 .refused
 	call ExitMenu
 	call ReloadPalettes
-	farcall SaveMenu_CopyTilemapAtOnce
+	call CGBOnly_CopyTilemapAtOnce
 	scf
 	ret
 
 SaveAfterLinkTrade:
 	call PauseGameLogic
 	farcall StageRTCTimeForSave
-	farcall BackupMysteryGift
 	call SavePokemonData
 	call SaveChecksum
 	call SaveBackupPokemonData
 	call SaveBackupChecksum
 	farcall BackupPartyMonMail
+	farcall BackupMysteryGift
 	farcall SaveRTC
 	call ResumeGameLogic
 	ret
@@ -92,7 +92,6 @@ MoveMonWOMail_InsertMon_SaveGame:
 	ld a, TRUE
 	ld [wSaveFileExists], a
 	farcall StageRTCTimeForSave
-	farcall BackupMysteryGift
 	call ValidateSave
 	call SaveOptions
 	call SavePlayerData
@@ -104,6 +103,7 @@ MoveMonWOMail_InsertMon_SaveGame:
 	call SaveBackupPokemonData
 	call SaveBackupChecksum
 	farcall BackupPartyMonMail
+	farcall BackupMysteryGift
 	farcall SaveRTC
 	call LoadBox
 	call ResumeGameLogic
@@ -195,8 +195,7 @@ AskOverwriteSaveFile:
 	ret
 
 SaveTheGame_yesorno:
-	ld b, BANK(WouldYouLikeToSaveTheGameText)
-	call MapTextbox
+	call PrintText
 	call LoadMenuTextbox
 	lb bc, 0, 7
 	call PlaceYesNoBox
@@ -274,7 +273,6 @@ _SaveGameData:
 	ld a, TRUE
 	ld [wSaveFileExists], a
 	farcall StageRTCTimeForSave
-	farcall BackupMysteryGift
 	call ValidateSave
 	call SaveOptions
 	call SavePlayerData
@@ -287,6 +285,7 @@ _SaveGameData:
 	call SaveBackupPokemonData
 	call SaveBackupChecksum
 	farcall BackupPartyMonMail
+	farcall BackupMysteryGift
 	farcall SaveRTC
 	ret
 
@@ -309,12 +308,16 @@ EraseLinkBattleStats:
 	jp CloseSRAM
 
 EraseMysteryGift:
-	ld a, BANK(sBackupMysteryGiftItem)
+	ld a, BANK(sMysteryGiftData)
 	call OpenSRAM
-	ld hl, sBackupMysteryGiftItem
-	ld bc, sBackupMysteryGiftItemEnd - sBackupMysteryGiftItem
+	ld hl, sMysteryGiftData
+	ld bc, sBackupMysteryGiftItemEnd - sMysteryGiftData
 	xor a
 	call ByteFill
+	ld a, $ff
+	ld [sMysteryGiftUnlocked], a
+	xor a
+	ld [sMysteryGiftTrainerHouseFlag], a
 	jp CloseSRAM
 
 EraseHallOfFame:
@@ -433,9 +436,9 @@ SaveBackupPokemonData:
 	ret
 
 SaveBackupChecksum:
-	ld hl, sBackupGameData
-	ld bc, sBackupGameDataEnd - sBackupGameData
-	ld a, BANK(sBackupGameData)
+	ld hl, sBrokenBackupGameData
+	ld bc, sBrokenBackupGameDataEnd - sBrokenBackupGameData
+	ld a, BANK(sBrokenBackupGameData)
 	call OpenSRAM
 	call Checksum
 	ld a, e
@@ -453,11 +456,6 @@ TryLoadSaveFile:
 	call LoadBox
 	farcall RestorePartyMonMail
 	farcall RestoreMysteryGift
-	call ValidateBackupSave
-	call SaveBackupOptions
-	call SaveBackupPlayerData
-	call SaveBackupPokemonData
-	call SaveBackupChecksum
 	and a
 	ret
 
@@ -512,9 +510,9 @@ TryLoadSaveData:
 	and a
 	jr z, .corrupt
 
-	ld a, BANK(sBackupPlayerData)
+	ld a, BANK(sBrokenBackupPlayerData)
 	call OpenSRAM
-	ld hl, sBackupPlayerData + wStartDay - wPlayerData
+	ld hl, sBrokenBackupPlayerData + wStartDay - wPlayerData
 	ld de, wStartDay
 	ld bc, 8
 	call CopyBytes

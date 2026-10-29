@@ -18,7 +18,7 @@
 	const SPRITE_REDS_MOM ; 0e
 	const SPRITE_DAISY ; 0f
 	const SPRITE_ELM ; 10
-	const SPRITE_WILL ; 11
+	const SPRITE_AGATHA ; 11
 	const SPRITE_FALKNER ; 12
 	const SPRITE_WHITNEY ; 13
 	const SPRITE_BUGSY ; 14
@@ -28,7 +28,7 @@
 	const SPRITE_PRYCE ; 18
 	const SPRITE_CLAIR ; 19
 	const SPRITE_BROCK ; 1a
-	const SPRITE_KAREN ; 1b
+	const SPRITE_LORELEI ; 1b
 	const SPRITE_BRUNO ; 1c
 	const SPRITE_MISTY ; 1d
 	const SPRITE_LANCE ; 1e
@@ -96,7 +96,6 @@
 	const SPRITE_FAMICOM ; 5c
 	const SPRITE_FRUIT_TREE ; 5d
 	const SPRITE_GOLD_TROPHY ; 5e
-	const SPRITE_SILVER_TROPHY ; 5f
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)

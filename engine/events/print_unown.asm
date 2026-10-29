@@ -74,13 +74,7 @@ _UnownPrinter:
 	jr nz, .pressed_b
 
 	ldh a, [hJoyPressed]
-	vc_patch Forbid_printing_Unown
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	and NO_INPUT
-else
 	and PAD_A
-endc
-	vc_patch_end
 	jr nz, .pressed_a
 
 	call .LeftRight
@@ -201,15 +195,3 @@ UnownDexATile:
 INCBIN "gfx/printer/bold_a.1bpp"
 UnownDexBTile:
 INCBIN "gfx/printer/bold_b.1bpp"
-
-PlaceUnownPrinterFrontpic:
-	hlcoord 0, 0
-	ld bc, SCREEN_AREA
-	ld a, '　'
-	call ByteFill
-	hlcoord 7, 11
-	ld a, $31
-	ldh [hGraphicStartTile], a
-	lb bc, 7, 7
-	predef PlaceGraphic
-	ret
