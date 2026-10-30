@@ -495,6 +495,11 @@ Overdump2_DayCareMonPrintEmptyString:
 	db "@"
 
 
+SECTION "Bank 09 Overdump", ROMX[$7ec6], BANK[9]
+
+INCLUDE "overdump/bank_09.asm"
+
+
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
 ; partial duplicate of Gold's ElectabuzzFrontpic

@@ -43,7 +43,7 @@ Toss_Sell_Loop:
 	ret
 
 BuySellToss_InterpretJoypad:
-	call JoyTextDelay_ForcehJoyDown ; get joypad
+	call MenuJoyTextDelay_ForcehJoyDown ; get joypad
 	bit B_PAD_B, c
 	jr nz, .b
 	bit B_PAD_A, c

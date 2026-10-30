@@ -153,17 +153,20 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 	ld a, MONMENUITEM_MOVE
 	call AddMonMenuItem
-	ld a, [wLinkMode]
-	and a
-	jr nz, .skip2
 	push hl
 	ld a, MON_ITEM
 	call GetPartyParamLocation
-	ld d, [hl]
+	ld a, [hl]
+	ld d, a
 	farcall ItemIsMail
 	pop hl
 	ld a, MONMENUITEM_MAIL
 	jr c, .ok
+	ld a, [wLinkMode]
+	cp LINK_TIMECAPSULE
+	jr z, .skip2
+	cp LINK_TRADECENTER
+	jr z, .skip2
 	ld a, MONMENUITEM_ITEM
 
 .ok

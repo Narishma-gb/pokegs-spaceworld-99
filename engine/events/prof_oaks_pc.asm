@@ -14,25 +14,6 @@ ProfOaksPC:
 ProfOaksPCBoot:
 	ld hl, OakPCText2
 	call PrintText
-	call Rate
-	call PlaySFX ; sfx loaded by previous Rate function call
-	call JoyWaitAorB
-	call WaitSFX
-	ret
-
-ProfOaksPCRating:
-	call Rate
-	push de
-	ld de, MUSIC_NONE
-	call PlayMusic
-	pop de
-	call PlaySFX
-	call JoyWaitAorB
-	call WaitSFX
-	ret
-
-Rate:
-; calculate Seen/Owned
 	ld hl, wPokedexSeen
 	ld b, wEndPokedexSeen - wPokedexSeen
 	call CountSetBits
@@ -53,6 +34,9 @@ Rate:
 	push de
 	call PrintText
 	pop de
+	call PlaySFX
+	call JoyWaitAorB
+	call WaitSFX
 	ret
 
 .UpdateRatingBuffers:

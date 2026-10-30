@@ -112,7 +112,7 @@ SECTION "Catch Tutorial", ROMX
 
 INCLUDE "engine/events/catch_tutorial.asm"
 
-/*
+
 SECTION "bank9", ROMX
 
 INCLUDE "data/text_buffers.asm"
@@ -131,10 +131,9 @@ INCLUDE "engine/events/prof_oaks_pc.asm"
 INCLUDE "engine/overworld/decorations.asm"
 INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
-INCLUDE "engine/battle/consume_held_item.asm"
 INCLUDE "data/moves/effects.asm"
 
-
+/*
 SECTION "bankA", ROMX
 
 INCLUDE "engine/link/link.asm"

@@ -26,6 +26,7 @@ DoSleep:
 	checkobedience
 	usedmovetext
 	doturn
+	stab
 	checkhit
 	checksafeguard
 	sleeptarget
@@ -357,7 +358,6 @@ AttackDown:
 	checkobedience
 	usedmovetext
 	doturn
-	checkhit
 	attackdown
 	lowersub
 	statdownanim
@@ -798,7 +798,7 @@ Bide:
 	doturn
 	usedmovetext
 	unleashenergy
-	resettypematchup
+	stab
 	checkhit
 	moveanim
 	bidefailtext
@@ -813,8 +813,8 @@ Rampage:
 	checkobedience
 	doturn
 	rampage
-	usedmovetext
 	checkhit
+	usedmovetext
 	critical
 	damagestats
 	damagecalc
@@ -1110,8 +1110,8 @@ HyperBeam:
 
 Rage:
 	checkobedience
-	usedmovetext
 	doturn
+	usedmovetext
 	critical
 	damagestats
 	damagecalc
@@ -1215,8 +1215,8 @@ Fly:
 
 TrapTarget:
 	checkobedience
-	usedmovetext
 	doturn
+	usedmovetext
 	checkhit
 	critical
 	damagestats
@@ -1261,7 +1261,6 @@ Reversal:
 	moveanim
 	failuretext
 	applydamage
-	supereffectivetext
 	checkfaint
 	buildopponentrage
 	kingsrock
@@ -1331,7 +1330,6 @@ LockOn:
 	checkobedience
 	usedmovetext
 	doturn
-	checkhit
 	lockon
 	endmove
 
@@ -1503,6 +1501,7 @@ Spikes:
 	checkobedience
 	usedmovetext
 	doturn
+	checkhit
 	spikes
 	endmove
 
@@ -1518,6 +1517,7 @@ PerishSong:
 	checkobedience
 	usedmovetext
 	doturn
+	checkhit
 	perishsong
 	endmove
 
@@ -1565,9 +1565,7 @@ Swagger:
 	switchturn
 	attackup2
 	switchturn
-	lowersub
-	statupanim
-	raisesub
+	moveanim
 	failuretext
 	switchturn
 	statupmessage
@@ -1577,8 +1575,8 @@ Swagger:
 
 FuryCutter:
 	checkobedience
-	usedmovetext
 	doturn
+	usedmovetext
 	critical
 	damagestats
 	damagecalc
@@ -1793,6 +1791,7 @@ HiddenPower:
 	usedmovetext
 	doturn
 	critical
+	damagestats
 	hiddenpower
 	damagecalc
 	stab
@@ -1925,6 +1924,7 @@ Earthquake:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	flinchtarget
 	endmove
 
 FutureSight:
@@ -1937,7 +1937,7 @@ FutureSight:
 	futuresight
 	damagevariation ; skip here if last turn
 	checkhit
-	moveanimnosub
+	moveanim
 	failuretext
 	applydamage
 	checkfaint
@@ -2063,17 +2063,4 @@ BeatUp:
 	beatupfailtext
 	raisesub
 	kingsrock
-	endmove
-
-DefenseCurl:
-	checkobedience
-	usedmovetext
-	doturn
-	defenseup
-	curl
-	lowersub
-	statupanim
-	raisesub
-	statupmessage
-	statupfailtext
 	endmove

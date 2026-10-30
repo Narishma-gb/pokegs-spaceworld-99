@@ -48,10 +48,9 @@ ROMX $08
 	"Clock Reset"
 	"Tileset Data 3"
 	"Catch Tutorial"
-; 	"Egg Moves"
-; ROMX $09
-; 	"bank9"
-; 	; "Garbage 9"
+	"Egg Moves"
+ROMX $09
+	"bank9"
 ; ROMX $0a
 ; 	"bankA"
 ; ROMX $0b

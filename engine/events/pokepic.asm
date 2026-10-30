@@ -3,7 +3,7 @@ Pokepic::
 	call CopyMenuHeader
 	call MenuBox
 	call UpdateSprites
-	call ApplyTilemap
+	call WaitBGMap
 	ld b, SCGB_POKEPIC
 	call GetSGBLayout
 	xor a

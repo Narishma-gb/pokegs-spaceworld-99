@@ -45,53 +45,6 @@ EXPORT DEF DummyPredef2F EQU $4000
 
 INCLUDE "main.asm"
 
-SECTION "Egg Moves", ROMX[$78c7], BANK[8]
-; ROM $08 : $20000 - $23FFF
-
-	dr EggMovePointers, $78c7
-
-
-SECTION "rom9", ROMX[$4000], BANK[9]
-; ROM $09 : $24000 - $27FFF
-
-	dr StringBufferPointers, $4000
-	dr _2DMenu_, $400e
-	dr _StaticMenuJoypad, $4136
-	dr _ScrollingMenuJoypad, $4139
-	dr _PushWindow, $42a0
-	dr _ExitMenu, $4307
-	dr _InitVerticalMenuCursor, $43a6
-	dr UpdateItemDescription, $43fc
-	dr LoadObjectMasks, $4488
-	dr _InitScrollingMenu, $44e8
-	dr _ScrollingMenu, $4504
-	dr ScrollingMenu_ClearLeftColumn, $463f
-	dr SwitchItemsInBag, $4842
-	dr PlaceMenuItemName, $49ea
-	dr PlaceMenuItemQuantity, $49f9
-	dr PlaceMoneyTopRight, $4a36
-	dr PlaceMoneyTopLeft, $4a3e
-	dr PlaceMoneyWindowTopLeft, $4a46
-	dr DisplayCoinCaseBalance, $4a76
-	dr DisplayMoneyAndCoinBalance, $4a9f
-	dr StartMenu_PrintBugContestStatus, $4b3a
-	dr Kurt_SelectApricorn, $4bb9
-	dr MonSubmenu, $4cae
-	dr SelectQuantityToToss, $4f44
-	dr SelectQuantityToBuy, $4f4e
-	dr SelectQuantityToSell, $4f66
-	dr TrainerCard, $5087
-	dr ProfOaksPC, $67de
-	dr ProfOaksPCBoot, $67f9
-	dr InitDecorations, $6c47
-	dr _PlayerDecorationMenu, $6c52
-	dr SetSpecificDecorationFlag, $73ec
-	dr ToggleMaptileDecorations, $7520
-	dr ToggleDecorationsVisibility, $7578
-	dr GetTrainerDVs, $75d3
-	dr _ReturnToBattle_UseBall, $7669
-
-
 SECTION "rom10", ROMX[$4000], BANK[10]
 ; ROM $0a : $28000 - $2BFFF
 
@@ -132,6 +85,7 @@ SECTION "rom10", ROMX[$4000], BANK[10]
 SECTION "rom11", ROMX[$4000], BANK[11]
 ; ROM $0b : $2C000 - $2FFFF
 
+	dr PrintItemDescription, $4000
 	dr TrainerClassNames, $55b3
 	dr MoveDeletion, $5779
 	dr TMHMPocket, $5a27
@@ -178,6 +132,7 @@ SECTION "rom15", ROMX[$4000], BANK[15]
 	dr UpdateEnemyHUD, $5c99
 	dr MoveSelectionScreen, $60f6
 	dr LoadEnemyMon, $65b0
+	dr _LoadBattleFontsHPBar, $6a1b
 	dr _BattleRandom, $6a54
 	dr FillInExpBar, $7025
 	dr GetBattleMonBackpic, $70d3
@@ -185,6 +140,7 @@ SECTION "rom15", ROMX[$4000], BANK[15]
 	dr StartBattle, $7157
 	dr PlaceGraphic, $72f2
 	dr _DisplayLinkRecord, $7497
+	dr GetTrainerBackpic, $7994
 
 
 SECTION "Evolutions and Attacks", ROMX[$4000], BANK[16]
@@ -310,6 +266,7 @@ SECTION "rom35", ROMX[$4000], BANK[35]
 	drd ClearSpriteAnims2, $63b1
 	drd LoadOverworldMonIcon, $63c8
 	drd LoadMenuMonIcon, $63dc
+	drd FreezeMonIcons, $6521
 	drd UnfreezeMonIcons, $6548
 	drd HoldSwitchmonIcon, $6563
 

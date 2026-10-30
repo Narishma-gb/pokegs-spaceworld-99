@@ -25,6 +25,26 @@ PlaceMenuItemQuantity:
 .done
 	ret
 
+MenuJoyTextDelay_ForcehJoyDown: ; unreferenced
+	call DelayFrame
+
+	ldh a, [hInMenu]
+	push af
+	ld a, $1
+	ldh [hInMenu], a
+	call JoyTextDelay
+	pop af
+	ldh [hInMenu], a
+
+	ldh a, [hJoyLast]
+	and PAD_CTRL_PAD
+	ld c, a
+	ldh a, [hJoyPressed]
+	and PAD_BUTTONS
+	or c
+	ld c, a
+	ret
+
 PlaceMoneyTopRight:
 	ld hl, MoneyTopRightMenuHeader
 	call CopyMenuHeader
@@ -147,19 +167,15 @@ StartMenu_PrintSafariGameStatus: ; unreferenced
 .SafariBallText
 	db "ボール　　　こ@"
 
-StartMenu_DrawBugContestStatusBox:
-	hlcoord 0, 0
-	ld b, 5
-	ld c, 9
-	call Textbox
-	ret
-
 StartMenu_PrintBugContestStatus:
 	ld hl, wOptions
 	ld a, [hl]
 	push af
 	set NO_TEXT_SCROLL, [hl]
-	call StartMenu_DrawBugContestStatusBox
+	hlcoord 0, 0
+	ld b, 5
+	ld c, 9
+	call Textbox
 	hlcoord 1, 1
 	ld de, .RemainingBallsString
 	call PlaceString

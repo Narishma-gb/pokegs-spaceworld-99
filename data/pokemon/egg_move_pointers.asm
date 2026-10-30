@@ -9,10 +9,10 @@ EggMovePointers::
 	dw SquirtleEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw CaterpieEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
+	dw WeedleEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw PidgeyEggMoves
@@ -80,7 +80,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw SlowpokeEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw MagnemiteEggMoves
 	dw NoEggMoves
 	dw FarfetchDEggMoves
 	dw DoduoEggMoves
@@ -99,7 +99,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw KrabbyEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw VoltorbEggMoves
 	dw NoEggMoves
 	dw ExeggcuteEggMoves
 	dw NoEggMoves
@@ -128,7 +128,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw PinsirEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw MagikarpEggMoves
 	dw NoEggMoves
 	dw LaprasEggMoves
 	dw NoEggMoves
@@ -136,7 +136,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw PorygonEggMoves
 	dw OmanyteEggMoves
 	dw NoEggMoves
 	dw KabutoEggMoves
@@ -169,8 +169,8 @@ EggMovePointers::
 	dw SpinarakEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw YanmaEggMoves
 	dw ChinchouEggMoves
-	dw NoEggMoves
 	dw PichuEggMoves
 	dw CleffaEggMoves
 	dw IgglybuffEggMoves
@@ -181,49 +181,49 @@ EggMovePointers::
 	dw MareepEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw BellossomEggMoves
 	dw MarillEggMoves
-	dw NoEggMoves
+	dw AzumarillEggMoves
 	dw SudowoodoEggMoves
 	dw NoEggMoves
 	dw HoppipEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw QuagsireEggMoves
+	dw NoEggMoves
+	dw SunfloraEggMoves
+	dw LanturnEggMoves
 	dw AipomEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
-	dw YanmaEggMoves
 	dw WooperEggMoves
-	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw MurkrowEggMoves
 	dw NoEggMoves
 	dw MisdreavusEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
+	dw UnownEggMoves
+	dw WobbuffetEggMoves
 	dw GirafarigEggMoves
 	dw PinecoEggMoves
-	dw NoEggMoves
+	dw ShuckleEggMoves
 	dw DunsparceEggMoves
 	dw GligarEggMoves
-	dw NoEggMoves
+	dw SteelixEggMoves
 	dw SnubbullEggMoves
 	dw NoEggMoves
 	dw QwilfishEggMoves
 	dw NoEggMoves
-	dw ShuckleEggMoves
+	dw ForretressEggMoves
 	dw HeracrossEggMoves
 	dw SneaselEggMoves
 	dw TeddiursaEggMoves
 	dw NoEggMoves
-	dw SlugmaEggMoves
+	dw MagcargoEggMoves
 	dw NoEggMoves
 	dw SwinubEggMoves
 	dw NoEggMoves
-	dw CorsolaEggMoves
-	dw RemoraidEggMoves
 	dw NoEggMoves
+	dw RemoraidEggMoves
+	dw OctilleryEggMoves
 	dw DelibirdEggMoves
 	dw MantineEggMoves
 	dw SkarmoryEggMoves
@@ -232,10 +232,10 @@ EggMovePointers::
 	dw NoEggMoves
 	dw PhanpyEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw Porygon2EggMoves
 	dw StantlerEggMoves
+	dw SmeargleEggMoves
 	dw NoEggMoves
-	dw TyrogueEggMoves
 	dw NoEggMoves
 	dw SmoochumEggMoves
 	dw ElekidEggMoves
@@ -252,3 +252,4 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	assert_table_length NUM_POKEMON
+	dw NoEggMoves
