@@ -5,15 +5,16 @@ DEF IR_SENDER   EQU 2
 ; hMGStatusFlags error bits
 DEF MG_WRONG_CHECKSUM_F EQU 0
 DEF MG_TIMED_OUT_F      EQU 1
-DEF MG_CANCELED_F       EQU 4
-DEF MG_WRONG_PREFIX_F   EQU 7
+DEF MG_WRONG_PREFIX_F   EQU 2
+DEF MG_CANCELED_F       EQU 3
 
 ; hMGStatusFlags values
 DEF MG_WRONG_CHECKSUM EQU 1 << MG_WRONG_CHECKSUM_F
 DEF MG_TIMED_OUT      EQU 1 << MG_TIMED_OUT_F
-DEF MG_CANCELED       EQU 1 << MG_CANCELED_F
 DEF MG_WRONG_PREFIX   EQU 1 << MG_WRONG_PREFIX_F
-DEF MG_NOT_OKAY       EQU MG_WRONG_CHECKSUM | MG_TIMED_OUT | MG_CANCELED | MG_WRONG_PREFIX
+DEF MG_CANCELED       EQU 1 << MG_CANCELED_F
+; bug: this should be MG_WRONG_CHECKSUM | MG_TIMED_OUT | MG_WRONG_PREFIX | MG_CANCELED
+DEF MG_NOT_OKAY       EQU MG_WRONG_CHECKSUM | MG_TIMED_OUT | (1 << 4) | (1 << 7)
 DEF MG_OKAY           EQU ~MG_NOT_OKAY
 DEF MG_START_END      EQU %11111111
 
@@ -24,9 +25,10 @@ DEF MESSAGE_PREFIX EQU $5a
 DoMysteryGift:
 	call ClearTilemap
 	call ClearSprites
-	call WaitBGMap
-	farcall InitMysteryGiftLayout
-	hlcoord 3, 8
+	call .CheckAlreadyGotFiveGiftsToday
+	ld hl, .MysteryGiftFiveADayText ; Only 5 gifts a day
+	jp nc, .PrintTextAndExit
+	hlcoord 1, 8
 	ld de, .String_PressAToLink_BToCancel
 	call PlaceString
 	call WaitBGMap
@@ -34,55 +36,33 @@ DoMysteryGift:
 	; Prepare the first of two messages for wMysteryGiftPartnerData
 	farcall StageDataForMysteryGift
 	call ClearMysteryGiftTrainer
-	vc_patch Infrared_stage_party_data
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	farcall StagePartyDataForMysteryGift
-	call ClearMysteryGiftTrainer
-	nop
-else
 	ld a, 2
 	ld [wMysteryGiftMessageCount], a
 	ld a, wMysteryGiftPartnerDataEnd - wMysteryGiftPartnerData
 	ld [wMysteryGiftStagedDataLength], a
-endc
-	vc_patch_end
-
-	ldh a, [rIE]
-	push af
 	call ExchangeMysteryGiftData
-	vc_hook Infrared_ExchangeMysteryGiftData_end
-	ld d, a
+
+	push af
 	xor a
 	ldh [rIF], a
-	pop af
+	ld a, IE_JOYPAD | IE_SERIAL | IE_TIMER | IE_VBLANK
 	ldh [rIE], a
 
-	push de
 	call ClearTilemap
 	call EnableLCD
-	call WaitBGMap
-	ld b, SCGB_DIPLOMA
-	call GetSGBLayout
-	call SetDefaultBGPAndOBP
-	pop de
-
 	hlcoord 2, 8
-	ld a, d
 	ld de, .MysteryGiftCanceledText ; Link has been canceled
+	pop af
+	
 	cp MG_CANCELED
-	jp z, .LinkCanceled
+	jr z, .LinkCanceled
 	cp MG_OKAY
-	jp nz, .CommunicationError
-	ld a, [wMysteryGiftPartnerGameVersion]
-	cp POKEMON_PIKACHU_2_VERSION
-	jr z, .skip_checks
-	call .CheckAlreadyGotFiveGiftsToday
-	ld hl, .MysteryGiftFiveADayText ; Only 5 gifts a day
-	jp nc, .PrintTextAndExit
+	jr nz, .CommunicationError
+
 	call .CheckAlreadyGotAGiftFromThatPerson
 	ld hl, .MysteryGiftOneADayText ; Only one gift a day per person
 	jp c, .PrintTextAndExit
-.skip_checks
+
 	ld a, [wMysteryGiftPlayerBackupItem]
 	and a
 	jr nz, .GiftWaiting
@@ -93,11 +73,8 @@ endc
 	cp POKEMON_PIKACHU_2_VERSION
 	jr z, .skip_append_save
 	call .AddMysteryGiftPartnerID
-	ld a, [wMysteryGiftPartnerGameVersion]
-	cp RESERVED_GAME_VERSION
-	jr z, .skip_append_save
-	call .SaveMysteryGiftTrainerName
 .skip_append_save
+	call .SaveMysteryGiftTrainerName
 	ld a, [wMysteryGiftPartnerSentDeco]
 	and a
 	jr z, .SentItem
@@ -156,14 +133,13 @@ endc
 	ret
 
 .String_PressAToLink_BToCancel:
-	db "エーボタン<WO>おすと"
+	db   "どちらか<GA>エーボタンを　おすと"
 	next "つうしん<GA>おこなわれるよ！"
-	next "ビーボタン<WO>おすと"
-	next "つうしん<WO>ちゅうし　します"
+	next "やめるときは　ビーボタンを　おしてね"
 	db   "@"
 
 .MysteryGiftCanceledText:
-	text "つうしん<WO>ちゅうし　しました"
+	text "つうしんを　ちゅうし　しました"
 	prompt
 
 .MysteryGiftCommErrorText:
@@ -185,8 +161,8 @@ endc
 	prompt
 
 .MysteryGiftOneADayText:
-	text "ふしぎなおくりものは　おなじひとから"
-	line "１にち　１かいしか　うけとれません！"
+	text "ふしぎなおくりものは　おなじひとと"
+	line "１にち　１かいしか　できません！"
 	prompt
 
 .MysteryGiftSentText:
@@ -266,7 +242,7 @@ endc
 	ld bc, NAME_LENGTH
 	call CopyBytes
 	assert sMysteryGiftPartnerName + NAME_LENGTH == sMysteryGiftUnusedFlag
-	ld a, TRUE
+	ld a, $3
 	ld [de], a
 	inc de
 	assert sMysteryGiftUnusedFlag + 1 == sMysteryGiftTrainer
@@ -276,33 +252,13 @@ endc
 	jp CloseSRAM
 
 ExchangeMysteryGiftData:
+	di
+	ld a, IE_TIMER
+	ldh [rIE], a
+	xor a
+	ldh [rIF], a
+	ei
 	farcall ClearChannels
-	vc_hook Infrared_ExchangeMysteryGiftData_start
-	vc_patch Infrared_ExchangeMysteryGiftData_function
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	nop
-	vc_hook Infrared_ExchangeMysteryGiftData_unknown_Mode100
-	nop
-	nop
-
-.restart ; same location as unpatched .restart
-	ld d, 239
-.loop
-	dec d
-	ld a, d
-	or a
-	jr nz, .loop
-	vc_hook Infrared_ExchangeMysteryGiftData_loop_done
-	nop
-	cp MG_CANCELED
-	ret z
-	nop
-	nop
-	cp MG_OKAY
-	jr nz, .restart
-	ret
-	db LOW(hMGRole) ; unpatched byte left from 'ldh a, [hMGRole]'
-else
 	call InitializeIRCommunicationInterrupts
 
 .restart
@@ -315,8 +271,7 @@ else
 	jr nz, .restart
 
 	ldh a, [hMGRole]
-endc
-	vc_patch_end
+
 	cp IR_SENDER
 	jr z, SenderExchangeMysteryGiftDataPayloads
 
@@ -329,6 +284,8 @@ ReceiverExchangeMysteryGiftDataPayloads:
 	jp nz, EndOrContinueMysteryGiftIRCommunication
 	; Send the data payload
 	call SendMysteryGiftDataPayload
+	ldh a, [hMGStatusFlags]
+	cp MG_OKAY
 	jp nz, EndOrContinueMysteryGiftIRCommunication
 	; Switch roles
 	call BeginReceivingIRCommunication
@@ -346,6 +303,8 @@ SenderExchangeMysteryGiftDataPayloads:
 	jp nz, EndOrContinueMysteryGiftIRCommunication
 	; Receive the data payload
 	call ReceiveMysteryGiftDataPayload
+	ldh a, [hMGStatusFlags]
+	cp MG_OKAY
 	jp nz, EndOrContinueMysteryGiftIRCommunication
 	; Switch roles
 	call BeginSendingIRCommunication
@@ -454,6 +413,9 @@ EndOrContinueMysteryGiftIRCommunication:
 	; Quit if there was a communication error
 	cp MG_OKAY
 	jr nz, .quit
+	ld a, [wMysteryGiftTrainer] ; first byte is the version
+	cp POKEMON_PIKACHU_2_VERSION
+	jr nc, .quit
 	; Quit if all messages are sent/received
 	ld hl, wMysteryGiftMessageCount
 	dec [hl]
@@ -463,28 +425,17 @@ EndOrContinueMysteryGiftIRCommunication:
 	ld de, wMysteryGiftPartnerData
 	ld bc, wMysteryGiftPartnerDataEnd - wMysteryGiftPartnerData
 	call CopyBytes
-	ld a, [wMysteryGiftTrainer] ; first byte is the version
-	cp POKEMON_PIKACHU_2_VERSION
-	jr nc, .quit
 
 	; Prepare the second message for wMysteryGiftTrainer
-	farcall StagePartyDataForMysteryGift
+	call StagePartyDataForMysteryGift
 	call ClearMysteryGiftTrainer
 	ld a, wMysteryGiftTrainerEnd - wMysteryGiftTrainer
 	ld [wMysteryGiftStagedDataLength], a
 
 	ldh a, [hMGRole]
 	cp IR_SENDER
-	jr z, .sender
-
-	call BeginReceivingIRCommunication
-	jr nz, EndOrContinueMysteryGiftIRCommunication
+	jp z, SenderExchangeMysteryGiftDataPayloads
 	jp ReceiverExchangeMysteryGiftDataPayloads
-
-.sender
-	call BeginSendingIRCommunication
-	jr nz, EndOrContinueMysteryGiftIRCommunication
-	jp SenderExchangeMysteryGiftDataPayloads
 
 .quit
 	xor a
@@ -1145,17 +1096,13 @@ CopyMysteryGiftReceivedDecorationsToPC:
 	jp CloseSRAM
 
 UnlockMysteryGift:
-; If [sMysteryGiftUnlocked] was -1, this sets both
-; [sMysteryGiftUnlocked] and [sMysteryGiftItem] to 0.
+; sets both [sMysteryGiftUnlocked] and [sMysteryGiftItem] to 0.
 	call GetMysteryGiftBank
-	ld hl, sMysteryGiftUnlocked
-	ld a, [hl]
-	inc a
-	jr nz, .ok
-	ld [hld], a
-	assert sMysteryGiftUnlocked - 1 == sMysteryGiftItem
+	ld hl, sMysteryGiftItem
+	xor a
+	ld [hli], a
+	assert sMysteryGiftItem + 1 == sMysteryGiftUnlocked
 	ld [hl], a
-.ok
 	jp CloseSRAM
 
 ResetDailyMysteryGiftLimitIfUnlocked:
@@ -1211,3 +1158,55 @@ ClearMysteryGiftTrainer:
 GetMysteryGiftBank:
 	ld a, BANK(sMysteryGiftData)
 	jp OpenSRAM
+
+StagePartyDataForMysteryGift:
+; You will be sending this data to your mystery gift partner.
+; Structure is the same as a trainer with species and moves
+; defined.
+	ld a, BANK(sPokemonData)
+	call OpenSRAM
+	ld de, wMysteryGiftStaging
+	ld bc, sPokemonData + wPartyMons - wPokemonData
+	ld a, [sPokemonData]
+.loop
+	push af
+	; copy level
+	ld hl, MON_LEVEL
+	add hl, bc
+	ld a, [hl]
+	ld [de], a
+	inc de
+	; copy species
+	ld hl, MON_SPECIES
+	add hl, bc
+	ld a, [hl]
+	ld [de], a
+	inc de
+	; copy held item
+	ld hl, MON_ITEM
+	add hl, bc
+	ld a, [hl]
+	ld [de], a
+	inc de
+	; copy moves
+	ld hl, MON_MOVES
+	add hl, bc
+	push bc
+	ld bc, NUM_MOVES
+	call CopyBytes
+	pop bc
+	pop af
+	dec a
+	jr z, .party_end
+
+	ld hl, PARTYMON_STRUCT_LENGTH
+	add hl, bc
+	ld b, h
+	ld c, l
+	jr .loop
+.party_end
+	ld a, -1
+	ld [de], a
+	ld a, wMysteryGiftTrainerEnd - wMysteryGiftTrainer
+	ld [wUnusedMysteryGiftStagedDataLength], a
+	jp CloseSRAM

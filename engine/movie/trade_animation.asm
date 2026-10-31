@@ -128,8 +128,11 @@ RunTradeAnimScript:
 	push af
 	set NO_TEXT_SCROLL, [hl]
 	call .TradeAnimLayout
+	ld de, MUSIC_NONE
+	call PlayMusic
+	call DelayFrame
 	ld de, MUSIC_EVOLUTION
-	call PlayMusic2
+	call PlayMusic
 .anim_loop
 	call DoTradeAnimation
 	jr nc, .anim_loop
@@ -747,12 +750,9 @@ TradeAnim_ShowGivemonData:
 
 	ld a, [wPlayerTrademonSpecies]
 	call GetCryIndex
-	jr c, .skip_cry
 	ld e, c
 	ld d, b
 	call PlayCry
-.skip_cry
-
 	call TradeAnim_AdvanceScriptPointer
 	ret
 
@@ -772,12 +772,9 @@ TradeAnim_ShowGetmonData:
 
 	ld a, [wOTTrademonSpecies]
 	call GetCryIndex
-	jr c, .skip_cry
 	ld e, c
 	ld d, b
 	call PlayCry
-.skip_cry
-
 	call TradeAnim_AdvanceScriptPointer
 	ret
 
@@ -831,10 +828,6 @@ TradeAnim_Wait80:
 	ret
 
 ShowPlayerTrademonStats:
-	ld de, wPlayerTrademonSpecies
-	ld a, [de]
-	cp EGG
-	jr z, TrademonStats_Egg
 	call TrademonStats_MonTemplate
 	ld de, wPlayerTrademonSpecies
 	call TrademonStats_PrintSpeciesNumber
@@ -848,10 +841,6 @@ ShowPlayerTrademonStats:
 	ret
 
 ShowOTTrademonStats:
-	ld de, wOTTrademonSpecies
-	ld a, [de]
-	cp EGG
-	jr z, TrademonStats_Egg
 	call TrademonStats_MonTemplate
 	ld de, wOTTrademonSpecies
 	call TrademonStats_PrintSpeciesNumber
@@ -879,30 +868,10 @@ TrademonStats_MonTemplate:
 	ret
 
 .OTMonData:
-	db   "─　№．"
+	db   "──№．"
 	next ""
 	next "おや／"
 	next "<ID>№．@"
-
-TrademonStats_Egg:
-	call WaitTop
-	call TradeAnim_BlankTilemap
-	ld a, HIGH(vBGMap1)
-	ldh [hBGMapAddress + 1], a
-	hlcoord 5, 0
-	ld b, 6
-	ld c, 9
-	call Textbox
-	hlcoord 6, 2
-	ld de, .EggData
-	call PlaceString
-	call TrademonStats_WaitBGMap
-	ret
-
-.EggData:
-	db   "タマゴ"
-	next "おや／？？？？？"
-	next "<ID>№．？？？？？@"
 
 TrademonStats_WaitBGMap:
 	call WaitBGMap

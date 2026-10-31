@@ -133,14 +133,14 @@ INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "data/moves/effects.asm"
 
-/*
+
 SECTION "bankA", ROMX
 
 INCLUDE "engine/link/link.asm"
 INCLUDE "engine/link/mystery_gift.asm"
 INCLUDE "engine/overworld/wildmons.asm"
 
-
+/*
 SECTION "bankB", ROMX
 
 INCLUDE "engine/items/print_item_description.asm"

@@ -2,32 +2,169 @@
 
 KantoGrassWildMons:
 
-	def_grass_wildmons DIGLETTS_CAVE
-	db 4 percent, 2 percent, 8 percent ; encounter rates: morn/day/nite
+	def_grass_wildmons ROUTE_26
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	IF DEF(_GOLD)
 	; morn
-	db 15, DIGLETT
-	db 17, DIGLETT
-	db 19, DIGLETT
-	db 13, DIGLETT
-	db 19, DUGTRIO
-	db 24, DUGTRIO
-	db 29, DUGTRIO
+	db 28, DODUO
+	db 28, SANDSLASH
+	db 32, PONYTA
+	db 30, DODUO
+	db 30, RATICATE
+	db 30, DODRIO
+	db 30, DODRIO
 	; day
-	db 15, DIGLETT
-	db 17, DIGLETT
-	db 19, DIGLETT
-	db 13, DIGLETT
-	db 19, DUGTRIO
-	db 24, DUGTRIO
-	db 29, DUGTRIO
+	db 28, DODUO
+	db 28, SANDSLASH
+	db 32, PONYTA
+	db 30, DODUO
+	db 30, RATICATE
+	db 30, DODRIO
+	db 30, DODRIO
 	; nite
-	db 15, DIGLETT
-	db 17, DIGLETT
-	db 19, DIGLETT
-	db 13, DIGLETT
-	db 19, DUGTRIO
-	db 24, DUGTRIO
-	db 29, DUGTRIO
+	db 28, RATICATE
+	db 28, SANDSLASH
+	db 32, PONYTA
+	db 30, RATICATE
+	db 30, QUAGSIRE
+	db 32, QUAGSIRE
+	db 32, QUAGSIRE
+	ELIF DEF(_SILVER)
+	; morn
+	db 28, DODUO
+	db 28, RATICATE
+	db 32, PONYTA
+	db 30, DODUO
+	db 30, RATICATE
+	db 30, ARBOK
+	db 30, ARBOK
+	; day
+	db 28, DODUO
+	db 28, RATICATE
+	db 32, PONYTA
+	db 30, DODUO
+	db 30, RATICATE
+	db 30, ARBOK
+	db 30, ARBOK
+	; nite
+	db 28, RATICATE
+	db 28, RATICATE
+	db 32, PONYTA
+	db 30, DODUO
+	db 30, QUAGSIRE
+	db 30, ARBOK
+	db 30, ARBOK
+	ENDC
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_27
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	IF DEF(_GOLD)
+	; morn
+	db 28, DODUO
+	db 28, RATICATE
+	db 30, DODUO
+	db 30, RATICATE
+	db 32, PONYTA
+	db 30, SANDSLASH
+	db 30, SANDSLASH
+	; day
+	db 28, DODUO
+	db 28, RATICATE
+	db 30, DODUO
+	db 30, RATICATE
+	db 32, PONYTA
+	db 30, SANDSLASH
+	db 30, SANDSLASH
+	; nite
+	db 28, QUAGSIRE
+	db 28, RATICATE
+	db 30, QUAGSIRE
+	db 30, RATICATE
+	db 32, PONYTA
+	db 30, SANDSLASH
+	db 30, SANDSLASH
+	ELIF DEF(_SILVER)
+	; morn
+	db 28, DODUO
+	db 28, ARBOK
+	db 30, RATICATE
+	db 30, DODUO
+	db 32, PONYTA
+	db 30, DODRIO
+	db 30, DODRIO
+	; day
+	db 28, DODUO
+	db 28, ARBOK
+	db 30, RATICATE
+	db 30, DODUO
+	db 32, PONYTA
+	db 30, DODRIO
+	db 30, DODRIO
+	; nite
+	db 28, QUAGSIRE
+	db 28, ARBOK
+	db 30, QUAGSIRE
+	db 30, RATICATE
+	db 32, PONYTA
+	db 32, QUAGSIRE
+	db 32, QUAGSIRE
+	ENDC
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_28
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	IF DEF(_GOLD)
+	; morn
+	db 39, TANGELA
+	db 40, PONYTA
+	db 40, DONPHAN
+	db 42, RAPIDASH
+	db 41, DODUO
+	db 43, DODRIO
+	db 43, DODRIO
+	; day
+	db 39, TANGELA
+	db 40, PONYTA
+	db 40, DONPHAN
+	db 42, RAPIDASH
+	db 41, DODUO
+	db 43, DODRIO
+	db 43, DODRIO
+	; nite
+	db 39, TANGELA
+	db 40, PONYTA
+	db 40, DONPHAN
+	db 40, SNEASEL
+	db 42, RAPIDASH
+	db 42, RAPIDASH
+	db 42, RAPIDASH
+	ELIF DEF(_SILVER)
+	; morn
+	db 39, TANGELA
+	db 40, PONYTA
+	db 40, URSARING
+	db 42, RAPIDASH
+	db 41, DODUO
+	db 43, DODRIO
+	db 43, DODRIO
+	; day
+	db 39, TANGELA
+	db 40, PONYTA
+	db 40, URSARING
+	db 42, RAPIDASH
+	db 41, DODUO
+	db 43, DODRIO
+	db 43, DODRIO
+	; nite
+	db 39, TANGELA
+	db 40, PONYTA
+	db 40, URSARING
+	db 40, SNEASEL
+	db 42, RAPIDASH
+	db 42, RAPIDASH
+	db 42, RAPIDASH
+	ENDC
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MOON
@@ -194,38 +331,6 @@ KantoGrassWildMons:
 	db 35, RHYHORN
 	db 35, RHYHORN
 	ENDC
-	end_grass_wildmons
-
-	def_grass_wildmons TOHJO_FALLS
-	IF DEF(_GOLD)
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
-	ELIF DEF(_SILVER)
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
-	ENDC
-	; morn
-	db 22, ZUBAT
-	db 22, RATICATE
-	db 22, GOLBAT
-	db 21, SLOWPOKE
-	db 20, RATTATA
-	db 23, SLOWPOKE
-	db 23, SLOWPOKE
-	; day
-	db 22, ZUBAT
-	db 22, RATICATE
-	db 22, GOLBAT
-	db 21, SLOWPOKE
-	db 20, RATTATA
-	db 23, SLOWPOKE
-	db 23, SLOWPOKE
-	; nite
-	db 22, ZUBAT
-	db 22, RATICATE
-	db 22, GOLBAT
-	db 21, SLOWPOKE
-	db 20, RATTATA
-	db 23, SLOWPOKE
-	db 23, SLOWPOKE
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_1
@@ -719,7 +824,7 @@ KantoGrassWildMons:
 	db 16, QUAGSIRE
 	db 17, VOLTORB
 	db 16, RATICATE
-	db 17, QUAGSIRE
+	db 18, QUAGSIRE
 	db 18, RATICATE
 	db 15, ELECTABUZZ
 	db 15, ELECTABUZZ
@@ -777,8 +882,8 @@ KantoGrassWildMons:
 	db 23, NIDORINO
 	db 25, NOCTOWL
 	db 22, QUAGSIRE
-	db 24, QUAGSIRE
-	db 24, QUAGSIRE
+	db 23, QUAGSIRE
+	db 23, QUAGSIRE
 	db 25, CHANSEY
 	ELIF DEF(_SILVER)
 	; morn
@@ -925,7 +1030,7 @@ KantoGrassWildMons:
 	db 27, FEAROW
 	db 28, GRIMER
 	db 29, FEAROW
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 30, MUK
 	db 30, MUK
 	; day
@@ -933,7 +1038,7 @@ KantoGrassWildMons:
 	db 27, FEAROW
 	db 28, GRIMER
 	db 29, FEAROW
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 30, MUK
 	db 30, MUK
 	; nite
@@ -941,7 +1046,7 @@ KantoGrassWildMons:
 	db 27, GRIMER
 	db 28, GRIMER
 	db 28, MURKROW
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 30, MUK
 	db 30, MUK
 	end_grass_wildmons
@@ -953,15 +1058,15 @@ KantoGrassWildMons:
 	db 27, GRIMER
 	db 29, GRIMER
 	db 30, FEAROW
-	db 29, SLUGMA
+	db 29, MAGCARGO
 	db 32, MUK
 	db 32, MUK
 	; day
 	db 28, FEAROW
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 29, GRIMER
 	db 30, FEAROW
-	db 25, SLUGMA
+	db 25, MAGCARGO
 	db 32, MUK
 	db 32, MUK
 	; nite
@@ -969,7 +1074,7 @@ KantoGrassWildMons:
 	db 27, GRIMER
 	db 29, GRIMER
 	db 30, MUK
-	db 29, SLUGMA
+	db 29, MAGCARGO
 	db 32, MUK
 	db 32, MUK
 	end_grass_wildmons
@@ -981,7 +1086,7 @@ KantoGrassWildMons:
 	db 27, FEAROW
 	db 28, GRIMER
 	db 29, FEAROW
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 30, MUK
 	db 30, MUK
 	; day
@@ -989,7 +1094,7 @@ KantoGrassWildMons:
 	db 27, FEAROW
 	db 28, GRIMER
 	db 29, FEAROW
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 30, MUK
 	db 30, MUK
 	; nite
@@ -997,7 +1102,7 @@ KantoGrassWildMons:
 	db 27, GRIMER
 	db 28, GRIMER
 	db 28, MUK
-	db 27, SLUGMA
+	db 27, MAGCARGO
 	db 30, MUK
 	db 30, MUK
 	end_grass_wildmons
@@ -1070,7 +1175,7 @@ KantoGrassWildMons:
 	db 14, WEEPINBELL
 	; day
 	db 8, BELLSPROUT
-	db 10, SUNKERN
+	db 10, SUNFLORA
 	db 9, ABRA
 	db 12, WEEPINBELL
 	db 10, BELLSPROUT
@@ -1097,6 +1202,15 @@ KantoGrassWildMons:
 	db 14, WEEPINBELL
 	db 14, WEEPINBELL
 	; day
+	IF DEF(_GOLD)
+	db 8, PIDGEY
+	db 10, BELLSPROUT
+	db 10, PIDGEY
+	db 9, ABRA
+	db 12, PIDGEOTTO
+	db 12, WEEPINBELL
+	db 12, WEEPINBELL
+	ELIF DEF(_SILVER)
 	db 8, PIDGEY
 	db 10, BELLSPROUT
 	db 10, PIDGEY
@@ -1104,6 +1218,7 @@ KantoGrassWildMons:
 	db 12, PIDGEOTTO
 	db 14, WEEPINBELL
 	db 14, WEEPINBELL
+	ENDC
 	; nite
 	db 8, VENONAT
 	db 10, ODDISH
@@ -1114,169 +1229,64 @@ KantoGrassWildMons:
 	db 10, BELLSPROUT
 	end_grass_wildmons
 
-	def_grass_wildmons ROUTE_26
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	def_grass_wildmons TOHJO_FALLS
 	IF DEF(_GOLD)
-	; morn
-	db 28, DODUO
-	db 28, SANDSLASH
-	db 32, PONYTA
-	db 30, DODUO
-	db 30, RATICATE
-	db 30, DODRIO
-	db 30, DODRIO
-	; day
-	db 28, DODUO
-	db 28, SANDSLASH
-	db 32, PONYTA
-	db 30, DODUO
-	db 30, RATICATE
-	db 30, DODRIO
-	db 30, DODRIO
-	; nite
-	db 28, RATICATE
-	db 28, SANDSLASH
-	db 32, PONYTA
-	db 30, RATICATE
-	db 30, QUAGSIRE
-	db 32, QUAGSIRE
-	db 32, QUAGSIRE
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
 	ELIF DEF(_SILVER)
-	; morn
-	db 28, DODUO
-	db 28, RATICATE
-	db 32, PONYTA
-	db 30, DODUO
-	db 30, RATICATE
-	db 30, ARBOK
-	db 30, ARBOK
-	; day
-	db 28, DODUO
-	db 28, RATICATE
-	db 32, PONYTA
-	db 30, DODUO
-	db 30, RATICATE
-	db 30, ARBOK
-	db 30, ARBOK
-	; nite
-	db 28, RATICATE
-	db 28, RATICATE
-	db 32, PONYTA
-	db 30, DODUO
-	db 30, QUAGSIRE
-	db 30, ARBOK
-	db 30, ARBOK
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	ENDC
+	; morn
+	db 22, ZUBAT
+	db 22, RATICATE
+	db 22, GOLBAT
+	db 21, SLOWPOKE
+	db 20, RATTATA
+	db 23, SLOWPOKE
+	db 23, SLOWPOKE
+	; day
+	db 22, ZUBAT
+	db 22, RATICATE
+	db 22, GOLBAT
+	db 21, SLOWPOKE
+	db 20, RATTATA
+	db 23, SLOWPOKE
+	db 23, SLOWPOKE
+	; nite
+	db 22, ZUBAT
+	db 22, RATICATE
+	db 22, GOLBAT
+	db 21, SLOWPOKE
+	db 20, RATTATA
+	db 23, SLOWPOKE
+	db 23, SLOWPOKE
 	end_grass_wildmons
 
-	def_grass_wildmons ROUTE_27
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
-	IF DEF(_GOLD)
+	def_grass_wildmons DIGLETTS_CAVE
+	db 4 percent, 2 percent, 8 percent ; encounter rates: morn/day/nite
 	; morn
-	db 28, DODUO
-	db 28, RATICATE
-	db 30, DODUO
-	db 30, RATICATE
-	db 32, PONYTA
-	db 30, SANDSLASH
-	db 30, SANDSLASH
+	db 15, DIGLETT
+	db 17, DIGLETT
+	db 19, DIGLETT
+	db 13, DIGLETT
+	db 19, DUGTRIO
+	db 24, DUGTRIO
+	db 29, DUGTRIO
 	; day
-	db 28, DODUO
-	db 28, RATICATE
-	db 30, DODUO
-	db 30, RATICATE
-	db 32, PONYTA
-	db 30, SANDSLASH
-	db 30, SANDSLASH
+	db 15, DIGLETT
+	db 17, DIGLETT
+	db 19, DIGLETT
+	db 13, DIGLETT
+	db 19, DUGTRIO
+	db 24, DUGTRIO
+	db 29, DUGTRIO
 	; nite
-	db 28, QUAGSIRE
-	db 28, RATICATE
-	db 30, QUAGSIRE
-	db 30, RATICATE
-	db 32, PONYTA
-	db 30, SANDSLASH
-	db 30, SANDSLASH
-	ELIF DEF(_SILVER)
-	; morn
-	db 28, DODUO
-	db 28, ARBOK
-	db 30, RATICATE
-	db 30, DODUO
-	db 32, PONYTA
-	db 30, DODRIO
-	db 30, DODRIO
-	; day
-	db 28, DODUO
-	db 28, ARBOK
-	db 30, RATICATE
-	db 30, DODUO
-	db 32, PONYTA
-	db 30, DODRIO
-	db 30, DODRIO
-	; nite
-	db 28, QUAGSIRE
-	db 28, ARBOK
-	db 30, QUAGSIRE
-	db 30, RATICATE
-	db 32, PONYTA
-	db 32, QUAGSIRE
-	db 32, QUAGSIRE
-	ENDC
-	end_grass_wildmons
-
-	def_grass_wildmons ROUTE_28
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
-	IF DEF(_GOLD)
-	; morn
-	db 39, TANGELA
-	db 40, PONYTA
-	db 40, DONPHAN
-	db 42, RAPIDASH
-	db 41, DODUO
-	db 43, DODRIO
-	db 43, DODRIO
-	; day
-	db 39, TANGELA
-	db 40, PONYTA
-	db 40, DONPHAN
-	db 42, RAPIDASH
-	db 41, DODUO
-	db 43, DODRIO
-	db 43, DODRIO
-	; nite
-	db 39, TANGELA
-	db 40, PONYTA
-	db 40, DONPHAN
-	db 40, SNEASEL
-	db 42, RAPIDASH
-	db 42, RAPIDASH
-	db 42, RAPIDASH
-	ELIF DEF(_SILVER)
-	; morn
-	db 39, TANGELA
-	db 40, PONYTA
-	db 40, URSARING
-	db 42, RAPIDASH
-	db 41, DODUO
-	db 43, DODRIO
-	db 43, DODRIO
-	; day
-	db 39, TANGELA
-	db 40, PONYTA
-	db 40, URSARING
-	db 42, RAPIDASH
-	db 41, DODUO
-	db 43, DODRIO
-	db 43, DODRIO
-	; nite
-	db 39, TANGELA
-	db 40, PONYTA
-	db 40, URSARING
-	db 40, SNEASEL
-	db 42, RAPIDASH
-	db 42, RAPIDASH
-	db 42, RAPIDASH
-	ENDC
+	db 15, DIGLETT
+	db 17, DIGLETT
+	db 19, DIGLETT
+	db 13, DIGLETT
+	db 19, DUGTRIO
+	db 24, DUGTRIO
+	db 29, DUGTRIO
 	end_grass_wildmons
 
 	db -1 ; end

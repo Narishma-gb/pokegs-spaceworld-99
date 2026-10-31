@@ -1,5 +1,5 @@
 LoadWildMonData:
-	call _GrassWildmonLookup
+	call LoadWildMonDataPointer
 	jr c, .copy
 	ld hl, wMornEncounterRate
 	xor a
@@ -17,7 +17,7 @@ LoadWildMonData:
 .done_copy
 	call _WaterWildmonLookup
 	ld a, 0
-	jr nc, .no_copy
+	jr c, .no_copy
 	inc hl
 	inc hl
 	ld a, [hl]
@@ -194,16 +194,9 @@ TryWildEncounter::
 ; Try to trigger a wild encounter.
 	call .EncounterRate
 	jr nc, .no_battle
-	call ChooseWildEncounter
-	jr nz, .no_battle
-	call CheckRepelEffect
-	jr nc, .no_battle
-	xor a
-	ret
+	jp ChooseWildEncounter
 
 .no_battle
-	xor a ; BATTLETYPE_NORMAL
-	ld [wTempWildMonSpecies], a
 	ld a, 1
 	and a
 	ret
@@ -211,7 +204,6 @@ TryWildEncounter::
 .EncounterRate:
 	call GetMapEncounterRate
 	call ApplyMusicEffectOnEncounterRate
-	call ApplyCleanseTagEffectOnEncounterRate
 	call Random
 	cp b
 	ret
@@ -246,30 +238,11 @@ ApplyMusicEffectOnEncounterRate::
 	sla b
 	ret
 
-ApplyCleanseTagEffectOnEncounterRate::
-; Cleanse Tag halves encounter rate.
-	ld hl, wPartyMon1Item
-	ld de, PARTYMON_STRUCT_LENGTH
-	ld a, [wPartyCount]
-	ld c, a
-.loop
-	ld a, [hl]
-	cp CLEANSE_TAG
-	jr z, .cleansetag
-	add hl, de
-	dec c
-	jr nz, .loop
-	ret
-
-.cleansetag
-	srl b
-	ret
-
 ChooseWildEncounter:
 	call LoadWildMonDataPointer
 	jp nc, .nowildbattle
 	call CheckEncounterRoamMon
-	jp c, .startwildbattle
+	jp c, .loadwildmon
 
 	inc hl
 	inc hl
@@ -338,14 +311,37 @@ ChooseWildEncounter:
 
 	ld a, b
 	cp UNOWN
-	jr nz, .done
+	jr nz, .check_repel
 
 	ld a, [wUnlockedUnowns]
 	and a
 	jr z, .nowildbattle
 
-.done
-	jr .loadwildmon
+.check_repel
+; If there is no active Repel, there's no need to be here.
+	ld a, [wRepelEffect]
+	and a
+	jr z, .loadwildmon
+; Get the first Pokemon in your party that isn't fainted.
+	push bc
+	ld hl, wPartyMon1HP
+	ld bc, PARTYMON_STRUCT_LENGTH - 1
+.loop
+	ld a, [hli]
+	or [hl]
+	jr nz, .compare
+	add hl, bc
+	jr .loop
+
+.compare
+	pop bc
+; to PartyMonLevel
+rept 4
+	dec hl
+endr
+	ld a, [wCurPartyLevel]
+	cp [hl]
+	jr nc, .loadwildmon
 
 .nowildbattle
 	ld a, 1
@@ -355,104 +351,79 @@ ChooseWildEncounter:
 .loadwildmon
 	ld a, b
 	ld [wTempWildMonSpecies], a
-
-.startwildbattle
 	xor a
 	ret
 
 INCLUDE "data/wild/probabilities.asm"
 
-CheckRepelEffect::
-; If there is no active Repel, there's no need to be here.
-	ld a, [wRepelEffect]
-	and a
-	jr z, .encounter
-; Get the first Pokemon in your party that isn't fainted.
-	ld hl, wPartyMon1HP
-	ld bc, PARTYMON_STRUCT_LENGTH - 1
-.loop
-	ld a, [hli]
-	or [hl]
-	jr nz, .ok
-	add hl, bc
-	jr .loop
-
-.ok
-; to PartyMonLevel
-rept 4
-	dec hl
-endr
-
-	ld a, [wCurPartyLevel]
-	cp [hl]
-	jr nc, .encounter
-	and a
-	ret
-
-.encounter
-	scf
-	ret
-
 LoadWildMonDataPointer:
+	ld a, [wMapGroup]
+	ld d, a
+	ld a, [wMapNumber]
+	ld e, a
 	call CheckOnWater
 	jr z, _WaterWildmonLookup
 
-_GrassWildmonLookup:
-	ld hl, SwarmGrassWildMons
-	ld bc, GRASS_WILDDATA_LENGTH
-	call _SwarmWildmonCheck
-	ret c
 	ld hl, JohtoGrassWildMons
-	ld de, KantoGrassWildMons
-	call _JohtoWildmonCheck
+	call IsInJohto
+	and a
+	jr z, .got_region
+	ld hl, KantoGrassWildMons
+.got_region
 	ld bc, GRASS_WILDDATA_LENGTH
 	jr _NormalWildmonOK
 
 _WaterWildmonLookup:
-	ld hl, SwarmWaterWildMons
-	ld bc, WATER_WILDDATA_LENGTH
-	call _SwarmWildmonCheck
-	ret c
 	ld hl, JohtoWaterWildMons
-	ld de, KantoWaterWildMons
-	call _JohtoWildmonCheck
-	ld bc, WATER_WILDDATA_LENGTH
-	jr _NormalWildmonOK
-
-_JohtoWildmonCheck:
 	call IsInJohto
 	and a
-	ret z
-	ld h, d
-	ld l, e
+	jr z, .got_region
+	ld hl, KantoWaterWildMons
+.got_region
+	ld bc, WATER_WILDDATA_LENGTH
+	; fallthrough
+
+_NormalWildmonOK:
+	call _SwarmWildmonCheck
+	jr c, .yup
+	call LookUpWildmonsForMapDE
+	jr nc, .nope
+
+.yup
+	scf
+	ret
+
+.nope
+	and a
 	ret
 
 _SwarmWildmonCheck:
-	call CopyCurrMapDE
 	ld a, [wSwarmMapGroup]
 	cp d
 	jr nz, .noSwarm
 	ld a, [wSwarmMapNumber]
 	cp e
 	jr nz, .noSwarm
+	push de
+	push hl
+	ld hl, SwarmGrassWildMons
+	call CheckOnWater
+	jr nz, .check_swarm
+	ld hl, SwarmWaterWildMons
+
+.check_swarm
 	call LookUpWildmonsForMapDE
-	jr nc, .noSwarm
+	jr nc, .pop_noSwarm
+	pop de
+	pop de
 	scf
 	ret
 
-.noSwarm:
+.pop_noSwarm
+	pop hl
+	pop de
+.noSwarm
 	and a
-	ret
-
-_NormalWildmonOK:
-	call CopyCurrMapDE
-	jr LookUpWildmonsForMapDE
-
-CopyCurrMapDE:
-	ld a, [wMapGroup]
-	ld d, a
-	ld a, [wMapNumber]
-	ld e, a
 	ret
 
 LookUpWildmonsForMapDE:
@@ -529,17 +500,13 @@ InitRoamMons:
 
 CheckEncounterRoamMon:
 	push hl
-; Don't trigger an encounter if we're on water.
-	call CheckOnWater
-	jr z, .DontEncounterRoamMon
-; Load the current map group and number to de
-	call CopyCurrMapDE
 ; Randomly select a beast.
 	call Random
 	cp 100 ; 25/64 chance
 	jr nc, .DontEncounterRoamMon
 	and %00000011 ; Of that, a 3/4 chance.  Running total: 75/256, or around 29.3%.
 	jr z, .DontEncounterRoamMon
+	push bc
 	dec a ; 1/3 chance that it's Entei, 1/3 chance that it's Raikou, 1/3 chance that it's Suicune
 ; Compare its current location with yours
 	ld hl, wRoamMon1MapGroup
@@ -547,11 +514,12 @@ CheckEncounterRoamMon:
 	ld b, 0
 	ld a, 7 ; length of the roam_struct
 	call AddNTimes
-	ld a, d
+	pop bc
+	ld a, b
 	cp [hl]
 	jr nz, .DontEncounterRoamMon
 	inc hl
-	ld a, e
+	ld a, c
 	cp [hl]
 	jr nz, .DontEncounterRoamMon
 ; We've decided to take on a beast, so stage its information for battle.
@@ -779,18 +747,20 @@ RandomUnseenWildMon:
 	ld hl, JohtoGrassWildMons
 	ld bc, GRASS_WILDDATA_LENGTH
 	call LookUpWildmonsForMapDE
-	jr c, .GetGrassmon
-	ld hl, KantoGrassWildMons
-	call LookUpWildmonsForMapDE
 	jr nc, .done
 
-.GetGrassmon:
 	push hl
-	ld bc, 5 + 4 * 2 ; Location of the level of the 5th wild Pokemon in that map
+	ld bc, 6 + 4 * 2 ; Location of the species of the 5th wild Pokemon in that map
 	add hl, bc
 	ld a, [wTimeOfDay]
 	ld bc, NUM_GRASSMON * 2
-	call AddNTimes
+.loop
+	and a
+	jr z, .randloop1
+	add hl, bc
+	dec a
+	jr .loop
+
 .randloop1
 	call Random
 	and %11
@@ -801,12 +771,10 @@ RandomUnseenWildMon:
 	add hl, bc
 	add hl, bc
 ; We now have the pointer to one of the last (rarest) three wild Pokemon found in that area.
-	inc hl
 	ld c, [hl] ; Contains the species index of this rare Pokemon
 	pop hl
-	ld de, 5 + 0 * 2
-	add hl, de
-	inc hl ; Species index of the most common Pokemon on that route
+	ld de, 5 + 1 * 2
+	add hl, de ; Species index of the most common Pokemon on that route
 	ld b, 4
 .loop2
 	ld a, [hli]
@@ -858,12 +826,8 @@ RandomPhoneWildMon:
 	ld hl, JohtoGrassWildMons
 	ld bc, GRASS_WILDDATA_LENGTH
 	call LookUpWildmonsForMapDE
-	jr c, .ok
-	ld hl, KantoGrassWildMons
-	call LookUpWildmonsForMapDE
 
-.ok
-	ld bc, 5 + 0 * 2
+	ld bc, 6 + 0 * 2
 	add hl, bc
 	ld a, [wTimeOfDay]
 	inc a
@@ -881,7 +845,6 @@ RandomPhoneWildMon:
 	ld b, 0
 	add hl, bc
 	add hl, bc
-	inc hl
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName

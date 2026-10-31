@@ -4,23 +4,23 @@ JohtoWaterWildMons:
 
 	def_water_wildmons RUINS_OF_ALPH_OUTSIDE
 	db 2 percent ; encounter rate
-	db 15, WOOPER
-	db 20, QUAGSIRE
 	db 15, QUAGSIRE
+	db 20, QUAGSIRE
+	db 10, QUAGSIRE
 	end_water_wildmons
 
 	def_water_wildmons UNION_CAVE_1F
 	db 2 percent ; encounter rate
-	db 15, WOOPER
-	db 20, QUAGSIRE
 	db 15, QUAGSIRE
+	db 20, QUAGSIRE
+	db 10, QUAGSIRE
 	end_water_wildmons
 
 	def_water_wildmons UNION_CAVE_B1F
 	db 2 percent ; encounter rate
-	db 15, WOOPER
-	db 20, QUAGSIRE
 	db 15, QUAGSIRE
+	db 20, QUAGSIRE
+	db 10, QUAGSIRE
 	end_water_wildmons
 
 	def_water_wildmons UNION_CAVE_B2F
@@ -62,6 +62,13 @@ JohtoWaterWildMons:
 	db 20, SEAKING
 	end_water_wildmons
 
+	def_water_wildmons MOUNT_MORTAR_1F_INSIDE
+	db 4 percent ; encounter rate
+	db 20, GOLDEEN
+	db 15, GOLDEEN
+	db 20, SEAKING
+	end_water_wildmons
+
 	def_water_wildmons MOUNT_MORTAR_2F_INSIDE
 	db 2 percent ; encounter rate
 	db 20, GOLDEEN
@@ -76,7 +83,42 @@ JohtoWaterWildMons:
 	db 20, SEAKING
 	end_water_wildmons
 
+	def_water_wildmons WHIRL_ISLAND_NW
+	db 4 percent ; encounter rate
+	db 20, TENTACOOL
+	db 15, HORSEA
+	db 20, TENTACRUEL
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_NE
+	db 4 percent ; encounter rate
+	db 20, TENTACOOL
+	db 15, HORSEA
+	db 20, TENTACRUEL
+	end_water_wildmons
+
 	def_water_wildmons WHIRL_ISLAND_SW
+	db 4 percent ; encounter rate
+	db 20, TENTACOOL
+	db 15, HORSEA
+	db 20, TENTACRUEL
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_CAVE
+	db 4 percent ; encounter rate
+	db 20, TENTACOOL
+	db 15, HORSEA
+	db 20, TENTACRUEL
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_SE
+	db 4 percent ; encounter rate
+	db 20, TENTACOOL
+	db 15, HORSEA
+	db 20, TENTACRUEL
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_B1F
 	db 4 percent ; encounter rate
 	db 20, TENTACOOL
 	db 15, HORSEA
@@ -104,6 +146,13 @@ JohtoWaterWildMons:
 	db 35, GOLDEEN
 	end_water_wildmons
 
+	def_water_wildmons SILVER_CAVE_ROOM_3
+	db 2 percent ; encounter rate
+	db 35, SEAKING
+	db 40, SEAKING
+	db 35, GOLDEEN
+	end_water_wildmons
+
 	def_water_wildmons DARK_CAVE_VIOLET_ENTRANCE
 	db 2 percent ; encounter rate
 	db 15, MAGIKARP
@@ -118,7 +167,7 @@ JohtoWaterWildMons:
 	db 5, MAGIKARP
 	end_water_wildmons
 
-	def_water_wildmons DRAGONS_DEN_B1F
+	def_water_wildmons DRAGONS_DEN_1F
 	db 4 percent ; encounter rate
 	db 15, MAGIKARP
 	db 10, MAGIKARP
@@ -141,7 +190,7 @@ JohtoWaterWildMons:
 
 	def_water_wildmons ROUTE_32
 	db 6 percent ; encounter rate
-	db 15, TENTACOOL
+	db 20, TENTACOOL
 	db 20, QUAGSIRE
 	db 20, TENTACRUEL
 	end_water_wildmons
@@ -171,12 +220,12 @@ JohtoWaterWildMons:
 	db 6 percent ; encounter rate
 	IF DEF(_GOLD)
 	db 20, TENTACOOL
+	db 15, TENTACOOL
 	db 20, TENTACRUEL
-	db 20, MANTINE
 	ELIF DEF(_SILVER)
 	db 20, TENTACOOL
-	db 20, TENTACRUEL
 	db 15, TENTACOOL
+	db 20, TENTACRUEL
 	ENDC
 	end_water_wildmons
 
@@ -224,9 +273,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons VIOLET_CITY
 	db 2 percent ; encounter rate
-	db 20, POLIWAG
-	db 15, POLIWAG
-	db 20, POLIWHIRL
+	db 20, GOLDEEN
+	db 15, GOLDEEN
+	db 20, SEAKING
 	end_water_wildmons
 
 	def_water_wildmons CIANWOOD_CITY
@@ -245,9 +294,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons ECRUTEAK_CITY
 	db 2 percent ; encounter rate
-	db 20, POLIWAG
-	db 15, POLIWAG
-	db 20, POLIWHIRL
+	db 20, GOLDEEN
+	db 15, GOLDEEN
+	db 20, SEAKING
 	end_water_wildmons
 
 	def_water_wildmons LAKE_OF_RAGE
@@ -273,13 +322,6 @@ JohtoWaterWildMons:
 	db 35, POLIWHIRL
 	db 40, POLIWHIRL
 	db 35, POLIWAG
-	end_water_wildmons
-
-	def_water_wildmons OLIVINE_PORT
-	db 2 percent ; encounter rate
-	db 20, TENTACOOL
-	db 15, TENTACOOL
-	db 20, TENTACRUEL
 	end_water_wildmons
 
 	db -1 ; end

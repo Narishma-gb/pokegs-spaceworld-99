@@ -149,22 +149,8 @@ KantoWaterWildMons:
 	db 15, MUK
 	end_water_wildmons
 
-	def_water_wildmons FUCHSIA_CITY
-	db 2 percent ; encounter rate
-	db 20, MAGIKARP
-	db 15, MAGIKARP
-	db 10, MAGIKARP
-	end_water_wildmons
-
 	def_water_wildmons CINNABAR_ISLAND
 	db 6 percent ; encounter rate
-	db 35, TENTACOOL
-	db 30, TENTACOOL
-	db 35, TENTACRUEL
-	end_water_wildmons
-
-	def_water_wildmons VERMILION_PORT
-	db 2 percent ; encounter rate
 	db 35, TENTACOOL
 	db 30, TENTACOOL
 	db 35, TENTACRUEL

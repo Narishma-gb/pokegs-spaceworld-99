@@ -45,49 +45,15 @@ EXPORT DEF DummyPredef2F EQU $4000
 
 INCLUDE "main.asm"
 
-SECTION "rom10", ROMX[$4000], BANK[10]
-; ROM $0a : $28000 - $2BFFF
-
-	dr LinkTextboxAtHL, $4e2c
-	dr TradeAnimation, $4e73
-	dr TradeAnimationPlayer2, $4eab
-	dr CheckTimeCapsuleCompatibility, $5aef
-	dr EnterTimeCapsule, $5b68
-	dr WaitForOtherPlayerToExit, $5b76
-	dr SetBitsForLinkTradeRequest, $5b85
-	dr SetBitsForBattleRequest, $5b99
-	dr SetBitsForTimeCapsuleRequest, $5bad
-	dr WaitForLinkedFriend, $5bc0
-	dr CheckLinkTimeout_Receptionist, $5c0d
-	dr TryQuickSave, $5cb2
-	dr CheckBothSelectedSameRoom, $5cce
-	dr TimeCapsule, $5cfb
-	dr TradeCenter, $5d10
-	dr Colosseum, $5d25
-	dr CloseLink, $5d3a
-	dr FailedLinkToPast, $5d42
-	dr CableClubCheckWhichChris, $5d90
-	dr DoMysteryGift, $5e41
-	dr CopyMysteryGiftReceivedDecorationsToPC, $6529
-	dr UnlockMysteryGift, $6551
-	dr ResetDailyMysteryGiftLimitIfUnlocked, $655d
-	dr BackupMysteryGift, $656e
-	dr RestoreMysteryGift, $657f
-	dr LoadWildMonData, $65e7
-	dr InitRoamMons, $6855
-	dr UpdateRoamMons, $68d1
-	dr JumpRoamMons, $6958
-	dr RandomUnseenWildMon, $6a6f
-	dr RandomPhoneWildMon, $6b10
-	dr RandomPhoneMon, $6b4f
-
-
 SECTION "rom11", ROMX[$4000], BANK[11]
 ; ROM $0b : $2C000 - $2FFFF
 
 	dr PrintItemDescription, $4000
 	dr TrainerClassNames, $55b3
 	dr MoveDeletion, $5779
+	dr StageDataForMysteryGift, $5908
+	dr MysteryGiftGetItem, $59ce
+	dr MysteryGiftGetDecoration, $59d6
 	dr TMHMPocket, $5a27
 	dr AskTeachTMHM, $5a77
 	dr ChooseMonToLearnTMHM, $5aa9
@@ -114,10 +80,12 @@ SECTION "rom13", ROMX[$4000], BANK[13]
 SECTION "rom14", ROMX[$4000], BANK[14]
 ; ROM $0e : $38000 - $3BFFF
 BattleText::
+Trainers::
 
 	dr GetTrainerClassName, $554a
 	dr Battle_GetTrainerName, $5982
 	dr GetTrainerName, $598a
+	dr TrainerGroups, $59ce
 	dr ConfusedNoMoreText, $7763
 
 
@@ -210,6 +178,7 @@ SECTION "rom20", ROMX[$4000], BANK[20]
 	dr Unused_PlaceEnemyHPLevel, $532a
 	dr PlaceNonFaintStatus, $536e
 	dr ListMoves, $53a9
+	dr InitList, $53f3
 	dr CalcLevel, $5455
 	dr CalcExpAtLevel, $547c
 	dr _SwitchPartyMons, $5547
@@ -274,6 +243,7 @@ SECTION "rom35", ROMX[$4000], BANK[35]
 SECTION "rom36", ROMX[$4000], BANK[36]
 ; ROM $24 : $90000 - $93FFF
 
+	dr GetCallerLocation, $4417
 	dr InitClock, $466f
 	dr SetDayOfWeek, $4943
 	dr PrintHour, $4a7e
@@ -434,6 +404,7 @@ LoadMusicByte::
 	dr _PlayMusic, $4b43
 	dr _PlayCry, $4b80
 	dr _PlaySFX, $4c0b
+	dr ClearChannels, $4fd2
 
 
 ;SECTION "rom59", ROMX[$4000], BANK[59]
@@ -460,9 +431,11 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr CollisionPermissionTable, $734a
 	dr Shrink1Pic, $744a
 	dr Shrink2Pic, $74da
+	dr KantoMonSpecials, $751a
 	dr _NameRater, $75b1
 	dr PlaySlowCry, $7861
 	dr NewPokedexEntry, $7895
+	dr ConvertMon_2to1, $78ba
 	dr ConvertMon_1to2, $78d1
 	dr UpdateUnownDex, $79e1
 	dr CheckMagikarpLength, $7afb

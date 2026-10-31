@@ -49,29 +49,19 @@ Gen2ToGen1LinkComms:
 	call DelayFrames
 	xor a
 	ldh [hSerialSend], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
 	ld a, SC_START | SC_INTERNAL
 	ldh [rSC], a
 
 	call DelayFrame
 	xor a
 	ldh [hSerialSend], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
 	ld a, SC_START | SC_INTERNAL
 	ldh [rSC], a
 
 .player_1
 	ld de, MUSIC_NONE
 	call PlayMusic
-	vc_patch Wireless_net_delay_5
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld c, 26
-else
 	ld c, 3
-endc
-	vc_patch_end
 	call DelayFrames
 	xor a
 	ldh [rIF], a
@@ -81,7 +71,6 @@ endc
 	ld hl, wLinkBattleRNPreamble
 	ld de, wEnemyMon
 	ld bc, SERIAL_RN_PREAMBLE_LENGTH + SERIAL_RNS_LENGTH
-	vc_hook Wireless_ExchangeBytes_Gen2toGen1_RNG_state
 	call Serial_ExchangeBytes
 	ld a, SERIAL_NO_DATA_BYTE
 	ld [de], a
@@ -89,7 +78,6 @@ endc
 	ld hl, wLinkData
 	ld de, wOTPartyData
 	ld bc, SERIAL_PREAMBLE_LENGTH + NAME_LENGTH + (1 + PARTY_LENGTH + 1) + (REDMON_STRUCT_LENGTH + NAME_LENGTH * 2) * PARTY_LENGTH + 3
-	vc_hook Wireless_ExchangeBytes_Gen2toGen1_party_structs
 	call Serial_ExchangeBytes
 	ld a, SERIAL_NO_DATA_BYTE
 	ld [de], a
@@ -97,7 +85,6 @@ endc
 	ld hl, wPlayerPatchLists
 	ld de, wOTPatchLists
 	ld bc, SERIAL_PATCH_LIST_LENGTH
-	vc_hook Wireless_ExchangeBytes_Gen2toGen1_patch_lists
 	call Serial_ExchangeBytes
 
 	xor a
@@ -109,15 +96,6 @@ endc
 
 	ld hl, wOTPartyData
 	call Link_FindFirstNonControlCharacter_SkipZero
-	push hl
-	ld bc, NAME_LENGTH
-	add hl, bc
-	ld a, [hl]
-	pop hl
-	and a
-	jp z, ExitLinkCommunications
-	cp $7
-	jp nc, ExitLinkCommunications
 
 	ld de, wLinkData
 	ld bc, NAME_LENGTH + (1 + PARTY_LENGTH + 1) + (REDMON_STRUCT_LENGTH + NAME_LENGTH * 2) * PARTY_LENGTH + 3
@@ -206,7 +184,7 @@ Gen2ToGen2LinkComms:
 	call CheckLinkTimeout_Gen2
 	ld a, [wScriptVar]
 	and a
-	jp z, LinkTimeout
+	jp z, LinkTimeout2
 	ldh a, [hSerialConnectionStatus]
 	cp USING_INTERNAL_CLOCK
 	jr nz, .player_1
@@ -215,29 +193,19 @@ Gen2ToGen2LinkComms:
 	call DelayFrames
 	xor a
 	ldh [hSerialSend], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
 	ld a, SC_START | SC_INTERNAL
 	ldh [rSC], a
 
 	call DelayFrame
 	xor a
 	ldh [hSerialSend], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
 	ld a, SC_START | SC_INTERNAL
 	ldh [rSC], a
 
 .player_1
 	ld de, MUSIC_NONE
 	call PlayMusic
-	vc_patch Wireless_net_delay_8
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld c, 26
-else
 	ld c, 3
-endc
-	vc_patch_end
 	call DelayFrames
 	xor a
 	ldh [rIF], a
@@ -247,7 +215,6 @@ endc
 	ld hl, wLinkBattleRNPreamble
 	ld de, wOTLinkBattleRNData
 	ld bc, SERIAL_RN_PREAMBLE_LENGTH + SERIAL_RNS_LENGTH
-	vc_hook Wireless_ExchangeBytes_RNG_state
 	call Serial_ExchangeBytes
 	ld a, SERIAL_NO_DATA_BYTE
 	ld [de], a
@@ -255,7 +222,6 @@ endc
 	ld hl, wLinkData
 	ld de, wOTPartyData
 	ld bc, SERIAL_PREAMBLE_LENGTH + NAME_LENGTH + (1 + PARTY_LENGTH + 1) + 2 + (PARTYMON_STRUCT_LENGTH + NAME_LENGTH * 2) * PARTY_LENGTH + 7
-	vc_hook Wireless_ExchangeBytes_party_structs
 	call Serial_ExchangeBytes
 	ld a, SERIAL_NO_DATA_BYTE
 	ld [de], a
@@ -263,7 +229,6 @@ endc
 	ld hl, wPlayerPatchLists
 	ld de, wOTPatchLists
 	ld bc, SERIAL_PATCH_LIST_LENGTH
-	vc_hook Wireless_ExchangeBytes_patch_lists
 	call Serial_ExchangeBytes
 
 	ld a, [wLinkMode]
@@ -272,12 +237,9 @@ endc
 	ld hl, wLinkPlayerMail
 	ld de, wLinkOTMail
 	ld bc, wLinkPlayerMailEnd - wLinkPlayerMail
-	vc_hook Wireless_ExchangeBytes_mail
 	call ExchangeBytes
 .not_trading
 
-	xor a
-	ldh [rIF], a
 	ld a, IE_JOYPAD | IE_SERIAL | IE_TIMER | IE_VBLANK
 	ldh [rIE], a
 	ld de, MUSIC_NONE
@@ -430,28 +392,21 @@ endc
 	ld hl, wOptions
 	ld a, [hl]
 	push af
-	and 1 << STEREO
-	or TEXT_DELAY_MED
+	ld a, TEXT_DELAY_MED
 	ld [hl], a
 	ld hl, wOTPlayerName
 	ld de, wOTClassName
 	ld bc, NAME_LENGTH
 	call CopyBytes
 	call ReturnToMapFromSubmenu
-	ld a, [wDisableTextAcceleration]
-	push af
-	ld a, 1
-	ld [wDisableTextAcceleration], a
 
 	; LET'S DO THIS
 	predef StartBattle
 
 	pop af
-	ld [wDisableTextAcceleration], a
-	pop af
 	ld [wOptions], a
 
-	farcall LoadPokemonData
+	predef HealParty
 	jp ExitLinkCommunications
 
 .ready_to_trade
@@ -459,8 +414,14 @@ endc
 	call PlayMusic
 	jp InitTradeMenuDisplay
 
+LinkTimeout2:
+	ld de, LinkTimeoutText
+	jp LinkTimeout_Delay
+
 LinkTimeout:
-	ld de, .LinkTimeoutText
+	ld de, LinkTimeoutText
+
+LinkTimeout_Delay:
 	ld b, 10
 .loop
 	call DelayFrame
@@ -481,8 +442,13 @@ LinkTimeout:
 	bccoord 1, 14
 	jp PrintTextboxTextAt
 
-.LinkTimeoutText:
+LinkTimeoutText:
 	text "まちじかん<GA>ながいので"
+	line "もういちど　やりなおして　ください"
+	prompt
+
+ConnectionErrorText: ; unreferenced
+	text "つうしんエラーです"
 	line "もういちど　やりなおして　ください"
 	prompt
 
@@ -1352,9 +1318,9 @@ LinkTrade_TradeStatsMenu:
 	call LinkTradePlaceArrow
 	ld c, 100
 	call DelayFrames
-	farcall ValidateOTTrademon
+	call ValidateOTTrademon
 	jr c, .abnormal
-	farcall CheckAnyOtherAliveMonsForTrade
+	call CheckAnyOtherAliveMonsForTrade
 	jp nc, LinkTrade
 	xor a
 	ld [wUnusedLinkAction], a
@@ -1409,7 +1375,7 @@ LinkTrade_TradeStatsMenu:
 	prompt
 
 .String_Stats_Trade:
-	db "ステータスをみる　　こうかんにだす@"
+	db "ステイタスをみる　　こうかんにだす@"
 
 .LinkAbnormalMonText:
 	text "あいてがわ<GA>えらんだ　@"
@@ -1456,14 +1422,6 @@ LinkTradeOTPartymonMenuCheckCancel:
 ExitLinkCommunications:
 	xor a
 	ld [wUnusedLinkCommunicationByte], a
-	xor a
-	ldh [rSB], a
-	ldh [hSerialSend], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
-	ld a, SC_START | SC_INTERNAL
-	ldh [rSC], a
-	vc_hook ExitLinkCommunications_ret
 	ret
 
 PlaceTradeScreenFooter:
@@ -1510,6 +1468,154 @@ LinkMonStatsScreen:
 	call WaitBGMap
 	call PlaceTradeScreenTextbox
 	jp PlaceTradeScreenFooter
+
+CheckAnyOtherAliveMonsForTrade:
+	ld a, [wCurTradePartyMon]
+	ld d, a
+	ld a, [wPartyCount]
+	ld b, a
+	ld c, 0
+.loop
+	ld a, c
+	cp d
+	jr z, .next
+	push bc
+	ld a, c
+	ld hl, wPartyMon1HP
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	pop bc
+	ld a, [hli]
+	or [hl]
+	jr nz, .done
+
+.next
+	inc c
+	dec b
+	jr nz, .loop
+	ld a, [wCurOTTradePartyMon]
+	ld hl, wOTPartyMon1HP
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld a, [hli]
+	or [hl]
+	jr nz, .done
+	scf
+	ret
+
+.done
+	and a
+	ret
+	
+ValidateOTTrademon:
+	ld a, [wCurOTTradePartyMon]
+	ld hl, wOTPartyMon1Species
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	push hl
+	ld a, [wCurOTTradePartyMon]
+	inc a
+	ld c, a
+	ld b, 0
+	ld hl, wOTPartyCount
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	cp EGG
+	jr z, .matching_or_egg
+	cp [hl]
+	jr nz, .abnormal
+
+.matching_or_egg
+	ld b, h
+	ld c, l
+	ld hl, MON_LEVEL
+	add hl, bc
+	ld a, [hl]
+	cp MAX_LEVEL + 1
+	jr nc, .abnormal
+	ld a, [wLinkMode]
+	cp LINK_TIMECAPSULE
+	jr nz, .normal
+	ld hl, wOTPartySpecies
+	ld a, [wCurOTTradePartyMon]
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+
+	; Magnemite and Magneton's types changed
+	; from Electric to Electric/Steel.
+	cp MAGNEMITE
+	jr z, .normal
+	cp MAGNETON
+	jr z, .normal
+
+	ld [wCurSpecies], a
+	call GetBaseData
+	ld hl, wLinkOTPartyMonTypes
+	add hl, bc
+	add hl, bc
+	ld a, [wBaseType1]
+	cp [hl]
+	jr nz, .abnormal
+	inc hl
+	ld a, [wBaseType2]
+	cp [hl]
+	jr nz, .abnormal
+
+.normal
+	and a
+	ret
+
+.abnormal
+	scf
+	ret
+
+PlaceTradeScreenTextbox:
+	hlcoord 0, 1
+	ld b, 12
+	ld c, 8
+	call LinkTextboxAtHL
+	hlcoord 10, 1
+	ld b, 12
+	ld c, 8
+	call LinkTextboxAtHL
+	hlcoord 3, 1
+	ld de, wPlayerName
+	call PlaceString
+	hlcoord 13, 1
+	ld de, wOTPlayerName
+	call PlaceString
+	hlcoord 3, 3
+	ld de, wPartySpecies
+	call .PlaceSpeciesNames
+	hlcoord 13, 3
+	ld de, wOTPartySpecies
+.PlaceSpeciesNames:
+	ld c, 0
+.loop
+	ld a, [de]
+	cp -1
+	ret z
+	ld [wNamedObjectIndex], a
+	push bc
+	push hl
+	push de
+	push hl
+	ld a, c
+	ldh [hProduct], a
+	call GetPokemonName
+	pop hl
+	call PlaceString
+	pop de
+	inc de
+	pop hl
+	ld bc, 2 * SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	inc c
+	jr .loop
 
 LinkTrade:
 	xor a
@@ -1662,7 +1768,6 @@ LinkTrade:
 	add hl, bc
 	ld a, [hl]
 	ld [wPlayerTrademonSpecies], a
-	push af
 ; OT name
 	ld a, [wCurTradePartyMon]
 	ld hl, wPartyMonOTs
@@ -1673,7 +1778,8 @@ LinkTrade:
 ; ID
 	ld hl, wPartyMon1ID
 	ld a, [wCurTradePartyMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	ld [wPlayerTrademonID], a
 	ld a, [hl]
@@ -1681,7 +1787,8 @@ LinkTrade:
 ; DVs
 	ld hl, wPartyMon1DVs
 	ld a, [wCurTradePartyMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	ld [wPlayerTrademonDVs], a
 	ld a, [hl]
@@ -1711,7 +1818,8 @@ LinkTrade:
 ; ID
 	ld hl, wOTPartyMon1ID
 	ld a, [wCurOTTradePartyMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	ld [wOTTrademonID], a
 	ld a, [hl]
@@ -1719,7 +1827,8 @@ LinkTrade:
 ; DVs
 	ld hl, wOTPartyMon1DVs
 	ld a, [wCurOTTradePartyMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	ld [wOTTrademonDVs], a
 	ld a, [hl]
@@ -1737,20 +1846,35 @@ LinkTrade:
 	xor a ; REMOVE_PARTY
 	ld [wPokemonWithdrawDepositParameter], a
 	callfar RemoveMonFromPartyOrBox
+	ld a, [wCurOTTradePartyMon]
+	ld c, a
+	ld [wCurPartyMon], a
+	ld hl, wOTPartySpecies
+	ld d, 0
+	ld e, a
+	add hl, de
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	ld hl, wOTPartyMon1Species
+	ld a, c
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld de, wTempMonSpecies
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call CopyBytes
+	predef AddTempmonToParty
 	ld a, [wPartyCount]
 	dec a
 	ld [wCurPartyMon], a
 	ld a, TRUE
 	ld [wForceEvolution], a
 	ld a, [wCurOTTradePartyMon]
-	push af
 	ld hl, wOTPartySpecies
 	ld b, 0
 	ld c, a
 	add hl, bc
 	ld a, [hl]
 	ld [wCurOTTradePartyMon], a
-
 	ld c, 100
 	call DelayFrames
 	call ClearTilemap
@@ -1765,71 +1889,12 @@ LinkTrade:
 	predef TradeAnimationPlayer2
 
 .done_animation
-	pop af
-	ld c, a
-	ld [wCurPartyMon], a
-	ld hl, wOTPartySpecies
-	ld d, 0
-	ld e, a
-	add hl, de
-	ld a, [hl]
-	ld [wCurPartySpecies], a
-	ld hl, wOTPartyMon1Species
-	ld a, c
-	call GetPartyLocation
-	ld de, wTempMonSpecies
-	ld bc, PARTYMON_STRUCT_LENGTH
-	call CopyBytes
-	predef AddTempmonToParty
-	ld a, [wPartyCount]
-	dec a
-	ld [wCurPartyMon], a
 	callfar EvolvePokemon
 	call ClearTilemap
 	call LoadTradeScreenBorderGFX
 	call SetTradeRoomBGPals
 	call WaitBGMap
-
-; Check if either of the Pokémon sent was a Mew or Celebi, and send a different
-; byte depending on that. Presumably this would've been some prevention against
-; illicit trade machines, but it doesn't seem like a very effective one.
-; Removing this code breaks link compatibility with the vanilla gen2 games, but
-; has otherwise no consequence.
-	ld b, 1
-	pop af
-	ld c, a
-	cp MEW
-	jr z, .send_checkbyte
-	ld a, [wCurPartySpecies]
-	cp MEW
-	jr z, .send_checkbyte
-	ld b, 2
-	ld a, c
-	cp CELEBI
-	jr z, .send_checkbyte
-	ld a, [wCurPartySpecies]
-	cp CELEBI
-	jr z, .send_checkbyte
-
-; Send the byte in a loop until the desired byte has been received.
-	ld b, 0
-.send_checkbyte
-	ld a, b
-	ld [wPlayerLinkAction], a
-	push bc
 	call Serial_PlaceWaitingTextAndSyncAndExchangeNybble
-	pop bc
-	ld a, [wLinkMode]
-	cp LINK_TIMECAPSULE
-	jr z, .save
-	ld a, b
-	and a
-	jr z, .save
-	ld a, [wOtherPlayerLinkAction]
-	cp b
-	jr nz, .send_checkbyte
-
-.save
 	farcall SaveAfterLinkTrade
 	ld c, 40
 	call DelayFrames
@@ -1840,7 +1905,6 @@ LinkTrade:
 	hlcoord 1, 14
 	ld de, String_TradeCompleted
 	call PlaceString
-	vc_hook Trade_save_game_end
 	ld c, 50
 	call DelayFrames
 	ld a, [wLinkMode]
@@ -1922,18 +1986,6 @@ SetTradeRoomBGPals:
 	call GetSGBLayout
 	jp SetDefaultBGPAndOBP
 
-PlaceTradeScreenTextbox:
-	hlcoord 0, 1
-	ld b, 12
-	ld c, 8
-	call LinkTextboxAtHL
-	hlcoord 10, 1
-	ld b, 12
-	ld c, 8
-	call LinkTextboxAtHL
-	farcall PlaceTradePartnerNamesAndParty
-	ret
-
 INCLUDE "engine/movie/trade_animation.asm"
 
 CheckTimeCapsuleCompatibility:
@@ -1962,15 +2014,11 @@ CheckTimeCapsuleCompatibility:
 	ld b, a
 	ld hl, wPartyMon1Item
 .itemloop
-	push hl
 	push bc
 	ld d, [hl]
 	farcall ItemIsMail
 	pop bc
-	pop hl
 	jr c, .mon_has_mail
-	ld de, PARTYMON_STRUCT_LENGTH
-	add hl, de
 	dec b
 	jr nz, .itemloop
 
@@ -1991,13 +2039,15 @@ CheckTimeCapsuleCompatibility:
 	dec b
 	jr nz, .move_loop
 	xor a
-	jr .done
+	ld [wScriptVar], a
+	ret
 
 .mon_too_new
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld a, $1
-	jr .done
+	ld [wScriptVar], a
+	ret
 
 .move_too_new
 	push bc
@@ -2005,20 +2055,6 @@ CheckTimeCapsuleCompatibility:
 	call GetMoveName
 	call CopyName1
 	pop bc
-	call GetIncompatibleMonName
-	ld a, $2
-	jr .done
-
-.mon_has_mail
-	call GetIncompatibleMonName
-	ld a, $3
-
-.done
-	ld [wScriptVar], a
-	ret
-
-GetIncompatibleMonName:
-; Calulate which pokemon is incompatible, and get that pokemon's name
 	ld a, [wPartyCount]
 	sub b
 	ld c, a
@@ -2029,76 +2065,53 @@ GetIncompatibleMonName:
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
+	ld a, $2
+	ld [wScriptVar], a
+	ret
+
+.mon_has_mail
+	ld a, $3
+	ld [wScriptVar], a
 	ret
 
 EnterTimeCapsule:
-	vc_patch Wireless_net_delay_6
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld c, 26
-	call DelayFrames
-	ld a, $4
-	call Link_EnsureSync
-else
 	ld a, $4
 	call Link_EnsureSync
 	ld c, 40
 	call DelayFrames
-endc
-	vc_patch_end
 	xor a
 	ldh [hVBlank], a
-	assert LINK_TIMECAPSULE == 1
-	inc a
-	ld [wLinkMode], a
 	ret
 
 WaitForOtherPlayerToExit:
-	ld c, 3
-	call DelayFrames
-	ld a, CONNECTION_NOT_ESTABLISHED
-	ldh [hSerialConnectionStatus], a
-	xor a
-	ldh [rSB], a
-	ldh [hSerialReceive], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
-	ld a, SC_START | SC_INTERNAL
-	ldh [rSC], a
-	ld c, 3
-	call DelayFrames
-	xor a
-	ldh [rSB], a
-	ldh [hSerialReceive], a
-	ld a, SC_EXTERNAL
-	ldh [rSC], a
-	ld a, SC_START | SC_EXTERNAL
-	ldh [rSC], a
-	ld c, 3
-	call DelayFrames
-	xor a
-	ldh [rSB], a
-	ldh [hSerialReceive], a
-	ldh [rSC], a
-	ld c, 3
-	call DelayFrames
-	ld a, CONNECTION_NOT_ESTABLISHED
-	ldh [hSerialConnectionStatus], a
+	call Link_ResetSerialRegistersAfterLinkClosure
 	ld hl, wLinkTimeoutFrames
 	xor a
 	ld [hli], a
 	ld [hl], a
 	ldh [hVBlank], a
 	ld [wLinkMode], a
-	vc_hook Wireless_term_exit
 	ret
 
 SetBitsForLinkTradeRequest:
+	ld a, USING_INTERNAL_CLOCK
+	ldh [rSB], a
+	xor a
+	ldh [hSerialReceive], a
+	ld a, SC_START
+	ldh [rSC], a
 	ld a, CABLECLUBROOM_TRADECENTER
 	ld [wPlayerLinkAction], a
 	ld [wChosenCableClubRoom], a
 	ret
 
 SetBitsForBattleRequest:
+	ld a, USING_INTERNAL_CLOCK
+	ldh [rSB], a
+	xor a
+	ldh [hSerialReceive], a
+	ld a, SC_START
+	ldh [rSC], a
 	ld a, CABLECLUBROOM_COLOSSEUM
 	ld [wPlayerLinkAction], a
 	ld [wChosenCableClubRoom], a
@@ -2109,9 +2122,7 @@ SetBitsForTimeCapsuleRequest:
 	ldh [rSB], a
 	xor a
 	ldh [hSerialReceive], a
-	ld a, SC_EXTERNAL
-	ldh [rSC], a
-	ld a, SC_START | SC_EXTERNAL
+	ld a, SC_START
 	ldh [rSC], a
 	xor a ; CABLECLUBROOM_NULL
 	ld [wPlayerLinkAction], a
@@ -2119,24 +2130,6 @@ SetBitsForTimeCapsuleRequest:
 	ret
 
 WaitForLinkedFriend:
-	ld a, [wPlayerLinkAction]
-	and a
-	jr z, .no_link_action
-	ld a, USING_INTERNAL_CLOCK
-	ldh [rSB], a
-	xor a
-	ldh [hSerialReceive], a
-	ld a, SC_EXTERNAL
-	ldh [rSC], a
-	ld a, SC_START | SC_EXTERNAL
-	ldh [rSC], a
-	call DelayFrame
-	call DelayFrame
-	call DelayFrame
-
-.no_link_action
-	ld a, $2
-	ld [wLinkTimeoutFrames + 1], a
 	ld a, $ff
 	ld [wLinkTimeoutFrames], a
 .loop
@@ -2151,33 +2144,14 @@ WaitForLinkedFriend:
 	ldh [rSB], a
 	xor a
 	ldh [hSerialReceive], a
-	ld a, SC_EXTERNAL
-	ldh [rSC], a
-	ld a, SC_START | SC_EXTERNAL
-; This vc_hook causes the Virtual Console to set [hSerialConnectionStatus] to
-; USING_INTERNAL_CLOCK, which allows the player to proceed past the link
-; receptionist's "Please wait." It assumes that hSerialConnectionStatus is at
-; its original address.
-	vc_hook Link_fake_connection_status
-	vc_assert hSerialConnectionStatus == $ffcd, \
-		"hSerialConnectionStatus is no longer located at 00:ffcd"
-	vc_assert USING_INTERNAL_CLOCK == $02, \
-		"USING_INTERNAL_CLOCK is no longer equal to $02."
+	ld a, SC_START
 	ldh [rSC], a
 	ld a, [wLinkTimeoutFrames]
 	dec a
 	ld [wLinkTimeoutFrames], a
-	jr nz, .not_done
-	ld a, [wLinkTimeoutFrames + 1]
-	dec a
-	ld [wLinkTimeoutFrames + 1], a
 	jr z, .done
-
-.not_done
 	ld a, USING_EXTERNAL_CLOCK
 	ldh [rSB], a
-	ld a, SC_INTERNAL
-	ldh [rSC], a
 	ld a, SC_START | SC_INTERNAL
 	ldh [rSC], a
 	call DelayFrame
@@ -2255,13 +2229,7 @@ CheckLinkTimeout_Gen2:
 	ld a, $6
 	ld [wPlayerLinkAction], a
 	ld hl, wLinkTimeoutFrames
-	vc_patch Wireless_net_delay_9
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld a, 3
-else
 	ld a, 1
-endc
-	vc_patch_end
 	ld [hli], a
 	ld [hl], 50
 	call Link_CheckCommunicationError
@@ -2282,11 +2250,9 @@ endc
 Link_CheckCommunicationError:
 	xor a
 	ldh [hSerialReceivedNewData], a
-	vc_hook Wireless_prompt
 	call WaitLinkTransfer
 
 	ld hl, wLinkTimeoutFrames
-	vc_hook Wireless_net_recheck
 	ld a, [hli]
 	inc a
 	jr nz, .load_true
@@ -2294,13 +2260,7 @@ Link_CheckCommunicationError:
 	inc a
 	jr nz, .load_true
 
-	vc_patch Wireless_net_delay_7
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld b, 26
-else
 	ld b, 10
-endc
-	vc_patch_end
 .loop
 	call DelayFrame
 	call LinkDataReceived
@@ -2326,10 +2286,8 @@ TryQuickSave:
 	ld a, [wChosenCableClubRoom]
 	push af
 	farcall Link_SaveGame
-	vc_hook Wireless_TryQuickSave_block_input_1
 	ld a, TRUE
 	jr nc, .return_result
-	vc_hook Wireless_TryQuickSave_block_input_2
 	xor a ; FALSE
 .return_result
 	ld [wScriptVar], a
@@ -2366,7 +2324,6 @@ CheckBothSelectedSameRoom:
 	ret
 
 TimeCapsule:
-	vc_hook Wireless_TimeCapsule
 	ld a, LINK_TIMECAPSULE
 	ld [wLinkMode], a
 	call DisableSpriteUpdates
@@ -2377,7 +2334,6 @@ TimeCapsule:
 	ret
 
 TradeCenter:
-	vc_hook Wireless_TradeCenter
 	ld a, LINK_TRADECENTER
 	ld [wLinkMode], a
 	call DisableSpriteUpdates
@@ -2388,7 +2344,6 @@ TradeCenter:
 	ret
 
 Colosseum:
-	vc_hook Wireless_Colosseum
 	ld a, LINK_COLOSSEUM
 	ld [wLinkMode], a
 	call DisableSpriteUpdates
@@ -2401,7 +2356,6 @@ Colosseum:
 CloseLink:
 	ld c, 3
 	call DelayFrames
-	vc_hook Wireless_room_check
 	jp Link_ResetSerialRegistersAfterLinkClosure
 
 FailedLinkToPast:
@@ -2419,6 +2373,7 @@ Link_ResetSerialRegistersAfterLinkClosure:
 	ldh [rSB], a
 	xor a
 	ldh [hSerialReceive], a
+	xor a
 	ldh [rSC], a
 	ret
 
