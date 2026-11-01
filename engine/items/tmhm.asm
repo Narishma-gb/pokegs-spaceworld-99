@@ -55,11 +55,6 @@ AskTeachTMHM:
 	call GetMoveName
 	call CopyName1
 	ld hl, BootedTMText ; Booted up a TM
-	ld a, [wCurItem]
-	cp HM01
-	jr c, .TM
-	ld hl, BootedHMText ; Booted up an HM
-.TM:
 	call PrintText
 	ld hl, ContainedMoveText
 	call PrintText
@@ -85,6 +80,8 @@ ChooseMonToLearnTMHM:
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
+	ld b, SCGB_PARTY_MENU
+	call GetSGBLayout
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	farcall PartyMenuSelect
@@ -92,7 +89,7 @@ ChooseMonToLearnTMHM:
 	ld a, [wCurPartySpecies]
 	cp EGG
 	pop bc ; now contains the former contents of af
-	jr z, .egg
+	jr z, .loopback
 	push bc
 	ld hl, wTMHMMoveNameBackup
 	ld de, wStringBuffer2
@@ -100,20 +97,6 @@ ChooseMonToLearnTMHM:
 	call CopyBytes
 	pop af ; now contains the original contents of af
 	ret
-
-.egg
-	push hl
-	push de
-	push bc
-	push af
-	ld de, SFX_WRONG
-	call PlaySFX
-	call WaitSFX
-	pop af
-	pop bc
-	pop de
-	pop hl
-	jr .loopback
 
 TeachTMHM:
 	predef CanLearnTMHMMove
@@ -144,12 +127,12 @@ TeachTMHM:
 	and a
 	jr z, .nope
 
+	ld c, HAPPINESS_LEARNMOVE
+	callfar ChangeHappiness
 	ld a, [wCurItem]
 	call IsHM
 	ret c
 
-	ld c, HAPPINESS_LEARNMOVE
-	callfar ChangeHappiness
 	call ConsumeTM
 	jr .learned_move
 
@@ -168,9 +151,9 @@ BootedTMText:
 	text "<TM>を　きどうした！"
 	prompt
 
-BootedHMText:
+BootedHMText: ; unreferenced
 	text "ひでんマシンを　きどうした！"
-	prompt
+	; bug: missing terminator
 
 ContainedMoveText:
 	text "なかには　@"

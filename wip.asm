@@ -45,23 +45,6 @@ EXPORT DEF DummyPredef2F EQU $4000
 
 INCLUDE "main.asm"
 
-SECTION "rom11", ROMX[$4000], BANK[11]
-; ROM $0b : $2C000 - $2FFFF
-
-	dr PrintItemDescription, $4000
-	dr TrainerClassNames, $55b3
-	dr MoveDeletion, $5779
-	dr StageDataForMysteryGift, $5908
-	dr MysteryGiftGetItem, $59ce
-	dr MysteryGiftGetDecoration, $59d6
-	dr TMHMPocket, $5a27
-	dr AskTeachTMHM, $5a77
-	dr ChooseMonToLearnTMHM, $5aa9
-	dr TeachTMHM, $5b07
-	dr PrintMoveDescription, $5e53
-	dr MoveDescriptions, $5e67
-
-
 SECTION "rom13", ROMX[$4000], BANK[13]
 ; ROM $0d : $34000 - $37FFF
 

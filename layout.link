@@ -53,9 +53,8 @@ ROMX $09
 	"bank9"
 ROMX $0a
 	"bankA"
-; ROMX $0b
-; 	"bankB"
-; 	; "Garbage 11"
+ROMX $0b
+	"bankB"
 ROMX $0c
 	"Tileset Data 4"
 ; ROMX $0d

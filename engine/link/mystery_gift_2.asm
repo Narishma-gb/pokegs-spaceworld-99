@@ -59,8 +59,8 @@ StageDataForMysteryGift:
 .RandomSample:
 	push de
 	call Random
-	cp 10 percent
-	jr c, .tenpercent
+	cp 20 percent - 1
+	jr c, .twentypercent
 	call Random
 	and %111
 	ld d, a
@@ -78,10 +78,10 @@ StageDataForMysteryGift:
 	add d
 	jr .done
 
-.tenpercent
+.twentypercent
 	call Random
 	cp 20 percent - 1
-	jr c, .twopercent
+	jr c, .fourpercent
 	call Random
 	and %011
 	ld d, a
@@ -100,17 +100,17 @@ StageDataForMysteryGift:
 	add $10
 	jr .done
 
-.twopercent
+.fourpercent
 	call Random
 	cp 20 percent - 1
-	jr c, .pointfourpercent
+	jr c, .pointeightpercent
 	ld a, b
 	swap a
 	and $7
 	add $18
 	jr .done
 
-.pointfourpercent
+.pointeightpercent
 	ld a, b
 	and $80
 	ld a, $20
@@ -122,9 +122,6 @@ StageDataForMysteryGift:
 	ret
 
 MysteryGiftGetItem:
-	ld a, c
-	cp MysteryGiftItems.End - MysteryGiftItems
-	jr nc, MysteryGiftFallbackItem
 	ld hl, MysteryGiftItems
 	ld b, 0
 	add hl, bc
@@ -132,17 +129,10 @@ MysteryGiftGetItem:
 	ret
 
 MysteryGiftGetDecoration:
-	ld a, c
-	cp MysteryGiftDecos.End - MysteryGiftDecos
-	jr nc, MysteryGiftFallbackItem
 	ld hl, MysteryGiftDecos
 	ld b, 0
 	add hl, bc
 	ld c, [hl]
-	ret
-
-MysteryGiftFallbackItem:
-	ld c, DECOFLAG_RED_CARPET ; GREAT_BALL
 	ret
 
 INCLUDE "data/items/mystery_gift_items.asm"

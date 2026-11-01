@@ -8,7 +8,7 @@
 	const NO_ITEM      ; 00
 	const MASTER_BALL  ; 01
 	const ULTRA_BALL   ; 02
-	const BRIGHTPOWDER ; 03
+	const LIFE_BERRY   ; 03
 	const GREAT_BALL   ; 04
 	const POKE_BALL    ; 05
 	const TOWN_MAP     ; 06
@@ -75,7 +75,7 @@
 	const SECRETPOTION ; 43
 	const S_S_TICKET   ; 44
 	const MYSTERY_EGG  ; 45
-	const ITEM_46      ; 46
+	const OAKS_PARCEL  ; 46
 	const SILVER_WING  ; 47
 	const MOOMOO_MILK  ; 48
 	const QUICK_CLAW   ; 49
@@ -134,7 +134,7 @@
 	const LUCKY_EGG    ; 7e
 	const CARD_KEY     ; 7f
 	const MACHINE_PART ; 80
-	const ITEM_81      ; 81
+	const ADULT_PROOF  ; 81
 	const LOST_ITEM    ; 82
 	const STARDUST     ; 83
 	const STAR_PIECE   ; 84
@@ -145,7 +145,7 @@
 	const ITEM_89      ; 89
 	const CHARCOAL     ; 8a
 	const BERRY_JUICE  ; 8b
-	const SCOPE_LENS   ; 8c
+	const ITEM_8C      ; 8c
 	const ITEM_8D      ; 8d
 	const ITEM_8E      ; 8e
 	const METAL_COAT   ; 8f
@@ -176,15 +176,15 @@
 	const GORGEOUS_BOX ; a8
 	const SUN_STONE    ; a9
 	const POLKADOT_BOW ; aa
-	const ITEM_AB      ; ab
+	const TICKLE_STICK ; ab
 	const UP_GRADE     ; ac
 	const BERRY        ; ad
 	const GOLD_BERRY   ; ae
 	const SQUIRTBOTTLE ; af
-	const ITEM_B0      ; b0
+	const VOUCHER      ; b0
 	const PARK_BALL    ; b1
 	const RAINBOW_WING ; b2
-	const ITEM_B3      ; b3
+	const HONEY_POT    ; b3
 	const BRICK_PIECE  ; b4
 	const SURF_MAIL    ; b5
 	const LITEBLUEMAIL ; b6
