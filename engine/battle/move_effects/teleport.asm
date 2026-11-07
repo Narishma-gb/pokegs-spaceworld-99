@@ -1,14 +1,4 @@
 BattleCommand_Teleport:
-	ld a, [wBattleType]
-	cp BATTLETYPE_FORCESHINY
-	jr z, .failed
-	cp BATTLETYPE_TRAP
-	jr z, .failed
-
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVar
-	bit SUBSTATUS_CANT_RUN, a
-	jr nz, .failed
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy_turn
@@ -48,7 +38,7 @@ BattleCommand_Teleport:
 	; Can't teleport from a trainer battle
 	ld a, [wBattleMode]
 	dec a
-	jr nz, .failed
+	jr nz, .failed_enemy
 	; b = enemy level
 	ld a, [wBattleMonLevel]
 	ld b, a
@@ -71,6 +61,10 @@ BattleCommand_Teleport:
 	srl b
 	cp b
 	jr nc, .run_away
+
+.failed_enemy
+	call AnimateFailedMove
+	jp PrintButItFailed
 
 .run_away
 	call UpdateBattleMonInParty

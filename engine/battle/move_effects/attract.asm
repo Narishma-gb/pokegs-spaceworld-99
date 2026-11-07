@@ -1,7 +1,4 @@
 BattleCommand_Attract:
-	ld a, [wAttackMissed]
-	and a
-	jr nz, .failed
 	call CheckOppositeGender
 	jr c, .failed
 	call CheckHiddenOpponent
@@ -19,7 +16,8 @@ BattleCommand_Attract:
 	jp StdBattleTextbox
 
 .failed
-	jp FailMove
+	call AnimateFailedMove
+	jp PrintButItFailed
 
 CheckOppositeGender:
 	ld a, MON_SPECIES

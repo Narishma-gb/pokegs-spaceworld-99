@@ -1,5 +1,5 @@
 BattleCommand_Present:
-	call BattleCommand_Stab
+	call BattleCheckTypeMatchup
 	ld a, [wTypeMatchup]
 	and a
 	jp z, AnimateFailedMove
@@ -25,7 +25,7 @@ BattleCommand_Present:
 .got_power
 	ld a, c
 	ld [wBattleAnimParam], a
-	call AnimateCurrentMoveEitherSide
+	call AnimateCurrentMove
 	ld d, [hl]
 	pop bc
 	ret
@@ -37,8 +37,6 @@ BattleCommand_Present:
 	call AnimateCurrentMove
 	call BattleCommand_SwitchTurn
 	ld hl, AICheckPlayerMaxHP
-	ldh a, [hBattleTurn]
-	and a
 	jr z, .got_hp_fn_pointer
 	ld hl, AICheckEnemyMaxHP
 .got_hp_fn_pointer
@@ -55,12 +53,11 @@ BattleCommand_Present:
 	ld hl, RegainedHealthText
 	call StdBattleTextbox
 	call BattleCommand_SwitchTurn
-	call UpdateOpponentInParty
 	jr .do_animation
 
 .already_fully_healed
-	call BattleCommand_SwitchTurn
-	; check battle scene
+	pop af ; bug: no matching push
+	ldh [hBattleTurn], a
 	ld a, [wOptions]
 	add a
 	jr nc, .do_animation

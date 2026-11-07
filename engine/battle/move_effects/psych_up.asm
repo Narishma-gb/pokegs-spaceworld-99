@@ -19,7 +19,7 @@ BattleCommand_PsychUp:
 	dec b
 	jr nz, .loop
 	pop hl
-	call AnimateFailedMove
+	call BattleCommand_MoveDelay
 	jp PrintButItFailed
 
 .break
@@ -42,4 +42,5 @@ BattleCommand_PsychUp:
 .merge
 	call AnimateCurrentMove
 	ld hl, CopiedStatsText
-	jp StdBattleTextbox
+	call StdBattleTextbox
+	ret

@@ -3,6 +3,10 @@ BattleCommand_Selfdestruct:
 	ld [wBattleAfterAnim], a
 	ld c, 3
 	call DelayFrames
+	ld a, $1
+	ld [wBattleAnimParam], a
+	call BattleCommand_LowerSub
+	call LoadMoveAnim
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVarAddr
 	xor a
@@ -10,21 +14,7 @@ BattleCommand_Selfdestruct:
 	inc hl
 	ld [hli], a
 	ld [hl], a
-	ld a, $1
-	ld [wBattleAnimParam], a
-	call BattleCommand_LowerSub
-	call LoadMoveAnim
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVarAddr
 	res SUBSTATUS_LEECH_SEED, [hl]
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVarAddr
-	res SUBSTATUS_DESTINY_BOND, [hl]
-	; check battle scene
-	ld a, [wOptions]
-	add a
-	ret nc
-	farcall DrawPlayerHUD
-	farcall DrawEnemyHUD
-	call WaitBGMap
 	jp RefreshBattleHuds

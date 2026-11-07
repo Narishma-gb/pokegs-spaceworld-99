@@ -1,6 +1,6 @@
 ; \1 Label
 ; \2 Label address
-MACRO dr
+MACRO? dr
 	IF BANK(@) == 0
 		DEF inc_start = @
 	ELSE
@@ -45,53 +45,66 @@ EXPORT DEF DummyPredef2F EQU $4000
 
 INCLUDE "main.asm"
 
-SECTION "rom13", ROMX[$4000], BANK[13]
-; ROM $0d : $34000 - $37FFF
-
-	dr CheckTypeMatchup, $49cb
-	dr BattleCommand_AttackUp, $62e5
-	dr BattleCommand_DefenseUp, $62e9
-	dr BattleCommand_SpeedUp, $62ed
-	dr BattleCommand_SpecialAttackUp, $62f1
-	dr BattleCommand_StatUp, $631d
-	dr BattleCommand_StatUpMessage, $64b9
-	dr BattleCommand_StatUpFailText, $655b
-	dr CalcPlayerStats, $66d6
-	dr GetItemHeldEffect, $7e21
-
-
 SECTION "rom14", ROMX[$4000], BANK[14]
 ; ROM $0e : $38000 - $3BFFF
-BattleText::
 Trainers::
 
+	dr AICheckPlayerMaxHP, $52de
+	dr AICheckEnemyMaxHP, $52e9
 	dr GetTrainerClassName, $554a
 	dr Battle_GetTrainerName, $5982
 	dr GetTrainerName, $598a
 	dr TrainerGroups, $59ce
-	dr ConfusedNoMoreText, $7763
+	dr BattleText, $7255
+INCLUDE "data/text/battle.asm"
 
 
+SECTION "Battle Core", ROMX[$4000], BANK[15]
 SECTION "rom15", ROMX[$4000], BANK[15]
 ; ROM $0f : $3C000 - $3FFFF
 
 	dr FleeMons, $44bb
+	dr GetMoveEffect, $4508
+	dr SubtractHPFromUser, $4ac8
+	dr GetEighthMaxHP, $4b01
+	dr GetQuarterMaxHP, $4b0c
+	dr GetHalfMaxHP, $4b1d
+	dr GetMaxHP, $4b2a
+	dr GetHalfHP, $4b40
+	dr CheckUserHasEnoughHP, $4b5c
+	dr RestoreHP, $4b6d
+	dr ForceEnemySwitch, $512c
+	dr EnemySwitch_SetMode, $5178
 	dr CheckPlayerPartyForFitMon, $54d9
+	dr CheckIfCurPartyMonIsFitToFight, $54ed
 	dr GetPartyMonDVs, $56ba
 	dr GetEnemyMonDVs, $56cf
+	dr SwitchPlayerMon, $5770
+	dr SpikesDamage, $584f
+	dr UseHeldStatusHealingItem, $5a58
+	dr UseConfusionHealingItem, $5aa8
 	dr UpdatePlayerHUD, $5ba1
 	dr UpdateEnemyHUD, $5c99
+	dr PassedBattleMonEntrance, $60a7
 	dr MoveSelectionScreen, $60f6
+	dr LinkBattleSendReceiveAction, $6511
 	dr LoadEnemyMon, $65b0
+	dr ApplyPrzEffectOnSpeed, $68c0
+	dr ApplyBrnEffectOnAttack, $68fd
+	dr ApplyStatLevelMultiplierOnAllStats, $6932
+	dr BadgeStatBoosts, $69cc
 	dr _LoadBattleFontsHPBar, $6a1b
 	dr _BattleRandom, $6a54
 	dr FillInExpBar, $7025
 	dr GetBattleMonBackpic, $70d3
+	dr DropPlayerSub, $70dd
 	dr GetEnemyMonFrontpic, $7112
+	dr DropEnemySub, $711c
 	dr StartBattle, $7157
 	dr PlaceGraphic, $72f2
 	dr _DisplayLinkRecord, $7497
 	dr GetTrainerBackpic, $7994
+	dr BattleCommandPointers, $7db3
 
 
 SECTION "Evolutions and Attacks", ROMX[$4000], BANK[16]
@@ -424,6 +437,8 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr CheckMagikarpLength, $7afb
 	dr MagikarpHouseSign, $7c84
 	dr GetFirstPokemonHappiness, $7cb3
+	dr _DisappearUser, $7cdb
+	dr _AppearUser, $7cf0
 
 
 SECTION "rom63", ROMX[$4000], BANK[63]

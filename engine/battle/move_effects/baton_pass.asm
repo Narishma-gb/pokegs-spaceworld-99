@@ -4,7 +4,37 @@ BattleCommand_BatonPass:
 	jp nz, .Enemy
 
 ; Need something to switch to
-	call CheckAnyOtherAlivePartyMons
+	ld de, wPartySpecies
+	ld hl, wPartyMon1HP
+	ld bc, 0
+.party_loop
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .party_done
+
+	ld a, [wCurBattleMon]
+	cp c
+	jr z, .next
+
+	ld a, [hli]
+	or b
+	ld b, a
+	ld a, [hld]
+	or b
+	ld b, a
+
+.next
+	push bc
+	ld bc, PARTYMON_STRUCT_LENGTH
+	add hl, bc
+	pop bc
+	inc c
+	jr .party_loop
+
+.party_done
+	ld a, b
+	and a
 	jp z, FailedBatonPass
 
 	call UpdateBattleMonInParty
@@ -15,13 +45,45 @@ BattleCommand_BatonPass:
 
 ; Transition into switchmon menu
 	call LoadStandardMenuHeader
-	farcall SetUpBattlePartyMenu
+	call ClearBGPalettes
+	farcall LoadPartyMenuGFX
+	farcall InitPartyMenuWithCancel
+	farcall InitPartyMenuGFX
 
-	farcall ForcePickSwitchMonInBattle
+	ld a, $2
+	ld [wPartyMenuActionText], a
+.menu_loop
+	farcall WritePartyMenuTilemap
+	farcall PlacePartyMenuText
+
+	call WaitBGMap
+	call SetDefaultBGPAndOBP
+	call DelayFrame
+	farcall PartyMenuSelect
+	jr nc, .mon_selected
+
+	ld de, SFX_WRONG
+	call PlaySFX
+	call WaitSFX
+	jr .menu_loop
+
+.mon_selected
+	ld hl, wCurBattleMon
+	ld a, [wCurPartyMon]
+	cp [hl]
+	jr nz, .ok
+	ld hl, BattleText_MonIsAlreadyOut
+	call StdBattleTextbox
+	jr .menu_loop
+
+.ok
+	ld hl, CheckIfCurPartyMonIsFitToFight
+	call CallBattleCore
+	jr z, .menu_loop
 
 ; Return to battle scene
 	call ClearPalettes
-	farcall _LoadBattleFontsHPBar
+	callfar _LoadBattleFontsHPBar
 	call CloseWindow
 	call ClearSprites
 	hlcoord 1, 0
@@ -30,12 +92,15 @@ BattleCommand_BatonPass:
 	ld b, SCGB_BATTLE_COLORS
 	call GetSGBLayout
 	call SetDefaultBGPAndOBP
+	call ResetActorDisable
 	call BatonPass_LinkPlayerSwitch
 
 	ld hl, PassedBattleMonEntrance
 	call CallBattleCore
 
-	call ResetBatonPassStatus
+	xor a
+	ld [wPlayerWrapCount], a
+	ld [wEnemyWrapCount], a
 	ret
 
 .Enemy:
@@ -44,11 +109,42 @@ BattleCommand_BatonPass:
 	dec a ; WILDMON
 	jp z, FailedBatonPass
 
-	call CheckAnyOtherAliveEnemyMons
-	jp z, FailedBatonPass
+	ld de, wOTPartySpecies
+	ld hl, wOTPartyMon1HP
+	ld bc, 0
+.enemy_party_loop
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .enemy_party_done
+
+	ld a, [wCurOTMon]
+	cp c
+	jr z, .next2
+
+	ld a, [hli]
+	or b
+	ld b, a
+	ld a, [hld]
+	or b
+	ld b, a
+
+.next2
+	push bc
+	ld bc, PARTYMON_STRUCT_LENGTH
+	add hl, bc
+	pop bc
+	inc c
+	jr .enemy_party_loop
+
+.enemy_party_done
+	ld a, b
+	and a
+	jr z, FailedBatonPass
 
 	call UpdateEnemyMonInParty
 	call AnimateCurrentMove
+	call ResetActorDisable
 	call BatonPass_LinkEnemySwitch
 
 ; Passed enemy PartyMon entrance
@@ -56,8 +152,11 @@ BattleCommand_BatonPass:
 	ld [wEnemySwitchMonIndex], a
 	ld hl, EnemySwitch_SetMode
 	call CallBattleCore
-	ld hl, ResetBattleParticipants
-	call CallBattleCore
+
+	xor a
+	ld [wPlayerWrapCount], a
+	ld [wEnemyWrapCount], a
+
 	ld a, TRUE
 	ld [wApplyStatLevelMultipliersToEnemy], a
 	ld hl, ApplyStatLevelMultiplierOnAllStats
@@ -65,8 +164,7 @@ BattleCommand_BatonPass:
 
 	ld hl, SpikesDamage
 	call CallBattleCore
-
-	jr ResetBatonPassStatus
+	ret
 
 BatonPass_LinkPlayerSwitch:
 	ld a, [wLinkMode]
@@ -98,95 +196,3 @@ BatonPass_LinkEnemySwitch:
 FailedBatonPass:
 	call AnimateFailedMove
 	jp PrintButItFailed
-
-ResetBatonPassStatus:
-; Reset status changes that aren't passed by Baton Pass.
-
-	; Nightmare isn't passed.
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and SLP_MASK
-	jr nz, .ok
-
-	ld a, BATTLE_VARS_SUBSTATUS1
-	call GetBattleVarAddr
-	res SUBSTATUS_NIGHTMARE, [hl]
-.ok
-
-	; Disable isn't passed.
-	call ResetActorDisable
-
-	; Attraction isn't passed.
-	ld hl, wPlayerSubStatus1
-	res SUBSTATUS_IN_LOVE, [hl]
-	ld hl, wEnemySubStatus1
-	res SUBSTATUS_IN_LOVE, [hl]
-	ld hl, wPlayerSubStatus5
-
-	ld a, BATTLE_VARS_SUBSTATUS5
-	call GetBattleVarAddr
-	res SUBSTATUS_TRANSFORMED, [hl]
-	res SUBSTATUS_ENCORED, [hl]
-
-	; New mon hasn't used a move yet.
-	ld a, BATTLE_VARS_LAST_MOVE
-	call GetBattleVarAddr
-	ld [hl], 0
-
-	xor a
-	ld [wPlayerWrapCount], a
-	ld [wEnemyWrapCount], a
-	ret
-
-CheckAnyOtherAlivePartyMons:
-	ld hl, wPartyMon1HP
-	ld a, [wPartyCount]
-	ld d, a
-	ld a, [wCurBattleMon]
-	ld e, a
-	jr CheckAnyOtherAliveMons
-
-CheckAnyOtherAliveEnemyMons:
-	ld hl, wOTPartyMon1HP
-	ld a, [wOTPartyCount]
-	ld d, a
-	ld a, [wCurOTMon]
-	ld e, a
-
-	; fallthrough
-
-CheckAnyOtherAliveMons:
-; Check for nonzero HP starting from partymon
-; HP at hl for d partymons, besides current mon e.
-
-; Return nz if any are alive.
-
-	xor a
-	ld b, a
-	ld c, a
-.loop
-	ld a, c
-	cp d
-	jr z, .done
-	cp e
-	jr z, .next
-
-	ld a, [hli]
-	or b
-	ld b, a
-	ld a, [hld]
-	or b
-	ld b, a
-
-.next
-	push bc
-	ld bc, PARTYMON_STRUCT_LENGTH
-	add hl, bc
-	pop bc
-	inc c
-	jr .loop
-
-.done
-	ld a, b
-	and a
-	ret

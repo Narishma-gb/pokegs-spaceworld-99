@@ -26,7 +26,6 @@ BattleCommand_HealBell:
 	ld hl, BellChimedText
 	call StdBattleTextbox
 
-	ldh a, [hBattleTurn]
-	and a
-	jp z, CalcPlayerStats
-	jp CalcEnemyStats
+	call CalcPlayerStats
+	call CalcEnemyStats
+	ret

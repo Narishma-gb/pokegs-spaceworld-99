@@ -24,8 +24,6 @@ BattleCommand_CheckFutureSight:
 	jp SkipToBattleCommand
 
 BattleCommand_FutureSight:
-	call CheckUserIsCharging
-	jr nz, .AlreadyChargingFutureSight
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld b, a
@@ -35,7 +33,6 @@ BattleCommand_FutureSight:
 	ld a, BATTLE_VARS_LAST_MOVE
 	call GetBattleVarAddr
 	ld [hl], b
-.AlreadyChargingFutureSight:
 	ld hl, wPlayerFutureSightCount
 	ldh a, [hBattleTurn]
 	and a
@@ -71,7 +68,6 @@ BattleCommand_FutureSight:
 
 .failed
 	pop bc
-	call ResetDamage
 	call AnimateFailedMove
 	call PrintButItFailed
 	jp EndMoveEffect

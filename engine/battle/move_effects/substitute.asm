@@ -75,14 +75,10 @@ BattleCommand_Substitute:
 	jp RefreshBattleHuds
 
 .already_has_sub
-	call CheckUserIsCharging
-	call nz, BattleCommand_RaiseSub
 	ld hl, HasSubstituteText
 	jr .jp_stdbattletextbox
 
 .too_weak_to_sub
-	call CheckUserIsCharging
-	call nz, BattleCommand_RaiseSub
 	ld hl, TooWeakSubText
 .jp_stdbattletextbox
 	jp StdBattleTextbox

@@ -25,12 +25,10 @@ BattleCommand_StoreEnergy:
 	ld a, 1
 	ld [hl], a
 	ld hl, wPlayerDamageTaken + 1
-	ld de, wPlayerCharging ; player
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player
 	ld hl, wEnemyDamageTaken + 1
-	ld de, wEnemyCharging ; enemy
 .player
 	ld a, [hld]
 	add a
@@ -52,7 +50,6 @@ BattleCommand_StoreEnergy:
 	xor a
 	ld [hli], a
 	ld [hl], a
-	ld [de], a
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVarAddr

@@ -17,4 +17,5 @@ BattleCommand_Foresight:
 	jp StdBattleTextbox
 
 .failed
-	jp FailMove
+	call AnimateFailedMove
+	jp PrintButItFailed

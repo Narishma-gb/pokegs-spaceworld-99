@@ -59,4 +59,5 @@ BattleCommand_Conversion2:
 	jp StdBattleTextbox
 
 .failed
-	jp FailMove
+	call AnimateFailedMove
+	jp PrintButItFailed

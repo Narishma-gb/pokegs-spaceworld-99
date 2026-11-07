@@ -6,6 +6,10 @@ BattleCommand_Spikes:
 	ld hl, wPlayerScreens
 .got_screens
 
+	ld a, [wAttackMissed]
+	and a
+	jr nz, .failed
+
 ; Fails if spikes are already down!
 
 	bit SCREENS_SPIKES, [hl]
@@ -21,4 +25,5 @@ BattleCommand_Spikes:
 	jp StdBattleTextbox
 
 .failed
-	jp FailMove
+	call AnimateFailedMove
+	jp PrintButItFailed

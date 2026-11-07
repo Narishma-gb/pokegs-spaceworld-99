@@ -45,13 +45,12 @@ BattleCommand_Disable:
 .loop2
 	call BattleRandom
 	and 7
-	jr z, .loop2
 	inc a
 	inc c
 	swap c
 	add c
 	ld [de], a
-	call AnimateCurrentMove
+	call AnimateCurrentMoveEitherSide
 	ld hl, wDisabledMove
 	ldh a, [hBattleTurn]
 	and a
@@ -67,4 +66,5 @@ BattleCommand_Disable:
 	jp StdBattleTextbox
 
 .failed
-	jp FailMove
+	call AnimateFailedMove
+	jp PrintButItFailed

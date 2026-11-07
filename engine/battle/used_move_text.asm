@@ -114,15 +114,15 @@ MoveNameText:
 	dw EndUsedMove5Text
 
 EndUsedMove1Text:
-	text "<WO>つかっ<TA!>"
+	text "を　つかった！"
 	done
 
 EndUsedMove2Text:
-	text "し<TA!>"
+	text "した！"
 	done
 
 EndUsedMove3Text:
-	text "<WO>し<TA!>"
+	text "を　した！"
 	done
 
 EndUsedMove4Text:

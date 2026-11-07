@@ -507,6 +507,16 @@ SECTION "Bank 0b Overdump", ROMX[$7e7e], BANK[11]
 	next "こうげきに　さんか　してくれる@"
 
 
+SECTION "Bank 0d Overdump", ROMX[$7fbf], BANK[13]
+
+INCLUDE "overdump/bank_0d.asm"
+
+
+SECTION "Bank 0e Overdump", ROMX[$7f43], BANK[14]
+
+INCLUDE "overdump/bank_0e.asm"
+
+
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
 ; partial duplicate of Gold's ElectabuzzFrontpic

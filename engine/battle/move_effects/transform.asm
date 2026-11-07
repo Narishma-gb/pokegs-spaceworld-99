@@ -15,12 +15,8 @@ BattleCommand_Transform:
 	call GetBattleVarAddr
 	bit SUBSTATUS_SUBSTITUTE, [hl]
 	push af
-	jr z, .mimic_substitute
-	call CheckUserIsCharging
-	jr nz, .mimic_substitute
 	ld a, SUBSTITUTE
-	call LoadAnim
-.mimic_substitute
+	call nz, LoadAnim
 	ld a, BATTLE_VARS_SUBSTATUS5
 	call GetBattleVarAddr
 	set SUBSTATUS_TRANSFORMED, [hl]
@@ -119,7 +115,7 @@ BattleCommand_Transform:
 .got_byte
 	and a
 	jr nz, .mimic_anims
-	call LoadMoveAnim
+	call AnimateCurrentMove
 	jr .after_anim
 
 .mimic_anims

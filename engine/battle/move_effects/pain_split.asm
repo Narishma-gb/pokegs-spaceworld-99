@@ -87,4 +87,5 @@ BattleCommand_PainSplit:
 	ret
 
 .ButItFailed:
-	jp PrintDidntAffect2
+	call AnimateFailedMove
+	jp PrintDidntAffect

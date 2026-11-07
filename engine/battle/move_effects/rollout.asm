@@ -21,11 +21,6 @@ BattleCommand_CheckRollout:
 	ret
 
 BattleCommand_RolloutPower:
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and SLP_MASK
-	ret nz
-
 	ld hl, wPlayerRolloutCount
 	ldh a, [hBattleTurn]
 	and a
@@ -33,13 +28,6 @@ BattleCommand_RolloutPower:
 	ld hl, wEnemyRolloutCount
 
 .got_rollout_count
-	ld a, [hl]
-	and a
-	jr nz, .skip_set_rampage
-	ld a, 1
-	ld [wSomeoneIsRampaging], a
-
-.skip_set_rampage
 	ld a, [wAttackMissed]
 	and a
 	jr z, .hit
@@ -54,7 +42,7 @@ BattleCommand_RolloutPower:
 	ld a, [hl]
 	ld b, a
 	cp MAX_ROLLOUT_COUNT
-	jr c, .not_done_with_rollout
+	jr nz, .not_done_with_rollout
 
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
@@ -67,12 +55,6 @@ BattleCommand_RolloutPower:
 	set SUBSTATUS_ROLLOUT, [hl]
 
 .done_with_substatus_flag
-	ld a, BATTLE_VARS_SUBSTATUS2
-	call GetBattleVar
-	bit SUBSTATUS_CURLED, a
-	jr z, .not_curled
-	inc b
-.not_curled
 .loop
 	dec b
 	jr z, .done_damage

@@ -1,8 +1,5 @@
 BattleCommand_Metronome:
 	call ClearLastMove
-	call CheckUserIsCharging
-	jr nz, .charging
-
 	ld a, [wBattleAnimParam]
 	push af
 	call BattleCommand_LowerSub
@@ -26,11 +23,6 @@ BattleCommand_Metronome:
 	call IsInArray
 	pop bc
 	jr c, .GetMove
-
-; No moves the user already has.
-	ld a, b
-	call CheckUserMove
-	jr z, .GetMove
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr

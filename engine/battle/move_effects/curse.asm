@@ -30,7 +30,7 @@ BattleCommand_Curse:
 	inc bc
 	ld a, [bc]
 	cp MAX_STAT_LEVEL
-	jr nc, .cantraise
+	jr nc, .failed
 
 .raise
 
@@ -39,16 +39,16 @@ BattleCommand_Curse:
 	ld a, $1
 	ld [wBattleAnimParam], a
 	call AnimateCurrentMove
-	ld a, SPEED
+	ld a, 1 << 4 | SPEED
 	call LowerStat
 	call BattleCommand_SwitchTurn
 	call BattleCommand_StatDownMessage
 	call ResetMiss
 	call BattleCommand_SwitchTurn
-	call BattleCommand_AttackUp
+	call BattleCommand_AttackUp2
 	call BattleCommand_StatUpMessage
 	call ResetMiss
-	call BattleCommand_DefenseUp
+	call BattleCommand_DefenseUp2
 	jp BattleCommand_StatUpMessage
 
 .ghost
@@ -68,24 +68,13 @@ BattleCommand_Curse:
 
 	set SUBSTATUS_CURSE, [hl]
 	call AnimateCurrentMove
-	ld hl, GetHalfMaxHP
+	ld hl, GetQuarterMaxHP
 	call CallBattleCore
 	ld hl, SubtractHPFromUser
 	call CallBattleCore
-	call UpdateUserInParty
 	ld hl, PutACurseText
 	jp StdBattleTextbox
 
 .failed
 	call AnimateFailedMove
 	jp PrintButItFailed
-
-.cantraise
-
-; Can't raise either stat.
-
-	ld b, ABILITY + 1
-	call GetStatName
-	call AnimateFailedMove
-	ld hl, WontRiseAnymoreText
-	jp StdBattleTextbox

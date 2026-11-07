@@ -5,7 +5,7 @@ BattleCommand_BellyDrum:
 	and a
 	jr nz, .failed
 
-	callfar GetHalfMaxHP
+	callfar GetHalfHP
 	callfar CheckUserHasEnoughHP
 	jr nc, .failed
 
@@ -13,7 +13,6 @@ BattleCommand_BellyDrum:
 	call AnimateCurrentMove
 	pop bc
 	callfar SubtractHPFromUser
-	call UpdateUserInParty
 
 rept MAX_STAT_LEVEL - BASE_STAT_LEVEL - 1
 	call BattleCommand_AttackUp2

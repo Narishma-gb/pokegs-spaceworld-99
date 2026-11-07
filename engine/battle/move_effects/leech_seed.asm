@@ -2,8 +2,6 @@ BattleCommand_LeechSeed:
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .evaded
-	call CheckSubstituteOpp
-	jr nz, .evaded
 
 	ld de, wEnemyMonType1
 	ldh a, [hBattleTurn]
@@ -14,11 +12,11 @@ BattleCommand_LeechSeed:
 
 	ld a, [de]
 	cp GRASS
-	jr z, .grass
+	jr z, .evaded
 	inc de
 	ld a, [de]
 	cp GRASS
-	jr z, .grass
+	jr z, .evaded
 
 	ld a, BATTLE_VARS_SUBSTATUS4_OPP
 	call GetBattleVarAddr
@@ -28,10 +26,6 @@ BattleCommand_LeechSeed:
 	call AnimateCurrentMove
 	ld hl, WasSeededText
 	jp StdBattleTextbox
-
-.grass
-	call AnimateFailedMove
-	jp PrintDoesntAffect
 
 .evaded
 	call AnimateFailedMove

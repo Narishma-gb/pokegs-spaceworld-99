@@ -7,20 +7,15 @@ BattleCommand_MirrorMove:
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	call GetBattleVar
 	and a
-	jr z, .failed
-
-	call CheckUserMove
 	jr nz, .use
 
-.failed
-	call AnimateFailedMove
+	call BattleCommand_MoveDelay
 
 	ld hl, MirrorMoveFailedText
 	call StdBattleTextbox
 	jp EndMoveEffect
 
 .use
-	ld a, b
 	ld [hl], a
 	ld [wNamedObjectIndex], a
 
@@ -35,15 +30,5 @@ BattleCommand_MirrorMove:
 	call GetMoveData
 	call GetMoveName
 	call CopyName1
-	call CheckUserIsCharging
-	jr nz, .done
-
-	ld a, [wBattleAnimParam]
-	push af
-	call BattleCommand_LowerSub
-	pop af
-	ld [wBattleAnimParam], a
-
-.done
 	call BattleCommand_MoveDelay
 	jp ResetTurn

@@ -42,21 +42,11 @@ BattleCommand_SleepTalk:
 	ld a, e
 	cp d
 	jr z, .sample_move
-	call .check_two_turn_move
-	jr z, .sample_move
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr
 	ld a, e
 	ld [hl], a
-	call CheckUserIsCharging
-	jr nz, .charging
-	ld a, [wBattleAnimParam]
-	push af
-	call BattleCommand_LowerSub
-	pop af
-	ld [wBattleAnimParam], a
-.charging
-	call LoadMoveAnim
+	call AnimateCurrentMove
 	call UpdateMoveData
 	jp ResetTurn
 
@@ -87,7 +77,6 @@ BattleCommand_SleepTalk:
 	call GetBattleVar
 	ld c, a
 	dec hl
-	ld d, NUM_MOVES
 .loop2
 	ld a, [hl]
 	and a
@@ -98,44 +87,23 @@ BattleCommand_SleepTalk:
 	cp b
 	jr z, .nope
 
-	call .check_two_turn_move
+	push hl
+	ld bc, wBattleMonPP - wBattleMonMoves
+	add hl, bc
+	ld a, [hl]
+	and a
+	pop hl
+
 	jr nz, .no_carry
 
 .nope
 	inc hl
-	dec d
-	jr nz, .loop2
-
-.carry
-	scf
-	ret
+	jr .loop2
 
 .no_carry
 	and a
 	ret
 
-.check_two_turn_move
-	push hl
-	push de
-	push bc
-
-	ld b, a
-	callfar GetMoveEffect
-	ld a, b
-
-	pop bc
-	pop de
-	pop hl
-
-	cp EFFECT_SKULL_BASH
-	ret z
-	cp EFFECT_RAZOR_WIND
-	ret z
-	cp EFFECT_SKY_ATTACK
-	ret z
-	cp EFFECT_SOLARBEAM
-	ret z
-	cp EFFECT_FLY
-	ret z
-	cp EFFECT_BIDE
+.carry
+	scf
 	ret

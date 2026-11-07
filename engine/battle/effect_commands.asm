@@ -17,6 +17,8 @@ DoPlayerTurn:
 	ret nz
 
 	call UpdateMoveData
+	ld a, [wPlayerMoveStructEffect]
+	ld c, a
 	jr DoMove
 
 DoEnemyTurn:
@@ -45,14 +47,13 @@ DoEnemyTurn:
 	ret nz
 
 	call UpdateMoveData
+	ld a, [wEnemyMoveStructEffect]
+	ld c, a
 
 	; fallthrough
 
 DoMove:
 ; Get the user's move effect.
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	ld c, a
 	ld b, 0
 	ld hl, MoveEffectsPointers
 	add hl, bc
@@ -134,7 +135,6 @@ BattleCommand_CheckTurn:
 	ld [wBattleAnimParam], a
 	ld [wAlreadyDisobeyed], a
 	ld [wAlreadyFailed], a
-	ld [wSomeoneIsRampaging], a
 
 	ld a, EFFECTIVE
 	ld [wTypeModifier], a
@@ -169,7 +169,7 @@ BattleCommand_CheckTurn:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_SLP
-	call FarPlayBattleAnimation
+	call PlayFXAnimID
 	jr .fast_asleep
 
 .woke_up
@@ -269,12 +269,12 @@ BattleCommand_CheckTurn:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_CONFUSED
-	call FarPlayBattleAnimation
+	call PlayFXAnimID
 
 	; 50% chance of hitting itself
 	call BattleRandom
 	cp 50 percent + 1
-	jr nc, .not_confused
+	jr c, .not_confused
 
 	; clear confusion-dependent substatus
 	ld hl, wPlayerSubStatus3
@@ -297,7 +297,7 @@ BattleCommand_CheckTurn:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_IN_LOVE
-	call FarPlayBattleAnimation
+	call PlayFXAnimID
 
 	; 50% chance of infatuation
 	call BattleRandom
@@ -322,24 +322,26 @@ BattleCommand_CheckTurn:
 	jr nz, .no_disabled_move
 
 	call MoveDisabled
-	call CantMove
 	jp EndTurn
 
 .no_disabled_move
 
 	ld hl, wBattleMonStatus
 	bit PAR, [hl]
-	ret z
+	jr z, .not_paralysed
 
 	; 25% chance to be fully paralyzed
 	call BattleRandom
 	cp 25 percent
-	ret nc
+	jr nc, .not_paralysed
 
 	ld hl, FullyParalyzedText
 	call StdBattleTextbox
 	call CantMove
 	jp EndTurn
+
+.not_paralysed
+	ret
 
 CantMove:
 	ld a, BATTLE_VARS_SUBSTATUS1
@@ -349,7 +351,7 @@ CantMove:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	ld a, [hl]
-	and ~(1 << SUBSTATUS_BIDE | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_CHARGED)
+	and ~(1 << SUBSTATUS_BIDE | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_UNDERGROUND)
 	ld [hl], a
 
 	call ResetFuryCutterCount
@@ -363,9 +365,8 @@ CantMove:
 	ret nz
 
 .fly_dig
-	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
-	jp AppearUserRaiseSub
+	jp AppearUser
 
 OpponentCantMove:
 	call BattleCommand_SwitchTurn
@@ -400,7 +401,7 @@ CheckEnemyTurn:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_SLP
-	call FarPlayBattleAnimation
+	call PlayFXAnimID
 	jr .fast_asleep
 
 .woke_up
@@ -498,12 +499,12 @@ CheckEnemyTurn:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_CONFUSED
-	call FarPlayBattleAnimation
+	call PlayFXAnimID
 
 	; 50% chance of hitting itself
 	call BattleRandom
 	cp 50 percent + 1
-	jr nc, .not_confused
+	jr c, .not_confused
 
 	; clear confusion-dependent substatus
 	ld hl, wEnemySubStatus3
@@ -517,16 +518,14 @@ CheckEnemyTurn:
 	call HitSelfInConfusion
 	call BattleCommand_DamageCalc
 	call BattleCommand_LowerSub
+	call SetPlayerTurn
 
 	xor a
 	ld [wBattleAfterAnim], a
 
-	; Flicker the monster pic unless flying or underground.
-	ld de, ANIM_HIT_CONFUSION
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	call z, PlayFXAnimID
+	ld de, POUND
+	call PlayFXAnimID
+	call SetEnemyTurn
 
 	ld c, TRUE
 	call DoEnemyDamage
@@ -545,7 +544,7 @@ CheckEnemyTurn:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_IN_LOVE
-	call FarPlayBattleAnimation
+	call PlayFXAnimID
 
 	; 50% chance of infatuation
 	call BattleRandom
@@ -624,12 +623,10 @@ HitConfusion:
 	xor a
 	ld [wBattleAfterAnim], a
 
-	; Flicker the monster pic unless flying or underground.
-	ld de, ANIM_HIT_CONFUSION
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	call z, PlayFXAnimID
+	call SetEnemyTurn
+	ld de, POUND
+	call PlayFXAnimID
+	call SetPlayerTurn
 
 	ld hl, UpdatePlayerHUD
 	call CallBattleCore
@@ -736,11 +733,6 @@ BattleCommand_CheckObedience:
 ; The higher above the obedience level the monster is,
 ; the more likely it is to disobey.
 	cp c
-	ret c
-
-; Sleep-only moves have separate handling, and a higher chance of
-; being ignored. Lazy monsters like their sleep.
-	call IgnoreSleepOnly
 	ret c
 
 ; Another random number from 0 to obedience level + monster level
@@ -898,44 +890,20 @@ BattleCommand_CheckObedience:
 
 	call SetPlayerTurn
 	call UpdateMoveData
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	ld c, a
 	call DoMove
 
 ; Restore original move choice.
 	pop af
 	ld [wCurMoveNum], a
 
-.EndDisobedience:
 	xor a
 	ld [wLastPlayerMove], a
 	ld [wLastPlayerCounterMove], a
+.EndDisobedience:
 	jp EndMoveEffect
-
-IgnoreSleepOnly:
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-
-	; Snore and Sleep Talk bypass sleep.
-	cp SNORE
-	jr z, .CheckSleep
-	cp SLEEP_TALK
-	jr z, .CheckSleep
-	and a
-	ret
-
-.CheckSleep:
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and SLP_MASK
-	ret z
-
-; 'ignored orders…sleeping!'
-	ld hl, IgnoredSleepingText
-	call StdBattleTextbox
-
-	call EndMoveEffect
-
-	scf
-	ret
 
 INCLUDE "engine/battle/used_move_text.asm"
 
@@ -1000,7 +968,8 @@ BattleCommand_DoTurn:
 	ld a, [wCurOTMon]
 
 .player
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	push hl
 	call CheckMimicUsed
 	pop hl
@@ -1046,39 +1015,7 @@ BattleCommand_DoTurn:
 
 .out_of_pp
 	call BattleCommand_MoveDelay
-; 'has no pp left for [move]'
-	ld hl, HasNoPPLeftText
-; get move effect
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-; continuous?
-	cp EFFECT_RAZOR_WIND
-	jr z, .print
-
-	cp EFFECT_SKY_ATTACK
-	jr z, .print
-
-	cp EFFECT_SKULL_BASH
-	jr z, .print
-
-	cp EFFECT_SOLARBEAM
-	jr z, .print
-
-	cp EFFECT_FLY
-	jr z, .print
-
-	cp EFFECT_ROLLOUT
-	jr z, .print
-
-	cp EFFECT_BIDE
-	jr z, .print
-
-	cp EFFECT_RAMPAGE
-	jr z, .print
-
-; 'but no pp is left for the move'
 	ld hl, NoPPLeftText
-.print
 	call StdBattleTextbox
 	ld b, 1
 	ret
@@ -1119,42 +1056,33 @@ BattleCommand_Critical:
 	xor a
 	ld [wCriticalHit], a
 
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyMonSpecies]
+	ld hl, wEnemyMonItem
+	jr nz, .Item
+	ld a, [wBattleMonSpecies]
+	ld hl, wBattleMonItem
+
+.Item:
+	ld [wCurSpecies], a
+	call GetBaseData
+	ld c, 6
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVar
 	and a
 	ret z
 
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyMonItem
-	ld a, [wEnemyMonSpecies]
-	jr nz, .Item
-	ld hl, wBattleMonItem
-	ld a, [wBattleMonSpecies]
-
-.Item:
-	ld c, 0
-
+	ld a, [wCurSpecies]
 	cp CHANSEY
-	jr nz, .Farfetchd
+	jr nz, .FocusEnergy
 	ld a, [hl]
 	cp LUCKY_PUNCH
 	jr nz, .FocusEnergy
 
-; +2 critical level
-	ld c, 2
-	jr .Tally
-
-.Farfetchd:
-	cp FARFETCH_D
-	jr nz, .FocusEnergy
-	ld a, [hl]
-	cp STICK
-	jr nz, .FocusEnergy
-
-; +2 critical level
-	ld c, 2
-	jr .Tally
+	call BattleRandom
+	cp 37 percent + 1
+	jr c, .done
 
 .FocusEnergy:
 	ld a, BATTLE_VARS_SUBSTATUS4
@@ -1162,48 +1090,75 @@ BattleCommand_Critical:
 	bit SUBSTATUS_FOCUS_ENERGY, a
 	jr z, .CheckCritical
 
-; +1 critical level
-	inc c
+	dec c
+	dec c
+	dec c
 
 .CheckCritical:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	ld de, 1
+	ld b, a
 	ld hl, CriticalHitMoves
-	push bc
-	call IsInArray
-	pop bc
-	jr nc, .ScopeLens
+.loop
+	ld a, [hli]
+	cp b
+	jr z, .FoundMove
+	inc a
+	jr nz, .loop
+	jr .asm_3467f
 
-; +2 critical level
-	inc c
-	inc c
+.FoundMove:
+	dec c
+	dec c
 
-.ScopeLens:
+.asm_3467f:
+	ld a, [wBaseSpeed]
+	ld e, a
+	ld d, 0
+	sla e
+	rl d
+	sla e
+	rl d
+.loop2
+	dec c
+	jr z, .asm_347a6
+	srl d
+	rr e
+	jr .loop2
+
+.asm_347a6
+	ld b, e
+	ld a, d
+	and a
+	jr z, .asm_347ad
+	ld b, $ff
+.asm_347ad
 	push bc
 	call GetUserItem
 	ld a, b
-	cp HELD_CRITICAL_UP ; Increased critical chance. Only Scope Lens has this.
+	cp HELD_CRITICAL_UP
+	ld a, c
 	pop bc
-	jr nz, .Tally
+	jr nz, .asm_347be
+	add b
+	ld b, a
+	jr nc, .asm_347be
+	ld b, $ff
 
-; +1 critical level
-	inc c
-
-.Tally:
-	ld hl, CriticalHitChances
-	ld b, 0
-	add hl, bc
+.asm_347be
 	call BattleRandom
-	cp [hl]
+	rlc a
+	rlc a
+	rlc a
+	cp b
 	ret nc
+
+.done
 	ld a, 1
 	ld [wCriticalHit], a
 	ret
 
 INCLUDE "data/moves/critical_hit_moves.asm"
-
-INCLUDE "data/battle/critical_hit_chances.asm"
 
 INCLUDE "engine/battle/move_effects/triple_kick.asm"
 
@@ -1238,22 +1193,11 @@ BattleCommand_Stab:
 
 .go
 	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVarAddr
+	call GetBattleVar
 	ld [wCurType], a
 
-	push hl
-	push de
-	push bc
-	farcall DoWeatherModifiers
-	pop bc
-	pop de
-	pop hl
-
-	push de
-	push bc
-	farcall DoBadgeTypeBoosts
-	pop bc
-	pop de
+	call DoWeatherModifiers
+	call DoBadgeTypeBoosts
 
 	ld a, [wCurType]
 	cp b
@@ -1390,6 +1334,173 @@ BattleCommand_Stab:
 	or b
 	ld [wTypeModifier], a
 	ret
+
+DoWeatherModifiers:
+	push hl
+	push de
+	push bc
+	ld de, WeatherTypeModifiers
+	ld a, [wBattleWeather]
+	ld b, a
+	ld a, [wCurType]
+	ld c, a
+
+.CheckWeatherType:
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .done_weather_types
+
+	cp b
+	jr nz, .NextWeatherType
+
+	ld a, [de]
+	cp c
+	jr z, .ApplyModifier
+
+.NextWeatherType:
+	inc de
+	inc de
+	jr .CheckWeatherType
+
+.done_weather_types
+	ld de, WeatherMoveModifiers
+
+	dec hl
+	dec hl
+	ld c, [hl]
+
+.CheckWeatherMove:
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .done
+
+	cp b
+	jr nz, .NextWeatherMove
+
+	ld a, [de]
+	cp c
+	jr z, .ApplyModifier
+
+.NextWeatherMove:
+	inc de
+	inc de
+	jr .CheckWeatherMove
+
+.ApplyModifier:
+	xor a
+	ldh [hMultiplicand + 0], a
+	ld a, [wCurDamage]
+	ldh [hMultiplicand + 1], a
+	ld a, [wCurDamage + 1]
+	ldh [hMultiplicand + 2], a
+
+	inc de
+	ld a, [de]
+	ldh [hMultiplier], a
+
+	call Multiply
+
+	ld a, 10
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+
+	ldh a, [hQuotient + 1]
+	and a
+	ld bc, -1
+	jr nz, .Update
+
+	ldh a, [hQuotient + 2]
+	ld b, a
+	ldh a, [hQuotient + 3]
+	ld c, a
+	or b
+	jr nz, .Update
+
+	ld bc, 1
+
+.Update:
+	ld a, b
+	ld [wCurDamage], a
+	ld a, c
+	ld [wCurDamage + 1], a
+
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+INCLUDE "data/battle/weather_modifiers.asm"
+
+DoBadgeTypeBoosts:
+	push de
+	push bc
+
+	ld hl, BadgeTypeBoosts
+
+	ld a, [wKantoBadges]
+	ld b, a
+	ld a, [wJohtoBadges]
+	ld c, a
+
+.CheckBadge:
+	ld a, [hl]
+	cp -1
+	jr z, .done
+
+	srl b
+	rr c
+	jr nc, .NextBadge
+
+	ld a, [wCurType]
+	cp [hl]
+	jr z, .ApplyBoost
+
+.NextBadge:
+	inc hl
+	jr .CheckBadge
+
+.ApplyBoost:
+	ld a, [wCurDamage]
+	ld h, a
+	ld d, a
+	ld a, [wCurDamage + 1]
+	ld l, a
+	ld e, a
+
+	srl d
+	rr e
+	srl d
+	rr e
+	srl d
+	rr e
+
+	ld a, e
+	or d
+	jr nz, .done_min
+	ld e, 1
+
+.done_min
+	add hl, de
+	jr nc, .Update
+
+	ld hl, $ffff
+
+.Update:
+	ld a, h
+	ld [wCurDamage], a
+	ld a, l
+	ld [wCurDamage + 1], a
+
+.done
+	pop bc
+	pop de
+	ret
+
+INCLUDE "data/types/badge_type_boosts.asm"
 
 BattleCheckTypeMatchup:
 	ld hl, wEnemyMonType1
@@ -1553,16 +1664,19 @@ BattleCommand_CheckHit:
 	call .DrainSub
 	jp z, .Miss
 
-	call .LockOn
-	ret nz
-
 	call .FlyDigMoves
 	jp nz, .Miss
 
 	call .ThunderRain
 	ret z
 
+	call .asm_3500c
+	jr nz, .Miss
+
 	call .XAccuracy
+	ret nz
+
+	call .LockOn
 	ret nz
 
 	; Perfect-accuracy moves
@@ -1640,20 +1754,6 @@ BattleCommand_CheckHit:
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
-	ret z
-
-	ld c, 40
-	call DelayFrames
-
-; 'protecting itself!'
-	ld hl, ProtectingItselfText
-	call StdBattleTextbox
-
-	ld c, 40
-	call DelayFrames
-
-	ld a, 1
-	and a
 	ret
 
 .LockOn:
@@ -1663,26 +1763,6 @@ BattleCommand_CheckHit:
 	call GetBattleVarAddr
 	bit SUBSTATUS_LOCK_ON, [hl]
 	res SUBSTATUS_LOCK_ON, [hl]
-	ret z
-
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	bit SUBSTATUS_FLYING, a
-	jr z, .LockedOn
-
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-
-	cp EARTHQUAKE
-	ret z
-	cp FISSURE
-	ret z
-	cp MAGNITUDE
-	ret z
-
-.LockedOn:
-	ld a, 1
-	and a
 	ret
 
 .DrainSub:
@@ -1709,11 +1789,13 @@ BattleCommand_CheckHit:
 
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	bit SUBSTATUS_FLYING, a
 	ret z
 
-	bit SUBSTATUS_FLYING, a
-	jr z, .DigMoves
+	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
+	call GetBattleVar
+	cp FLY
+	jr nz, .DigMoves
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -1721,21 +1803,21 @@ BattleCommand_CheckHit:
 	cp GUST
 	ret z
 	cp WHIRLWIND
-	ret z
 	cp THUNDER
 	ret z
 	cp TWISTER
 	ret
 
 .DigMoves:
+	cp DIG
+	ret nz
+
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 
 	cp EARTHQUAKE
 	ret z
 	cp FISSURE
-	ret z
-	cp MAGNITUDE
 	ret
 
 .ThunderRain:
@@ -1747,6 +1829,29 @@ BattleCommand_CheckHit:
 
 	ld a, [wBattleWeather]
 	cp WEATHER_RAIN
+	ret
+
+.asm_3500c:
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+
+	cp EFFECT_ATTACK_DOWN
+	jr c, .asm_35021
+	cp EFFECT_BIDE
+	jr c, .asm_35023
+	cp EFFECT_ATTACK_DOWN_2
+	jr c, .asm_35021
+	cp EFFECT_POISON
+	jr c, .asm_35023
+
+.asm_35021
+	xor a
+	ret
+
+.asm_35023
+	ld a, BATTLE_VARS_SUBSTATUS4_OPP
+	call GetBattleVar
+	bit SUBSTATUS_MIST, a
 	ret
 
 .XAccuracy:
@@ -1775,17 +1880,6 @@ BattleCommand_CheckHit:
 	ld c, a
 
 .got_acc_eva
-	cp b
-	jr c, .skip_foresight_check
-
-	; if the target's evasion is greater than the user's accuracy,
-	; check the target's foresight status
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVar
-	bit SUBSTATUS_IDENTIFIED, a
-	ret nz
-
-.skip_foresight_check
 	; subtract evasion from 14
 	ld a, MAX_STAT_LEVEL + 1
 	sub c
@@ -1900,9 +1994,6 @@ BattleCommand_LowerSub:
 	jr z, .charge_turn
 
 .already_charged
-	call .Rampage
-	jr z, .charge_turn
-
 	call CheckUserIsCharging
 	ret nz
 
@@ -1923,25 +2014,6 @@ BattleCommand_LowerSub:
 .mimic_anims
 	call BattleCommand_LowerSubNoAnim
 	jp BattleCommand_MoveDelay
-
-.Rampage:
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_ROLLOUT
-	jr z, .rollout_rampage
-	cp EFFECT_RAMPAGE
-	jr z, .rollout_rampage
-
-	ld a, 1
-	and a
-	ret
-
-.rollout_rampage
-	ld a, [wSomeoneIsRampaging]
-	and a
-	ld a, 0
-	ld [wSomeoneIsRampaging], a
-	ret
 
 BattleCommand_MoveAnim:
 	call BattleCommand_LowerSub
@@ -1992,7 +2064,7 @@ BattleCommand_MoveAnimNoSub:
 	cp DIG
 	ret nz
 .clear_sprite
-	jp AppearUserLowerSub
+	jp AppearUser
 
 .alternate_anim
 	ld a, [wBattleAnimParam]
@@ -2104,9 +2176,8 @@ BattleCommand_FailureText:
 .fly_dig
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
-	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
-	call AppearUserRaiseSub
+	call AppearUser
 	jp EndMoveEffect
 
 BattleCommand_ApplyDamage:
@@ -2200,8 +2271,11 @@ BattleCommand_ApplyDamage:
 	ret
 
 GetFailureResultText:
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVarAddr
+	res SUBSTATUS_UNDERGROUND, [hl]
+
 	ld hl, DoesntAffectText
-	ld de, DoesntAffectText
 	ld a, [wTypeModifier]
 	and EFFECTIVENESS_MASK
 	jr z, .got_text
@@ -2209,16 +2283,14 @@ GetFailureResultText:
 	call GetBattleVar
 	cp EFFECT_FUTURE_SIGHT
 	ld hl, ButItFailedText
-	ld de, ItFailedText
 	jr z, .got_text
 	ld hl, HoweverMissedText
-	ld de, AttackMissedText
 	ld a, [wCriticalHit]
 	cp -1
 	jr nz, .got_text
 	ld hl, UnaffectedText
 .got_text
-	call FailText_CheckOpponentProtect
+	call StdBattleTextbox
 	xor a
 	ld [wCriticalHit], a
 
@@ -2256,16 +2328,6 @@ endr
 	and a
 	jp nz, DoEnemyDamage
 	jp DoPlayerDamage
-
-FailText_CheckOpponentProtect:
-	ld a, BATTLE_VARS_SUBSTATUS1_OPP
-	call GetBattleVar
-	bit SUBSTATUS_PROTECT, a
-	jr z, .not_protected
-	ld h, d
-	ld l, e
-.not_protected
-	jp StdBattleTextbox
 
 BattleCommand_BideFailText:
 	ld a, [wAttackMissed]
@@ -2308,6 +2370,11 @@ BattleCommand_CriticalText:
 	dw OneHitKOText
 
 BattleCommand_StartLoop:
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVarAddr
+	bit SUBSTATUS_IN_LOOP, a
+	ret nz
+
 	ld hl, wPlayerRolloutCount
 	ldh a, [hBattleTurn]
 	and a
@@ -2317,14 +2384,6 @@ BattleCommand_StartLoop:
 	xor a
 	ld [hl], a
 	ret
-
-BattleCommand_SuperEffectiveLoopText:
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVarAddr
-	bit SUBSTATUS_IN_LOOP, a
-	ret nz
-
-	; fallthrough
 
 BattleCommand_SuperEffectiveText:
 	ld a, [wTypeModifier]
@@ -2596,13 +2655,17 @@ PlayerAttackDamage:
 	ld hl, wPlayerSpAtk
 
 .lightball
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
 ; Note: Returns player special attack at hl in hl.
 	call LightBallBoost
 	jr .done
 
 .thickclub
-; Note: Returns player attack at hl in hl.
-	call ThickClubBoost
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
 
 .done
 	call TruncateHL_BC
@@ -2685,54 +2748,20 @@ CheckDamageStatsCritical:
 	ld a, [wPlayerSDefLevel]
 	jr nc, .end
 ; physical
-	ld a, [wEnemyAtkLevel]
+	ld a, [wPlayerAtkLevel]
 	ld b, a
-	ld a, [wPlayerDefLevel]
+	ld a, [wEnemyDefLevel]
 .end
 	cp b
 	pop bc
 	pop hl
 	ret
 
-ThickClubBoost:
-; Return in hl the stat value at hl.
-
-; If the attacking monster is Cubone or Marowak and
-; it's holding a Thick Club, double it.
-	push bc
-	push de
-	ld b, CUBONE
-	ld c, MAROWAK
-	ld d, THICK_CLUB
-	call SpeciesItemBoost
-	pop de
-	pop bc
-	ret
-
 LightBallBoost:
-; Return in hl the stat value at hl.
-
-; If the attacking monster is Pikachu and it's
-; holding a Light Ball, double it.
-	push bc
-	push de
-	ld b, PIKACHU
-	ld c, PIKACHU
-	ld d, LIGHT_BALL
-	call SpeciesItemBoost
-	pop de
-	pop bc
-	ret
-
-SpeciesItemBoost:
 ; Return in hl the stat value at hl.
 
 ; If the attacking monster is species b or c and
 ; it's holding item d, double it.
-
-	ld a, [hli]
-	ld l, [hl]
-	ld h, a
 
 	push hl
 	ld a, MON_SPECIES
@@ -2746,17 +2775,18 @@ SpeciesItemBoost:
 .CompareSpecies:
 	pop hl
 
-	cp b
-	jr z, .GetItemHeldEffect
-	cp c
+	cp PIKACHU
 	ret nz
 
-.GetItemHeldEffect:
 	push hl
+	push de
+	push bc
 	call GetUserItem
 	ld a, [hl]
+	pop bc
+	pop de
 	pop hl
-	cp d
+	cp LIGHT_BALL
 	ret nz
 
 ; Double the stat
@@ -2825,11 +2855,16 @@ EnemyAttackDamage:
 	ld hl, wEnemySpAtk
 
 .lightball
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
 	call LightBallBoost
 	jr .done
 
 .thickclub
-	call ThickClubBoost
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
 
 .done
 	call TruncateHL_BC
@@ -3328,16 +3363,6 @@ INCLUDE "engine/battle/move_effects/false_swipe.asm"
 
 INCLUDE "engine/battle/move_effects/heal_bell.asm"
 
-FarPlayBattleAnimation:
-; play animation de
-
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	ret nz
-
-	; fallthrough
-
 PlayFXAnimID:
 	ld a, e
 	ld [wFXAnimID], a
@@ -3503,8 +3528,8 @@ DoSubstituteDamage:
 	call BattleCommand_LowerSubNoAnim
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	call z, AppearUserLowerSub
+	bit SUBSTATUS_FLYING, a
+	call z, AppearUser
 	call BattleCommand_SwitchTurn
 
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -3543,10 +3568,21 @@ UpdateMoveData:
 	jp CopyName1
 
 BattleCommand_SleepTarget:
+	ld a, [wTypeModifier]
+	and EFFECTIVENESS_MASK
+	ld hl, DoesntAffectText
+	jp z, .fail
+
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp NORMAL
+	jr z, .continue ; pointless
+
+.continue
 	call GetOpponentItem
 	ld a, b
 	cp HELD_PREVENT_SLEEP
-	jr nz, .not_protected_by_item
+	jr nz, .CheckAIRandomFail
 
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
@@ -3554,7 +3590,28 @@ BattleCommand_SleepTarget:
 	ld hl, ProtectedByText
 	jr .fail
 
-.not_protected_by_item
+.CheckAIRandomFail
+	; Enemy turn
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .AI_random_pass
+
+	; Not in link battle
+	ld a, [wLinkMode]
+	and a
+	jr nz, .AI_random_pass
+
+	; Not locked-on by the enemy
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_LOCK_ON, a
+	jr nz, .AI_random_pass
+
+	call BattleRandom
+	cp 25 percent + 1 ; 25% chance AI fails
+	ld hl, ButDidntAffectText
+	jr c, .fail
+
+.AI_random_pass
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	ld d, h
@@ -3564,14 +3621,7 @@ BattleCommand_SleepTarget:
 	ld hl, AlreadyAsleepText
 	jr nz, .fail
 
-	ld a, [wAttackMissed]
-	and a
-	jp nz, PrintDidntAffect2
-
 	ld hl, ButDidntAffectText
-	call .CheckAIRandomFail
-	jr c, .fail
-
 	ld a, [de]
 	and a
 	jr nz, .fail
@@ -3579,55 +3629,37 @@ BattleCommand_SleepTarget:
 	call CheckSubstituteOpp
 	jr nz, .fail
 
-	call AnimateCurrentMove
+	push hl
+	ld a, BATTLE_VARS_SUBSTATUS4_OPP
+	call GetBattleVarAddr
+	bit SUBSTATUS_RECHARGE, [hl]
+	res SUBSTATUS_RECHARGE, [hl]
+	pop hl
+	jr nz, .random_loop
+
+	ld a, [wAttackMissed]
+	and a
+	jr nz, .fail
 
 .random_loop
 	call BattleRandom
 	and SLP_MASK
 	jr z, .random_loop
-	cp SLP_MASK
-	jr z, .random_loop
-	inc a
 	ld [de], a
+	call OpponentCantMove
 	call UpdateOpponentInParty
+	call AnimateCurrentMoveEitherSide
 	call RefreshBattleHuds
 
 	ld hl, FellAsleepText
 	call StdBattleTextbox
 
 	farcall UseHeldStatusHealingItem
-	ret nz
-
-	call OpponentCantMove
 	ret
 
 .fail
 	call AnimateFailedMove
 	jp StdBattleTextbox
-
-.CheckAIRandomFail:
-	; Enemy turn
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .dont_fail
-
-	; Not in link battle
-	ld a, [wLinkMode]
-	and a
-	jr nz, .dont_fail
-
-	; Not locked-on by the enemy
-	ld a, [wPlayerSubStatus5]
-	bit SUBSTATUS_LOCK_ON, a
-	jr nz, .dont_fail
-
-	call BattleRandom
-	cp 25 percent + 1 ; 25% chance AI fails
-	ret c
-
-.dont_fail
-	xor a
-	ret
 
 BattleCommand_PoisonTarget:
 	call CheckSubstituteOpp
@@ -3717,10 +3749,11 @@ BattleCommand_Poison:
 	ld a, [wAttackMissed]
 	and a
 	jr nz, .failed
+	call PoisonOpponent
 	call .check_toxic
 	jr z, .toxic
 
-	call .apply_poison
+	call .animate_poison
 	ld hl, WasPoisonedText
 	call StdBattleTextbox
 	jr .finished
@@ -3729,7 +3762,7 @@ BattleCommand_Poison:
 	set SUBSTATUS_TOXIC, [hl]
 	xor a
 	ld [de], a
-	call .apply_poison
+	call .animate_poison
 
 	ld hl, BadlyPoisonedText
 	call StdBattleTextbox
@@ -3742,9 +3775,8 @@ BattleCommand_Poison:
 	call AnimateFailedMove
 	jp StdBattleTextbox
 
-.apply_poison
-	call AnimateCurrentMove
-	call PoisonOpponent
+.animate_poison
+	call AnimateCurrentMoveEitherSide
 	jp RefreshBattleHuds
 
 .check_toxic
@@ -3941,7 +3973,8 @@ Defrost:
 	ld a, [wCurBattleMon]
 .ok
 
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	xor a
 	ld [hl], a
 	call UpdateOpponentInParty
@@ -3978,7 +4011,9 @@ BattleCommand_FreezeTarget:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	set FRZ, [hl]
+	call OpponentCantMove
 	call UpdateOpponentInParty
+	call EndRechargeOpp
 	ld de, ANIM_FRZ
 	call PlayOpponentBattleAnim
 	call RefreshBattleHuds
@@ -3986,18 +4021,10 @@ BattleCommand_FreezeTarget:
 	ld hl, WasFrozenText
 	call StdBattleTextbox
 
-	farcall UseHeldStatusHealingItem
-	ret nz
+	call GetOpponentItem
+	ld a, b
 
-	call OpponentCantMove
-	call EndRechargeOpp
-	ld hl, wEnemyJustGotFrozen
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .finish
-	ld hl, wPlayerJustGotFrozen
-.finish
-	ld [hl], $1
+	farcall UseHeldStatusHealingItem
 	ret
 
 BattleCommand_ParalyzeTarget:
@@ -4035,70 +4062,62 @@ BattleCommand_ParalyzeTarget:
 	jp CallBattleCore
 
 BattleCommand_AttackUp:
-	ld b, ATTACK
+	ld a, ATTACK
 	jr BattleCommand_StatUp
 
 BattleCommand_DefenseUp:
-	ld b, DEFENSE
+	ld a, DEFENSE
 	jr BattleCommand_StatUp
 
 BattleCommand_SpeedUp:
-	ld b, SPEED
+	ld a, SPEED
 	jr BattleCommand_StatUp
 
 BattleCommand_SpecialAttackUp:
-	ld b, SP_ATTACK
+	ld a, SP_ATTACK
 	jr BattleCommand_StatUp
 
 BattleCommand_SpecialDefenseUp:
-	ld b, SP_DEFENSE
+	ld a, SP_DEFENSE
 	jr BattleCommand_StatUp
 
 BattleCommand_AccuracyUp:
-	ld b, ACCURACY
+	ld a, ACCURACY
 	jr BattleCommand_StatUp
 
 BattleCommand_EvasionUp:
-	ld b, EVASION
+	ld a, EVASION
 	jr BattleCommand_StatUp
 
 BattleCommand_AttackUp2:
-	ld b, $10 | ATTACK
+	ld a, $10 | ATTACK
 	jr BattleCommand_StatUp
 
 BattleCommand_DefenseUp2:
-	ld b, $10 | DEFENSE
+	ld a, $10 | DEFENSE
 	jr BattleCommand_StatUp
 
 BattleCommand_SpeedUp2:
-	ld b, $10 | SPEED
+	ld a, $10 | SPEED
 	jr BattleCommand_StatUp
 
 BattleCommand_SpecialAttackUp2:
-	ld b, $10 | SP_ATTACK
+	ld a, $10 | SP_ATTACK
 	jr BattleCommand_StatUp
 
 BattleCommand_SpecialDefenseUp2:
-	ld b, $10 | SP_DEFENSE
+	ld a, $10 | SP_DEFENSE
 	jr BattleCommand_StatUp
 
 BattleCommand_AccuracyUp2:
-	ld b, $10 | ACCURACY
+	ld a, $10 | ACCURACY
 	jr BattleCommand_StatUp
 
 BattleCommand_EvasionUp2:
-	ld b, $10 | EVASION
+	ld a, $10 | EVASION
 	jr BattleCommand_StatUp
 
 BattleCommand_StatUp:
-	call RaiseStat
-	ld a, [wFailedMessage]
-	and a
-	ret nz
-	jp MinimizeDropSub
-
-RaiseStat:
-	ld a, b
 	ld [wLoweredStat], a
 	ld hl, wPlayerStatLevels
 	ldh a, [hBattleTurn]
@@ -4132,7 +4151,6 @@ RaiseStat:
 	ld b, a
 .got_num_stages
 	ld [hl], b
-	push hl
 	ld a, c
 	cp ACCURACY
 	jr nc, .done_calcing_stats
@@ -4170,14 +4188,43 @@ RaiseStat:
 
 .calc_player_stats
 	call CalcPlayerStats
+
 .done_calcing_stats
-	pop hl
+	ld b, c
+	inc b
+	call GetStatName
+	ld bc, wPlayerMinimized
+	ld hl, DropPlayerSub
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .ok
+	ld bc, wEnemyMinimized
+	ld hl, DropEnemySub
+
+.ok
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp MINIMIZE
+	jr nz, .done
+
+	ld a, $1
+	ld [bc], a
+	ld a, [wOptions]
+	add a
+	jr nc, .done
+	xor a
+	ldh [hBGMapMode], a
+	call CallBattleCore
+	call WaitBGMap
+	call BattleCommand_MoveDelay
+
+.done
 	xor a
 	ld [wFailedMessage], a
 	ret
 
 .stats_already_max
-	pop hl
+	pop hl ; bug: no matching push
 	dec [hl]
 	; fallthrough
 
@@ -4192,35 +4239,6 @@ RaiseStat:
 	ld a, $1
 	ld [wFailedMessage], a
 	ret
-
-MinimizeDropSub:
-; Lower the substitute if we're minimizing
-
-	ld bc, wPlayerMinimized
-	ld hl, DropPlayerSub
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .do_player
-	ld bc, wEnemyMinimized
-	ld hl, DropEnemySub
-.do_player
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	cp MINIMIZE
-	ret nz
-
-	ld a, $1
-	ld [bc], a
-	; check battle scene
-	ld a, [wOptions]
-	add a
-	ret nc
-
-	xor a
-	ldh [hBGMapMode], a
-	call CallBattleCore
-	call WaitBGMap
-	jp BattleCommand_MoveDelay
 
 BattleCommand_AttackDown:
 	ld a, ATTACK
@@ -4280,9 +4298,6 @@ BattleCommand_EvasionDown2:
 BattleCommand_StatDown:
 	ld [wLoweredStat], a
 
-	call CheckMist
-	jp nz, .Mist
-
 	ld hl, wEnemyStatLevels
 	ldh a, [hBattleTurn]
 	and a
@@ -4323,12 +4338,6 @@ BattleCommand_StatDown:
 	bit SUBSTATUS_LOCK_ON, a
 	jr nz, .DidntMiss
 
-; Attacking moves that also lower accuracy are unaffected.
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_ACCURACY_DOWN_HIT
-	jr z, .DidntMiss
-
 	call BattleRandom
 	cp 25 percent + 1 ; 25% chance AI fails
 	jr c, .Failed
@@ -4351,7 +4360,7 @@ BattleCommand_StatDown:
 ; Accuracy/Evasion reduction don't involve stats.
 	ld [hl], b
 	ld a, c
-	cp ACCURACY
+	cp SP_DEFENSE
 	jr nc, .Hit
 
 	push hl
@@ -4368,6 +4377,14 @@ BattleCommand_StatDown:
 	jr z, .CouldntLower
 
 .Hit:
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, BadgeStatBoosts
+	call nz, CallBattleCore
+	ld hl, ApplyPrzEffectOnSpeed
+	call CallBattleCore
+	ld hl, ApplyBrnEffectOnAttack
+	call CallBattleCore
 	xor a
 	ld [wFailedMessage], a
 	ret
@@ -4375,7 +4392,7 @@ BattleCommand_StatDown:
 .CouldntLower:
 	inc [hl]
 .CantLower:
-	ld a, 3
+	ld a, 2
 	ld [wFailedMessage], a
 	ld a, 1
 	ld [wAttackMissed], a
@@ -4385,38 +4402,6 @@ BattleCommand_StatDown:
 	ld a, 1
 	ld [wFailedMessage], a
 	ld [wAttackMissed], a
-	ret
-
-.Mist:
-	ld a, 2
-	ld [wFailedMessage], a
-	ld a, 1
-	ld [wAttackMissed], a
-	ret
-
-CheckMist:
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_ATTACK_DOWN
-	jr c, .dont_check_mist
-	cp EFFECT_EVASION_DOWN + 1
-	jr c, .check_mist
-	cp EFFECT_ATTACK_DOWN_2
-	jr c, .dont_check_mist
-	cp EFFECT_EVASION_DOWN_2 + 1
-	jr c, .check_mist
-	cp EFFECT_ATTACK_DOWN_HIT
-	jr c, .dont_check_mist
-	cp EFFECT_EVASION_DOWN_HIT + 1
-	jr c, .check_mist
-.dont_check_mist
-	xor a
-	ret
-
-.check_mist
-	ld a, BATTLE_VARS_SUBSTATUS4_OPP
-	call GetBattleVar
-	bit SUBSTATUS_MIST, a
 	ret
 
 BattleCommand_StatUpMessage:
@@ -4449,7 +4434,7 @@ BattleCommand_StatUpMessage:
 	text_start
 	scrl "ぐーんと@"
 .BattleStatWentUpText:
-	text "　あがっ<TA!>"
+	text "　あがった！"
 	prompt
 
 BattleCommand_StatDownMessage:
@@ -4482,7 +4467,7 @@ BattleCommand_StatDownMessage:
 	text_start
 	scrl "がくっと@"
 .BattleStatFellText:
-	text "　さがっ<TA!>"
+	text "　さがった！"
 	prompt
 
 TryLowerStat:
@@ -4514,15 +4499,11 @@ TryLowerStat:
 	and a
 	jr z, .Player
 
-	call BattleCommand_SwitchTurn
 	call CalcPlayerStats
-	call BattleCommand_SwitchTurn
 	jr .end
 
 .Player:
-	call BattleCommand_SwitchTurn
 	call CalcEnemyStats
-	call BattleCommand_SwitchTurn
 .end
 	ld a, 1
 	and a
@@ -4554,9 +4535,6 @@ BattleCommand_StatDownFailText:
 	pop af
 	dec a
 	jp z, TryPrintButItFailed
-	dec a
-	ld hl, ProtectedByMistText
-	jp z, StdBattleTextbox
 	ld a, [wLoweredStat]
 	and $f
 	ld b, a
@@ -4647,7 +4625,7 @@ LowerStat:
 .got_num_stages
 	ld [hl], b
 	ld a, c
-	cp ACCURACY
+	cp SP_DEFENSE
 	jr nc, .accuracy_evasion
 
 	push hl
@@ -4667,16 +4645,12 @@ LowerStat:
 .accuracy_evasion
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .player
-
-	call CalcEnemyStats
-
-	jr .finish
-
-.player
-	call CalcPlayerStats
-
-.finish
+	ld hl, BadgeStatBoosts
+	call z, CallBattleCore
+	ld hl, ApplyPrzEffectOnSpeed
+	call CallBattleCore
+	ld hl, ApplyBrnEffectOnAttack
+	call CallBattleCore
 	xor a
 	ld [wFailedMessage], a
 	ret
@@ -4691,26 +4665,20 @@ LowerStat:
 
 BattleCommand_TriStatusChance:
 	call BattleCommand_EffectChance
-.loop
-	; 1/3 chance of each status
-	call BattleRandom
-	swap a
-	and %11
-	jr z, .loop
-	dec a
-	ld hl, .StatusCommands
-	rst JumpTable
-	ret
+	call BattleCommand_ParalyzeTarget
+	call .ResetMiss
 
-.StatusCommands:
-	dw BattleCommand_ParalyzeTarget ; paralyze
-	dw BattleCommand_FreezeTarget ; freeze
-	dw BattleCommand_BurnTarget ; burn
+	call BattleCommand_EffectChance
+	call BattleCommand_FreezeTarget
+	call .ResetMiss
 
-BattleCommand_Curl:
-	ld a, BATTLE_VARS_SUBSTATUS2
-	call GetBattleVarAddr
-	set SUBSTATUS_CURLED, [hl]
+	call BattleCommand_EffectChance
+	call BattleCommand_BurnTarget
+
+.ResetMiss
+	xor a
+	ld [wAttackMissed], a
+	ld [wEffectFailed], a
 	ret
 
 BattleCommand_RaiseSubNoAnim:
@@ -4746,7 +4714,7 @@ CalcPlayerStats:
 	call CalcBattleStats
 
 	ld hl, BadgeStatBoosts
-	call CallBattleCore
+	call nz, CallBattleCore
 
 	call BattleCommand_SwitchTurn
 
@@ -4883,12 +4851,6 @@ BattleCommand_CheckRampage:
 	jp SkipToBattleCommand
 
 BattleCommand_Rampage:
-; No rampage during Sleep Talk.
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and SLP_MASK
-	ret nz
-
 	ld de, wPlayerRolloutCount
 	ldh a, [hBattleTurn]
 	and a
@@ -4903,18 +4865,11 @@ BattleCommand_Rampage:
 	and %00000001
 	inc a
 	ld [de], a
-	ld a, 1
-	ld [wSomeoneIsRampaging], a
 	ret
 
 INCLUDE "engine/battle/move_effects/teleport.asm"
 
 BattleCommand_ForceSwitch:
-	ld a, [wBattleType]
-	cp BATTLETYPE_FORCESHINY
-	jp z, .fail
-	cp BATTLETYPE_TRAP
-	jp z, .fail
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .force_player_switch
@@ -4986,7 +4941,8 @@ BattleCommand_ForceSwitch:
 	push af
 	push bc
 	ld hl, wOTPartyMon1HP
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	or [hl]
 	pop bc
@@ -5083,7 +5039,8 @@ BattleCommand_ForceSwitch:
 	push af
 	push bc
 	ld hl, wPartyMon1HP
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	or [hl]
 	pop bc
@@ -5221,12 +5178,10 @@ BattleCommand_EndLoop:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	res SUBSTATUS_IN_LOOP, [hl]
-	call BattleCommand_BeatUpFailText
 	jp EndMoveEffect
 
 .not_triple_kick
 	call BattleRandom
-	and $3
 	cp 2
 	jr c, .got_number_hits
 	call BattleRandom
@@ -5363,11 +5318,11 @@ BattleCommand_HeldFlinch:
 	call GetBattleVarAddr
 	ld d, h
 	ld e, l
+	call EndRechargeOpp
 	call GetUserItem
 	call BattleRandom
 	cp c
 	ret nc
-	call EndRechargeOpp
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
 	set SUBSTATUS_FLINCHED, [hl]
@@ -5377,7 +5332,8 @@ BattleCommand_OHKO:
 	call ResetDamage
 	ld a, [wTypeModifier]
 	and EFFECTIVENESS_MASK
-	jr z, .no_effect
+	cp EFFECTIVE
+	jr c, .no_effect
 	ld hl, wEnemyMonLevel
 	ld de, wBattleMonLevel
 	ld bc, wPlayerMoveStruct + MOVE_ACC
@@ -5423,32 +5379,15 @@ BattleCommand_CheckCharge:
 	bit SUBSTATUS_CHARGED, [hl]
 	ret z
 	res SUBSTATUS_CHARGED, [hl]
-	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
 	ld b, charge_command
 	jp SkipToBattleCommand
 
 BattleCommand_Charge:
 	call BattleCommand_ClearText
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and SLP_MASK
-	jr z, .awake
-
-	call BattleCommand_MoveDelay
-	call BattleCommand_RaiseSub
-	call PrintButItFailed
-	jp EndMoveEffect
-
-.awake
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	set SUBSTATUS_CHARGED, [hl]
-
-	ld hl, IgnoredOrders2Text
-	ld a, [wAlreadyDisobeyed]
-	and a
-	call nz, StdBattleTextbox
 
 	call BattleCommand_LowerSub
 	xor a
@@ -5468,8 +5407,6 @@ BattleCommand_Charge:
 .flying
 	call DisappearUser
 .not_flying
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVarAddr
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld b, a
@@ -5477,10 +5414,10 @@ BattleCommand_Charge:
 	jr z, .set_flying
 	cp DIG
 	jr nz, .dont_set_digging
-	set SUBSTATUS_UNDERGROUND, [hl]
-	jr .dont_set_digging
 
 .set_flying
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVarAddr
 	set SUBSTATUS_FLYING, [hl]
 
 .dont_set_digging
@@ -5539,17 +5476,17 @@ BattleCommand_Charge:
 
 .BattleMadeWhirlwindText:
 	text "<NO>まわりで"
-	line "くうき<GA>うず<WO>まく！"
+	line "くうき<GA>うずを　まく！"
 	prompt
 
 .BattleTookSunlightText:
 	text "は"
-	line "ひかり<WO>きゅうしゅうし<TA!>"
+	line "ひかりを　きゅうしゅうした！"
 	prompt
 
 .BattleLoweredHeadText:
 	text "は"
-	line "くび<WO>ひっこめ<TA!>"
+	line "くびを　ひっこめた！"
 	prompt
 
 .BattleGlowingText:
@@ -5559,12 +5496,12 @@ BattleCommand_Charge:
 
 .BattleFlewText:
 	text "は"
-	line "そらたかく　とびあがっ<TA!>"
+	line "そらたかく　とびあがった！"
 	prompt
 
 .BattleDugText:
 	text "は"
-	line "あなをほって　ちちゅう<NI>もぐっ<TA!>"
+	line "あなをほって　ちちゅうに　もぐった！"
 	prompt
 
 BattleCommand_Unused3C:
@@ -5646,8 +5583,13 @@ BattleCommand_Recoil:
 	ld c, a
 	srl b
 	rr c
+	ld a, d
+	cp STRUGGLE
+	jr z, .done_divide
+
 	srl b
 	rr c
+.done_divide
 	ld a, b
 	or c
 	jr nz, .min_damage
@@ -5688,6 +5630,7 @@ BattleCommand_Recoil:
 	ld [wWhichHPBar], a
 	predef AnimateHPBar
 	call RefreshBattleHuds
+	call ResetDamage
 	ld hl, RecoilText
 	jp StdBattleTextbox
 
@@ -5700,8 +5643,6 @@ BattleCommand_ConfuseTarget:
 	and a
 	ret nz
 	call SafeCheckSafeguard
-	ret nz
-	call CheckSubstituteOpp
 	ret nz
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
@@ -5722,20 +5663,19 @@ BattleCommand_Confuse:
 	jp StdBattleTextbox
 
 .no_item_protection
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVarAddr
-	bit SUBSTATUS_CONFUSED, [hl]
-	jr z, .not_already_confused
-	call AnimateFailedMove
-	ld hl, AlreadyConfusedText
-	jp StdBattleTextbox
-
-.not_already_confused
 	call CheckSubstituteOpp
 	jr nz, BattleCommand_Confuse_CheckSnore_Swagger_ConfuseHit
 	ld a, [wAttackMissed]
 	and a
 	jr nz, BattleCommand_Confuse_CheckSnore_Swagger_ConfuseHit
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVarAddr
+	bit SUBSTATUS_CONFUSED, [hl]
+	jr z, BattleCommand_FinishConfusingTarget
+	call AnimateFailedMove
+	ld hl, AlreadyConfusedText
+	jp StdBattleTextbox
+
 BattleCommand_FinishConfusingTarget:
 	ld bc, wEnemyConfuseCount
 	ldh a, [hBattleTurn]
@@ -5771,11 +5711,9 @@ BattleCommand_FinishConfusingTarget:
 
 	call GetOpponentItem
 	ld a, b
-	cp HELD_HEAL_STATUS
-	jr z, .heal_confusion
 	cp HELD_HEAL_CONFUSION
 	ret nz
-.heal_confusion
+
 	ld hl, UseConfusionHealingItem
 	jp CallBattleCore
 
@@ -5788,7 +5726,8 @@ BattleCommand_Confuse_CheckSnore_Swagger_ConfuseHit:
 	ret z
 	cp EFFECT_SWAGGER
 	ret z
-	jp PrintDidntAffect2
+	call AnimateFailedMove
+	jp PrintDidntAffect
 
 BattleCommand_Paralyze:
 	ld a, BATTLE_VARS_STATUS_OPP
@@ -5836,17 +5775,17 @@ BattleCommand_Paralyze:
 	jr nz, .failed
 	call CheckSubstituteOpp
 	jr nz, .failed
-	ld c, 30
-	call DelayFrames
-	call AnimateCurrentMove
-	ld a, $1
-	ldh [hBGMapMode], a
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 	set PAR, [hl]
 	call UpdateOpponentInParty
 	ld hl, ApplyPrzEffectOnSpeed
 	call CallBattleCore
+	ld c, 30
+	call DelayFrames
+	call AnimateCurrentMove
+	ld a, $1
+	ldh [hBGMapMode], a
 	call UpdateBattleHuds
 	call PrintParalyze
 	ld hl, UseHeldStatusHealingItem
@@ -5858,7 +5797,8 @@ BattleCommand_Paralyze:
 	jp StdBattleTextbox
 
 .failed
-	jp PrintDidntAffect2
+	call AnimateFailedMove
+	jp PrintDidntAffect
 
 .didnt_affect
 	call AnimateFailedMove
@@ -5880,9 +5820,6 @@ CheckMoveTypeMatchesTarget:
 
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
-	cp NORMAL
-	jr z, .normal
-
 	cp [hl]
 	jr z, .return
 
@@ -5890,12 +5827,6 @@ CheckMoveTypeMatchesTarget:
 	cp [hl]
 
 .return
-	pop hl
-	ret
-
-.normal
-	ld a, 1
-	and a
 	pop hl
 	ret
 
@@ -5918,21 +5849,25 @@ EndRechargeOpp:
 INCLUDE "engine/battle/move_effects/rage.asm"
 
 BattleCommand_DoubleFlyingDamage:
+	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
+	call GetBattleVarAddr
+	cp FLY
+	ret nz
+	jr DoubleDamage
+
+BattleCommand_DoubleUndergroundDamage:
+	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
+	call GetBattleVarAddr
+	cp DIG
+	ret nz
+	; fallthrough
+
+DoubleDamage:
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	bit SUBSTATUS_FLYING, a
 	ret z
-	jr DoubleDamage
 
-BattleCommand_DoubleUndergroundDamage:
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
-	ret z
-
-	; fallthrough
-
-DoubleDamage:
 	ld hl, wCurDamage + 1
 	sla [hl]
 	dec hl
@@ -5963,17 +5898,12 @@ BattleCommand_ResetStats:
 	call .Fill
 	ld hl, wEnemyStatLevels
 	call .Fill
-
-	ldh a, [hBattleTurn]
-	push af
-
-	call SetPlayerTurn
-	call CalcPlayerStats
-	call SetEnemyTurn
-	call CalcEnemyStats
-
-	pop af
-	ldh [hBattleTurn], a
+	ld hl, wPlayerStats
+	ld de, wBattleMonStats
+	call .Copy
+	ld hl, wEnemyStats
+	ld de, wEnemyMonStats
+	call .Copy
 
 	call AnimateCurrentMove
 
@@ -5986,6 +5916,16 @@ BattleCommand_ResetStats:
 	ld [hli], a
 	dec b
 	jr nz, .next
+	ret
+
+.Copy:
+	ld b, wBattleMonSpclDef - wBattleMonStats
+.next2
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .next2
 	ret
 
 BattleCommand_Heal:
@@ -6017,28 +5957,17 @@ BattleCommand_Heal:
 	push de
 	push af
 	call BattleCommand_MoveDelay
-	ld a, BATTLE_VARS_SUBSTATUS5
-	call GetBattleVarAddr
-	res SUBSTATUS_TOXIC, [hl]
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVarAddr
 	ld a, [hl]
 	and a
-	ld [hl], REST_SLEEP_TURNS + 1
+	ld [hl], REST_SLEEP_TURNS
+	call UpdateUserInParty
 	ld hl, WentToSleepText
 	jr z, .no_status_to_heal
 	ld hl, RestedText
 .no_status_to_heal
 	call StdBattleTextbox
-	ldh a, [hBattleTurn]
-	and a
-	jr nz, .calc_enemy_stats
-	call CalcPlayerStats
-	jr .got_stats
-
-.calc_enemy_stats
-	call CalcEnemyStats
-.got_stats
 	pop af
 	pop de
 	pop hl
@@ -6058,7 +5987,6 @@ BattleCommand_Heal:
 	ld hl, RestoreHP
 	call CallBattleCore
 	call BattleCommand_SwitchTurn
-	call UpdateUserInParty
 	call RefreshBattleHuds
 	ld hl, RegainedHealthText
 	jp StdBattleTextbox
@@ -6153,6 +6081,18 @@ PrintNothingHappened:
 	ld hl, NothingHappenedText
 	jp StdBattleTextbox
 
+Function373fd:
+	ld a, [wTypeModifier]
+	and EFFECTIVENESS_MASK
+	jr z, PrintDoesntAffect
+	jr PrintDidntAffect
+
+Function37406:
+	ld a, [wTypeModifier]
+	and EFFECTIVENESS_MASK
+	jr z, PrintDoesntAffect
+	jr PrintButItFailed
+
 TryPrintButItFailed:
 	ld a, [wAlreadyFailed]
 	and a
@@ -6164,24 +6104,9 @@ PrintButItFailed:
 	ld hl, ButItFailedText
 	jp StdBattleTextbox
 
-FailMove:
-	call AnimateFailedMove
-	; fallthrough
-
-FailMimic:
-	ld hl, ButItFailedText
-	ld de, ItFailedText
-	jp FailText_CheckOpponentProtect
-
 PrintDidntAffect:
 	ld hl, ButDidntAffectText
 	jp StdBattleTextbox
-
-PrintDidntAffect2:
-	call AnimateFailedMove
-	ld hl, ButDidntAffectText
-	ld de, DidntAffectText
-	jp FailText_CheckOpponentProtect
 
 PrintParalyze:
 	ld hl, ParalyzedText
@@ -6199,30 +6124,6 @@ INCLUDE "engine/battle/move_effects/mirror_move.asm"
 
 INCLUDE "engine/battle/move_effects/metronome.asm"
 
-CheckUserMove:
-; Return z if the user has move a.
-	ld b, a
-	ld de, wBattleMonMoves
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld de, wEnemyMonMoves
-.ok
-
-	ld c, NUM_MOVES
-.loop
-	ld a, [de]
-	inc de
-	cp b
-	ret z
-
-	dec c
-	jr nz, .loop
-
-	ld a, 1
-	and a
-	ret
-
 ResetTurn:
 	ld hl, wPlayerCharging
 	ldh a, [hBattleTurn]
@@ -6232,8 +6133,9 @@ ResetTurn:
 
 .player
 	ld [hl], 1
-	xor a
-	ld [wAlreadyDisobeyed], a
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	ld c, a
 	call DoMove
 	jp EndMoveEffect
 
@@ -6266,6 +6168,11 @@ BattleCommand_ArenaTrap:
 INCLUDE "engine/battle/move_effects/nightmare.asm"
 
 BattleCommand_Defrost:
+	ld a, MON_STATUS
+	call UserPartyAttr
+	ld d, h
+	ld e, l
+
 ; Thaw the user.
 
 	ld a, BATTLE_VARS_STATUS
@@ -6285,12 +6192,11 @@ BattleCommand_Defrost:
 	jr z, .done
 
 .party
-	ld a, MON_STATUS
-	call UserPartyAttr
-	res FRZ, [hl]
+	ld a, [de]
+	res FRZ, a
+	ld [de], a
 
 .done
-	call RefreshBattleHuds
 	ld hl, WasDefrostedText
 	jp StdBattleTextbox
 
@@ -6505,7 +6411,7 @@ CheckHiddenOpponent:
 ; BUG: This routine is completely redundant and introduces a bug, since BattleCommand_CheckHit does these checks properly.
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	bit SUBSTATUS_FLYING, a
 	ret
 
 GetUserItem:
@@ -6550,16 +6456,91 @@ GetItemHeldEffect:
 	pop hl
 	ret
 
+Function37e3a:
+	push hl
+	push de
+	push bc
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wOTPartyMon1Item
+	ld de, wEnemyMonItem
+	ld a, [wCurOTMon]
+	jr z, .got_pointers
+	ld hl, wPartyMon1Item
+	ld de, wBattleMonItem
+	ld a, [wCurBattleMon]
+
+.got_pointers
+	push hl
+	push af
+	ld a, [de]
+	ld b, a
+	call GetItemHeldEffect
+	ld hl, Data37e86
+.loop
+	ld a, [hli]
+	cp b
+	jr z, .found
+	inc a
+	jr nz, .loop
+	pop af
+	pop hl
+	pop bc
+	pop de
+	pop hl
+	ret
+
+.found
+	xor a
+	ld [de], a
+	pop af
+	pop hl
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .asm_37e80
+	ld a, [wBattleMode]
+	dec a
+	jr z, .done
+.asm_37e80
+	ld [hl], $0
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+Data37e86:
+	db MASTER_BALL
+	db ULTRA_BALL
+	db POKE_BALL
+	db BURN_HEAL
+	db ICE_HEAL
+	db AWAKENING
+	db PARLYZ_HEAL
+	db FULL_RESTORE
+	db MAX_POTION
+	db LUCKY_PUNCH
+	db CALCIUM
+	db RARE_CANDY
+	db X_ACCURACY
+	db LEAF_STONE
+	db METAL_POWDER
+	db NUGGET
+	db POKE_DOLL
+	db FULL_HEAL
+	db SILVER_WING
+	db MOOMOO_MILK
+	db QUICK_CLAW
+	db -1
+
 AnimateCurrentMoveEitherSide:
 	push hl
 	push de
 	push bc
-	ld a, [wBattleAnimParam]
-	push af
 	call BattleCommand_LowerSub
-	pop af
-	ld [wBattleAnimParam], a
-	call PlayDamageAnim
+	call LoadMoveAnim
 	call BattleCommand_RaiseSub
 	pop bc
 	pop de
@@ -6692,6 +6673,54 @@ SkipToBattleCommand:
 	ld [wBattleScriptBufferAddress], a
 	ret
 
+UserPartyAttr::
+	push af
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .ot
+	pop af
+	jr BattlePartyAttr
+.ot
+	pop af
+	jr OTPartyAttr
+
+OpponentPartyAttr::
+	push af
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .ot
+	pop af
+	jr BattlePartyAttr
+.ot
+	pop af
+	jr OTPartyAttr
+
+BattlePartyAttr::
+; Get attribute a from the party struct of the active battle mon.
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, wPartyMons
+	add hl, bc
+	ld a, [wCurBattleMon]
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	pop bc
+	ret
+
+OTPartyAttr::
+; Get attribute a from the party struct of the active enemy mon.
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, wOTPartyMon1Species
+	add hl, bc
+	ld a, [wCurOTMon]
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	pop bc
+	ret
+
 GetMoveAttr:
 ; Assuming hl = Moves + x, return attribute x of move a.
 	push bc
@@ -6717,10 +6746,12 @@ DisappearUser:
 	farcall _DisappearUser
 	ret
 
-AppearUserLowerSub:
-	farcall _AppearUserLowerSub
+AppearUser:
+	farcall _AppearUser
 	ret
 
-AppearUserRaiseSub:
-	farcall _AppearUserRaiseSub
+ResetDamage::
+	xor a
+	ld [wCurDamage], a
+	ld [wCurDamage + 1], a
 	ret

@@ -211,6 +211,7 @@ GetBeatupMonLocation:
 .got_species
 	ld a, [wCurBeatUpPartyMon]
 	add hl, bc
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	pop bc
 	ret

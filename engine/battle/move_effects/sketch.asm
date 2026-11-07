@@ -3,11 +3,8 @@ BattleCommand_Sketch:
 ; Don't sketch during a link battle
 	ld a, [wLinkMode]
 	and a
-	jr z, .not_linked
-	call AnimateFailedMove
-	jp PrintNothingHappened
+	jp nz, PrintNothingHappened
 
-.not_linked
 ; If the opponent has a substitute up, fail.
 	call CheckSubstituteOpp
 	jp nz, .fail

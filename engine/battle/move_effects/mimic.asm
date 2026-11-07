@@ -45,4 +45,4 @@ BattleCommand_Mimic:
 	jp StdBattleTextbox
 
 .fail
-	jp FailMimic
+	jp PrintButItFailed

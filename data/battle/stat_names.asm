@@ -8,5 +8,4 @@ StatNames:
 	li "とくしゅぼうぎょ"
 	li "めいちゅうりつ"
 	li "かいひりつ"
-	li "のうりょく" ; used for BattleCommand_Curse
-	assert_list_length NUM_LEVEL_STATS
+	assert_list_length NUM_LEVEL_STATS - 1
