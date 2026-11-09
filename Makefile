@@ -14,7 +14,6 @@ rom_obj := \
 	gfx/tilesets.o \
 	wip.o
 # 	audio.o \
-# 	garbage.o \
 # 	main.o \
 # 	data/maps/map_data.o \
 # 	data/pokemon/evos_attacks.o \

@@ -40,24 +40,11 @@ MACRO drs
 ENDM
 
 
-EXPORT DEF EggPic        EQU $7e32
-EXPORT DEF DummyPredef2F EQU $4000
+EXPORT DEF EggPic            EQU $7e32
+EXPORT DEF DummyPredef2F     EQU $4000
+EXPORT DEF HiddenPowerDamage EQU $7bf5
 
 INCLUDE "main.asm"
-
-SECTION "rom14", ROMX[$4000], BANK[14]
-; ROM $0e : $38000 - $3BFFF
-Trainers::
-
-	dr AICheckPlayerMaxHP, $52de
-	dr AICheckEnemyMaxHP, $52e9
-	dr GetTrainerClassName, $554a
-	dr Battle_GetTrainerName, $5982
-	dr GetTrainerName, $598a
-	dr TrainerGroups, $59ce
-	dr BattleText, $7255
-INCLUDE "data/text/battle.asm"
-
 
 SECTION "Battle Core", ROMX[$4000], BANK[15]
 SECTION "rom15", ROMX[$4000], BANK[15]
@@ -74,19 +61,25 @@ SECTION "rom15", ROMX[$4000], BANK[15]
 	dr CheckUserHasEnoughHP, $4b5c
 	dr RestoreHP, $4b6d
 	dr ForceEnemySwitch, $512c
+	dr EnemySwitch, $5146
 	dr EnemySwitch_SetMode, $5178
+	dr ResetBattleParticipants, $51d6
+	dr NewEnemyMonStatus, $549a
+	dr ResetEnemyStatLevels, $54cd
 	dr CheckPlayerPartyForFitMon, $54d9
 	dr CheckIfCurPartyMonIsFitToFight, $54ed
 	dr GetPartyMonDVs, $56ba
 	dr GetEnemyMonDVs, $56cf
 	dr SwitchPlayerMon, $5770
 	dr SpikesDamage, $584f
+	dr PursuitSwitch, $5878
 	dr UseHeldStatusHealingItem, $5a58
 	dr UseConfusionHealingItem, $5aa8
 	dr UpdatePlayerHUD, $5ba1
 	dr UpdateEnemyHUD, $5c99
 	dr PassedBattleMonEntrance, $60a7
 	dr MoveSelectionScreen, $60f6
+	dr Function3e31d, $631d
 	dr LinkBattleSendReceiveAction, $6511
 	dr LoadEnemyMon, $65b0
 	dr ApplyPrzEffectOnSpeed, $68c0

@@ -158,16 +158,18 @@ SECTION "Effect Commands", ROMX
 
 INCLUDE "engine/battle/effect_commands.asm"
 
-/*
+
 SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"
+INCLUDE "engine/battle/trainer_huds.asm"
+INCLUDE "engine/battle/ai/move.asm"
 INCLUDE "engine/battle/ai/scoring.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"
 INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/text/battle.asm"
 
-
+/*
 SECTION "Battle Core", ROMX
 
 INCLUDE "engine/battle/core.asm"
@@ -185,7 +187,6 @@ INCLUDE "engine/pokemon/evolve.asm"
 SECTION "bank11", ROMX
 
 INCLUDE "engine/events/fruit_trees.asm"
-INCLUDE "engine/battle/ai/move.asm"
 INCLUDE "engine/pokedex/pokedex_2.asm"
 
 

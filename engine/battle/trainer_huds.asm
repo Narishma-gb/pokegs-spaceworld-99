@@ -1,6 +1,4 @@
 BattleStart_TrainerHuds:
-	ld a, $e4
-	ldh [rOBP0], a
 	call LoadBallIconGFX
 	call ShowPlayerMonsRemaining
 	ld a, [wBattleMode]
@@ -9,8 +7,6 @@ BattleStart_TrainerHuds:
 	jp ShowOTTrainerMonsRemaining
 
 EnemySwitch_TrainerHud:
-	ld a, $e4
-	ldh [rOBP0], a
 	call LoadBallIconGFX
 	jp ShowOTTrainerMonsRemaining
 
@@ -230,27 +226,3 @@ LoadBallIconGFX:
 
 .gfx
 INCBIN "gfx/battle/balls.2bpp"
-
-_ShowLinkBattleParticipants:
-	call ClearBGPalettes
-	call LoadFontsExtra
-	hlcoord 3, 4
-	ld b, 7
-	ld c, 12
-	call Textbox
-	hlcoord 4, 6
-	ld de, wPlayerName
-	call PlaceString
-	hlcoord 4, 10
-	ld de, wOTPlayerName
-	call PlaceString
-	hlcoord 9, 8
-	ld_hli_a_string "ＶＳ"
-	farcall LinkBattle_TrainerHuds ; no need to farcall
-	ld b, SCGB_DIPLOMA
-	call GetSGBLayout
-	call SetDefaultBGPAndOBP
-	ld a, $e4
-	ldh [rOBP0], a
-	ld c, 150
-	jp DelayFrames

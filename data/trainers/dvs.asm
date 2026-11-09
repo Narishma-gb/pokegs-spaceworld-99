@@ -34,8 +34,8 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; POKEMANIAC
 	dn 13,  8, 10,  8 ; GRUNTM
 	dn  9,  8,  8,  8 ; GENTLEMAN
-	dn  9,  8,  8,  8 ; SKIER
-	dn  6,  8,  8,  8 ; TEACHER
+	dn  9,  8,  8,  8 ; TEACHERM
+	dn  6,  8,  8,  8 ; TEACHERF
 	dn  7, 13,  8,  7 ; SABRINA
 	dn  9,  8,  8,  8 ; BUG_CATCHER
 	dn  9,  8,  8,  8 ; FISHER
@@ -53,7 +53,7 @@ TrainerClassDVs:
 	dn  9,  8,  8,  8 ; FIREBREATHER
 	dn  9,  8,  8,  8 ; JUGGLER
 	dn  9,  8,  8,  8 ; BLACKBELT_T
-	dn  9,  8,  8,  8 ; EXECUTIVEM
+	dn  9,  8,  8,  8 ; SPORTSMAN
 	dn  9,  8,  8,  8 ; PSYCHIC_T
 	dn  6, 10, 10,  8 ; PICNICKER
 	dn  9,  8,  8,  8 ; CAMPER

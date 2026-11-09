@@ -2,19 +2,6 @@ AIChooseMove:
 ; Score each move of wEnemyMonMoves in wEnemyAIMoveScores. Lower is better.
 ; Pick the move with the lowest score.
 
-; Wildmons attack at random.
-	ld a, [wBattleMode]
-	dec a
-	ret z
-
-	ld a, [wLinkMode]
-	and a
-	ret nz
-
-; No use picking a move if there's no choice.
-	farcall CheckEnemyLockedIn
-	ret nz
-
 ; The default score is 20. Unusable moves are given a score of 80.
 	ld a, 20
 	ld hl, wEnemyAIMoveScores
@@ -101,10 +88,10 @@ AIChooseMove:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, BANK(AIScoring)
-	call FarCall_hl
 
-	jr .CheckLayer
+	ld de, .CheckLayer
+	push de
+	jp hl
 
 ; Decrement the scores of all moves one by one until one reaches 0.
 .DecrementScores:
@@ -199,7 +186,7 @@ AIScoringPointers:
 	dw AI_Aggressive
 	dw AI_Cautious
 	dw AI_Status
-	dw AI_Risky
+	dw AI_None
 	dw AI_None
 	dw AI_None
 	dw AI_None

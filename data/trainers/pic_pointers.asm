@@ -35,8 +35,8 @@ TrainerPicPointers::
 	dba_pic PokemaniacPic
 	dba_pic GruntmPic
 	dba_pic GentlemanPic
-	dba_pic SkierPic
-	dba_pic TeacherPic
+	dba_pic TeachermPic
+	dba_pic TeacherfPic
 	dba_pic SabrinaPic
 	dba_pic BugCatcherPic
 	dba_pic FisherPic
@@ -53,7 +53,7 @@ TrainerPicPointers::
 	dba_pic FirebreatherPic
 	dba_pic JugglerPic
 	dba_pic BlackbeltTPic
-	dba_pic ExecutivemPic
+	dba_pic SportsmanPic
 	dba_pic PsychicTPic
 	dba_pic PicnickerPic
 	dba_pic CamperPic

@@ -9,17 +9,6 @@ AI_SwitchOrTryItem:
 	and a
 	ret nz
 
-	farcall CheckEnemyLockedIn
-	ret nz
-
-	ld a, [wPlayerSubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
-	jr nz, DontSwitch
-
-	ld a, [wEnemyWrapCount]
-	and a
-	jr nz, DontSwitch
-
 	ld a, [wTrainerClass]
 	dec a
 	ld hl, TrainerClassAttributes + TRNATTR_AI_ITEM_SWITCH
@@ -141,20 +130,12 @@ SwitchSometimes:
 	ld [wEnemySwitchMonIndex], a
 	jp AI_TrySwitch
 
-CheckSubstatusCantRun: ; unreferenced
-	ld a, [wEnemySubStatus5]
-	bit SUBSTATUS_CANT_RUN, a
-	ret
-
 AI_TryItem:
 	ld a, [wEnemyTrainerItem1]
 	ld b, a
 	ld a, [wEnemyTrainerItem2]
 	or b
 	ret z
-
-	call .IsHighestLevel
-	ret nc
 
 	ld a, [wTrainerClass]
 	dec a
@@ -208,51 +189,6 @@ AI_TryItem:
 ; used item
 	xor a
 	ld [de], a
-	inc a
-	ld [wEnemyGoesFirst], a
-
-	ld hl, wEnemySubStatus3
-	res SUBSTATUS_BIDE, [hl]
-
-	xor a
-	ld [wEnemyFuryCutterCount], a
-	ld [wEnemyProtectCount], a
-	ld [wEnemyRageCounter], a
-
-	ld hl, wEnemySubStatus4
-	res SUBSTATUS_RAGE, [hl]
-
-	scf
-	ret
-
-.IsHighestLevel:
-	ld a, [wOTPartyCount]
-	ld d, a
-	ld e, 0
-	ld hl, wOTPartyMon1Level
-	ld bc, PARTYMON_STRUCT_LENGTH
-.next
-	ld a, [hl]
-	cp e
-	jr c, .ok
-	ld e, a
-.ok
-	add hl, bc
-	dec d
-	jr nz, .next
-
-	ld a, [wCurOTMon]
-	ld hl, wOTPartyMon1Level
-	call AddNTimes
-	ld a, [hl]
-	cp e
-	jr nc, .yes
-
-.no ; unreferenced
-	and a
-	ret
-
-.yes
 	scf
 	ret
 
@@ -264,6 +200,8 @@ AI_Items:
 	dbw POTION,       .Potion
 	dbw X_ACCURACY,   .XAccuracy
 	dbw FULL_HEAL,    .FullHeal
+	dbw REVIVE,       .Revive
+	dbw MAX_REVIVE,   .Revive
 	dbw GUARD_SPEC,   .GuardSpec
 	dbw DIRE_HIT,     .DireHit
 	dbw X_ATTACK,     .XAttack
@@ -273,12 +211,6 @@ AI_Items:
 	db -1 ; end
 
 .FullHeal:
-	call .Status
-	jp c, .DontUse
-	call EnemyUsedFullHeal
-	jp .Use
-
-.Status:
 	ld a, [wEnemyMonStatus]
 	and a
 	jp z, .DontUse
@@ -288,10 +220,10 @@ AI_Items:
 	jr nz, .StatusCheckContext
 	ld a, [bc]
 	bit ALWAYS_USE_F, a
-	jp nz, .Use
+	jp nz, .UseFullHeal
 	call Random
 	cp 20 percent - 1
-	jp c, .Use
+	jp c, .UseFullHeal
 	jp .DontUse
 
 .StatusCheckContext:
@@ -303,11 +235,14 @@ AI_Items:
 	jr c, .FailToxicCheck
 	call Random
 	cp 50 percent + 1
-	jp c, .Use
+	jr c, .UseFullHeal
 .FailToxicCheck:
 	ld a, [wEnemyMonStatus]
 	and 1 << FRZ | SLP_MASK
 	jp z, .DontUse
+
+.UseFullHeal:
+	call EnemyUsedFullHeal
 	jp .Use
 
 .FullRestore:
@@ -316,7 +251,7 @@ AI_Items:
 	ld a, [bc]
 	bit CONTEXT_USE_F, a
 	jp z, .DontUse
-	call .Status
+	call .FullHeal
 	jp c, .DontUse
 
 .UseFullRestore:
@@ -366,22 +301,16 @@ AI_Items:
 	jp .Use
 
 .HyperPotion:
-	call .HealItem
-	jp c, .DontUse
 	ld b, 200
 	call EnemyUsedHyperPotion
 	jp .Use
 
 .SuperPotion:
-	call .HealItem
-	jp c, .DontUse
 	ld b, 50
 	call EnemyUsedSuperPotion
 	jp .Use
 
 .Potion:
-	call .HealItem
-	jp c, .DontUse
 	ld b, 20
 	call EnemyUsedPotion
 	jp .Use
@@ -502,6 +431,9 @@ AI_Items:
 	jp nc, .DontUse
 	jp .Use
 
+.Revive
+	ret
+
 .DontUse:
 	scf
 	ret
@@ -511,10 +443,6 @@ AI_Items:
 	ret
 
 AIUpdateHUD:
-	call UpdateEnemyMonInParty
-	farcall UpdateEnemyHUD
-	ld a, $1
-	ldh [hBGMapMode], a
 	ld hl, wEnemyItemState
 	dec [hl]
 	scf
@@ -530,7 +458,7 @@ AIUsedItemSound:
 EnemyUsedFullHeal:
 	call AIUsedItemSound
 	call AI_HealStatus
-	ld a, FULL_HEAL
+	ld a, FULL_RESTORE
 	jp PrintText_UsedItemOn_AND_AIUpdateHUD
 
 EnemyUsedMaxPotion:
@@ -543,10 +471,6 @@ EnemyUsedFullRestore:
 	call AI_HealStatus
 	ld a, FULL_RESTORE
 	ld [wCurEnemyItem], a
-	ld hl, wEnemySubStatus3
-	res SUBSTATUS_CONFUSED, [hl]
-	xor a
-	ld [wEnemyConfuseCount], a
 	; fallthrough
 
 FullRestoreContinue:
@@ -571,17 +495,17 @@ FullRestoreContinue:
 	jr EnemyPotionFinish
 
 EnemyUsedPotion:
-	ld a, POTION
+	ld a, POTION_RED
 	ld b, 20
 	jr EnemyPotionContinue
 
 EnemyUsedSuperPotion:
-	ld a, SUPER_POTION
+	ld a, SUPER_POTION_RED
 	ld b, 50
 	jr EnemyPotionContinue
 
 EnemyUsedHyperPotion:
-	ld a, HYPER_POTION
+	ld a, HYPER_POTION_RED
 	ld b, 200
 
 EnemyPotionContinue:
@@ -628,7 +552,6 @@ EnemyPotionFinish:
 	hlcoord 2, 2
 	xor a
 	ld [wWhichHPBar], a
-	call AIUsedItemSound
 	predef AnimateHPBar
 	jp AIUpdateHUD
 
@@ -663,7 +586,6 @@ AI_TrySwitch:
 AI_Switch:
 	ld a, $1
 	ld [wEnemyIsSwitching], a
-	ld [wEnemyGoesFirst], a
 	ld hl, wEnemySubStatus4
 	res SUBSTATUS_RAGE, [hl]
 	xor a
@@ -704,10 +626,11 @@ AI_Switch:
 	ret
 
 EnemyWithdrewText:
-	text "<ENEMY>は"
+	text_ram wOTClassName
+	text "は"
 	line "@"
 	text_ram wEnemyMonNickname
-	text "<WO>ひっこめた！"
+	text "をひっこめた！"
 	prompt
 
 EnemyUsedFullHealRed: ; unreferenced
@@ -784,33 +707,45 @@ AICheckEnemyFractionMaxHP: ; unreferenced
 	ret
 
 EnemyUsedXAttack:
-	ld b, ATTACK
+	ld b, EFFECT_ATTACK_UP
 	ld a, X_ATTACK
 	jr EnemyUsedXItem
 
 EnemyUsedXDefend:
-	ld b, DEFENSE
+	ld b, EFFECT_DEFENSE_UP
 	ld a, X_DEFEND
 	jr EnemyUsedXItem
 
 EnemyUsedXSpeed:
-	ld b, SPEED
+	ld b, EFFECT_SPEED_UP
 	ld a, X_SPEED
 	jr EnemyUsedXItem
 
 EnemyUsedXSpecial:
-	ld b, SP_ATTACK
+	ld b, EFFECT_SP_ATK_UP
 	ld a, X_SPECIAL
 
-; Parameter
-; a = ITEM_CONSTANT
-; b = BATTLE_CONSTANT (ATTACK, DEFENSE, SPEED, SP_ATTACK, SP_DEFENSE, ACCURACY, EVASION)
+; this is AIIncreaseStat unchanged from Gen1, it will crash if called
 EnemyUsedXItem:
 	ld [wCurEnemyItem], a
 	push bc
 	call PrintText_UsedItemOn
 	pop bc
-	farcall RaiseStat
+	ld hl, wEnemyMoveStructEffect
+	ld a, [hld]
+	push af
+	ld a, [hl]
+	push af
+	push hl
+	ld a, $af ; was XSTATITEM_DUPLICATE_ANIM
+	ld [hli], a
+	ld [hl], b
+	callfar Function3e31d ; bug: this will not return
+	pop hl
+	pop af
+	ld [hli], a
+	pop af
+	ld [hl], a
 	jp AIUpdateHUD
 
 ; Parameter
@@ -824,20 +759,15 @@ PrintText_UsedItemOn:
 	ld a, [wCurEnemyItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName
-	ld hl, wStringBuffer1
-	ld de, wMonOrItemNameBuffer
-	ld bc, ITEM_NAME_LENGTH
-	call CopyBytes
 	ld hl, EnemyUsedOnText
 	jp PrintText
 
 EnemyUsedOnText:
-	text "<ENEMY>は"
-	line "@"
+	text_ram wOTClassName
+	text "は　@"
 	text_ram wEnemyMonNickname
 	text "に"
-
-	para "@"
-	text_ram wMonOrItemNameBuffer
-	text "を　つかっ<TA!>"
+	line "@"
+	text_ram wStringBuffer1
+	text "を　つかった"
 	prompt

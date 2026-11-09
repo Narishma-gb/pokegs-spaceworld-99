@@ -45,8 +45,8 @@ INCLUDE "overdump/bank_0e.asm"
 
 SECTION "Bank 16 Overdump", ROMX[$7ff2], BANK[22]
 
-; partial duplicate of Skier's pic
-INCBIN "gfx/trainers/skier.2bpp.lz", 329
+; partial duplicate of Teacher M's pic
+INCBIN "gfx/trainers/teacher_m.2bpp.lz", 329
 
 
 SECTION "Bank 17 Overdump", ROMX[$7fd1], BANK[23]

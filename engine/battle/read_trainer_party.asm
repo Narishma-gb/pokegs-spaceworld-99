@@ -20,7 +20,7 @@ ReadTrainerParty:
 	ld a, [wOtherTrainerID]
 	cp CAL2
 	jr z, .cal2
-	ld a, [wOtherTrainerClass]
+	; bug: CAL trainer class was overwritten with wOtherTrainerID
 .not_cal2
 
 	dec a
@@ -72,9 +72,8 @@ ReadTrainerParty:
 	ld a, BANK(sMysteryGiftTrainer)
 	call OpenSRAM
 	ld de, sMysteryGiftTrainer
-	call TrainerType2
-	call CloseSRAM
-	jr .done
+	call TrainerType4
+	jp CloseSRAM
 
 TrainerTypes:
 ; entries correspond to TRAINERTYPE_* constants

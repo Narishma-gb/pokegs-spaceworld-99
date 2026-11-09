@@ -35,8 +35,8 @@ TrainerGroups:
 	dw PokemaniacGroup
 	dw GruntMGroup
 	dw GentlemanGroup
-	dw SkierGroup
-	dw TeacherGroup
+	dw TeacherMGroup
+	dw TeacherFGroup
 	dw SabrinaGroup
 	dw BugCatcherGroup
 	dw FisherGroup
@@ -53,7 +53,7 @@ TrainerGroups:
 	dw FirebreatherGroup
 	dw JugglerGroup
 	dw BlackbeltGroup
-	dw ExecutiveMGroup
+	dw SportsmanGroup
 	dw PsychicGroup
 	dw PicnickerGroup
 	dw CamperGroup

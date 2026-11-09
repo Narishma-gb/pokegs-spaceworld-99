@@ -64,6 +64,15 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RIVAL1_5_CHIKORITA
 	const RIVAL1_5_CYNDAQUIL
 	const RIVAL1_5_TOTODILE
+	const RIVAL1_6_CHIKORITA
+	const RIVAL1_6_CYNDAQUIL
+	const RIVAL1_6_TOTODILE
+	const RIVAL1_7_CHIKORITA
+	const RIVAL1_7_CYNDAQUIL
+	const RIVAL1_7_TOTODILE
+	const RIVAL1_8_CHIKORITA
+	const RIVAL1_8_CYNDAQUIL
+	const RIVAL1_8_TOTODILE
 
 	trainerclass POKEMON_PROF ; a
 
@@ -97,11 +106,6 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const LT_SURGE1
 
 	trainerclass SCIENTIST ; 14
-	const ROSS
-	const MITCH
-	const JED
-	const MARC
-	const RICH
 
 	trainerclass ERIKA ; 15
 	const ERIKA1
@@ -297,11 +301,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const VIRGIL ; unused
 	const ALFRED
 
-	trainerclass SKIER ; 21
-	const ROXANNE
-	const CLARISSA
+	trainerclass TEACHERM ; 21
+	const YUTAKA
 
-	trainerclass TEACHER ; 22
+	trainerclass TEACHERF ; 22
 	const COLETTE
 	const HILLARY
 	const SHIRLEY
@@ -422,12 +425,6 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const NORTON ; unused
 
 	trainerclass RIVAL2 ; 2a
-	const RIVAL2_1_CHIKORITA
-	const RIVAL2_1_CYNDAQUIL
-	const RIVAL2_1_TOTODILE
-	const RIVAL2_2_CHIKORITA
-	const RIVAL2_2_CYNDAQUIL
-	const RIVAL2_2_TOTODILE
 
 	trainerclass GUITARIST ; 2b
 	const CLYDE
@@ -502,11 +499,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const KENJI3
 	const WAI
 
-	trainerclass EXECUTIVEM ; 33
-	const EXECUTIVEM_1
-	const EXECUTIVEM_2
-	const EXECUTIVEM_3
-	const EXECUTIVEM_4
+	trainerclass SPORTSMAN ; 33
+	const KAKERU
 
 	trainerclass PSYCHIC_T ; 34
 	const NATHAN
@@ -567,8 +561,6 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const SPENCER
 
 	trainerclass EXECUTIVEF ; 37
-	const EXECUTIVEF_1
-	const EXECUTIVEF_2
 
 	trainerclass SAGE ; 38
 	const CHOW
@@ -591,9 +583,6 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const DORIS
 
 	trainerclass BOARDER ; 3a
-	const RONALD
-	const BRAD
-	const DOUGLAS
 
 	trainerclass POKEFANM ; 3b
 	const WILLIAM
@@ -607,7 +596,6 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const COLIN
 	const DEREK2
 	const DEREK3
-	const ALEX
 
 	trainerclass KIMONO_GIRL ; 3c
 	const KYOKO ; unused
@@ -630,7 +618,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	trainerclass POKEFANF ; 3e
 	const BEVERLY1
 	const RUTH
+	const MISAKO
 	const BEVERLY2
+	const CHIEKO
 	const BEVERLY3
 	const GEORGIA
 
@@ -650,5 +640,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GRUNTF_3
 	const GRUNTF_4
 	const GRUNTF_5
+	const GRUNTF_6
+	const GRUNTF_7
+	const GRUNTF_8
+	const GRUNTF_9
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

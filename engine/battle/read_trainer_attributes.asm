@@ -3,7 +3,25 @@ GetTrainerClassName:
 	ld a, c
 	cp RIVAL1
 	jr z, .rival
+	cp CAL
+	jr nz, .trainer
 
+	ld a, BANK(sMysteryGiftTrainerHouseFlag)
+	call OpenSRAM
+	ld hl, sMysteryGiftPartnerName
+	ld a, [sMysteryGiftTrainerHouseFlag]
+	and a
+	jr nz, .trainer_house
+
+	call CloseSRAM
+	ld a, CAL
+	jr .trainer
+
+.trainer_house
+	call .rival
+	jp CloseSRAM
+
+.trainer
 	ld [wCurSpecies], a
 	ld a, TRAINER_NAME
 	ld [wNamedObjectType], a
@@ -29,7 +47,25 @@ GetOTName:
 	ld a, c
 	cp RIVAL1
 	jr z, .ok
+	cp CAL
+	jr nz, .trainer
 
+	ld a, BANK(sMysteryGiftTrainerHouseFlag)
+	call OpenSRAM
+	ld hl, sMysteryGiftPartnerName
+	ld a, [sMysteryGiftTrainerHouseFlag]
+	and a
+	jr nz, .trainer_house
+
+	call CloseSRAM
+	ld a, CAL
+	jr .trainer
+
+.trainer_house
+	call .ok
+	jp CloseSRAM
+
+.trainer
 	ld [wCurSpecies], a
 	ld a, TRAINER_NAME
 	ld [wNamedObjectType], a
