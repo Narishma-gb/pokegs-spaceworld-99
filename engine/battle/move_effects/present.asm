@@ -1,4 +1,4 @@
-BattleCommand_Present:
+BattleCommand_Present::
 	call BattleCheckTypeMatchup
 	ld a, [wTypeMatchup]
 	and a

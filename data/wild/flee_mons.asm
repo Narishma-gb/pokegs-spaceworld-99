@@ -15,6 +15,7 @@ SometimesFleeMons:
 	db UNOWN
 	db SNUBBULL
 	db HERACROSS
+	db PHANPY
 	db -1
 
 OftenFleeMons:
@@ -22,10 +23,8 @@ OftenFleeMons:
 	db ARTICUNO
 	db ZAPDOS
 	db MOLTRES
-	db QUAGSIRE
+	db WOOPER
 	db DELIBIRD
-	db PHANPY
-	db TEDDIURSA
 	db -1
 
 AlwaysFleeMons:

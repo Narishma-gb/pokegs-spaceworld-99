@@ -169,13 +169,13 @@ INCLUDE "engine/battle/read_trainer_attributes.asm"
 INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/text/battle.asm"
 
-/*
+
 SECTION "Battle Core", ROMX
 
 INCLUDE "engine/battle/core.asm"
 INCLUDE "data/battle/effect_command_pointers.asm"
 
-
+/*
 SECTION "bank10", ROMX
 
 INCLUDE "engine/pokedex/pokedex.asm"
@@ -192,8 +192,6 @@ INCLUDE "engine/pokedex/pokedex_2.asm"
 
 SECTION "Pokemon Mail", ROMX
 
-INCLUDE "engine/battle/start_battle.asm"
-INCLUDE "engine/gfx/place_graphic.asm"
 INCLUDE "engine/pokemon/mail.asm"
 
 

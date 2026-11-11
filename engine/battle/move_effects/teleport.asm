@@ -1,4 +1,4 @@
-BattleCommand_Teleport:
+BattleCommand_Teleport::
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy_turn

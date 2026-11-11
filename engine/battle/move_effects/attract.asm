@@ -1,4 +1,4 @@
-BattleCommand_Attract:
+BattleCommand_Attract::
 	call CheckOppositeGender
 	jr c, .failed
 	call CheckHiddenOpponent

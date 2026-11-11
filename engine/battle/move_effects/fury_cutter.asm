@@ -1,4 +1,4 @@
-BattleCommand_FuryCutter:
+BattleCommand_FuryCutter::
 	ld hl, wPlayerFuryCutterCount
 	ldh a, [hBattleTurn]
 	and a

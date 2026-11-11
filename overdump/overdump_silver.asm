@@ -517,6 +517,11 @@ SECTION "Bank 0e Overdump", ROMX[$7f43], BANK[14]
 INCLUDE "overdump/bank_0e.asm"
 
 
+SECTION "Bank 0f Overdump", ROMX[$7f0f], BANK[15]
+
+INCLUDE "overdump/bank_0f.asm"
+
+
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
 ; partial duplicate of Gold's ElectabuzzFrontpic

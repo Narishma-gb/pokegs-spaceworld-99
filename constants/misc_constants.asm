@@ -49,9 +49,6 @@ DEF MAX_COINS   EQU 9999
 ; fishing Magikarp length record
 DEF START_MAGIKARP_SIZE EQU 1053
 
-; link record
-DEF MAX_LINK_RECORD EQU 9999
-
 ; day-care
 DEF MAX_DAY_CARE_EXP EQU $500000
 

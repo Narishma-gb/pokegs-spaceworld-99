@@ -133,7 +133,6 @@ WildFled_EnemyFled_LinkBattleCanceled:
 
 .print_text
 	call StdBattleTextbox
-	call StopDangerSound
 ; BUG: SFX_RUN does not play correctly when a wild Pokémon flees from battle (see docs/bugs_and_glitches.md)
 	ld de, SFX_RUN
 	call PlaySFX
@@ -152,14 +151,8 @@ BattleTurn:
 	ld [wPlayerIsSwitching], a
 	ld [wEnemyIsSwitching], a
 	ld [wBattleHasJustStarted], a
-	ld [wPlayerJustGotFrozen], a
-	ld [wEnemyJustGotFrozen], a
-	ld [wCurDamage], a
-	ld [wCurDamage + 1], a
 
-	call HandleBerserkGene
 	call UpdateBattleMonInParty
-	farcall AIChooseMove
 	call CheckPlayerLockedIn
 	jr c, .skip_iteration
 .loop1
@@ -298,82 +291,6 @@ CheckFaint_EnemyThenPlayer:
 	scf
 	ret
 
-HandleBerserkGene:
-	ldh a, [hSerialConnectionStatus]
-	cp USING_EXTERNAL_CLOCK
-	jr z, .reverse
-
-	call .player
-	jr .enemy
-
-.reverse
-	call .enemy
-	; fallthrough
-
-.player
-	call SetPlayerTurn
-	ld de, wPartyMon1Item
-	ld a, [wCurBattleMon]
-	ld b, a
-	jr .go
-
-.enemy
-	call SetEnemyTurn
-	ld de, wOTPartyMon1Item
-	ld a, [wCurOTMon]
-	ld b, a
-	; fallthrough
-
-.go
-	push de
-	push bc
-	callfar GetUserItem
-	ld a, [hl]
-	ld [wNamedObjectIndex], a
-	sub BERSERK_GENE
-	pop bc
-	pop de
-	ret nz
-
-	ld [hl], a
-
-	ld h, d
-	ld l, e
-	ld a, b
-	call GetPartyLocation
-	xor a
-	ld [hl], a
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVarAddr
-	push af
-	set SUBSTATUS_CONFUSED, [hl]
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVarAddr
-	push hl
-	push af
-	xor a
-	ld [hl], a
-	ld [wAttackMissed], a
-	ld [wEffectFailed], a
-	farcall BattleCommand_AttackUp2
-	pop af
-	pop hl
-	ld [hl], a
-	call GetItemName
-	ld hl, BattleText_UsersStringBuffer1Activated
-	call StdBattleTextbox
-	callfar BattleCommand_StatUpMessage
-	pop af
-	bit SUBSTATUS_CONFUSED, a
-	ret nz
-	xor a
-	ld [wBattleAfterAnim], a
-	ld de, ANIM_CONFUSED
-	call Call_PlayBattleAnim_OnlyIfVisible
-	call SwitchTurnCore
-	ld hl, BecameConfusedText
-	jp StdBattleTextbox
-
 EnemyTriesToFlee:
 	ld a, [wLinkMode]
 	and a
@@ -402,6 +319,18 @@ DetermineMoveOrder:
 	jr z, .use_move
 	sub BATTLEACTION_SWITCH1
 	jr c, .use_move
+
+	ld a, [wCurMoveNum]
+	ld hl, wBattleMonMoves
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	cp METRONOME
+	jr nz, .skip_metronome
+	ld [wCurPlayerMove], a
+
+.skip_metronome
 	ld a, [wBattlePlayerAction]
 	cp BATTLEPLAYERACTION_SWITCH
 	jr nz, .switch
@@ -428,8 +357,8 @@ DetermineMoveOrder:
 
 .use_move
 	ld a, [wBattlePlayerAction]
-	and a ; BATTLEPLAYERACTION_USEMOVE?
-	jp nz, .player_first
+	cp BATTLEPLAYERACTION_SWITCH
+	jp z, .player_first
 	call CompareMovePriority
 	jr z, .equal_priority
 	jp c, .player_first ; player goes first
@@ -557,7 +486,7 @@ CheckPlayerLockedIn:
 
 ParsePlayerAction:
 	call CheckPlayerLockedIn
-	jp c, .locked_in
+	jr c, .locked_in
 	ld hl, wPlayerSubStatus5
 	bit SUBSTATUS_ENCORED, [hl]
 	jr z, .not_encored
@@ -566,13 +495,13 @@ ParsePlayerAction:
 	jr .encored
 
 .not_encored
+	ld a, [wPlayerSubStatus3]
+	and 1 << SUBSTATUS_BIDE
+	jr nz, .locked_in
 	ld a, [wBattlePlayerAction]
 	cp BATTLEPLAYERACTION_SWITCH
 	jr z, .reset_rage
 	and a
-	jr nz, .reset_bide
-	ld a, [wPlayerSubStatus3]
-	and 1 << SUBSTATUS_BIDE
 	jr nz, .locked_in
 	xor a
 	ld [wMoveSelectionMenuType], a
@@ -583,12 +512,7 @@ ParsePlayerAction:
 	push af
 	call SafeLoadTempTilemapToTilemap
 	call UpdateBattleHuds
-	ld a, [wCurPlayerMove]
-	cp STRUGGLE
-	jr z, .struggle
 	call PlayClickSFX
-
-.struggle
 	ld a, $1
 	ldh [hBGMapMode], a
 	pop af
@@ -623,10 +547,6 @@ ParsePlayerAction:
 	xor a
 	ld [wPlayerProtectCount], a
 	jr .continue_protect
-
-.reset_bide
-	ld hl, wPlayerSubStatus3
-	res SUBSTATUS_BIDE, [hl]
 
 .locked_in
 	xor a
@@ -782,12 +702,6 @@ GetMovePriority:
 ; Return the priority (0-3) of move a.
 
 	ld b, a
-
-	; Vital Throw goes last.
-	cp VITAL_THROW
-	ld a, 0
-	ret z
-
 	call GetMoveEffect
 	ld hl, MoveEffectPriorities
 .loop
@@ -827,7 +741,8 @@ Battle_EnemyFirst:
 	ld [wEnemyGoesFirst], a
 	callfar AI_SwitchOrTryItem
 	jr c, .switch_item
-	call EnemyTurn_EndOpponentProtectEndureDestinyBond
+	callfar DoEnemyTurn
+	call EndOpponentProtectEndureDestinyBond
 	ld a, [wForcedSwitch]
 	and a
 	ret nz
@@ -841,7 +756,8 @@ Battle_EnemyFirst:
 	call ResidualDamage
 	jp z, HandleEnemyMonFaint
 	call RefreshBattleHuds
-	call PlayerTurn_EndOpponentProtectEndureDestinyBond
+	callfar DoPlayerTurn
+	call EndOpponentProtectEndureDestinyBond
 	ld a, [wForcedSwitch]
 	and a
 	ret nz
@@ -863,7 +779,8 @@ Battle_PlayerFirst:
 	call SetEnemyTurn
 	callfar AI_SwitchOrTryItem
 	push af
-	call PlayerTurn_EndOpponentProtectEndureDestinyBond
+	callfar DoPlayerTurn
+	call EndOpponentProtectEndureDestinyBond
 	pop bc
 	ld a, [wForcedSwitch]
 	and a
@@ -884,7 +801,8 @@ Battle_PlayerFirst:
 	call LoadTilemapToTempTilemap
 	call TryEnemyFlee
 	jp c, WildFled_EnemyFled_LinkBattleCanceled
-	call EnemyTurn_EndOpponentProtectEndureDestinyBond
+	callfar DoEnemyTurn
+	call EndOpponentProtectEndureDestinyBond
 	ld a, [wForcedSwitch]
 	and a
 	ret nz
@@ -902,32 +820,19 @@ Battle_PlayerFirst:
 	ld [wBattlePlayerAction], a
 	ret
 
-PlayerTurn_EndOpponentProtectEndureDestinyBond:
-	call SetPlayerTurn
-	call EndUserDestinyBond
-	callfar DoPlayerTurn
-	jp EndOpponentProtectEndureDestinyBond
-
-EnemyTurn_EndOpponentProtectEndureDestinyBond:
-	call SetEnemyTurn
-	call EndUserDestinyBond
-	callfar DoEnemyTurn
-	jp EndOpponentProtectEndureDestinyBond
-
 EndOpponentProtectEndureDestinyBond:
+	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	call GetBattleVarAddr
+	res SUBSTATUS_DESTINY_BOND, [hl]
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVarAddr
 	res SUBSTATUS_PROTECT, [hl]
 	res SUBSTATUS_ENDURE, [hl]
-	ld a, BATTLE_VARS_SUBSTATUS5_OPP
-	call GetBattleVarAddr
-	res SUBSTATUS_DESTINY_BOND, [hl]
 	ret
 
-EndUserDestinyBond:
-	ld a, BATTLE_VARS_SUBSTATUS5
-	call GetBattleVarAddr
-	res SUBSTATUS_DESTINY_BOND, [hl]
+DummyClearZ:
+	ld a, $1
+	and a
 	ret
 
 HasUserFainted:
@@ -951,7 +856,7 @@ ResidualDamage:
 ; or as a result of residual damage.
 ; For Sandstorm damage, see HandleWeather.
 
-	call HasUserFainted
+	call DummyClearZ
 	ret z
 
 	ld a, BATTLE_VARS_STATUS
@@ -973,7 +878,7 @@ ResidualDamage:
 
 	xor a
 	ld [wBattleAfterAnim], a
-	call Call_PlayBattleAnim_OnlyIfVisible
+	call Call_PlayBattleAnim
 	call GetEighthMaxHP
 	ld de, wPlayerToxicCount
 	ldh a, [hBattleTurn]
@@ -1002,9 +907,6 @@ ResidualDamage:
 	call SubtractHPFromUser
 .did_psn_brn
 
-	call HasUserFainted
-	jp z, .fainted
-
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVarAddr
 	bit SUBSTATUS_LEECH_SEED, [hl]
@@ -1014,10 +916,7 @@ ResidualDamage:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_SAP
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	call z, Call_PlayBattleAnim_OnlyIfVisible
+	call Call_PlayBattleAnim
 	call SwitchTurnCore
 
 	call GetEighthMaxHP
@@ -1029,9 +928,6 @@ ResidualDamage:
 	call StdBattleTextbox
 .not_seeded
 
-	call HasUserFainted
-	jr z, .fainted
-
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	bit SUBSTATUS_NIGHTMARE, [hl]
@@ -1039,15 +935,12 @@ ResidualDamage:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_IN_NIGHTMARE
-	call Call_PlayBattleAnim_OnlyIfVisible
+	call Call_PlayBattleAnim
 	call GetQuarterMaxHP
 	call SubtractHPFromUser
 	ld hl, HasANightmareText
 	call StdBattleTextbox
 .not_nightmare
-
-	call HasUserFainted
-	jr z, .fainted
 
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
@@ -1057,7 +950,7 @@ ResidualDamage:
 	xor a
 	ld [wBattleAfterAnim], a
 	ld de, ANIM_IN_NIGHTMARE
-	call Call_PlayBattleAnim_OnlyIfVisible
+	call Call_PlayBattleAnim
 	call GetQuarterMaxHP
 	call SubtractHPFromUser
 	ld hl, HurtByCurseText
@@ -1075,7 +968,7 @@ ResidualDamage:
 	or [hl]
 	ret nz
 
-.fainted
+; fainted
 	call RefreshBattleHuds
 	ld c, 20
 	call DelayFrames
@@ -1128,7 +1021,8 @@ HandlePerishSong:
 	ld [hl], a
 	ld hl, wPartyMon1HP
 	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	xor a
 	ld [hli], a
 	ld [hl], a
@@ -1144,7 +1038,8 @@ HandlePerishSong:
 	ret z
 	ld hl, wOTPartyMon1HP
 	ld a, [wCurOTMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	xor a
 	ld [hli], a
 	ld [hl], a
@@ -1190,19 +1085,12 @@ HandleWrap:
 	dec [hl]
 	jr z, .release_from_bounds
 
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	jr nz, .skip_anim
-
 	call SwitchTurnCore
 	xor a
 	ld [wBattleAfterAnim], a
 	ld [wFXAnimID + 1], a
 	predef PlayBattleAnim
 	call SwitchTurnCore
-
-.skip_anim
 	call GetSixteenthMaxHP
 	call SubtractHPFromUser
 	ld hl, BattleText_UsersHurtByStringBuffer1
@@ -1263,7 +1151,7 @@ HandleLeftovers:
 	ret z
 
 .restore
-	call GetSixteenthMaxHP
+	call GetEighthMaxHP
 	call SwitchTurnCore
 	call RestoreHP
 	ld hl, BattleText_TargetRecoveredWithItem
@@ -1288,30 +1176,13 @@ HandleMysteryberry:
 	ld a, b
 	cp HELD_RESTORE_PP
 	jr nz, .quit
-	ld hl, wPartyMon1PP
-	ld a, [wCurBattleMon]
-	call GetPartyLocation
-	ld d, h
-	ld e, l
-	ld hl, wPartyMon1Moves
-	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld hl, wBattleMonMoves
+	ld de, wBattleMonPP
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .wild
-	ld de, wWildMonPP
-	ld hl, wWildMonMoves
-	ld a, [wBattleMode]
-	dec a
-	jr z, .wild
-	ld hl, wOTPartyMon1PP
-	ld a, [wCurOTMon]
-	call GetPartyLocation
-	ld d, h
-	ld e, l
-	ld hl, wOTPartyMon1Moves
-	ld a, [wCurOTMon]
-	call GetPartyLocation
+	ld hl, wEnemyMonMoves
+	ld de, wEnemyMonPP
 
 .wild
 	ld c, $0
@@ -1333,30 +1204,22 @@ HandleMysteryberry:
 	ret
 
 .restore
-	; lousy hack
-	ld a, [hl]
-	cp SKETCH
-	ld b, 1
-	jr z, .sketch
-	ld b, 5
-.sketch
-	ld a, [de]
-	add b
-	ld [de], a
-	push bc
-	push bc
+	push de
 	ld a, [hl]
 	ld [wTempByteValue], a
-	ld de, wBattleMonMoves - 1
-	ld hl, wBattleMonPP
+	ld de, wPartyMon1Moves
+	ld hl, wPartyMon1PP
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .player_pp
-	ld de, wEnemyMonMoves - 1
-	ld hl, wEnemyMonPP
-.player_pp
-	inc de
-	pop bc
+	jr z, .ok
+	ld de, wOTPartyMon1Moves
+	ld hl, wOTPartyMon1PP
+	ld a, [wBattleMode]
+	dec a
+	jr nz, .ok
+	ld de, wWildMonMoves
+	ld hl, wWildMonPP
+.ok
 	ld b, 0
 	add hl, bc
 	push hl
@@ -1364,46 +1227,42 @@ HandleMysteryberry:
 	ld l, e
 	add hl, bc
 	pop de
-	pop bc
 
+	ld b, 5
 	ld a, [wTempByteValue]
+	cp SKETCH
+	jr nz, .got_PP
+	ld b, 1
+
+.got_PP
 	cp [hl]
-	jr nz, .skip_checks
+	jr nz, .check_transform
 	ldh a, [hBattleTurn]
 	and a
+	ld hl, wPartyMon1Item
 	ld a, [wPlayerSubStatus5]
 	jr z, .check_transform
+	ld hl, wOTPartyMon1Item
 	ld a, [wEnemySubStatus5]
 .check_transform
 	bit SUBSTATUS_TRANSFORMED, a
 	jr nz, .skip_checks
-	ld a, [de]
-	add b
+	ld a, b
 	ld [de], a
 .skip_checks
+	ld a, b
+	pop de
+	ld [de], a
+	xor a
+	ld [hl], a
 	callfar GetUserItem
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	xor a
 	ld [hl], a
-	call GetPartymonItem
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .consume_item
-	ld a, [wBattleMode]
-	dec a
-	jr z, .skip_consumption
-	call GetOTPartymonItem
-
-.consume_item
-	xor a
-	ld [hl], a
-
-.skip_consumption
 	call GetItemName
 	call SwitchTurnCore
 	call ItemRecoveryAnim
-	call SwitchTurnCore
 	ld hl, BattleText_UserRecoveredPPUsing
 	jp StdBattleTextbox
 
@@ -1452,10 +1311,10 @@ HandleFutureSight:
 	ld [wAlreadyDisobeyed], a
 	ld a, EFFECTIVE
 	ld [wTypeModifier], a
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	ld c, a
 	callfar DoMove
-	xor a
-	ld [wCurDamage], a
-	ld [wCurDamage + 1], a
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr
@@ -1479,10 +1338,6 @@ HandleDefrost:
 	bit FRZ, a
 	ret z
 
-	ld a, [wPlayerJustGotFrozen]
-	and a
-	ret nz
-
 	call BattleRandom
 	cp 10 percent
 	ret nc
@@ -1490,7 +1345,8 @@ HandleDefrost:
 	ld [wBattleMonStatus], a
 	ld a, [wCurBattleMon]
 	ld hl, wPartyMon1Status
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld [hl], 0
 	call UpdateBattleHuds
 	call SetEnemyTurn
@@ -1501,9 +1357,6 @@ HandleDefrost:
 	ld a, [wEnemyMonStatus]
 	bit FRZ, a
 	ret z
-	ld a, [wEnemyJustGotFrozen]
-	and a
-	ret nz
 	call BattleRandom
 	cp 10 percent
 	ret nc
@@ -1515,7 +1368,8 @@ HandleDefrost:
 	jr z, .wild
 	ld a, [wCurOTMon]
 	ld hl, wOTPartyMon1Status
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld [hl], 0
 .wild
 
@@ -1573,16 +1427,12 @@ HandleScreens:
 
 .CheckPlayer:
 	call SetPlayerTurn
-	ld de, .Your
-	call .Copy
 	ld hl, wPlayerScreens
 	ld de, wPlayerLightScreenCount
-	jr .TickScreens
+	jp .TickScreens
 
 .CheckEnemy:
 	call SetEnemyTurn
-	ld de, .Enemy
-	call .Copy
 	ld hl, wEnemyScreens
 	ld de, wEnemyLightScreenCount
 
@@ -1592,15 +1442,6 @@ HandleScreens:
 	bit SCREENS_REFLECT, [hl]
 	call nz, .ReflectTick
 	ret
-
-.Copy:
-	ld hl, wStringBuffer1
-	jp CopyName2
-
-.Your:
-	db "みかた@"
-.Enemy:
-	db "てき@"
 
 .LightScreenTick:
 	ld a, [de]
@@ -1658,11 +1499,6 @@ HandleWeather:
 	call SetPlayerTurn
 
 .SandstormDamage:
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
-	ret nz
-
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
 	and a
@@ -1732,16 +1568,7 @@ HandleWeather:
 	dw BattleText_TheSandstormSubsided
 	assert_table_length NUM_WEATHERS
 
-SubtractHPFromTarget:
-	call SubtractHP
-	jp UpdateHPBar
-
 SubtractHPFromUser:
-; Subtract HP from mon
-	call SubtractHP
-	jp UpdateHPBarBattleHuds
-
-SubtractHP:
 	ld hl, wBattleMonHP
 	ldh a, [hBattleTurn]
 	and a
@@ -1759,18 +1586,15 @@ SubtractHP:
 	sbc b
 	ld [hl], a
 	ld [wHPBuffer3 + 1], a
-	ret nc
+	jr nc, .done
 
-	ld a, [wHPBuffer2]
-	ld c, a
-	ld a, [wHPBuffer2 + 1]
-	ld b, a
 	xor a
 	ld [hli], a
 	ld [hl], a
 	ld [wHPBuffer3], a
 	ld [wHPBuffer3 + 1], a
-	ret
+.done
+	jp UpdateHPBarBattleHuds
 
 GetSixteenthMaxHP:
 	call GetQuarterMaxHP
@@ -1852,7 +1676,7 @@ GetMaxHP:
 	ld c, a
 	ret
 
-GetHalfHP: ; unreferenced
+GetHalfHP:
 	ld hl, wBattleMonHP
 	ldh a, [hBattleTurn]
 	and a
@@ -1930,10 +1754,6 @@ RestoreHP:
 	jp SwitchTurnCore
 
 UpdateHPBarBattleHuds:
-	call UpdateHPBar
-	jp UpdateBattleHuds
-
-UpdateHPBar:
 	hlcoord 10, 9
 	ldh a, [hBattleTurn]
 	and a
@@ -1946,7 +1766,7 @@ UpdateHPBar:
 	ld [wWhichHPBar], a
 	predef AnimateHPBar
 	pop bc
-	ret
+	jp UpdateBattleHuds
 
 HandleEnemyMonFaint:
 	call FaintEnemyPokemon
@@ -1998,46 +1818,11 @@ HandleEnemyMonFaint:
 
 .dont_flee
 	call ForcePlayerMonChoice
-	ld a, BATTLEPLAYERACTION_USEITEM
-	ld [wBattlePlayerAction], a
-	call HandleEnemySwitch
-	jp z, WildFled_EnemyFled_LinkBattleCanceled
-	jr DoubleSwitch
-
 .player_mon_not_fainted
 	ld a, BATTLEPLAYERACTION_USEITEM
 	ld [wBattlePlayerAction], a
 	call HandleEnemySwitch
 	jp z, WildFled_EnemyFled_LinkBattleCanceled
-	xor a ; BATTLEPLAYERACTION_USEMOVE
-	ld [wBattlePlayerAction], a
-	ret
-
-DoubleSwitch:
-	ldh a, [hSerialConnectionStatus]
-	cp USING_EXTERNAL_CLOCK
-	jr z, .player_1
-	call ClearSprites
-	hlcoord 1, 0
-	lb bc, 4, 10
-	call ClearBox
-	call PlayerPartyMonEntrance
-	ld a, $1
-	call EnemyPartyMonEntrance
-	jr .done
-
-.player_1
-	ld a, [wCurPartyMon]
-	push af
-	ld a, $1
-	call EnemyPartyMonEntrance
-	call ClearSprites
-	call LoadTilemapToTempTilemap
-	pop af
-	ld [wCurPartyMon], a
-	call PlayerPartyMonEntrance
-
-.done
 	xor a ; BATTLEPLAYERACTION_USEMOVE
 	ld [wBattlePlayerAction], a
 	ret
@@ -2049,7 +1834,8 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	jr z, .wild
 	ld a, [wCurOTMon]
 	ld hl, wOTPartyMon1HP
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	xor a
 	ld [hli], a
 	ld [hl], a
@@ -2058,7 +1844,9 @@ UpdateBattleStateAndExperienceAfterEnemyFaint:
 	ld hl, wPlayerSubStatus3
 	res SUBSTATUS_IN_LOOP, [hl]
 	xor a
-	ld hl, wEnemyDamageTaken
+	ld hl, wPlayerDamageTaken
+	ld [hli], a
+	ld [hli], a
 	ld [hli], a
 	ld [hl], a
 	call NewEnemyMonStatus
@@ -2242,11 +2030,10 @@ HandleEnemySwitch:
 	ld hl, wEnemyHPPal
 	ld e, HP_BAR_LENGTH_PX
 	call UpdateHPPal
-	call WaitBGMap
-	farcall EnemySwitch_TrainerHud
+	callfar EnemySwitch_TrainerHud
 	ld a, [wLinkMode]
 	and a
-	jr z, .not_linked
+	jr z, EnemyPartyMonEntrance
 
 	call LinkBattleSendReceiveAction
 	ld a, [wBattleAction]
@@ -2255,31 +2042,13 @@ HandleEnemySwitch:
 
 	call SafeLoadTempTilemapToTilemap
 
-.not_linked
-	ld hl, wBattleMonHP
-	ld a, [hli]
-	or [hl]
-	ld a, $0
-	jr nz, EnemyPartyMonEntrance
-	inc a
-	ret
-
 EnemyPartyMonEntrance:
-	push af
 	xor a
 	ld [wEnemySwitchMonIndex], a
 	call NewEnemyMonStatus
 	call ResetEnemyStatLevels
 	call BreakAttraction
-	pop af
-	and a
-	jr nz, .set
 	call EnemySwitch
-	jr .done_switch
-
-.set
-	call EnemySwitch_SetMode
-.done_switch
 	call ResetBattleParticipants
 	call SetEnemyTurn
 	call SpikesDamage
@@ -2314,7 +2083,7 @@ WinTrainerBattle:
 	ld a, [wBattleType]
 	cp BATTLETYPE_CANLOSE
 	jr nz, .skip_heal
-	predef HealParty
+	callfar HealParty
 .skip_heal
 
 	ld a, [wDebugFlags]
@@ -2323,13 +2092,13 @@ WinTrainerBattle:
 	call PrintWinLossText
 .skip_win_loss_text
 
-	ld a, [wAmuletCoin]
-	and a
-	call nz, .DoubleReward
-	call .CheckMaxedOutMomMoney
-	push af
-	ld a, FALSE
-	jr nc, .okay
+	ld a, [wBattleMonItem]
+	ld b, a
+	callfar GetItemHeldEffect
+	ld a, b
+	cp HELD_AMULET_COIN
+	call z, DoubleReward
+
 	ld a, [wMomSavingMoney]
 	and MOM_SAVING_MONEY_MASK
 	cp (1 << MOM_SAVING_SOME_MONEY_F) | (1 << MOM_SAVING_HALF_MONEY_F)
@@ -2357,14 +2126,12 @@ WinTrainerBattle:
 	jr .loop2
 
 .done
-	call .DoubleReward
-	call .DoubleReward
-	pop af
-	jr nc, .KeepItAll
+	call DoubleReward
+	call DoubleReward
 	ld a, [wMomSavingMoney]
 	and MOM_SAVING_MONEY_MASK
 	jr z, .KeepItAll
-	ld hl, .SentToMomTexts
+	ld hl, SentToMomTexts
 	dec a
 	ld c, a
 	ld b, 0
@@ -2395,36 +2162,6 @@ WinTrainerBattle:
 	pop bc
 	ret
 
-.DoubleReward:
-	ld hl, wBattleReward + 2
-	sla [hl]
-	dec hl
-	rl [hl]
-	dec hl
-	rl [hl]
-	ret nc
-	ld a, $ff
-	ld [hli], a
-	ld [hli], a
-	ld [hl], a
-	ret
-
-.SentToMomTexts:
-; entries correspond to MOM_SAVING_* constants
-	dw SentSomeToMomText
-	dw SentHalfToMomText
-	dw SentAllToMomText
-
-.CheckMaxedOutMomMoney:
-	ld hl, wMomsMoney + 2
-	ld a, [hld]
-	cp LOW(MAX_MONEY)
-	ld a, [hld]
-	sbc HIGH(MAX_MONEY) ; mid
-	ld a, [hl]
-	sbc HIGH(MAX_MONEY >> 8)
-	ret
-
 AddBattleMoneyToAccount:
 	ld c, 3
 	and a
@@ -2452,6 +2189,26 @@ AddBattleMoneyToAccount:
 	ld [hl], LOW(MAX_MONEY)
 	ret
 
+DoubleReward:
+	ld hl, wBattleReward + 2
+	sla [hl]
+	dec hl
+	rl [hl]
+	dec hl
+	rl [hl]
+	ret nc
+	ld a, $ff
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ret
+
+SentToMomTexts:
+; entries correspond to MOM_SAVING_* constants
+	dw SentSomeToMomText
+	dw SentHalfToMomText
+	dw SentAllToMomText
+
 PlayVictoryMusic:
 	push de
 	ld de, MUSIC_NONE
@@ -2461,14 +2218,7 @@ PlayVictoryMusic:
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .trainer_victory
-	push de
-	call IsAnyMonHoldingExpShare
-	pop de
-	jr nz, .play_music
-	ld hl, wPayDayMoney
-	ld a, [hli]
-	or [hl]
-	jr nz, .play_music
+
 	ld a, [wBattleParticipantsNotFainted]
 	and a
 	jr z, .lost
@@ -2476,7 +2226,8 @@ PlayVictoryMusic:
 
 .trainer_victory
 	ld de, MUSIC_GYM_VICTORY
-	call IsGymLeader
+	ld a, [wOtherTrainerClass]
+	cp RIVAL1
 	jr c, .play_music
 	ld de, MUSIC_TRAINER_VICTORY
 
@@ -2486,22 +2237,6 @@ PlayVictoryMusic:
 .lost
 	pop de
 	ret
-
-IsKantoGymLeader:
-	ld hl, KantoGymLeaders
-	jr IsGymLeaderCommon
-
-IsGymLeader:
-	ld hl, GymLeaders
-IsGymLeaderCommon:
-	push de
-	ld a, [wOtherTrainerClass]
-	ld de, 1
-	call IsInArray
-	pop de
-	ret
-
-INCLUDE "data/trainers/leaders.asm"
 
 HandlePlayerMonFaint:
 	call FaintYourPokemon
@@ -2546,7 +2281,9 @@ HandlePlayerMonFaint:
 	ld [wBattlePlayerAction], a
 	call HandleEnemySwitch
 	jp z, WildFled_EnemyFled_LinkBattleCanceled
-	jp DoubleSwitch
+	xor a ; BATTLEPLAYERACTION_USEMOVE
+	ld [wBattlePlayerAction], a
+	ret
 
 UpdateFaintedPlayerMon:
 	ld a, [wCurBattleMon]
@@ -2558,7 +2295,7 @@ UpdateFaintedPlayerMon:
 	res SUBSTATUS_IN_LOOP, [hl]
 	xor a
 	ld [wLowHealthAlarm], a
-	ld hl, wPlayerDamageTaken
+	ld hl, wEnemyDamageTaken
 	ld [hli], a
 	ld [hl], a
 	ld [wBattleMonStatus], a
@@ -2616,10 +2353,25 @@ AskUseNextPokemon:
 	jp TryToRunAwayFromBattle
 
 ForcePlayerMonChoice:
-	call EmptyBattleTextbox
 	call LoadStandardMenuHeader
-	call SetUpBattlePartyMenu
-	call ForcePickPartyMonInBattle
+	call ClearBGPalettes
+	farcall LoadPartyMenuGFX
+	farcall InitPartyMenuWithCancel
+	farcall InitPartyMenuGFX
+
+.loop
+	ld a, PARTYMENUACTION_SWITCH
+	ld [wPartyMenuActionText], a
+	farcall WritePartyMenuTilemap
+	farcall PlacePartyMenuText
+	call WaitBGMap
+	call SetDefaultBGPAndOBP
+	call DelayFrame
+	farcall PartyMenuSelect
+	jr c, .loop
+	call CheckIfCurPartyMonIsFitToFight
+	jr z, .loop
+
 	ld a, [wLinkMode]
 	cp LINK_COLOSSEUM
 	jr nz, .skip_link
@@ -2630,23 +2382,6 @@ ForcePlayerMonChoice:
 .skip_link
 	xor a ; BATTLEPLAYERACTION_USEMOVE
 	ld [wBattlePlayerAction], a
-	ld hl, wEnemyMonHP
-	ld a, [hli]
-	or [hl]
-	jr nz, .send_out_pokemon
-
-	call ClearSprites
-	call ClearBGPalettes
-	call _LoadHPBar
-	call ExitMenu
-	call LoadTilemapToTempTilemap
-	call WaitBGMap
-	call GetMemSGBLayout
-	call SetDefaultBGPAndOBP
-	xor a
-	ret
-
-.send_out_pokemon
 	call ClearSprites
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
@@ -2669,95 +2404,9 @@ ForcePlayerMonChoice:
 	call LoadTilemapToTempTilemap
 	call SetPlayerTurn
 	call SpikesDamage
-	ld a, $1
-	and a
-	ret
-
-PlayerPartyMonEntrance:
-	ld a, [wCurBattleMon]
-	ld [wLastPlayerMon], a
-	ld a, [wCurPartyMon]
-	ld [wCurBattleMon], a
-	call AddBattleParticipant
-	call InitBattleMon
-	call ResetPlayerStatLevels
-	call SendOutMonText
-	call NewBattleMonStatus
-	call BreakAttraction
-	call SendOutPlayerMon
-	call EmptyBattleTextbox
-	call LoadTilemapToTempTilemap
-	call SetPlayerTurn
-	jp SpikesDamage
-
-SetUpBattlePartyMenu:
-	call ClearBGPalettes
-	farcall LoadPartyMenuGFX
-	farcall InitPartyMenuWithCancel
-	farcall InitPartyMenuGFX
-	ret
-
-PickPartyMonInBattle:
-.loop
-	ld a, PARTYMENUACTION_SWITCH
-	ld [wPartyMenuActionText], a
-	farcall WritePartyMenuTilemap
-	farcall PlacePartyMenuText
-	call WaitBGMap
-	call SetDefaultBGPAndOBP
-	call DelayFrame
-	farcall PartyMenuSelect
-	ret c
-	call CheckIfCurPartyMonIsFitToFight
-	jr z, .loop
-	xor a
-	ret
-
-SwitchMonAlreadyOut:
-	ld hl, wCurBattleMon
-	ld a, [wCurPartyMon]
-	cp [hl]
-	jr nz, .notout
-
-	ld hl, BattleText_MonIsAlreadyOut
-	call StdBattleTextbox
-	scf
-	ret
-
-.notout
-	xor a
-	ret
-
-ForcePickPartyMonInBattle:
-; Can't back out.
-
-.pick
-	call PickPartyMonInBattle
-	ret nc
-
-	ld de, SFX_WRONG
-	call PlaySFX
-	call WaitSFX
-	jr .pick
-
-PickSwitchMonInBattle:
-.pick
-	call PickPartyMonInBattle
-	ret c
-	call SwitchMonAlreadyOut
-	jr c, .pick
-	xor a
-	ret
-
-ForcePickSwitchMonInBattle:
-; Can't back out.
-
-.pick
-	call ForcePickPartyMonInBattle
-	call SwitchMonAlreadyOut
-	jr c, .pick
-
-	xor a
+	ld hl, wEnemyMonHP
+	ld a, [hli]
+	or [hl]
 	ret
 
 LostBattle:
@@ -2818,7 +2467,8 @@ LostBattle:
 EnemyMonFaintedAnimation:
 	hlcoord 12, 5
 	decoord 12, 6
-	jp MonFaintedAnimation
+	call MonFaintedAnimation
+	ret
 
 PlayerMonFaintedAnimation:
 	hlcoord 1, 10
@@ -2933,9 +2583,7 @@ ForceEnemySwitch:
 	call NewEnemyMonStatus
 	call ResetEnemyStatLevels
 	call ShowSetEnemyMonAndSendOutAnimation
-	call BreakAttraction
-	call ResetBattleParticipants
-	ret
+	jp BreakAttraction
 
 EnemySwitch:
 	call CheckWhetherToAskSwitch
@@ -2960,8 +2608,6 @@ EnemySwitch:
 	ld [wBattleParticipantsNotFainted], a
 	ld [wBattleParticipantsIncludingFainted], a
 	ld [wBattlePlayerAction], a
-	inc a
-	ld [wEnemyIsSwitching], a
 	call LoadTilemapToTempTilemap
 	jp PlayerSwitch
 
@@ -2973,8 +2619,6 @@ EnemySwitch_SetMode:
 .skip
 	; 'b' contains the PartyNr of the mon the AI will switch to
 	call LoadEnemyMonToSwitchTo
-	ld a, 1
-	ld [wEnemyIsSwitching], a
 	call ClearEnemyMonBox
 	call ShowBattleTextEnemySentOut
 	jp ShowSetEnemyMonAndSendOutAnimation
@@ -3065,7 +2709,8 @@ FindMonInOTPartyToSwitchIntoBattle:
 	ld hl, wOTPartyMon1HP
 	push bc
 	ld a, b
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	ld c, a
 	ld a, [hl]
@@ -3085,7 +2730,8 @@ LookUpTheEffectivenessOfEveryMove:
 	push bc
 	ld hl, wOTPartyMon1Moves
 	ld a, b
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	pop bc
 	ld e, NUM_MOVES + 1
 .loop
@@ -3217,7 +2863,8 @@ ScoreMonTypeMatchups:
 	ld hl, wOTPartyMon1HP
 	push bc
 	ld a, b
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	pop bc
 	ld a, [hli]
 	ld c, a
@@ -3233,7 +2880,8 @@ LoadEnemyMonToSwitchTo:
 	ld a, b
 	ld [wCurPartyMon], a
 	ld hl, wOTPartyMon1Level
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hl]
 	ld [wCurPartyLevel], a
 	ld a, [wCurPartyMon]
@@ -3246,18 +2894,6 @@ LoadEnemyMonToSwitchTo:
 	ld [wTempEnemyMonSpecies], a
 	ld [wCurPartySpecies], a
 	call LoadEnemyMon
-
-	ld a, [wCurPartySpecies]
-	cp UNOWN
-	jr nz, .skip_unown
-	ld a, [wFirstUnownSeen]
-	and a
-	jr nz, .skip_unown
-	ld hl, wEnemyMonDVs
-	predef GetUnownLetter
-	ld a, [wUnownLetter]
-	ld [wFirstUnownSeen], a
-.skip_unown
 
 	ld hl, wEnemyMonHP
 	ld a, [hli]
@@ -3306,9 +2942,34 @@ OfferSwitch:
 	ld a, [wMenuCursorY]
 	dec a
 	jr nz, .said_no
-	call SetUpBattlePartyMenu
-	call PickSwitchMonInBattle
+
+	call ClearBGPalettes
+	farcall LoadPartyMenuGFX
+	farcall InitPartyMenuWithCancel
+	farcall InitPartyMenuGFX
+
+.loop
+	ld a, PARTYMENUACTION_SWITCH
+	ld [wPartyMenuActionText], a
+	farcall WritePartyMenuTilemap
+	farcall PlacePartyMenuText
+	call WaitBGMap
+	call SetDefaultBGPAndOBP
+	call DelayFrame
+	farcall PartyMenuSelect
 	jr c, .canceled_switch
+	ld hl, wCurBattleMon
+	ld a, [wCurPartyMon]
+	cp [hl]
+	jr nz, .selected
+	ld hl, BattleText_MonIsAlreadyOut
+	call StdBattleTextbox
+	jr .loop
+
+.selected
+	call CheckIfCurPartyMonIsFitToFight
+	jr z, .loop
+
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
 	ld a, [wCurPartyMon]
@@ -3318,9 +2979,6 @@ OfferSwitch:
 	call _LoadHPBar
 	pop af
 	ld [wCurPartyMon], a
-	xor a
-	ld [wCurEnemyMove], a
-	ld [wCurPlayerMove], a
 	and a
 	ret
 
@@ -3343,8 +3001,10 @@ ClearEnemyMonBox:
 	hlcoord 1, 0
 	lb bc, 4, 10
 	call ClearBox
-	call WaitBGMap
-	jp FinishBattleAnim
+	call FinishBattleAnim
+	ld a, $1
+	ldh [hBGMapMode], a
+	ret
 
 ShowBattleTextEnemySentOut:
 	callfar Battle_GetTrainerName
@@ -3439,7 +3099,8 @@ CheckPlayerPartyForFitMon:
 CheckIfCurPartyMonIsFitToFight:
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMon1HP
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hli]
 	or [hl]
 	ret nz
@@ -3473,10 +3134,6 @@ TryToRunAwayFromBattle:
 	jp z, .can_escape
 	cp BATTLETYPE_CONTEST
 	jp z, .can_escape
-	cp BATTLETYPE_TRAP
-	jp z, .cant_escape
-	cp BATTLETYPE_FORCESHINY
-	jp z, .cant_escape
 
 	ld a, [wLinkMode]
 	and a
@@ -3622,7 +3279,6 @@ TryToRunAwayFromBattle:
 	and BATTLERESULT_BITMASK
 	add b
 	ld [wBattleResult], a
-	call StopDangerSound
 	push de
 	ld de, SFX_RUN
 	call WaitPlaySFX
@@ -3685,7 +3341,7 @@ BattleCheckEnemyShininess:
 BattleCheckShininess:
 	ld b, h
 	ld c, l
-	callfar CheckShininess
+	farcall CheckShininess
 	ret
 
 GetPartyMonDVs:
@@ -3695,7 +3351,8 @@ GetPartyMonDVs:
 	ret z
 	ld hl, wPartyMon1DVs
 	ld a, [wCurBattleMon]
-	jp GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	jp AddNTimes
 
 GetEnemyMonDVs:
 	ld hl, wEnemyMonDVs
@@ -3708,7 +3365,8 @@ GetEnemyMonDVs:
 	ret z
 	ld hl, wOTPartyMon1DVs
 	ld a, [wCurOTMon]
-	jp GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	jp AddNTimes
 
 ResetPlayerStatLevels:
 	ld a, BASE_STAT_LEVEL
@@ -3722,8 +3380,9 @@ ResetPlayerStatLevels:
 
 InitEnemyMon:
 	ld a, [wCurPartyMon]
+	ld bc, PARTYMON_STRUCT_LENGTH
 	ld hl, wOTPartyMon1Species
-	call GetPartyLocation
+	call AddNTimes
 	ld de, wEnemyMonSpecies
 	ld bc, MON_OT_ID
 	call CopyBytes
@@ -3813,7 +3472,6 @@ SendOutPlayerMon:
 	ld [wLastPlayerCounterMove], a
 	ld [wLastEnemyCounterMove], a
 	ld [wLastPlayerMove], a
-	call CheckAmuletCoin
 	call FinishBattleAnim
 	xor a
 	ld [wEnemyWrapCount], a
@@ -3878,13 +3536,11 @@ BreakAttraction:
 SpikesDamage:
 	ld hl, wPlayerScreens
 	ld de, wBattleMonType
-	ld bc, UpdatePlayerHUD
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .ok
 	ld hl, wEnemyScreens
 	ld de, wEnemyMonType
-	ld bc, UpdateEnemyHUD
 .ok
 
 	bit SCREENS_SPIKES, [hl]
@@ -3899,21 +3555,11 @@ SpikesDamage:
 	cp FLYING
 	ret z
 
-	push bc
-
 	ld hl, BattleText_UserHurtBySpikes ; "hurt by SPIKES!"
 	call StdBattleTextbox
 
 	call GetEighthMaxHP
-	call SubtractHPFromTarget
-
-	pop hl
-	call .hl
-
-	jp WaitBGMap
-
-.hl
-	jp hl
+	jp SubtractHPFromUser
 
 PursuitSwitch:
 	ld a, BATTLE_VARS_MOVE
@@ -4004,6 +3650,62 @@ RecallPlayerMon:
 	call Call_PlayBattleAnim
 	pop af
 	ldh [hBattleTurn], a
+	ret
+
+Function3d916: ; unreferenced
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_TRANSFORMED, a
+	ret nz
+	ld a, [wCurBattleMon]
+	ld hl, wPartyMon1Moves
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld de, wBattleMonMoves
+	jr UpdatePP
+
+Function3d92d: ; unreferenced
+	ld a, [wBattleMode]
+	dec a
+	ret z
+	ld a, [wEnemySubStatus5]
+	bit SUBSTATUS_TRANSFORMED, a
+	ret nz
+
+	ld a, [wCurOTMon]
+	ld hl, wOTPartyMon1Moves
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld de, wEnemyMonMoves
+
+UpdatePP:
+	ld b, NUM_MOVES
+.loop
+	ld a, [de]
+	and a
+	jr z, .done
+	cp [hl]
+	jr nz, .next
+	push hl
+	push de
+	push bc
+rept NUM_MOVES + 2 ; wEnemyMonPP - wEnemyMonMoves
+	inc de
+endr
+	ld bc, MON_PP - MON_MOVES
+	add hl, bc
+	ld a, [de]
+	ld [hl], a
+	pop bc
+	pop de
+	pop hl
+
+.next
+	inc hl
+	inc de
+	dec b
+	jr nz, .loop
+
+.done
 	ret
 
 HandleHealingItems:
@@ -4158,9 +3860,7 @@ UseHeldStatusHealingItem:
 	ret z
 	xor a
 	ld [hl], a
-	push bc
 	call UpdateOpponentInParty
-	pop bc
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVarAddr
 	and [hl]
@@ -4169,14 +3869,7 @@ UseHeldStatusHealingItem:
 	call GetBattleVarAddr
 	and [hl]
 	res SUBSTATUS_NIGHTMARE, [hl]
-	ld a, b
-	cp ALL_STATUS
-	jr nz, .skip_confuse
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVarAddr
-	res SUBSTATUS_CONFUSED, [hl]
 
-.skip_confuse
 	ld hl, CalcEnemyStats
 	ldh a, [hBattleTurn]
 	and a
@@ -4184,15 +3877,10 @@ UseHeldStatusHealingItem:
 	ld hl, CalcPlayerStats
 
 .got_pointer
-	call SwitchTurnCore
 	ld a, BANK(CalcPlayerStats) ; aka BANK(CalcEnemyStats)
 	rst FarCall
-	call SwitchTurnCore
 	call ItemRecoveryAnim
-	call UseOpponentItem
-	ld a, $1
-	and a
-	ret
+	jp UseOpponentItem
 
 INCLUDE "data/battle/held_heal_status.asm"
 
@@ -4204,12 +3892,8 @@ UseConfusionHealingItem:
 	callfar GetOpponentItem
 	ld a, b
 	cp HELD_HEAL_CONFUSION
-	jr z, .heal_status
-	cp HELD_HEAL_STATUS
-	ret nz
-
-.heal_status
 	ld a, [hl]
+	ret nz
 	ld [wNamedObjectIndex], a
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVarAddr
@@ -4310,14 +3994,16 @@ INCLUDE "data/battle/held_stat_up.asm"
 GetPartymonItem:
 	ld hl, wPartyMon1Item
 	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld bc, wBattleMonItem
 	ret
 
 GetOTPartymonItem:
 	ld hl, wOTPartyMon1Item
 	ld a, [wCurOTMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld bc, wEnemyMonItem
 	ret
 
@@ -4358,7 +4044,7 @@ DrawPlayerHUD:
 	lb bc, 5, 11
 	call ClearBox
 
-	farcall DrawPlayerHUDBorder
+	callfar DrawPlayerHUDBorder
 
 	hlcoord 18, 9
 	ld [hl], $73 ; vertical bar
@@ -4367,15 +4053,14 @@ DrawPlayerHUD:
 	; HP bar
 	hlcoord 10, 9
 	ld b, 1
-	xor a ; PARTYMON
-	ld [wMonType], a
 	predef DrawPlayerHP
 
 	; Exp bar
 	push de
 	ld a, [wCurBattleMon]
 	ld hl, wPartyMon1Exp + 2
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld d, h
 	ld e, l
 
@@ -4424,7 +4109,8 @@ PrintPlayerHUD:
 
 	ld a, [wCurBattleMon]
 	ld hl, wPartyMon1DVs
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld de, wTempMonDVs
 	ld a, [hli]
 	ld [de], a
@@ -4437,7 +4123,8 @@ PrintPlayerHUD:
 	call CopyBytes ; battle_struct and party_struct end with the same data
 	ld a, [wCurBattleMon]
 	ld hl, wPartyMon1Species
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
@@ -4502,7 +4189,7 @@ DrawEnemyHUD:
 	lb bc, 4, 11
 	call ClearBox
 
-	farcall DrawEnemyHUDBorder
+	callfar DrawEnemyHUDBorder
 
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurSpecies], a
@@ -4729,6 +4416,7 @@ BattleMenu_Pack:
 	cp BATTLETYPE_CONTEST
 	jr z, .contest
 
+	farcall AIChooseMove
 	farcall BattlePack
 	ld a, [wBattlePlayerAction]
 	and a ; BATTLEPLAYERACTION_USEMOVE?
@@ -4926,6 +4614,8 @@ TryPlayerSwitch:
 	jp z, BattleMenuPKMN_Loop
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
+	ld a, [wCurPartyMon]
+	ld [wCurBattleMon], a
 	ld a, BATTLEPLAYERACTION_SWITCH
 	ld [wBattlePlayerAction], a
 	call ClearPalettes
@@ -4935,8 +4625,6 @@ TryPlayerSwitch:
 	call CloseWindow
 	call GetMemSGBLayout
 	call SetDefaultBGPAndOBP
-	ld a, [wCurPartyMon]
-	ld [wCurBattleMon], a
 PlayerSwitch:
 	ld a, 1
 	ld [wPlayerIsSwitching], a
@@ -5063,17 +4751,6 @@ BattleMenu_Run:
 	ret nz
 	jp BattleMenu
 
-CheckAmuletCoin:
-	ld a, [wBattleMonItem]
-	ld b, a
-	callfar GetItemHeldEffect
-	ld a, b
-	cp HELD_AMULET_COIN
-	ret nz
-	ld a, 1
-	ld [wAmuletCoin], a
-	ret
-
 MoveSelectionScreen:
 	ld hl, wEnemyMonMoves
 	ld a, [wMoveSelectionMenuType]
@@ -5157,13 +4834,6 @@ MoveSelectionScreen:
 	cp LINK_COLOSSEUM
 	jr z, .okay
 	ld b, PAD_DOWN | PAD_UP | PAD_A | PAD_B | PAD_SELECT
-IF DEF(_DEBUG)
-	ld a, [wDebugFlags]
-	bit DEBUG_BATTLE_F, a
-	jr z, .okay
-	ld b, $ff
-	ld c, $2f
-ENDC
 
 .okay
 	ld a, b
@@ -5186,11 +4856,6 @@ ENDC
 	jr .interpret_joypad
 
 .battle_player_moves
-IF DEF(_DEBUG)
-	ld a, [wDebugFlags]
-	bit DEBUG_BATTLE_F, a
-	jr nz, .interpret_joypad
-ENDC
 	call MoveInfoBox
 	ld a, [wSwappingMove]
 	and a
@@ -5211,21 +4876,6 @@ ENDC
 	jp nz, .pressed_down
 	bit B_PAD_SELECT, a
 	jp nz, .pressed_select
-IF DEF(_DEBUG)
-	ld b, a
-	ld a, [wDebugFlags]
-	bit DEBUG_BATTLE_F, a
-	ld a, b
-	jr z, .asm_3e41d
-	bit B_PAD_START, a
-	jp nz, .asm_3e4b4
-	bit B_PAD_RIGHT, a
-	jp nz, .asm_3e4e3
-	bit B_PAD_LEFT, a
-	jp nz, .asm_3e4dd
-.asm_3e41d
-ENDC
-
 	bit B_PAD_B, a
 	; A button
 	push af
@@ -5322,58 +4972,6 @@ ENDC
 	ld [wMenuCursorY], a
 	jp .menu_loop
 
-IF DEF(_DEBUG)
-.asm_3e4b4:
-	bit B_PAD_START, a
-	ld a, 0
-	jr nz, .asm_3e4bc
-	ld a, 1
-.asm_3e4bc
-	ldh [hBattleTurn], a
-	call SafeLoadTempTilemapToTilemap
-	call .asm_3e4f0
-	ld a, [wUnusedPlayerLockedMove]
-	and a
-	jp z, MoveSelectionScreen
-	ld [wFXAnimID], a
-	xor a
-	ld [wBattleAfterAnim], a
-	ld [wFXAnimID + 1], a
-	predef PlayBattleAnim
-	jp MoveSelectionScreen
-
-.asm_3e4dd:
-	ld a, [wUnusedPlayerLockedMove]
-	dec a
-	jr .asm_3e4e7
-
-.asm_3e4e3:
-	ld a, [wUnusedPlayerLockedMove]
-	inc a
-.asm_3e4e7
-	ld [wUnusedPlayerLockedMove], a
-	call .asm_3e4f0
-	jp MoveSelectionScreen
-
-.asm_3e4f0:
-	hlcoord 10, 16
-	lb bc, 2, 10
-	call ClearBox
-	hlcoord 10, 17
-	ld de, wUnusedPlayerLockedMove
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
-	call PrintNum
-	ld a, [wUnusedPlayerLockedMove]
-	and a
-	ret z
-	cp NUM_ATTACKS + 1
-	ret nc
-	ld [wNamedObjectIndex], a
-	call GetMoveName
-	hlcoord 13, 17
-	jp PlaceString
-ENDC
-
 .CheckPlayerHasUsableMoves:
 	ld a, STRUGGLE
 	ld [wCurPlayerMove], a
@@ -5388,7 +4986,6 @@ ENDC
 	or [hl]
 	inc hl
 	or [hl]
-	and PP_MASK
 	ret nz
 	jr .force_struggle
 
@@ -5422,11 +5019,6 @@ ENDC
 	ret
 
 .pressed_select
-IF DEF(_DEBUG)
-	ld a, [wDebugFlags]
-	bit DEBUG_BATTLE_F, a
-	jp nz, .asm_3e4b4
-ENDC
 	ld a, [wSwappingMove]
 	and a
 	jr z, .start_swap
@@ -5464,21 +5056,16 @@ ENDC
 	ld [hl], a
 
 .swap_moves_in_party_struct
-; Fixes the COOLTRAINER glitch
-	ld a, [wPlayerSubStatus5]
-	bit SUBSTATUS_TRANSFORMED, a
-	jr nz, .transformed
 	ld hl, wPartyMon1Moves
 	ld a, [wCurBattleMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	push hl
 	call .swap_bytes
 	pop hl
 	ld bc, MON_PP - MON_MOVES
 	add hl, bc
 	call .swap_bytes
-
-.transformed
 	xor a
 	ld [wSwappingMove], a
 	jp MoveSelectionScreen
@@ -5490,6 +5077,7 @@ ENDC
 	ld c, a
 	ld b, 0
 	add hl, bc
+.harcoded_jp ; EnemyUsedXItem bugged farcall jumps here
 	ld d, h
 	ld e, l
 	pop hl
@@ -5595,13 +5183,9 @@ MoveInfoBox:
 	db "わざタイプ@"
 
 ParseEnemyAction:
-	ld a, [wEnemyIsSwitching]
-	and a
-	ret nz
 	ld a, [wLinkMode]
 	and a
 	jr z, .not_linked
-	call EmptyBattleTextbox
 	call LoadTilemapToTempTilemap
 	ld a, [wBattlePlayerAction]
 	and a ; BATTLEPLAYERACTION_USEMOVE?
@@ -5641,7 +5225,21 @@ ParseEnemyAction:
 	jp .finish
 
 .skip_encore
-	call CheckEnemyLockedIn
+	ld a, [wEnemySubStatus4]
+	and 1 << SUBSTATUS_RECHARGE
+	jp nz, ResetVarsForSubstatusRage
+
+	ld hl, wEnemySubStatus3
+	ld a, [hl]
+	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE
+	jp nz, ResetVarsForSubstatusRage
+
+	ld hl, wEnemySubStatus1
+	bit SUBSTATUS_ROLLOUT, [hl]
+	jp nz, ResetVarsForSubstatusRage
+
+	ld a, [wEnemySubStatus3]
+	and 1 << SUBSTATUS_BIDE
 	jp nz, ResetVarsForSubstatusRage
 	jr .continue
 
@@ -5674,7 +5272,14 @@ ParseEnemyAction:
 .enough_pp
 	ld a, [wBattleMode]
 	dec a
-	jr nz, .skip_load
+	jr z, .loop2
+
+	ld a, [wBattlePlayerAction]
+	cp BATTLEPLAYERACTION_USEITEM
+	jr z, .skip_load
+	callfar AIChooseMove
+	jr .skip_load
+
 ; wild
 .loop2
 	ld hl, wEnemyMonMoves
@@ -5696,7 +5301,7 @@ ParseEnemyAction:
 	add hl, bc
 	ld b, a
 	ld a, [hl]
-	and PP_MASK
+	and a
 	jr z, .loop2
 	ld a, c
 	ld [wCurEnemyMoveNum], a
@@ -5708,12 +5313,8 @@ ParseEnemyAction:
 .skip_load
 	call SetEnemyTurn
 	callfar UpdateMoveData
-	call CheckEnemyLockedIn
-	jr nz, .raging
 	xor a
 	ld [wEnemyCharging], a
-
-.raging
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_FURY_CUTTER
 	jr z, .fury_cutter
@@ -5752,20 +5353,6 @@ ResetVarsForSubstatusRage:
 	res SUBSTATUS_RAGE, [hl]
 	ret
 
-CheckEnemyLockedIn:
-	ld a, [wEnemySubStatus4]
-	and 1 << SUBSTATUS_RECHARGE
-	ret nz
-
-	ld hl, wEnemySubStatus3
-	ld a, [hl]
-	and 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_BIDE
-	ret nz
-
-	ld hl, wEnemySubStatus1
-	bit SUBSTATUS_ROLLOUT, [hl]
-	ret
-
 LinkBattleSendReceiveAction:
 	ld a, $ff
 	ld [wOtherPlayerLinkAction], a
@@ -5792,7 +5379,6 @@ LinkBattleSendReceiveAction:
 
 .use_move
 	ld [wPlayerLinkAction], a
-	vc_hook Wireless_start_exchange
 	callfar PlaceWaitingText
 
 .waiting
@@ -5801,36 +5387,73 @@ LinkBattleSendReceiveAction:
 	ld a, [wOtherPlayerLinkAction]
 	inc a
 	jr z, .waiting
-
-	vc_hook Wireless_end_exchange
-	vc_patch Wireless_net_delay_1
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld b, 26
-else
 	ld b, 10
-endc
-	vc_patch_end
+
 .receive
 	call DelayFrame
 	call LinkTransfer
 	dec b
 	jr nz, .receive
-
-	vc_hook Wireless_start_send_zero_bytes
-	vc_patch Wireless_net_delay_2
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	ld b, 26
-else
 	ld b, 10
-endc
-	vc_patch_end
+
 .acknowledge
 	call DelayFrame
 	call LinkDataReceived
 	dec b
 	jr nz, .acknowledge
+	ret
 
-	vc_hook Wireless_end_send_zero_bytes
+Function3e561:
+	ld hl, wCurEnemyMove
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .ok
+	ld hl, wCurPlayerMove
+
+.ok
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp COUNTER
+	ret nz
+	ld a, 1
+	ld [wAttackMissed], a
+	ld a, [hl]
+	cp COUNTER
+	ret z
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVar
+	and a
+	ret z
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	and a
+	jr z, .normal_fighting
+	cp FIGHTING
+	jr z, .normal_fighting
+	xor a
+	ret
+
+.normal_fighting
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld a, [hl]
+	add a
+	ld [hld], a
+	ld a, [hl]
+	adc a
+	ld [hl], a
+	jr nc, .not_maxed
+	ld a, $ff
+	ld [hli], a
+	ld [hl], a
+
+.not_maxed
+	xor a
+	ld [wAttackMissed], a
+	callfar BattleCommand_CheckHit
+	xor a
 	ret
 
 LoadEnemyMon:
@@ -5870,35 +5493,28 @@ LoadEnemyMon:
 ; If we're in a trainer battle, the item is in the party struct
 	ld a, [wCurPartyMon]
 	ld hl, wOTPartyMon1Item
-	call GetPartyLocation ; bc = PartyMon[wCurPartyMon] - wPartyMons
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hl]
 	jr .UpdateItem
 
 .WildItem:
 ; In a wild battle, we pull from the item slots in BaseData
 
-; Force Item1
-; Used for Ho-Oh, Lugia and Snorlax encounters
-	ld a, [wBattleType]
-	cp BATTLETYPE_FORCEITEM
-	ld a, [wBaseItem1]
-	jr z, .UpdateItem
-
-; Failing that, it's all up to chance
 ;  Effective chances:
-;    75% None
-;    23% Item1
+;    50% None
+;    48% Item1
 ;     2% Item2
 
-; 25% chance of getting an item
+; 50% chance of getting an item
 	call BattleRandom
-	cp 75 percent + 1
+	cp 50 percent + 1
 	ld a, NO_ITEM
 	jr c, .UpdateItem
 
 ; From there, an 8% chance for Item2
 	call BattleRandom
-	cp 8 percent ; 8% of 25% = 2% Item2
+	cp 4 percent ; 4% of 50% = 2% Item2
 	ld a, [wBaseItem1]
 	jr nc, .UpdateItem
 	ld a, [wBaseItem2]
@@ -6196,7 +5812,8 @@ LoadEnemyMon:
 ; Get HP from the party struct
 	ld hl, (wOTPartyMon1HP + 1)
 	ld a, [wCurPartyMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [hld]
 	ld [wEnemyMonHP + 1], a
 	ld a, [hld]
@@ -6229,7 +5846,8 @@ LoadEnemyMon:
 ; Then copy moves from the party struct
 	ld hl, wOTPartyMon1Moves
 	ld a, [wCurPartyMon]
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld bc, NUM_MOVES
 	call CopyBytes
 	jr .PP
@@ -6248,27 +5866,11 @@ LoadEnemyMon:
 	predef FillMoves
 
 .PP:
-; Trainer battle?
-	ld a, [wBattleMode]
-	cp TRAINER_BATTLE
-	jr z, .TrainerPP
-
-; Fill wild PP
+; Fill PP
 	ld hl, wEnemyMonMoves
 	ld de, wEnemyMonPP
 	predef FillPP
-	jr .Finish
 
-.TrainerPP:
-; Copy PP from the party struct
-	ld hl, wOTPartyMon1PP
-	ld a, [wCurPartyMon]
-	call GetPartyLocation
-	ld de, wEnemyMonPP
-	ld bc, NUM_MOVES
-	call CopyBytes
-
-.Finish:
 ; Copy the first five base stats (the enemy mon's base Sp. Atk
 ; is also used to calculate Sp. Def stat experience)
 	ld hl, wBaseStats
@@ -6675,7 +6277,6 @@ BadgeStatBoosts:
 	ld hl, wBattleMonAttack
 	ld c, 4
 .CheckBadge:
-	ld a, b
 	srl b
 	call c, BoostStat
 	inc hl
@@ -6684,11 +6285,6 @@ BadgeStatBoosts:
 	srl b
 	dec c
 	jr nz, .CheckBadge
-; Check GlacierBadge again for Special Defense.
-; This check is buggy because it assumes that a is set by the "ld a, b" in the above loop,
-; but it can actually be overwritten by the call to BoostStat.
-	srl a
-	call c, BoostStat
 	ret
 
 BoostStat:
@@ -6818,12 +6414,6 @@ _BattleRandom::
 	pop bc
 	pop hl
 	ret
-
-Call_PlayBattleAnim_OnlyIfVisible:
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVar
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
-	ret nz
 
 Call_PlayBattleAnim:
 	ld a, e
@@ -7048,7 +6638,7 @@ GiveExperiencePoints:
 	xor a ; PARTYMON
 	ld [wMonType], a
 	predef CopyMonToTempMon
-	callfar CalcLevel
+	farcall CalcLevel
 	pop bc
 	ld hl, MON_LEVEL
 	add hl, bc
@@ -7291,7 +6881,7 @@ ExpPointsText:
 	text_start
 	line "@"
 	text_decimal wStringBuffer2, 2, 4
-	text "　けいけんち<WO>もらった！"
+	text "　けいけんちを　もらった！"
 	prompt
 
 AnimateExpBar:
@@ -7359,7 +6949,7 @@ AnimateExpBar:
 	ld [hld], a
 
 .AlreadyAtMaxExp:
-	callfar CalcLevel
+	farcall CalcLevel
 	ld a, d
 	pop bc
 	pop de
@@ -7374,7 +6964,9 @@ AnimateExpBar:
 	ld [wCurPartyLevel], a
 	ld [wBattleMonLevel], a
 	push de
-	call .PlayExpBarSound
+	call WaitSFX
+	ld de, SFX_EXP_BAR
+	call PlaySFX
 	ld c, $40
 	call .LoopBarAnimation
 	call PrintPlayerHUD
@@ -7402,7 +6994,9 @@ AnimateExpBar:
 	ld a, b
 	pop bc
 	ld c, a
-	call .PlayExpBarSound
+	call WaitSFX
+	ld de, SFX_EXP_BAR
+	call PlaySFX
 	call .LoopBarAnimation
 	call TerminateExpBarSound
 	pop af
@@ -7411,16 +7005,6 @@ AnimateExpBar:
 	ldh [hProduct + 3], a
 
 .finish
-	pop bc
-	ret
-
-.PlayExpBarSound:
-	push bc
-	call WaitSFX
-	ld de, SFX_EXP_BAR
-	call PlaySFX
-	ld c, 10
-	call DelayFrames
 	pop bc
 	ret
 
@@ -7677,7 +7261,8 @@ FillInExpBar:
 	pop hl
 	ld de, 7
 	add hl, de
-	jp PlaceExpBar
+	call PlaceExpBar
+	ret
 
 CalcExpBar:
 ; Calculate the percent exp between this level and the next
@@ -7903,11 +7488,11 @@ StartBattle:
 	xor a
 	ld [wTempBattleMonSpecies], a
 	ld [wBattleMenuCursorPosition], a
-	farcall PlayBattleMusic
+	call PlayBattleMusic
 	ld a, 0
 	ld [wSpriteUpdatesEnabled], a
 	call ShowLinkBattleParticipants
-	farcall ClearBattleRAM
+	call ClearBattleRAM
 	ld hl, rLCDC
 	res B_LCDC_WIN_MAP, [hl] ; select vBGMap0/vBGMap2
 	ld a, [wOtherTrainerClass]
@@ -7979,8 +7564,10 @@ InitEnemyTrainer:
 	ld [wCurOTMon], a
 	ld a, TRAINER_BATTLE
 	ld [wBattleMode], a
-
-	call IsGymLeader
+	ld a, [wTrainerClass]
+	ld de, 1
+	ld hl, GymLeaders
+	call IsInArray
 	jr nc, .done
 	xor a
 	ld [wCurPartyMon], a
@@ -8005,15 +7592,12 @@ InitEnemyTrainer:
 .done
 	ret
 
+INCLUDE "data/trainers/leaders.asm"
+
 InitEnemyWildmon:
 	ld a, WILD_BATTLE
 	ld [wBattleMode], a
 	call LoadEnemyMon
-IF DEF(_DEBUG)
-	ld a, [wDebugFlags]
-	bit DEBUG_BATTLE_F, a
-	call nz, FillEnemyMovesFromMoveIndicesBuffer
-ENDC
 	ld hl, wEnemyMonMoves
 	ld de, wWildMonMoves
 	ld bc, NUM_MOVES
@@ -8043,7 +7627,7 @@ ENDC
 	predef PlaceGraphic
 	ret
 
-FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced except in _DEBUG builds
+FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced
 	ld hl, wEnemyMonMoves
 	ld de, wListMoves_MoveIndicesBuffer
 	ld b, NUM_MOVES
@@ -8094,6 +7678,58 @@ FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced except in _DEBUG builds
 	jr nz, .clear
 	ret
 
+INCLUDE "engine/gfx/place_graphic.asm"
+
+ClearBattleRAM:
+	xor a
+	ld [wBattlePlayerAction], a
+	ld [wBattleResult], a
+
+	ld hl, wPartyMenuCursor
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+
+	ld [wMenuScrollPosition], a
+	ld [wCriticalHit], a
+	ld [wBattleMonSpecies], a
+	ld [wBattleParticipantsNotFainted], a
+	ld [wCurBattleMon], a
+	ld [wForcedSwitch], a
+	ld [wTimeOfDayPal], a
+	ld [wPlayerTurnsTaken], a
+	ld [wEnemyTurnsTaken], a
+	ld [wEvolvableFlags], a
+
+	ld hl, wPlayerHPPal
+	ld [hli], a
+	ld [hl], a
+
+	ld hl, wBattleMonDVs
+	ld [hli], a
+	ld [hl], a
+
+	ld hl, wEnemyMonDVs
+	ld [hli], a
+	ld [hl], a
+
+; Clear the entire BattleMons area
+	ld hl, wBattle
+	ld bc, wBattleEnd - wBattle
+	xor a
+	call ByteFill
+
+	callfar ResetEnemyStatLevels
+
+	call ClearWindowData
+
+	ld hl, hBGMapAddress
+	xor a ; LOW(vBGMap0)
+	ld [hli], a
+	ld [hl], HIGH(vBGMap0)
+	ret
+
 ExitBattle:
 	call IsLinkBattle
 	jr nz, .HandleEndOfBattle
@@ -8109,7 +7745,7 @@ ExitBattle:
 	xor a
 	ld [wForceEvolution], a
 	predef EvolveAfterBattle
-	farcall GivePokerusAndConvertBerries
+	call GivePokerusAndConvertBerries
 
 .CleanUpBattleRAM:
 	call BattleEnd_HandleRoamMons
@@ -8150,9 +7786,12 @@ CheckPayDay:
 	inc hl
 	or [hl]
 	ret z
-	ld a, [wAmuletCoin]
-	and a
-	jr z, .okay
+	ld a, [wBattleMonItem]
+	ld b, a
+	callfar GetItemHeldEffect
+	ld a, b
+	cp HELD_AMULET_COIN
+	jr nz, .okay
 	ld hl, wPayDayMoney + 2
 	sla [hl]
 	dec hl
@@ -8168,7 +7807,17 @@ CheckPayDay:
 .okay
 	ld hl, wPayDayMoney + 2
 	ld de, wMoney + 2
-	call AddBattleMoneyToAccount
+	ld c, 3
+	and a
+.loop
+	ld a, [de]
+	adc [hl]
+	ld [de], a
+	dec de
+	dec hl
+	dec c
+	jr nz, .loop
+
 	ld hl, BattleText_PlayerPickedUpPayDayMoney
 	call StdBattleTextbox
 	ret
@@ -8183,11 +7832,12 @@ PlayerPickedUpPayDayMoney: ; unreferenced
 ShowLinkBattleParticipantsAfterEnd:
 	ld a, [wCurOTMon]
 	ld hl, wOTPartyMon1Status
-	call GetPartyLocation
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
 	ld a, [wEnemyMonStatus]
 	ld [hl], a
 	call ClearTilemap
-	farcall _ShowLinkBattleParticipants
+	call _ShowLinkBattleParticipants
 	ld a, [wBattleResult]
 	and $f
 	cp LOSE
@@ -8238,8 +7888,6 @@ _DisplayLinkRecord:
 	ld b, SCGB_DIPLOMA
 	call GetSGBLayout
 	call SetDefaultBGPAndOBP
-	ld c, 8
-	call DelayFrames
 	call WaitPressAorB_BlinkCursor
 	ret
 
@@ -8255,9 +7903,6 @@ ReadAndPrintLinkBattleRecord:
 	push hl
 	push de
 	ld a, [de]
-	and a
-	jr z, .PrintFormatString
-	ld a, [wSavedAtLeastOnce]
 	and a
 	jr z, .PrintFormatString
 	push hl
@@ -8325,8 +7970,6 @@ ReadAndPrintLinkBattleRecord:
 
 	hlcoord 1, 3
 	ld de, sLinkBattleWins
-	call .PrintZerosIfNoSaveFileExists
-
 	lb bc, PRINTNUM_LEFTALIGN | 2, 4
 	call PrintNum
 	ld [hl], 'し'
@@ -8337,8 +7980,6 @@ ReadAndPrintLinkBattleRecord:
 	inc hl
 
 	ld de, sLinkBattleLosses
-	call .PrintZerosIfNoSaveFileExists
-
 	lb bc, PRINTNUM_LEFTALIGN | 2, 4
 	call PrintNum
 	ld [hl], 'は'
@@ -8347,8 +7988,6 @@ ReadAndPrintLinkBattleRecord:
 	inc hl
 
 	ld de, sLinkBattleDraws
-	call .PrintZerosIfNoSaveFileExists
-
 	lb bc, PRINTNUM_LEFTALIGN | 2, 4
 	call PrintNum
 	ld [hl], 'わ'
@@ -8357,21 +7996,14 @@ ReadAndPrintLinkBattleRecord:
 
 	ret
 
-.PrintZerosIfNoSaveFileExists:
-	ld a, [wSavedAtLeastOnce]
-	and a
-	ret nz
-	ld de, .Scores
-	ret
-
-.Scores:
-	db "<NULL><NULL>"
 .Format:
 	db "ーーーーー　ーーーー　ーーーー　ーーーー@"
 .Record:
 	db "<PLAYER><NO>たいせん　せいせき@"
 .Result:
 	db "かち　　　まけ　　ひきわけ@"
+
+INCLUDE "engine/events/pokerus/pokerus.asm"
 
 BattleEnd_HandleRoamMons:
 	ld a, [wBattleType]
@@ -8386,14 +8018,14 @@ BattleEnd_HandleRoamMons:
 	jr .update_roam_mons
 
 .caught_or_defeated_roam_mon
+	call GetRoamMonSpecies
+	ld [hl], 0
 	call GetRoamMonHP
 	ld [hl], 0
 	call GetRoamMonMapGroup
 	ld [hl], GROUP_N_A
 	call GetRoamMonMapNumber
 	ld [hl], MAP_N_A
-	call GetRoamMonSpecies
-	ld [hl], 0
 	ret
 
 .not_roaming
@@ -8538,22 +8170,14 @@ AddLastLinkBattleToLinkRecord:
 	ld bc, (sLinkBattleRecord1Draws - sLinkBattleRecord1) + 1
 .okay
 	add hl, bc
-	call .CheckOverflow
-	ret nc
 	inc [hl]
 	ret nz
 	dec hl
 	inc [hl]
-	ret
-
-.CheckOverflow:
-	dec hl
-	ld a, [hl]
-	inc hl
-	cp HIGH(MAX_LINK_RECORD)
-	ret c
-	ld a, [hl]
-	cp LOW(MAX_LINK_RECORD)
+	ret nz
+	ld a, $ff
+	ld [hli], a
+	ld [hl], a
 	ret
 
 .FindOpponentAndAppendRecord:
@@ -8675,6 +8299,82 @@ AddLastLinkBattleToLinkRecord:
 	inc e
 	ret
 
+PlayBattleMusic:
+	push hl
+	push de
+	push bc
+
+	xor a
+	ld [wMusicFade], a
+	ld de, MUSIC_NONE
+	call PlayMusic
+	call DelayFrame
+	call MaxVolume
+
+	; Are we fighting a trainer?
+	ld a, [wOtherTrainerClass]
+	and a
+	jr nz, .trainermusic
+
+	call IsInJohto
+	and a
+	jr nz, .kantowild
+
+	ld de, MUSIC_JOHTO_WILD_BATTLE
+	ld a, [wTimeOfDay]
+	cp NITE_F
+	jr nz, .done
+	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
+	jr .done
+
+.kantowild
+	ld de, MUSIC_KANTO_WILD_BATTLE
+	jr .done
+
+.trainermusic
+	ld de, MUSIC_JOHTO_GYM_LEADER_BATTLE
+	cp RIVAL1
+	jr c, .done
+
+	ld de, MUSIC_CHAMPION_BATTLE
+	cp CHAMPION
+	jr z, .done
+
+	ld de, MUSIC_ROCKET_BATTLE
+	cp GRUNTM
+	jr z, .done
+	cp GRUNTF
+	jr z, .done
+
+	cp RIVAL1
+	jr nz, .othertrainer
+
+	ld de, MUSIC_RIVAL_BATTLE
+	ld a, [wOtherTrainerID]
+	cp RIVAL1_8_CHIKORITA ; Rival in Indigo Plateau
+	jr c, .done
+	ld de, MUSIC_CHAMPION_BATTLE
+	jr .done
+
+.othertrainer
+	call IsInJohto
+	and a
+	jr nz, .kantotrainer
+
+	ld de, MUSIC_JOHTO_TRAINER_BATTLE
+	jr .done
+
+.kantotrainer
+	ld de, MUSIC_KANTO_TRAINER_BATTLE
+
+.done
+	call PlayMusic
+
+	pop bc
+	pop de
+	pop hl
+	ret
+
 InitBattleDisplay:
 	call InitBackPic
 	hlcoord 0, 12
@@ -8706,13 +8406,12 @@ InitBattleDisplay:
 	predef PlaceGraphic
 	xor a
 	ldh [hWY], a
-	vc_hook Unknown_InitBattleDisplay
 	ldh [rWY], a
 	call WaitBGMap
-	call HideSprites
 	ld b, SCGB_BATTLE_COLORS
 	call GetSGBLayout
 	call SetDefaultBGPAndOBP
+	call HideSprites
 	ld a, $90
 	ldh [hWY], a
 	xor a
@@ -8865,7 +8564,7 @@ BattleStartMessage:
 
 .PrintBattleStartText:
 	push hl
-	farcall BattleStart_TrainerHuds
+	callfar BattleStart_TrainerHuds
 	pop hl
 	call StdBattleTextbox
 	ret
@@ -8873,7 +8572,7 @@ BattleStartMessage:
 ShowLinkBattleParticipants:
 	call IsLinkBattle
 	jr nz, .ok
-	farcall _ShowLinkBattleParticipants
+	call _ShowLinkBattleParticipants
 	call ClearTilemap
 	call ClearSprites
 
@@ -8893,6 +8592,28 @@ ShowLinkBattleParticipants:
 	ldh [rWY], a
 	ldh [hMapAnims], a
 	ret
+
+_ShowLinkBattleParticipants:
+	call ClearBGPalettes
+	call LoadFontsExtra
+	hlcoord 3, 4
+	ld b, 7
+	ld c, 12
+	call Textbox
+	hlcoord 4, 6
+	ld de, wPlayerName
+	call PlaceString
+	hlcoord 4, 10
+	ld de, wOTPlayerName
+	call PlaceString
+	hlcoord 9, 8
+	ld_hli_a_string "ＶＳ"
+	callfar LinkBattle_TrainerHuds
+	ld b, SCGB_DIPLOMA
+	call GetSGBLayout
+	call SetDefaultBGPAndOBP
+	ld c, 150
+	jp DelayFrames
 
 IsLinkBattle:
 	push bc

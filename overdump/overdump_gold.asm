@@ -43,6 +43,21 @@ SECTION "Bank 0e Overdump", ROMX[$7f43], BANK[14]
 INCLUDE "overdump/bank_0e.asm"
 
 
+SECTION "Bank 0f Overdump", ROMX[$7f0f], BANK[15]
+
+; partial overdump of BattleCommandPointers
+	db HIGH(BattleCommand_CheckRollout)
+
+INCLUDE "overdump/bank_0f.asm"
+
+; another partial overdump of BattleCommandPointers
+	dw BattleCommand_MoveDelay
+	dw BattleCommand_MoveAnim
+	dw BattleCommand_TriStatusChance
+	dw BattleCommand_SuperEffectiveLoopText
+	dw BattleCommand_StartLoop
+
+
 SECTION "Bank 16 Overdump", ROMX[$7ff2], BANK[22]
 
 ; partial duplicate of Teacher M's pic

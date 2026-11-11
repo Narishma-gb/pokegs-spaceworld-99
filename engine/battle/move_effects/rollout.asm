@@ -1,6 +1,6 @@
 DEF MAX_ROLLOUT_COUNT EQU 5
 
-BattleCommand_CheckRollout:
+BattleCommand_CheckRollout::
 	ld de, wPlayerRolloutCount
 	ldh a, [hBattleTurn]
 	and a
@@ -20,7 +20,7 @@ BattleCommand_CheckRollout:
 	ld [de], a
 	ret
 
-BattleCommand_RolloutPower:
+BattleCommand_RolloutPower::
 	ld hl, wPlayerRolloutCount
 	ldh a, [hBattleTurn]
 	and a

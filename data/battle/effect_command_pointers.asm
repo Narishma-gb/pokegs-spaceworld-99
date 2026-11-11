@@ -179,5 +179,4 @@ BattleCommandPointers:
 	dw BattleCommand_TriStatusChance
 	dw BattleCommand_SuperEffectiveLoopText
 	dw BattleCommand_StartLoop
-	dw BattleCommand_Curl
 	assert_table_length NUM_EFFECT_COMMANDS

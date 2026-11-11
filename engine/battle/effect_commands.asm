@@ -1581,7 +1581,7 @@ CheckTypeMatchup:
 	pop hl
 	ret
 
-BattleCommand_ResetTypeMatchup:
+BattleCommand_ResetTypeMatchup::
 ; Reset the type matchup multiplier to 1.0, if the type matchup is not 0.
 ; If there is immunity in play, the move automatically misses.
 	call BattleCheckTypeMatchup
@@ -1942,7 +1942,7 @@ BattleCommand_CheckHit:
 
 INCLUDE "data/battle/accuracy_multipliers.asm"
 
-BattleCommand_EffectChance:
+BattleCommand_EffectChance::
 	xor a
 	ld [wEffectFailed], a
 	call CheckSubstituteOpp
@@ -2015,7 +2015,7 @@ BattleCommand_LowerSub:
 	call BattleCommand_LowerSubNoAnim
 	jp BattleCommand_MoveDelay
 
-BattleCommand_MoveAnim:
+BattleCommand_MoveAnim::
 	call BattleCommand_LowerSub
 	call BattleCommand_MoveAnimNoSub
 	jp BattleCommand_RaiseSub
@@ -2084,7 +2084,7 @@ BattleCommand_MoveAnimNoSub:
 	ld [wBattleAfterAnim], a
 	jp PlayFXAnimID
 
-BattleCommand_StatUpAnim:
+BattleCommand_StatUpAnim::
 	ld a, [wAttackMissed]
 	and a
 	jp nz, BattleCommand_MoveDelay
@@ -2092,7 +2092,7 @@ BattleCommand_StatUpAnim:
 	xor a
 	jr BattleCommand_StatUpDownAnim
 
-BattleCommand_StatDownAnim:
+BattleCommand_StatDownAnim::
 	ld a, [wAttackMissed]
 	and a
 	jp nz, BattleCommand_MoveDelay
@@ -2115,7 +2115,7 @@ BattleCommand_StatUpDownAnim:
 	ld d, 0
 	jp PlayFXAnimID
 
-BattleCommand_SwitchTurn:
+BattleCommand_SwitchTurn::
 	ldh a, [hBattleTurn]
 	xor 1
 	ldh [hBattleTurn], a
@@ -2329,7 +2329,7 @@ endr
 	jp nz, DoEnemyDamage
 	jp DoPlayerDamage
 
-BattleCommand_BideFailText:
+BattleCommand_BideFailText::
 	ld a, [wAttackMissed]
 	and a
 	ret z
@@ -2369,12 +2369,15 @@ BattleCommand_CriticalText:
 	dw CriticalHitText
 	dw OneHitKOText
 
-BattleCommand_StartLoop:
+BattleCommand_SuperEffectiveLoopText::
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	bit SUBSTATUS_IN_LOOP, a
 	ret nz
+	; bug: this falls through to BattleCommand_StartLoop
+	; instead of BattleCommand_SuperEffectiveText
 
+BattleCommand_StartLoop::
 	ld hl, wPlayerRolloutCount
 	ldh a, [hBattleTurn]
 	and a
@@ -2512,7 +2515,7 @@ BattleCommand_BuildOpponentRage:
 	call StdBattleTextbox
 	jp BattleCommand_SwitchTurn
 
-BattleCommand_RageDamage:
+BattleCommand_RageDamage::
 	ld a, [wCurDamage]
 	ld h, a
 	ld b, a
@@ -2879,7 +2882,7 @@ EnemyAttackDamage:
 
 INCLUDE "engine/battle/move_effects/beat_up.asm"
 
-BattleCommand_ClearMissDamage:
+BattleCommand_ClearMissDamage::
 	ld a, [wAttackMissed]
 	and a
 	ret z
@@ -2922,7 +2925,7 @@ HitSelfInConfusion:
 	ld e, a
 	ret
 
-BattleCommand_DamageCalc:
+BattleCommand_DamageCalc::
 ; Return a damage value for move power d, player level e, enemy defense c and player attack b.
 
 ; Return 1 if successful, else 0.
@@ -4061,59 +4064,59 @@ BattleCommand_ParalyzeTarget:
 	ld hl, UseHeldStatusHealingItem
 	jp CallBattleCore
 
-BattleCommand_AttackUp:
+BattleCommand_AttackUp::
 	ld a, ATTACK
 	jr BattleCommand_StatUp
 
-BattleCommand_DefenseUp:
+BattleCommand_DefenseUp::
 	ld a, DEFENSE
 	jr BattleCommand_StatUp
 
-BattleCommand_SpeedUp:
+BattleCommand_SpeedUp::
 	ld a, SPEED
 	jr BattleCommand_StatUp
 
-BattleCommand_SpecialAttackUp:
+BattleCommand_SpecialAttackUp::
 	ld a, SP_ATTACK
 	jr BattleCommand_StatUp
 
-BattleCommand_SpecialDefenseUp:
+BattleCommand_SpecialDefenseUp::
 	ld a, SP_DEFENSE
 	jr BattleCommand_StatUp
 
-BattleCommand_AccuracyUp:
+BattleCommand_AccuracyUp::
 	ld a, ACCURACY
 	jr BattleCommand_StatUp
 
-BattleCommand_EvasionUp:
+BattleCommand_EvasionUp::
 	ld a, EVASION
 	jr BattleCommand_StatUp
 
-BattleCommand_AttackUp2:
+BattleCommand_AttackUp2::
 	ld a, $10 | ATTACK
 	jr BattleCommand_StatUp
 
-BattleCommand_DefenseUp2:
+BattleCommand_DefenseUp2::
 	ld a, $10 | DEFENSE
 	jr BattleCommand_StatUp
 
-BattleCommand_SpeedUp2:
+BattleCommand_SpeedUp2::
 	ld a, $10 | SPEED
 	jr BattleCommand_StatUp
 
-BattleCommand_SpecialAttackUp2:
+BattleCommand_SpecialAttackUp2::
 	ld a, $10 | SP_ATTACK
 	jr BattleCommand_StatUp
 
-BattleCommand_SpecialDefenseUp2:
+BattleCommand_SpecialDefenseUp2::
 	ld a, $10 | SP_DEFENSE
 	jr BattleCommand_StatUp
 
-BattleCommand_AccuracyUp2:
+BattleCommand_AccuracyUp2::
 	ld a, $10 | ACCURACY
 	jr BattleCommand_StatUp
 
-BattleCommand_EvasionUp2:
+BattleCommand_EvasionUp2::
 	ld a, $10 | EVASION
 	jr BattleCommand_StatUp
 
@@ -4240,59 +4243,59 @@ BattleCommand_StatUp:
 	ld [wFailedMessage], a
 	ret
 
-BattleCommand_AttackDown:
+BattleCommand_AttackDown::
 	ld a, ATTACK
 	jr BattleCommand_StatDown
 
-BattleCommand_DefenseDown:
+BattleCommand_DefenseDown::
 	ld a, DEFENSE
 	jr BattleCommand_StatDown
 
-BattleCommand_SpeedDown:
+BattleCommand_SpeedDown::
 	ld a, SPEED
 	jr BattleCommand_StatDown
 
-BattleCommand_SpecialAttackDown:
+BattleCommand_SpecialAttackDown::
 	ld a, SP_ATTACK
 	jr BattleCommand_StatDown
 
-BattleCommand_SpecialDefenseDown:
+BattleCommand_SpecialDefenseDown::
 	ld a, SP_DEFENSE
 	jr BattleCommand_StatDown
 
-BattleCommand_AccuracyDown:
+BattleCommand_AccuracyDown::
 	ld a, ACCURACY
 	jr BattleCommand_StatDown
 
-BattleCommand_EvasionDown:
+BattleCommand_EvasionDown::
 	ld a, EVASION
 	jr BattleCommand_StatDown
 
-BattleCommand_AttackDown2:
+BattleCommand_AttackDown2::
 	ld a, $10 | ATTACK
 	jr BattleCommand_StatDown
 
-BattleCommand_DefenseDown2:
+BattleCommand_DefenseDown2::
 	ld a, $10 | DEFENSE
 	jr BattleCommand_StatDown
 
-BattleCommand_SpeedDown2:
+BattleCommand_SpeedDown2::
 	ld a, $10 | SPEED
 	jr BattleCommand_StatDown
 
-BattleCommand_SpecialAttackDown2:
+BattleCommand_SpecialAttackDown2::
 	ld a, $10 | SP_ATTACK
 	jr BattleCommand_StatDown
 
-BattleCommand_SpecialDefenseDown2:
+BattleCommand_SpecialDefenseDown2::
 	ld a, $10 | SP_DEFENSE
 	jr BattleCommand_StatDown
 
-BattleCommand_AccuracyDown2:
+BattleCommand_AccuracyDown2::
 	ld a, $10 | ACCURACY
 	jr BattleCommand_StatDown
 
-BattleCommand_EvasionDown2:
+BattleCommand_EvasionDown2::
 	ld a, $10 | EVASION
 
 BattleCommand_StatDown:
@@ -4404,7 +4407,7 @@ BattleCommand_StatDown:
 	ld [wAttackMissed], a
 	ret
 
-BattleCommand_StatUpMessage:
+BattleCommand_StatUpMessage::
 	ld a, [wFailedMessage]
 	and a
 	ret nz
@@ -4437,7 +4440,7 @@ BattleCommand_StatUpMessage:
 	text "　あがった！"
 	prompt
 
-BattleCommand_StatDownMessage:
+BattleCommand_StatDownMessage::
 	ld a, [wFailedMessage]
 	and a
 	ret nz
@@ -4509,7 +4512,7 @@ TryLowerStat:
 	and a
 	ret
 
-BattleCommand_StatUpFailText:
+BattleCommand_StatUpFailText::
 	ld a, [wFailedMessage]
 	and a
 	ret z
@@ -4526,7 +4529,7 @@ BattleCommand_StatUpFailText:
 	ld hl, WontRiseAnymoreText
 	jp StdBattleTextbox
 
-BattleCommand_StatDownFailText:
+BattleCommand_StatDownFailText::
 	ld a, [wFailedMessage]
 	and a
 	ret z
@@ -4565,7 +4568,7 @@ INCLUDE "data/battle/stat_names.asm"
 StatLevelMultipliers:
 INCLUDE "data/battle/stat_multipliers.asm"
 
-BattleCommand_AllStatsUp:
+BattleCommand_AllStatsUp::
 ; Attack
 	call ResetMiss
 	call BattleCommand_AttackUp
@@ -4663,7 +4666,7 @@ LowerStat:
 	ld [wFailedMessage], a
 	ret
 
-BattleCommand_TriStatusChance:
+BattleCommand_TriStatusChance::
 	call BattleCommand_EffectChance
 	call BattleCommand_ParalyzeTarget
 	call .ResetMiss
@@ -4681,7 +4684,7 @@ BattleCommand_TriStatusChance:
 	ld [wEffectFailed], a
 	ret
 
-BattleCommand_RaiseSubNoAnim:
+BattleCommand_RaiseSubNoAnim::
 	ld hl, GetBattleMonBackpic
 	ldh a, [hBattleTurn]
 	and a
@@ -4693,7 +4696,7 @@ BattleCommand_RaiseSubNoAnim:
 	call CallBattleCore
 	jp WaitBGMap
 
-BattleCommand_LowerSubNoAnim:
+BattleCommand_LowerSubNoAnim::
 	ld hl, DropPlayerSub
 	ldh a, [hBattleTurn]
 	and a
@@ -5244,7 +5247,7 @@ BattleCommand_EndLoop:
 	ld [wBattleScriptBufferAddress], a
 	ret
 
-BattleCommand_FakeOut:
+BattleCommand_FakeOut::
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -5848,14 +5851,14 @@ EndRechargeOpp:
 
 INCLUDE "engine/battle/move_effects/rage.asm"
 
-BattleCommand_DoubleFlyingDamage:
+BattleCommand_DoubleFlyingDamage::
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	call GetBattleVarAddr
 	cp FLY
 	ret nz
 	jr DoubleDamage
 
-BattleCommand_DoubleUndergroundDamage:
+BattleCommand_DoubleUndergroundDamage::
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	call GetBattleVarAddr
 	cp DIG
@@ -6216,7 +6219,7 @@ INCLUDE "engine/battle/move_effects/sandstorm.asm"
 
 INCLUDE "engine/battle/move_effects/rollout.asm"
 
-BattleCommand_Unused5D:
+BattleCommand_Unused5D::
 ; effect0x5d
 	ret
 
@@ -6245,7 +6248,7 @@ SafeCheckSafeguard:
 	pop hl
 	ret
 
-BattleCommand_CheckSafeguard:
+BattleCommand_CheckSafeguard::
 	ld hl, wEnemyScreens
 	ldh a, [hBattleTurn]
 	and a
@@ -6269,15 +6272,15 @@ INCLUDE "engine/battle/move_effects/pursuit.asm"
 
 INCLUDE "engine/battle/move_effects/rapid_spin.asm"
 
-BattleCommand_HealMorn:
+BattleCommand_HealMorn::
 	ld b, MORN_F
 	jr BattleCommand_TimeBasedHealContinue
 
-BattleCommand_HealDay:
+BattleCommand_HealDay::
 	ld b, DAY_F
 	jr BattleCommand_TimeBasedHealContinue
 
-BattleCommand_HealNite:
+BattleCommand_HealNite::
 	ld b, NITE_F
 	; fallthrough
 
@@ -6375,7 +6378,7 @@ INCLUDE "engine/battle/move_effects/psych_up.asm"
 
 INCLUDE "engine/battle/move_effects/mirror_coat.asm"
 
-BattleCommand_DoubleMinimizeDamage:
+BattleCommand_DoubleMinimizeDamage::
 	ld hl, wEnemyMinimized
 	ldh a, [hBattleTurn]
 	and a
@@ -6395,7 +6398,7 @@ BattleCommand_DoubleMinimizeDamage:
 	ld [hl], a
 	ret
 
-BattleCommand_SkipSunCharge:
+BattleCommand_SkipSunCharge::
 ; mimicsuncharge
 	ld a, [wBattleWeather]
 	cp WEATHER_SUN
@@ -6456,7 +6459,7 @@ GetItemHeldEffect:
 	pop hl
 	ret
 
-Function37e3a:
+ConsumeHeldItem:
 	push hl
 	push de
 	push bc
@@ -6465,22 +6468,22 @@ Function37e3a:
 	ld hl, wOTPartyMon1Item
 	ld de, wEnemyMonItem
 	ld a, [wCurOTMon]
-	jr z, .got_pointers
+	jr z, .theirturn
 	ld hl, wPartyMon1Item
 	ld de, wBattleMonItem
 	ld a, [wCurBattleMon]
 
-.got_pointers
+.theirturn
 	push hl
 	push af
 	ld a, [de]
 	ld b, a
 	call GetItemHeldEffect
-	ld hl, Data37e86
+	ld hl, ConsumableEffects
 .loop
 	ld a, [hli]
 	cp b
-	jr z, .found
+	jr z, .ok
 	inc a
 	jr nz, .loop
 	pop af
@@ -6490,7 +6493,7 @@ Function37e3a:
 	pop hl
 	ret
 
-.found
+.ok
 	xor a
 	ld [de], a
 	pop af
@@ -6499,41 +6502,19 @@ Function37e3a:
 	call AddNTimes
 	ldh a, [hBattleTurn]
 	and a
-	jr nz, .asm_37e80
+	jr nz, .ourturn
 	ld a, [wBattleMode]
 	dec a
 	jr z, .done
-.asm_37e80
-	ld [hl], $0
+.ourturn
+	ld [hl], NO_ITEM
 .done
 	pop bc
 	pop de
 	pop hl
 	ret
 
-Data37e86:
-	db MASTER_BALL
-	db ULTRA_BALL
-	db POKE_BALL
-	db BURN_HEAL
-	db ICE_HEAL
-	db AWAKENING
-	db PARLYZ_HEAL
-	db FULL_RESTORE
-	db MAX_POTION
-	db LUCKY_PUNCH
-	db CALCIUM
-	db RARE_CANDY
-	db X_ACCURACY
-	db LEAF_STONE
-	db METAL_POWDER
-	db NUGGET
-	db POKE_DOLL
-	db FULL_HEAL
-	db SILVER_WING
-	db MOOMOO_MILK
-	db QUICK_CLAW
-	db -1
+INCLUDE "data/battle/held_consumables.asm"
 
 AnimateCurrentMoveEitherSide:
 	push hl
@@ -6643,7 +6624,7 @@ AnimateFailedMove:
 	call BattleCommand_MoveDelay
 	jp BattleCommand_RaiseSub
 
-BattleCommand_MoveDelay:
+BattleCommand_MoveDelay::
 ; Wait 40 frames.
 	ld c, 40
 	jp DelayFrames

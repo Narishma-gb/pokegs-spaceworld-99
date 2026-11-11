@@ -25,17 +25,9 @@ GivePokerusAndConvertBerries:
 	ldh a, [hRandomAdd]
 	and a
 	ret nz
-IF DEF(_DEBUG)
-	ld a, [wDebugFlags]
-	bit DEBUG_FIELD_F, a
-	jr nz, .asm_2fbc9
-ENDC
 	ldh a, [hRandomSub]
 	cp 3
 	ret nc ; 3/65536 chance (00 00, 00 01 or 00 02)
-IF DEF(_DEBUG)
-.asm_2fbc9
-ENDC
 	ld a, [wPartyCount]
 	ld b, a
 .randomMonSelectLoop
@@ -44,7 +36,8 @@ ENDC
 	cp b
 	jr nc, .randomMonSelectLoop
 	ld hl, wPartyMon1PokerusStatus
-	call GetPartyLocation ; get pokerus byte of random mon
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes ; get pokerus byte of random mon
 	ld a, [hl]
 	and $f0
 	ret nz ; if it already has pokerus, do nothing
