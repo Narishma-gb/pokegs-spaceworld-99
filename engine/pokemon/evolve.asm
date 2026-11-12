@@ -74,7 +74,7 @@ EvolveAfterBattle_MasterLoop:
 
 	ld a, b
 	cp EVOLVE_ITEM
-	jp z, .item
+	jr z, .item
 
 	ld a, [wForceEvolution]
 	and a
@@ -82,7 +82,7 @@ EvolveAfterBattle_MasterLoop:
 
 	ld a, b
 	cp EVOLVE_LEVEL
-	jp z, .level
+	jr z, .level
 
 	cp EVOLVE_HAPPINESS
 	jr z, .happiness
@@ -91,9 +91,6 @@ EvolveAfterBattle_MasterLoop:
 	ld a, [wTempMonLevel]
 	cp [hl]
 	jp c, .dont_evolve_1
-
-	call IsMonHoldingEverstone
-	jp z, .dont_evolve_1
 
 	push hl
 	ld de, wTempMonAttack
@@ -119,9 +116,6 @@ EvolveAfterBattle_MasterLoop:
 	ld a, [wTempMonHappiness]
 	cp HAPPINESS_TO_EVOLVE
 	jp c, .dont_evolve_2
-
-	call IsMonHoldingEverstone
-	jp z, .dont_evolve_2
 
 	ld a, [hli]
 	cp TR_ANYTIME
@@ -161,9 +155,6 @@ EvolveAfterBattle_MasterLoop:
 	ld a, [wTempMonItem]
 	cp b
 	jp nz, .dont_evolve_3
-
-	xor a
-	ld [wTempMonItem], a
 	jr .proceed
 
 .item
@@ -171,13 +162,6 @@ EvolveAfterBattle_MasterLoop:
 	ld b, a
 	ld a, [wCurItem]
 	cp b
-	jp nz, .dont_evolve_3
-
-	ld a, [wForceEvolution]
-	and a
-	jp z, .dont_evolve_3
-	ld a, [wLinkMode]
-	and a
 	jp nz, .dont_evolve_3
 	jr .proceed
 
@@ -412,14 +396,14 @@ StoppedEvolvingText:
 	text "あれ<⋯>？"
 	line "@"
 	text_ram wStringBuffer2
-	text "<NO>へんか<GA>とまっ<TA!>"
+	text "の　へんかが　とまった！"
 	prompt
 
 EvolvingText:
 	text "<⋯>　おや！？"
 	line "@"
 	text_ram wStringBuffer2
-	text "<NO>ようすが<⋯>！"
+	text "の　ようすが<⋯>！"
 	done
 
 LearnLevelMoves:
@@ -634,11 +618,7 @@ GetPreEvolution:
 	ld a, [hli]
 	and a
 	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into wCurPartySpecies.
-	cp EVOLVE_STAT ; This evolution type has the extra parameter of stat comparison.
-	jr nz, .not_tyrogue
-	inc hl
 
-.not_tyrogue
 	inc hl
 	ld a, [wCurPartySpecies]
 	cp [hl]

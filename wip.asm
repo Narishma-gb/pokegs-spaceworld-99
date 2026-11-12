@@ -46,25 +46,11 @@ EXPORT DEF HiddenPowerDamage EQU $7bf5
 
 INCLUDE "main.asm"
 
-SECTION "Evolutions and Attacks", ROMX[$4000], BANK[16]
-SECTION "rom16", ROMX[$4000], BANK[16]
-; ROM $10 : $40000 - $43FFF
-
-	dr Pokedex, $4000
-	dr MoveNames, $56a0
-	dr Moves, $5ccd
-	dr EvolvePokemon, $63aa
-	dr EvolveAfterBattle, $63b8
-	dr LearnLevelMoves, $666a
-	dr FillMoves, $66c4
-	dr GetPreEvolution, $6974
-	dr EvosAttacksPointers, $699f
-
-
 SECTION "Pokedex Entries", ROMX[$4000], BANK[17]
 SECTION "rom17", ROMX[$4000], BANK[17]
 ; ROM $11 : $44000 - $47FFF
 
+	dr DisplayDexEntry, $40ea
 	dr PokedexDataPointerTable1, $419e
 	set_gs_diff -$20
 	drd PokedexDataPointerTable2, $584e
@@ -130,6 +116,7 @@ SECTION "rom33", ROMX[$4000], BANK[33]
 ; ROM $21 : $84000 - $87FFF
 
 	dr _PrinterReceive, $42d5
+	dr PrintDexEntry, $4427
 	dr PrintUnownStamp, $4521
 	dr PrintPartymon, $45ba
 	dr _PrintDiploma, $45f2
@@ -371,6 +358,8 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr EnemyHPBarBorderGFX, $4bb2
 	dr HPExpBarBorderGFX, $4bd2
 	dr ExpBarGFX, $4c02
+	dr Footprints, $519a
+	dr UnownFont, $719a
 	dr CollisionPermissionTable, $734a
 	dr Shrink1Pic, $744a
 	dr Shrink2Pic, $74da
@@ -381,6 +370,7 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr ConvertMon_2to1, $78ba
 	dr ConvertMon_1to2, $78d1
 	dr UpdateUnownDex, $79e1
+	dr PrintUnownWord, $79f7
 	dr CheckMagikarpLength, $7afb
 	dr CalcMagikarpLength, $7bc9
 	dr MagikarpHouseSign, $7c84

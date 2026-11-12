@@ -293,7 +293,6 @@ Pokedex_UpdateDexEntryScreen:
 	ld a, [hl]
 	and PAD_B
 	jr nz, .return_to_prev_screen
-	vc_hook Forbid_printing_Pokedex
 	ld a, [hl]
 	and PAD_A
 	jr nz, .do_menu_action
@@ -368,7 +367,10 @@ DexEntryScreen_MenuActionJumptable:
 	ldh [hBGMapMode], a
 	ld a, $90
 	ldh [hWY], a
-	call Pokedex_RedisplayDexEntry
+	call Pokedex_DrawDexEntryScreenBG
+	call Pokedex_GetSelectedMon
+	farcall DisplayDexEntry
+	call Pokedex_DrawFootprint
 	call Pokedex_LoadSelectedMonTiles
 	call WaitBGMap
 	call Pokedex_GetSelectedMon
@@ -388,7 +390,6 @@ DexEntryScreen_MenuActionJumptable:
 	ret
 
 .Print:
-	call Pokedex_ApplyPrintPals
 	ld a, [wPrevDexEntryBackup]
 	push af
 	ld a, [wPrevDexEntryJumptableIndex]
@@ -402,20 +403,6 @@ DexEntryScreen_MenuActionJumptable:
 	ld [wPrevDexEntryJumptableIndex], a
 	pop af
 	ld [wPrevDexEntryBackup], a
-	call ClearBGPalettes
-	call DisableLCD
-	call Pokedex_LoadInvertedFont
-	call Pokedex_RedisplayDexEntry
-	call EnableLCD
-	call WaitBGMap
-	call Pokedex_ApplyUsualPals
-	ret
-
-Pokedex_RedisplayDexEntry:
-	call Pokedex_DrawDexEntryScreenBG
-	call Pokedex_GetSelectedMon
-	farcall DisplayDexEntry
-	call Pokedex_DrawFootprint
 	ret
 
 Pokedex_InitOptionScreen:
@@ -535,7 +522,7 @@ Pokedex_InitSearchScreen:
 	call Pokedex_PlaceSearchScreenTypeStrings
 	xor a
 	ld [wDexSearchSlowpokeFrame], a
-	farcall DoDexSearchSlowpokeFrame
+	call DoDexSearchSlowpokeFrame
 	call WaitBGMap
 	ld a, SCGB_POKEDEX_SEARCH_OPTION
 	call Pokedex_GetSGBLayout
@@ -588,7 +575,7 @@ Pokedex_UpdateSearchScreen:
 
 .MenuAction_BeginSearch:
 	call Pokedex_SearchForMons
-	farcall AnimateDexSearchSlowpoke
+	call AnimateDexSearchSlowpoke
 	ld a, [wDexSearchResultCount]
 	and a
 	jr nz, .show_search_results
@@ -1111,8 +1098,8 @@ Pokedex_DrawSearchScreenBG:
 	db $3d, "　　　　", $3e, -1
 
 .Types:
-	db   "けんさくタイプ　１"
-	next "けんさくタイプ　２"
+	db   "タイプ１"
+	next "タイプ２"
 	db   "@"
 
 .Menu:
@@ -1167,7 +1154,7 @@ Pokedex_DrawSearchResultsScreenBG:
 .BottomWindowText:
 	db   "けんさく　けっか"
 	next "　　タイプ"
-	next "　　　　しゅるい　みつかっ<TA!>"
+	next "　　　　しゅるい　みつかった！"
 	db   "@"
 
 Pokedex_DrawUnownModeBG:
@@ -1591,20 +1578,20 @@ Pokedex_DisplayModeDescription:
 	dw .UnownMode
 
 .NewMode:
-	db   "#<NO>しんかけい　を"
+	db   "#の　しんかけい　を"
 	next "きじゅん　に　ひょうじ　します@"
 
 .OldMode:
-	db   "#<WO>せいしき　な"
+	db   "#を　せいしき　な"
 	next "ばんごうじゅん　に　ひょうじ　します@"
 
 .AIUEOMode:
-	db   "#<WO>アイウエオ　の"
+	db   "#を　アイウエオ　の"
 	next "じゅんばん　で　ひょうじ　します@"
 
 .UnownMode:
 	db   "つかまえた　じゅんばんで"
-	next "アンノーン<GA>きろく　されます@"
+	next "アンノーンが　きろく　されます@"
 
 Pokedex_DisplayChangingModesMessage:
 	xor a
@@ -1826,7 +1813,7 @@ Pokedex_DisplayTypeNotFoundMessage:
 	ret
 
 .TypeNotFound:
-	db   "ずかん<NO>なかに　そ<NO>タイプは"
+	db   "ずかんの　なかに　その　タイプは"
 	next "みつからなかった<⋯><⋯>@"
 
 Pokedex_UpdateCursorOAM:
@@ -2066,6 +2053,84 @@ Pokedex_ArrowCursorDelay:
 	scf
 	ret
 
+AnimateDexSearchSlowpoke:
+	ld hl, .FrameIDs
+	ld b, 25
+.loop
+	ld a, [hli]
+
+	; Wrap around
+	cp $fe
+	jr nz, .ok
+	ld hl, .FrameIDs
+	ld a, [hli]
+.ok
+
+	ld [wDexSearchSlowpokeFrame], a
+	ld a, [hli]
+	ld c, a
+	push bc
+	push hl
+	call DoDexSearchSlowpokeFrame
+	pop hl
+	pop bc
+	call DelayFrames
+	dec b
+	jr nz, .loop
+	xor a
+	ld [wDexSearchSlowpokeFrame], a
+	call DoDexSearchSlowpokeFrame
+	ld c, 32
+	call DelayFrames
+	ret
+
+.FrameIDs:
+	; frame ID, duration
+	db 0, 7
+	db 1, 7
+	db 2, 7
+	db 3, 7
+	db 4, 7
+	db -2
+
+DoDexSearchSlowpokeFrame:
+	ld a, [wDexSearchSlowpokeFrame]
+	ld hl, .SlowpokeSpriteData
+	ld de, wShadowOAMSprite00
+.loop
+	ld a, [hli]
+	cp -1
+	ret z
+	ld [de], a ; y
+	inc de
+	ld a, [hli]
+	ld [de], a ; x
+	inc de
+	ld a, [wDexSearchSlowpokeFrame]
+	ld b, a
+	add a
+	add b
+	add [hl]
+	inc hl
+	ld [de], a ; tile id
+	inc de
+	ld a, [hli]
+	ld [de], a ; attributes
+	inc de
+	jr .loop
+
+.SlowpokeSpriteData:
+	dbsprite  9, 11, 0, 0, $00, 0
+	dbsprite 10, 11, 0, 0, $01, 0
+	dbsprite 11, 11, 0, 0, $02, 0
+	dbsprite  9, 12, 0, 0, $10, 0
+	dbsprite 10, 12, 0, 0, $11, 0
+	dbsprite 11, 12, 0, 0, $12, 0
+	dbsprite  9, 13, 0, 0, $20, 0
+	dbsprite 10, 13, 0, 0, $21, 0
+	dbsprite 11, 13, 0, 0, $22, 0
+	db -1
+
 Pokedex_FillBox:
 .row
 	push bc
@@ -2201,8 +2266,12 @@ Pokedex_LoadGFX:
 	ld bc, $31 tiles
 	xor a
 	call ByteFill
-	call Pokedex_LoadInvertedFont
+	call LoadStandardFont
+	ld hl, vTiles1
+	ld bc, $80 tiles
+	call Pokedex_InvertTiles
 	call LoadFontsExtra
+
 	ld hl, vTiles2 tile $60
 	ld bc, $20 tiles
 	call Pokedex_InvertTiles
@@ -2218,11 +2287,6 @@ Pokedex_LoadGFX:
 	call SkipMusic
 	call EnableLCD
 	ret
-
-Pokedex_LoadInvertedFont:
-	call LoadStandardFont
-	ld hl, vTiles1
-	ld bc, $80 tiles
 
 Pokedex_InvertTiles:
 .loop
@@ -2287,12 +2351,16 @@ _NewPokedexEntry:
 	call DisableLCD
 	call LoadStandardFont
 	call LoadFontsExtra
-	call Pokedex_LoadGFX
-	call Pokedex_LoadAnyFootprint
+	ld hl, PokedexLZ
+	ld de, vTiles2 tile $31
+	call Decompress
+	ld hl, vTiles2 tile $31
+	ld bc, $31 tiles
+	call Pokedex_InvertTiles
+
 	ld a, [wTempSpecies]
 	ld [wCurPartySpecies], a
 	call Pokedex_DrawDexEntryScreenBG
-	call Pokedex_DrawFootprint
 	hlcoord 0, 17
 	ld bc, SCREEN_WIDTH
 	ld a, '　'

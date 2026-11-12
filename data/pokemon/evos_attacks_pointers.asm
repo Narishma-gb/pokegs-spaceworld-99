@@ -171,8 +171,8 @@ EvosAttacksPointers::
 	dw SpinarakEvosAttacks
 	dw AriadosEvosAttacks
 	dw CrobatEvosAttacks
+	dw YanmaEvosAttacks
 	dw ChinchouEvosAttacks
-	dw LanturnEvosAttacks
 	dw PichuEvosAttacks
 	dw CleffaEvosAttacks
 	dw IgglybuffEvosAttacks
@@ -191,12 +191,12 @@ EvosAttacksPointers::
 	dw HoppipEvosAttacks
 	dw SkiploomEvosAttacks
 	dw JumpluffEvosAttacks
-	dw AipomEvosAttacks
+	dw QuagsireEvosAttacks
 	dw SunkernEvosAttacks
 	dw SunfloraEvosAttacks
-	dw YanmaEvosAttacks
+	dw LanturnEvosAttacks
+	dw AipomEvosAttacks
 	dw WooperEvosAttacks
-	dw QuagsireEvosAttacks
 	dw EspeonEvosAttacks
 	dw UmbreonEvosAttacks
 	dw MurkrowEvosAttacks
@@ -206,7 +206,7 @@ EvosAttacksPointers::
 	dw WobbuffetEvosAttacks
 	dw GirafarigEvosAttacks
 	dw PinecoEvosAttacks
-	dw ForretressEvosAttacks
+	dw ShuckleEvosAttacks
 	dw DunsparceEvosAttacks
 	dw GligarEvosAttacks
 	dw SteelixEvosAttacks
@@ -214,16 +214,16 @@ EvosAttacksPointers::
 	dw GranbullEvosAttacks
 	dw QwilfishEvosAttacks
 	dw ScizorEvosAttacks
-	dw ShuckleEvosAttacks
+	dw ForretressEvosAttacks
 	dw HeracrossEvosAttacks
 	dw SneaselEvosAttacks
 	dw TeddiursaEvosAttacks
 	dw UrsaringEvosAttacks
-	dw SlugmaEvosAttacks
 	dw MagcargoEvosAttacks
+	dw CorsolaEvosAttacks
 	dw SwinubEvosAttacks
 	dw PiloswineEvosAttacks
-	dw CorsolaEvosAttacks
+	dw SlugmaEvosAttacks
 	dw RemoraidEvosAttacks
 	dw OctilleryEvosAttacks
 	dw DelibirdEvosAttacks

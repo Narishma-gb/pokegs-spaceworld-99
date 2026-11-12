@@ -123,7 +123,7 @@ SquirtleEvosAttacks:
 	db 10, WITHDRAW
 	db 13, WATER_GUN
 	db 18, BITE
-	db 23, RAPID_SPIN
+	db 23, CURSE
 	db 28, PROTECT
 	db 33, RAIN_DANCE
 	db 40, SKULL_BASH
@@ -141,7 +141,7 @@ WartortleEvosAttacks:
 	db 10, WITHDRAW
 	db 13, WATER_GUN
 	db 19, BITE
-	db 25, RAPID_SPIN
+	db 25, CURSE
 	db 31, PROTECT
 	db 37, RAIN_DANCE
 	db 45, SKULL_BASH
@@ -159,7 +159,7 @@ BlastoiseEvosAttacks:
 	db 10, WITHDRAW
 	db 13, WATER_GUN
 	db 19, BITE
-	db 25, RAPID_SPIN
+	db 25, CURSE
 	db 31, PROTECT
 	db 42, RAIN_DANCE
 	db 55, SKULL_BASH
@@ -743,9 +743,8 @@ MankeyEvosAttacks:
 	db 21, FURY_SWIPES
 	db 27, FOCUS_ENERGY
 	db 33, SEISMIC_TOSS
-	db 39, CROSS_CHOP
-	db 45, SCREECH
-	db 51, THRASH
+	db 39, SCREECH
+	db 45, THRASH
 	db 0 ; no more level-up moves
 
 PrimeapeEvosAttacks:
@@ -760,9 +759,8 @@ PrimeapeEvosAttacks:
 	db 27, FOCUS_ENERGY
 	db 28, RAGE
 	db 36, SEISMIC_TOSS
-	db 45, CROSS_CHOP
-	db 54, SCREECH
-	db 63, THRASH
+	db 42, SCREECH
+	db 51, THRASH
 	db 0 ; no more level-up moves
 
 GrowlitheEvosAttacks:
@@ -823,7 +821,6 @@ PoliwrathEvosAttacks:
 	db 1, DOUBLESLAP
 	db 1, SUBMISSION
 	db 35, SUBMISSION
-	db 51, MIND_READER
 	db 0 ; no more level-up moves
 
 AbraEvosAttacks:
@@ -866,14 +863,12 @@ MachopEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, LOW_KICK
 	db 1, LEER
-	db 7, FOCUS_ENERGY
-	db 13, KARATE_CHOP
-	db 19, SEISMIC_TOSS
-	db 25, FORESIGHT
-	db 31, VITAL_THROW
-	db 37, CROSS_CHOP
-	db 43, SCARY_FACE
-	db 49, SUBMISSION
+	db 8, FOCUS_ENERGY
+	db 15, KARATE_CHOP
+	db 22, SEISMIC_TOSS
+	db 29, SCARY_FACE
+	db 36, VITAL_THROW
+	db 43, SUBMISSION
 	db 0 ; no more level-up moves
 
 MachokeEvosAttacks:
@@ -884,12 +879,10 @@ MachokeEvosAttacks:
 	db 1, FOCUS_ENERGY
 	db 8, FOCUS_ENERGY
 	db 15, KARATE_CHOP
-	db 19, SEISMIC_TOSS
-	db 25, FORESIGHT
-	db 34, VITAL_THROW
-	db 43, CROSS_CHOP
-	db 52, SCARY_FACE
-	db 61, SUBMISSION
+	db 22, SEISMIC_TOSS
+	db 33, SCARY_FACE
+	db 44, VITAL_THROW
+	db 55, SUBMISSION
 	db 0 ; no more level-up moves
 
 MachampEvosAttacks:
@@ -899,12 +892,10 @@ MachampEvosAttacks:
 	db 1, FOCUS_ENERGY
 	db 8, FOCUS_ENERGY
 	db 15, KARATE_CHOP
-	db 19, SEISMIC_TOSS
-	db 25, FORESIGHT
-	db 34, VITAL_THROW
-	db 43, CROSS_CHOP
-	db 52, SCARY_FACE
-	db 61, SUBMISSION
+	db 22, SEISMIC_TOSS
+	db 33, SCARY_FACE
+	db 44, VITAL_THROW
+	db 55, SUBMISSION
 	db 0 ; no more level-up moves
 
 BellsproutEvosAttacks:
@@ -924,6 +915,7 @@ BellsproutEvosAttacks:
 
 WeepinbellEvosAttacks:
 	db EVOLVE_ITEM, LEAF_STONE, VICTREEBEL
+	db EVOLVE_ITEM, SUN_STONE, LANTURN
 	db 0 ; no more evolutions
 	db 1, VINE_WHIP
 	db 1, GROWTH
@@ -1115,6 +1107,7 @@ MagnetonEvosAttacks:
 	db 0 ; no more level-up moves
 
 FarfetchDEvosAttacks:
+	db EVOLVE_HAPPINESS, TR_ANYTIME, WOOPER
 	db 0 ; no more evolutions
 	db 1, PECK
 	db 7, SAND_ATTACK
@@ -1434,29 +1427,28 @@ HitmonleeEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, DOUBLE_KICK
 	db 6, MEDITATE
-	db 11, ROLLING_KICK
-	db 16, JUMP_KICK
-	db 21, FOCUS_ENERGY
-	db 26, HI_JUMP_KICK
-	db 31, MIND_READER
-	db 36, FORESIGHT
-	db 41, ENDURE
-	db 46, MEGA_KICK
-	db 51, REVERSAL
+	db 12, ROLLING_KICK
+	db 19, JUMP_KICK
+	db 25, FOCUS_ENERGY
+	db 30, HI_JUMP_KICK
+	db 36, ENDURE
+	db 43, MIND_READER
+	db 49, MEGA_KICK
+	db 54, REVERSAL
 	db 0 ; no more level-up moves
 
 HitmonchanEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, COMET_PUNCH
-	db 7, AGILITY
-	db 13, PURSUIT
-	db 26, THUNDERPUNCH
-	db 26, ICE_PUNCH
-	db 26, FIRE_PUNCH
-	db 32, MACH_PUNCH
-	db 38, MEGA_PUNCH
-	db 44, DETECT
-	db 50, COUNTER
+	db 8, AGILITY
+	db 15, PURSUIT
+	db 29, THUNDERPUNCH
+	db 29, ICE_PUNCH
+	db 29, FIRE_PUNCH
+	db 36, MACH_PUNCH
+	db 43, MEGA_PUNCH
+	db 50, DETECT
+	db 57, COUNTER
 	db 0 ; no more level-up moves
 
 LickitungEvosAttacks:
@@ -1660,8 +1652,6 @@ MrMimeEvosAttacks:
 	db 26, REFLECT
 	db 31, ENCORE
 	db 36, PSYBEAM
-	db 41, BATON_PASS
-	db 46, SAFEGUARD
 	db 0 ; no more level-up moves
 
 ScytherEvosAttacks:
@@ -1689,8 +1679,8 @@ JynxEvosAttacks:
 	db 13, POWDER_SNOW
 	db 21, DOUBLESLAP
 	db 25, ICE_PUNCH
-	db 35, MEAN_LOOK
-	db 41, BODY_SLAM
+	db 35, BODY_SLAM
+	db 41, THRASH
 	db 51, PERISH_SONG
 	db 57, BLIZZARD
 	db 0 ; no more level-up moves
@@ -1725,6 +1715,7 @@ MagmarEvosAttacks:
 	db 0 ; no more level-up moves
 
 PinsirEvosAttacks:
+	db EVOLVE_TRADE, METAL_COAT, FORRETRESS
 	db 0 ; no more evolutions
 	db 1, VICEGRIP
 	db 7, FOCUS_ENERGY
@@ -1739,14 +1730,13 @@ PinsirEvosAttacks:
 TaurosEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, TACKLE
-	db 4, TAIL_WHIP
-	db 8, RAGE
-	db 13, HORN_ATTACK
-	db 19, SCARY_FACE
-	db 26, PURSUIT
-	db 34, REST
-	db 43, THRASH
-	db 53, TAKE_DOWN
+	db 5, TAIL_WHIP
+	db 10, RAGE
+	db 16, HORN_ATTACK
+	db 23, SCARY_FACE
+	db 31, PURSUIT
+	db 40, THRASH
+	db 50, TAKE_DOWN
 	db 0 ; no more level-up moves
 
 MagikarpEvosAttacks:
@@ -1851,9 +1841,9 @@ FlareonEvosAttacks:
 PorygonEvosAttacks:
 	db EVOLVE_TRADE, UP_GRADE, PORYGON2
 	db 0 ; no more evolutions
-	db 1, CONVERSION2
 	db 1, TACKLE
 	db 1, CONVERSION
+	db 1, CONVERSION2
 	db 9, AGILITY
 	db 12, PSYBEAM
 	db 20, RECOVER
@@ -2050,7 +2040,6 @@ MewEvosAttacks:
 	db 20, MEGA_PUNCH
 	db 30, METRONOME
 	db 40, PSYCHIC_M
-	db 50, ANCIENTPOWER
 	db 0 ; no more level-up moves
 
 ChikoritaEvosAttacks:
@@ -2274,31 +2263,27 @@ SpinarakEvosAttacks:
 	db EVOLVE_LEVEL, 22, ARIADOS
 	db 0 ; no more evolutions
 	db 1, POISON_STING
-	db 1, STRING_SHOT
 	db 6, SCARY_FACE
-	db 11, CONSTRICT
-	db 17, NIGHT_SHADE
-	db 23, LEECH_LIFE
-	db 30, FURY_SWIPES
-	db 37, SPIDER_WEB
-	db 45, SCREECH
-	db 53, PSYCHIC_M
+	db 11, LEECH_LIFE
+	db 17, STRING_SHOT
+	db 23, NIGHT_SHADE
+	db 30, CONSTRICT
+	db 37, SCREECH
+	db 45, PSYCHIC_M
 	db 0 ; no more level-up moves
 
 AriadosEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, POISON_STING
-	db 1, STRING_SHOT
 	db 1, SCARY_FACE
-	db 1, CONSTRICT
+	db 1, LEECH_LIFE
 	db 6, SCARY_FACE
-	db 11, CONSTRICT
-	db 17, NIGHT_SHADE
-	db 25, LEECH_LIFE
-	db 34, FURY_SWIPES
-	db 43, SPIDER_WEB
-	db 53, SCREECH
-	db 63, PSYCHIC_M
+	db 11, LEECH_LIFE
+	db 17, STRING_SHOT
+	db 25, NIGHT_SHADE
+	db 34, CONSTRICT
+	db 43, SCREECH
+	db 53, PSYCHIC_M
 	db 0 ; no more level-up moves
 
 CrobatEvosAttacks:
@@ -2314,32 +2299,22 @@ CrobatEvosAttacks:
 	db 55, HAZE
 	db 0 ; no more level-up moves
 
-ChinchouEvosAttacks:
-	db EVOLVE_LEVEL, 27, LANTURN
+YanmaEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, BUBBLE
-	db 1, THUNDER_WAVE
-	db 5, SUPERSONIC
-	db 13, FLAIL
-	db 17, WATER_GUN
-	db 25, SPARK
-	db 29, CONFUSE_RAY
-	db 37, TAKE_DOWN
-	db 41, HYDRO_PUMP
+	db 1, TACKLE
+	db 1, FORESIGHT
+	db 7, QUICK_ATTACK
+	db 13, DOUBLE_TEAM
+	db 19, SONICBOOM
+	db 25, DETECT
+	db 31, SUPERSONIC
+	db 37, SWIFT
+	db 43, SCREECH
 	db 0 ; no more level-up moves
 
-LanturnEvosAttacks:
+ChinchouEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, BUBBLE
-	db 1, THUNDER_WAVE
-	db 1, SUPERSONIC
-	db 5, SUPERSONIC
-	db 13, FLAIL
-	db 17, WATER_GUN
-	db 25, SPARK
-	db 33, CONFUSE_RAY
-	db 45, TAKE_DOWN
-	db 53, HYDRO_PUMP
+	db 1, TACKLE
 	db 0 ; no more level-up moves
 
 PichuEvosAttacks:
@@ -2349,11 +2324,12 @@ PichuEvosAttacks:
 	db 1, CHARM
 	db 6, TAIL_WHIP
 	db 8, THUNDER_WAVE
-	db 11, SWEET_KISS
+	db 11, QUICK_ATTACK
+	db 15, SWEET_KISS
 	db 0 ; no more level-up moves
 
 CleffaEvosAttacks:
-	db EVOLVE_HAPPINESS, TR_ANYTIME, CLEFAIRY
+	db EVOLVE_LEVEL, 10, CLEFAIRY
 	db 0 ; no more evolutions
 	db 1, POUND
 	db 1, CHARM
@@ -2363,7 +2339,7 @@ CleffaEvosAttacks:
 	db 0 ; no more level-up moves
 
 IgglybuffEvosAttacks:
-	db EVOLVE_HAPPINESS, TR_ANYTIME, JIGGLYPUFF
+	db EVOLVE_LEVEL, 10, JIGGLYPUFF
 	db 0 ; no more evolutions
 	db 1, SING
 	db 1, CHARM
@@ -2401,10 +2377,10 @@ NatuEvosAttacks:
 	db 1, PECK
 	db 1, LEER
 	db 10, NIGHT_SHADE
-	db 20, TELEPORT
-	db 30, FUTURE_SIGHT
-	db 40, CONFUSE_RAY
-	db 50, PSYCHIC_M
+	db 20, FUTURE_SIGHT
+	db 30, CONFUSE_RAY
+	db 40, PSYCHIC_M
+	db 50, CURSE
 	db 0 ; no more level-up moves
 
 XatuEvosAttacks:
@@ -2413,14 +2389,14 @@ XatuEvosAttacks:
 	db 1, LEER
 	db 1, NIGHT_SHADE
 	db 10, NIGHT_SHADE
-	db 20, TELEPORT
-	db 35, FUTURE_SIGHT
-	db 50, CONFUSE_RAY
-	db 65, PSYCHIC_M
+	db 20, FUTURE_SIGHT
+	db 35, CONFUSE_RAY
+	db 50, PSYCHIC_M
+	db 65, CURSE
 	db 0 ; no more level-up moves
 
 MareepEvosAttacks:
-	db EVOLVE_LEVEL, 15, FLAAFFY
+	db EVOLVE_LEVEL, 13, FLAAFFY
 	db 0 ; no more evolutions
 	db 1, TACKLE
 	db 1, GROWL
@@ -2432,7 +2408,7 @@ MareepEvosAttacks:
 	db 0 ; no more level-up moves
 
 FlaaffyEvosAttacks:
-	db EVOLVE_LEVEL, 30, AMPHAROS
+	db EVOLVE_LEVEL, 26, AMPHAROS
 	db 0 ; no more evolutions
 	db 1, TACKLE
 	db 1, GROWL
@@ -2452,10 +2428,10 @@ AmpharosEvosAttacks:
 	db 1, THUNDER_WAVE
 	db 9, THUNDERSHOCK
 	db 18, THUNDER_WAVE
-	db 27, COTTON_SPORE
-	db 30, THUNDERPUNCH
+	db 26, THUNDERPUNCH
+	db 30, COTTON_SPORE
 	db 42, LIGHT_SCREEN
-	db 57, THUNDER
+	db 54, THUNDER
 	db 0 ; no more level-up moves
 
 BellossomEvosAttacks:
@@ -2513,7 +2489,6 @@ PolitoedEvosAttacks:
 	db 1, DOUBLESLAP
 	db 1, PERISH_SONG
 	db 35, PERISH_SONG
-	db 51, SWAGGER
 	db 0 ; no more level-up moves
 
 HoppipEvosAttacks:
@@ -2564,6 +2539,42 @@ JumpluffEvosAttacks:
 	db 44, MEGA_DRAIN
 	db 0 ; no more level-up moves
 
+QuagsireEvosAttacks:
+	db 0 ; no more evolutions
+	db 1, WATER_GUN
+	db 1, TAIL_WHIP
+	db 11, SLAM
+	db 21, AMNESIA
+	db 31, EARTHQUAKE
+	db 41, RAIN_DANCE
+	db 51, MIST
+	db 51, HAZE
+	db 0 ; no more level-up moves
+
+SunkernEvosAttacks:
+	db 0 ; no more evolutions
+	db 1, TACKLE
+	db 0 ; no more level-up moves
+
+SunfloraEvosAttacks:
+	db 0 ; no more evolutions
+	db 1, POUND
+	db 4, GROWTH
+	db 10, RAZOR_LEAF
+	db 19, SYNTHESIS
+	db 31, PETAL_DANCE
+	db 46, SOLARBEAM
+	db 0 ; no more level-up moves
+
+LanturnEvosAttacks:
+	db 0 ; no more evolutions
+	db 1, VINE_WHIP
+	db 1, SLEEP_POWDER
+	db 1, LOVELY_KISS
+	db 1, RAZOR_LEAF
+	db 54, SOLARBEAM
+	db 0 ; no more level-up moves
+
 AipomEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, SCRATCH
@@ -2576,64 +2587,16 @@ AipomEvosAttacks:
 	db 46, AGILITY
 	db 0 ; no more level-up moves
 
-SunkernEvosAttacks:
-	db EVOLVE_ITEM, SUN_STONE, SUNFLORA
-	db 0 ; no more evolutions
-	db 1, ABSORB
-	db 4, GROWTH
-	db 10, MEGA_DRAIN
-	db 19, SUNNY_DAY
-	db 31, SYNTHESIS
-	db 46, GIGA_DRAIN
-	db 0 ; no more level-up moves
-
-SunfloraEvosAttacks:
-	db 0 ; no more evolutions
-	db 1, ABSORB
-	db 1, POUND
-	db 4, GROWTH
-	db 10, RAZOR_LEAF
-	db 19, SUNNY_DAY
-	db 31, PETAL_DANCE
-	db 46, SOLARBEAM
-	db 0 ; no more level-up moves
-
-YanmaEvosAttacks:
-	db 0 ; no more evolutions
-	db 1, TACKLE
-	db 1, FORESIGHT
-	db 7, QUICK_ATTACK
-	db 13, DOUBLE_TEAM
-	db 19, SONICBOOM
-	db 25, DETECT
-	db 31, SUPERSONIC
-	db 37, SWIFT
-	db 43, SCREECH
-	db 0 ; no more level-up moves
-
 WooperEvosAttacks:
-	db EVOLVE_LEVEL, 20, QUAGSIRE
 	db 0 ; no more evolutions
-	db 1, WATER_GUN
-	db 1, TAIL_WHIP
-	db 11, SLAM
-	db 21, AMNESIA
-	db 31, EARTHQUAKE
-	db 41, RAIN_DANCE
-	db 51, MIST
-	db 51, HAZE
-	db 0 ; no more level-up moves
-
-QuagsireEvosAttacks:
-	db 0 ; no more evolutions
-	db 1, WATER_GUN
-	db 1, TAIL_WHIP
-	db 11, SLAM
-	db 23, AMNESIA
-	db 35, EARTHQUAKE
-	db 47, RAIN_DANCE
-	db 59, MIST
-	db 59, HAZE
+	db 1, PECK
+	db 7, SAND_ATTACK
+	db 13, LEER
+	db 19, FURY_ATTACK
+	db 25, SWORDS_DANCE
+	db 31, AGILITY
+	db 37, SLASH
+	db 44, FALSE_SWIPE
 	db 0 ; no more level-up moves
 
 EspeonEvosAttacks:
@@ -2645,9 +2608,9 @@ EspeonEvosAttacks:
 	db 23, QUICK_ATTACK
 	db 30, SWIFT
 	db 36, PSYBEAM
-	db 42, PSYCH_UP
-	db 47, PSYCHIC_M
-	db 52, MORNING_SUN
+	db 42, HYPNOSIS
+	db 47, PSYCH_UP
+	db 52, PSYCHIC_M
 	db 0 ; no more level-up moves
 
 UmbreonEvosAttacks:
@@ -2655,13 +2618,13 @@ UmbreonEvosAttacks:
 	db 1, TACKLE
 	db 1, TAIL_WHIP
 	db 8, SAND_ATTACK
-	db 16, PURSUIT
+	db 16, ACID
 	db 23, QUICK_ATTACK
-	db 30, CONFUSE_RAY
-	db 36, FAINT_ATTACK
+	db 30, BITE
+	db 36, CONFUSE_RAY
 	db 42, MEAN_LOOK
 	db 47, SCREECH
-	db 52, MOONLIGHT
+	db 52, TOXIC
 	db 0 ; no more level-up moves
 
 MurkrowEvosAttacks:
@@ -2692,10 +2655,10 @@ MisdreavusEvosAttacks:
 	db 1, GROWL
 	db 1, PSYWAVE
 	db 6, SPITE
-	db 12, CONFUSE_RAY
-	db 19, MEAN_LOOK
+	db 12, SAFEGUARD
+	db 19, CONFUSE_RAY
 	db 27, PSYBEAM
-	db 36, PAIN_SPLIT
+	db 36, MEAN_LOOK
 	db 46, PERISH_SONG
 	db 0 ; no more level-up moves
 
@@ -2705,11 +2668,16 @@ UnownEvosAttacks:
 	db 0 ; no more level-up moves
 
 WobbuffetEvosAttacks:
+	db EVOLVE_LEVEL, 24, GIRAFARIG
 	db 0 ; no more evolutions
-	db 1, COUNTER
-	db 1, MIRROR_COAT
-	db 1, SAFEGUARD
-	db 1, DESTINY_BOND
+	db 1, TACKLE
+	db 1, GROWL
+	db 7, CONFUSION
+	db 13, STOMP
+	db 20, AGILITY
+	db 27, BATON_PASS
+	db 35, PSYBEAM
+	db 43, CRUNCH
 	db 0 ; no more level-up moves
 
 GirafarigEvosAttacks:
@@ -2727,7 +2695,6 @@ GirafarigEvosAttacks:
 	db 0 ; no more level-up moves
 
 PinecoEvosAttacks:
-	db EVOLVE_LEVEL, 31, FORRETRESS
 	db 0 ; no more evolutions
 	db 1, TACKLE
 	db 1, PROTECT
@@ -2736,22 +2703,18 @@ PinecoEvosAttacks:
 	db 22, RAPID_SPIN
 	db 29, BIDE
 	db 36, EXPLOSION
-	db 43, SPIKES
-	db 50, DOUBLE_EDGE
+	db 43, DOUBLE_EDGE
 	db 0 ; no more level-up moves
 
-ForretressEvosAttacks:
+ShuckleEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, TACKLE
-	db 1, PROTECT
-	db 1, SELFDESTRUCT
-	db 8, SELFDESTRUCT
-	db 15, TAKE_DOWN
-	db 22, RAPID_SPIN
-	db 29, BIDE
-	db 39, EXPLOSION
-	db 49, SPIKES
-	db 59, DOUBLE_EDGE
+	db 1, CONSTRICT
+	db 1, WITHDRAW
+	db 9, WRAP
+	db 14, ENCORE
+	db 23, SAFEGUARD
+	db 28, BIDE
+	db 37, REST
 	db 0 ; no more level-up moves
 
 DunsparceEvosAttacks:
@@ -2798,10 +2761,9 @@ SnubbullEvosAttacks:
 	db 4, TAIL_WHIP
 	db 8, CHARM
 	db 13, BITE
-	db 19, LICK
-	db 26, ROAR
-	db 34, RAGE
-	db 43, TAKE_DOWN
+	db 19, ROAR
+	db 26, RAGE
+	db 34, TAKE_DOWN
 	db 0 ; no more level-up moves
 
 GranbullEvosAttacks:
@@ -2811,10 +2773,9 @@ GranbullEvosAttacks:
 	db 4, TAIL_WHIP
 	db 8, CHARM
 	db 13, BITE
-	db 19, LICK
-	db 28, ROAR
-	db 38, RAGE
-	db 51, TAKE_DOWN
+	db 19, ROAR
+	db 30, RAGE
+	db 42, TAKE_DOWN
 	db 0 ; no more level-up moves
 
 QwilfishEvosAttacks:
@@ -2843,15 +2804,16 @@ ScizorEvosAttacks:
 	db 48, DOUBLE_TEAM
 	db 0 ; no more level-up moves
 
-ShuckleEvosAttacks:
+ForretressEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, CONSTRICT
-	db 1, WITHDRAW
-	db 9, WRAP
-	db 14, ENCORE
-	db 23, SAFEGUARD
-	db 28, BIDE
-	db 37, REST
+	db 1, VICEGRIP
+	db 7, FOCUS_ENERGY
+	db 13, BIND
+	db 19, SEISMIC_TOSS
+	db 25, PROTECT
+	db 31, GUILLOTINE
+	db 37, SLASH
+	db 43, SWORDS_DANCE
 	db 0 ; no more level-up moves
 
 HeracrossEvosAttacks:
@@ -2877,7 +2839,6 @@ SneaselEvosAttacks:
 	db 33, FURY_SWIPES
 	db 41, AGILITY
 	db 49, SLASH
-	db 57, BEAT_UP
 	db 0 ; no more level-up moves
 
 TeddiursaEvosAttacks:
@@ -2909,8 +2870,7 @@ UrsaringEvosAttacks:
 	db 59, THRASH
 	db 0 ; no more level-up moves
 
-SlugmaEvosAttacks:
-	db EVOLVE_LEVEL, 38, MAGCARGO
+MagcargoEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, SMOG
 	db 8, EMBER
@@ -2922,80 +2882,63 @@ SlugmaEvosAttacks:
 	db 50, BODY_SLAM
 	db 0 ; no more level-up moves
 
-MagcargoEvosAttacks:
-	db 0 ; no more evolutions
-	db 1, SMOG
-	db 1, EMBER
-	db 1, ROCK_THROW
-	db 8, EMBER
-	db 15, ROCK_THROW
-	db 22, HARDEN
-	db 29, AMNESIA
-	db 36, FLAMETHROWER
-	db 48, ROCK_SLIDE
-	db 60, BODY_SLAM
-	db 0 ; no more level-up moves
-
-SwinubEvosAttacks:
-	db EVOLVE_LEVEL, 33, PILOSWINE
-	db 0 ; no more evolutions
-	db 1, TACKLE
-	db 10, POWDER_SNOW
-	db 19, ENDURE
-	db 28, TAKE_DOWN
-	db 37, MIST
-	db 46, BLIZZARD
-	db 0 ; no more level-up moves
-
-PiloswineEvosAttacks:
-	db 0 ; no more evolutions
-	db 1, HORN_ATTACK
-	db 1, POWDER_SNOW
-	db 1, ENDURE
-	db 10, POWDER_SNOW
-	db 19, ENDURE
-	db 28, TAKE_DOWN
-	db 33, FURY_ATTACK
-	db 42, MIST
-	db 56, BLIZZARD
-	db 0 ; no more level-up moves
-
 CorsolaEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, TACKLE
-	db 7, HARDEN
-	db 13, BUBBLE
-	db 19, RECOVER
-	db 25, BUBBLEBEAM
-	db 31, SPIKE_CANNON
-	db 37, MIRROR_COAT
-	db 43, ANCIENTPOWER
+	db 0 ; no more level-up moves
+
+SwinubEvosAttacks:
+	db EVOLVE_LEVEL, 15, PILOSWINE
+	db 0 ; no more evolutions
+	db 1, TACKLE
+	db 8, POWDER_SNOW
+	db 0 ; no more level-up moves
+
+PiloswineEvosAttacks:
+	db EVOLVE_LEVEL, 30, SLUGMA
+	db 0 ; no more evolutions
+	db 1, HORN_ATTACK
+	db 1, POWDER_SNOW
+	db 15, FURY_ATTACK
+	db 22, ENDURE
+	db 29, TAKE_DOWN
+	db 36, MIST
+	db 43, BLIZZARD
+	db 0 ; no more level-up moves
+
+SlugmaEvosAttacks:
+	db 0 ; no more evolutions
+	db 1, HORN_ATTACK
+	db 1, POWDER_SNOW
+	db 15, FURY_ATTACK
+	db 22, ENDURE
+	db 29, TAKE_DOWN
+	db 40, MIST
+	db 51, BLIZZARD
 	db 0 ; no more level-up moves
 
 RemoraidEvosAttacks:
 	db EVOLVE_LEVEL, 25, OCTILLERY
 	db 0 ; no more evolutions
 	db 1, WATER_GUN
-	db 11, LOCK_ON
-	db 22, PSYBEAM
-	db 22, AURORA_BEAM
-	db 22, BUBBLEBEAM
-	db 33, FOCUS_ENERGY
-	db 44, ICE_BEAM
-	db 55, HYPER_BEAM
+	db 10, LOCK_ON
+	db 20, PSYBEAM
+	db 20, AURORA_BEAM
+	db 20, BUBBLEBEAM
+	db 30, FOCUS_ENERGY
+	db 40, HYPER_BEAM
 	db 0 ; no more level-up moves
 
 OctilleryEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, WATER_GUN
-	db 11, CONSTRICT
-	db 22, PSYBEAM
-	db 22, AURORA_BEAM
-	db 22, BUBBLEBEAM
+	db 10, CONSTRICT
+	db 20, PSYBEAM
+	db 20, AURORA_BEAM
+	db 20, BUBBLEBEAM
 	db 25, OCTAZOOKA
-	db 38, FOCUS_ENERGY
-	db 54, ICE_BEAM
-	db 70, HYPER_BEAM
+	db 35, FOCUS_ENERGY
+	db 50, HYPER_BEAM
 	db 0 ; no more level-up moves
 
 DelibirdEvosAttacks:
@@ -3092,9 +3035,9 @@ DonphanEvosAttacks:
 
 Porygon2EvosAttacks:
 	db 0 ; no more evolutions
-	db 1, CONVERSION2
 	db 1, TACKLE
 	db 1, CONVERSION
+	db 1, CONVERSION2
 	db 9, AGILITY
 	db 12, PSYBEAM
 	db 20, RECOVER
@@ -3109,10 +3052,9 @@ StantlerEvosAttacks:
 	db 1, TACKLE
 	db 8, LEER
 	db 15, HYPNOSIS
-	db 23, STOMP
-	db 31, SAND_ATTACK
-	db 40, TAKE_DOWN
-	db 49, CONFUSE_RAY
+	db 23, SAND_ATTACK
+	db 31, STOMP
+	db 40, CONFUSE_RAY
 	db 0 ; no more level-up moves
 
 SmeargleEvosAttacks:
@@ -3159,7 +3101,7 @@ SmoochumEvosAttacks:
 	db 13, POWDER_SNOW
 	db 21, CONFUSION
 	db 25, SING
-	db 33, MEAN_LOOK
+	db 33, BODY_SLAM
 	db 37, PSYCHIC_M
 	db 45, PERISH_SONG
 	db 49, BLIZZARD
@@ -3195,14 +3137,13 @@ MagbyEvosAttacks:
 MiltankEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, TACKLE
-	db 4, GROWL
-	db 8, DEFENSE_CURL
-	db 13, STOMP
-	db 19, MILK_DRINK
-	db 26, BIDE
-	db 34, ROLLOUT
-	db 43, BODY_SLAM
-	db 53, HEAL_BELL
+	db 5, GROWL
+	db 10, BIDE
+	db 16, STOMP
+	db 23, DEFENSE_CURL
+	db 31, MILK_DRINK
+	db 40, BODY_SLAM
+	db 50, HEAL_BELL
 	db 0 ; no more level-up moves
 
 BlisseyEvosAttacks:
@@ -3226,11 +3167,10 @@ RaikouEvosAttacks:
 	db 1, LEER
 	db 11, THUNDERSHOCK
 	db 21, ROAR
-	db 31, QUICK_ATTACK
-	db 41, SPARK
-	db 51, REFLECT
-	db 61, CRUNCH
-	db 71, THUNDER
+	db 31, CRUNCH
+	db 41, QUICK_ATTACK
+	db 51, THUNDERBOLT
+	db 61, REFLECT
 	db 0 ; no more level-up moves
 
 EnteiEvosAttacks:
@@ -3239,24 +3179,22 @@ EnteiEvosAttacks:
 	db 1, LEER
 	db 11, EMBER
 	db 21, ROAR
-	db 31, FIRE_SPIN
-	db 41, STOMP
-	db 51, FLAMETHROWER
-	db 61, SWAGGER
-	db 71, FIRE_BLAST
+	db 31, SMOKESCREEN
+	db 41, FLAMETHROWER
+	db 51, SWAGGER
+	db 61, FIRE_BLAST
 	db 0 ; no more level-up moves
 
 SuicuneEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, BITE
 	db 1, LEER
-	db 11, WATER_GUN
+	db 11, SAFEGUARD
 	db 21, ROAR
-	db 31, GUST
-	db 41, BUBBLEBEAM
-	db 51, MIST
-	db 61, MIRROR_COAT
-	db 71, HYDRO_PUMP
+	db 36, BUBBLEBEAM
+	db 36, AURORA_BEAM
+	db 51, RAIN_DANCE
+	db 61, RECOVER
 	db 0 ; no more level-up moves
 
 LarvitarEvosAttacks:
@@ -3311,11 +3249,11 @@ LugiaEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, AEROBLAST
 	db 11, SAFEGUARD
-	db 22, GUST
+	db 22, SCARY_FACE
 	db 33, RECOVER
 	db 44, HYDRO_PUMP
 	db 55, RAIN_DANCE
-	db 66, SWIFT
+	db 66, FORESIGHT
 	db 77, WHIRLWIND
 	db 88, ANCIENTPOWER
 	db 99, FUTURE_SIGHT
@@ -3325,11 +3263,11 @@ HoOhEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, SACRED_FIRE
 	db 11, SAFEGUARD
-	db 22, GUST
+	db 22, SCARY_FACE
 	db 33, RECOVER
 	db 44, FIRE_BLAST
 	db 55, SUNNY_DAY
-	db 66, SWIFT
+	db 66, FORESIGHT
 	db 77, WHIRLWIND
 	db 88, ANCIENTPOWER
 	db 99, FUTURE_SIGHT
@@ -3337,13 +3275,5 @@ HoOhEvosAttacks:
 
 CelebiEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, LEECH_SEED
-	db 1, CONFUSION
-	db 1, RECOVER
-	db 1, HEAL_BELL
-	db 10, SAFEGUARD
-	db 20, ANCIENTPOWER
-	db 30, FUTURE_SIGHT
-	db 40, BATON_PASS
-	db 50, PERISH_SONG
+	db 1, TACKLE
 	db 0 ; no more level-up moves
