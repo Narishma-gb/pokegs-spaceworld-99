@@ -522,6 +522,21 @@ SECTION "Bank 0f Overdump", ROMX[$7f0f], BANK[15]
 INCLUDE "overdump/bank_0f.asm"
 
 
+SECTION "Bank 11 Overdump", ROMX[$7f45], BANK[17]
+
+	db "@"
+
+; partial overdump of MailboxPC.SubMenuData
+	db "たせる@"
+	db "やめる@"
+
+; another partial overdump of MailboxPC.SubMenuData
+	db "を　よむ@"
+	db "リュックに　もどす@"
+	db "#に　もたせる@"
+	db "やめる@"
+
+
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
 ; partial duplicate of Gold's ElectabuzzFrontpic

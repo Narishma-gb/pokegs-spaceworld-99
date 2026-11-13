@@ -2,7 +2,7 @@
 	db 6 ; height
 	dw 150 ; weight
 
-	db   "きゅうな　ながれ<NO>かわも"
-	next "５ノット<NO>スピードで"
-	next "ぐんぐん　さかのぼ<TTE>いく"
+	db   "きゅうな　ながれの　かわも"
+	next "５ノットの　スピードで"
+	next "ぐんぐん　さかのぼっていく"
 	dex

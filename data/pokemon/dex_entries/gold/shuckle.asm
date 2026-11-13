@@ -1,8 +1,8 @@
-	db "はっこう@" ; species name
+	db "やきもの@" ; species name
 	db 6 ; height
 	dw 205 ; weight
 
-	db   "つぼのような　こうら<NO>なかに"
-	next "たくわえられた　きのみ<WA>とけて"
-	next "ドロドロ<NO>えきたい<NI>なるという"
+	db   "つぼのような　こうらの　なかに"
+	next "たくわえられた　きのみは"
+	next "そのまま　おさけに　なるらしい"
 	dex

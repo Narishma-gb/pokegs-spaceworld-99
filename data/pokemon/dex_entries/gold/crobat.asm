@@ -1,8 +1,8 @@
-	db "こうもり@" ; species name
-	db 18 ; height
+	db "エックス@" ; species name
+	db 21 ; height
 	dw 750 ; weight
 
-	db   "４まい<NI>ふえた　つばさで"
-	next "くらやみ<WO>しずか<NI>とんでいく。"
-	next "となり<WO>とおられても　きづかない"
+	db   "４まいに　ふえた　つばさで"
+	next "くらやみを　しずかに　とんでいく。"
+	next "となりを　とおられても　きづかない"
 	dex

@@ -1,8 +1,8 @@
 	db "みのむし@" ; species name
-	db 12 ; height
-	dw 1258 ; weight
+	db 18 ; height
+	dw 958 ; weight
 
-	db   "こうてつのよう<NI>かたい　カラで"
-	next "ぜんしん<WO>おお<TTE>いる。"
-	next "なか<NO>しょうたい<WA>ふめい"
+	db   "きのかわを　かさねあわせて"
+	next "がんじょうな　カラを　つくったが"
+	next "おもくて　ほとんど　うごけない"
 	dex

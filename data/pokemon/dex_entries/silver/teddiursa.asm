@@ -2,7 +2,7 @@
 	db 6 ; height
 	dw 88 ; weight
 
-	db   "たべもの<GA>へる　ふゆのまえに"
-	next "あちこち<NI>たべもの<WO>かくす"
-	next "しゅうせい<WO>も<TTE>いる"
+	db   "きのぼりが　じょうずで"
+	next "たかいところの　きのみも　おちてくる"
+	next "まえに　とって　たべてしまう"
 	dex

@@ -1,8 +1,8 @@
 	db "あしなが@" ; species name
-	db 11 ; height
+	db 9 ; height
 	dw 335 ; weight
 
 	db   "おしりからだけでなく　くちからも"
-	next "いと<WO>だすので　みただけでは"
-	next "どっち<GA>あたまか　わからない"
+	next "いとを　だすので　みただけでは"
+	next "どっちが　あたまなのか　わからない"
 	dex

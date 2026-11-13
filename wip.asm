@@ -46,23 +46,6 @@ EXPORT DEF HiddenPowerDamage EQU $7bf5
 
 INCLUDE "main.asm"
 
-SECTION "Pokedex Entries", ROMX[$4000], BANK[17]
-SECTION "rom17", ROMX[$4000], BANK[17]
-; ROM $11 : $44000 - $47FFF
-
-	dr DisplayDexEntry, $40ea
-	dr PokedexDataPointerTable1, $419e
-	set_gs_diff -$20
-	drd PokedexDataPointerTable2, $584e
-	set_gs_diff $53
-	drd SendMailToPC, $7a98
-	drd BackupPartyMonMail, $7c4f
-	drd RestorePartyMonMail, $7c6f
-	drd DeletePartyMonMail, $7c8f
-	drd IsAnyMonHoldingMail, $7cab
-	drd _PlayerMailBoxMenu, $7cca
-
-
 ;SECTION "rom19", ROMX[$4000], BANK[19]
 ; ROM $13 : $4C000 - $4FFFF
 
@@ -239,6 +222,7 @@ SECTION "rom46", ROMX[$6300], BANK[46]
 	dr CheckPartyFullAfterContest, $6766
 	dr GiveANickname_YesNo, $6877
 	dr ReadPartyMonMail, $7507
+	dr ReadAnyMail, $7515
 	dr ItemIsMail, $7fd4
 
 

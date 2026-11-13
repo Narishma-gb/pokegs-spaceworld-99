@@ -1,8 +1,8 @@
-	db "ふんしゃ@" ; species name
+	db "ジェット@" ; species name
 	db 9 ; height
 	dw 285 ; weight
 
-	db   "いわあな<NI>もぐりこむ　せいしつの"
+	db   "いわあなに　もぐりこむ　せいしつの"
 	next "もちぬしで　ねむくなると　ほかの"
-	next "オクタン<NO>すあな<WO>うばう"
+	next "オクタンの　すあなに　もぐりこむ"
 	dex

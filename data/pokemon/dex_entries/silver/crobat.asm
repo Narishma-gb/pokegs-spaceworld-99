@@ -1,8 +1,8 @@
-	db "こうもり@" ; species name
-	db 18 ; height
+	db "エックス@" ; species name
+	db 21 ; height
 	dw 750 ; weight
 
-	db   "あしにも　ハネ<GA>はったつしたので"
-	next "こうそくで　とべるよう<NI>なったが"
-	next "とま<TTE>　やすむの<WA>へたになった"
+	db   "あしにも　ハネが　はったつしたので"
+	next "こうそくで　とべるように　なったが"
+	next "とまって　やすむのは　へたになった"
 	dex

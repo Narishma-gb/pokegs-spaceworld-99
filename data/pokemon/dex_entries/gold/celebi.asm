@@ -1,8 +1,8 @@
-	db "ときわたり@" ; species name
+	db "プラント@" ; species name
 	db 6 ; height
-	dw 50 ; weight
+	dw 60 ; weight
 
-	db   "じかんをこえて　あちこち　さまよう。"
-	next "セレビィ<GA>すがた<WO>あらわした"
-	next "もり<WA>くさき<GA>おいしげるという"
+	db   "そんざいは　ウワサされるものの"
+	next "だれも　くわしいことは　しらない。"
+	next "げんざい　てってい　ちょうさちゅう"
 	dex

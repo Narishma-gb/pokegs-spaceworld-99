@@ -2581,9 +2581,11 @@ wDailyFlags1:: db
 wDailyFlags2:: db
 	ds 3
 wTimerEventStartDay:: db
-	ds 5
+	ds 1
 
-;wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
+wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
+wUnusedFruitTreeFlag:: db
+
 wBugContestMinsRemaining:: db
 wBugContestStartTime:: ds 3 ; day, hour, min
 

@@ -1,8 +1,8 @@
-	db "かえる@" ; species name
+	db "かわず@" ; species name
 	db 11 ; height
 	dw 339 ; weight
 
 	db   "３びき　いじょう　ニョロトノが"
-	next "あつまると　かならず　どなるような"
-	next "なきごえで　がっしょう<WO>はじめる"
+	next "あつまると　なぜか　どなるような"
+	next "なきごえで　がっしょうを　はじめる"
 	dex

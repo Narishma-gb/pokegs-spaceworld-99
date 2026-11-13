@@ -2,7 +2,7 @@
 	db 5 ; height
 	dw 90 ; weight
 
-	db   "おおきな　みみ<WO>たてて"
-	next "まわりをさぐり　きけん<GA>せまると"
-	next "さき<NI><KOUGEKI><WO>しかけてくる"
+	db   "おおきな　みみを　たてて"
+	next "まわりをさぐり　きけんが　せまると"
+	next "さきに　こうげきを　しかけてくる"
 	dex

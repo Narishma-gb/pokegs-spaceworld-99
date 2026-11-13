@@ -1,8 +1,8 @@
-	db "いのしし@" ; species name
+	db "いのぶた@" ; species name
 	db 11 ; height
 	dw 558 ; weight
 
-	db   "あいて　めがけて　とっしんするとき"
-	next "せなか<NO>たいもう<GA>さかだつ。"
-	next "おと<NI>ものすごく　びんかん"
+	db   "りょうめは　けで　おおわれているが"
+	next "おとを　たよりに　ターゲットめがけ"
+	next "いっちょくせんに　つっこんでいく"
 	dex

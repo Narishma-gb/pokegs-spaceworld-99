@@ -1,8 +1,8 @@
 	db "ようがん@" ; species name
-	db 8 ; height
-	dw 550 ; weight
+	db 7 ; height
+	dw 350 ; weight
 
-	db   "せなかのカラ<WA>ひふ<GA>ひえて"
-	next "かたまっただけ。なにかが"
-	next "ふれただけで　かんたん<NI>くずれる"
+	db   "せなかのカラは　からだが　ひえて"
+	next "かたまっただけ。さわると　かんたんに"
+	next "くずれるほど　もろい"
 	dex

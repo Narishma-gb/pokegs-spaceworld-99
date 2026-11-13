@@ -2,7 +2,7 @@
 	db 9 ; height
 	dw 190 ; weight
 
-	db   "からだ<WO>おおう　けがわは"
-	next "ぜったい<NI>もえたりしない。"
-	next "どんな　ほのお<KOUGEKI>も　へいきだ"
+	db   "からだを　おおう　けがわは"
+	next "どんな　ほのおでも　もえない。"
+	next "ようがんの　なかでも　へいきだ"
 	dex

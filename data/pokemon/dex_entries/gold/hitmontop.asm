@@ -1,8 +1,8 @@
 	db "さかだち@" ; species name
-	db 14 ; height
-	dw 480 ; weight
+	db 16 ; height
+	dw 500 ; weight
 
-	db   "おどるよう<NI>かれいで　なめらかな"
-	next "キックわざ<NI>みとれていると"
-	next "きつい　いちげき<WO>おみまいされる"
+	db   "こうそくで　かいてん　しつづけても"
+	next "めを　まわしたりしないよう"
+	next "とくべつな　かんかくを　もっている"
 	dex

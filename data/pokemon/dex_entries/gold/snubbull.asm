@@ -2,7 +2,7 @@
 	db 6 ; height
 	dw 78 ; weight
 
-	db   "こわい　かおつきだ<GA>こころねは"
+	db   "こわい　かおつきだが　こころねは"
 	next "とても　やさしく　じょせいにも"
-	next "だいにんき<NO>#"
+	next "だいにんきの　#"
 	dex

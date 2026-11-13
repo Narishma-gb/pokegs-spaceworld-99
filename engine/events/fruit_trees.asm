@@ -60,10 +60,10 @@ PickedFruitTree:
 ResetFruitTrees:
 	xor a
 	ld hl, wFruitTreeFlags
-rept (NUM_FRUIT_TREES + 7) / 8 - 1
+rept (NUM_FRUIT_TREES + 7) / 8
 	ld [hli], a
 endr
-	ld [hl], a
+	ld [hl], a ; wUnusedFruitTreeFlag
 	ld hl, wDailyFlags1
 	set DAILYFLAGS1_ALL_FRUIT_TREES_F, [hl]
 	ret
@@ -96,7 +96,7 @@ GetFruitTreeItem:
 INCLUDE "data/items/fruit_trees.asm"
 
 FruitBearingTreeText:
-	text "みのなるき<GA>ある！"
+	text "みのなるきが　ある！"
 	done
 
 HeyItsFruitText:
@@ -107,7 +107,7 @@ HeyItsFruitText:
 
 ObtainedFruitText:
 	text_ram wStringBuffer3
-	text "<WO>てにいれ<TA!>"
+	text "を　てにいれた！"
 	done
 
 FruitPackIsFullText:

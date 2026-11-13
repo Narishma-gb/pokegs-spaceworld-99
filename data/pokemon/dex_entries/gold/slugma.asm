@@ -1,8 +1,8 @@
 	db "ようがん@" ; species name
-	db 7 ; height
-	dw 350 ; weight
+	db 8 ; height
+	dw 550 ; weight
 
 	db   "じっとしていると　ようがんで　できた"
-	next "からだ<GA>ひえて　かたまるから"
-	next "ねむることなく　うごきまわ<TTE>いる"
+	next "からだが　ひえて　かたまるから"
+	next "ねむることなく　うごきまわっている"
 	dex

@@ -71,8 +71,8 @@ PokedexDataPointerTable2::
 	dw SpinarakPokedexEntry
 	dw AriadosPokedexEntry
 	dw CrobatPokedexEntry
+	dw YanmaPokedexEntry
 	dw ChinchouPokedexEntry
-	dw LanturnPokedexEntry
 	dw PichuPokedexEntry
 	dw CleffaPokedexEntry
 	dw IgglybuffPokedexEntry
@@ -91,12 +91,12 @@ PokedexDataPointerTable2::
 	dw HoppipPokedexEntry
 	dw SkiploomPokedexEntry
 	dw JumpluffPokedexEntry
-	dw AipomPokedexEntry
+	dw QuagsirePokedexEntry
 	dw SunkernPokedexEntry
 	dw SunfloraPokedexEntry
-	dw YanmaPokedexEntry
+	dw LanturnPokedexEntry
+	dw AipomPokedexEntry
 	dw WooperPokedexEntry
-	dw QuagsirePokedexEntry
 	dw EspeonPokedexEntry
 	dw UmbreonPokedexEntry
 	dw MurkrowPokedexEntry
@@ -106,7 +106,7 @@ PokedexDataPointerTable2::
 	dw WobbuffetPokedexEntry
 	dw GirafarigPokedexEntry
 	dw PinecoPokedexEntry
-	dw ForretressPokedexEntry
+	dw ShucklePokedexEntry
 	dw DunsparcePokedexEntry
 	dw GligarPokedexEntry
 	dw SteelixPokedexEntry
@@ -114,16 +114,16 @@ PokedexDataPointerTable2::
 	dw GranbullPokedexEntry
 	dw QwilfishPokedexEntry
 	dw ScizorPokedexEntry
-	dw ShucklePokedexEntry
+	dw ForretressPokedexEntry
 	dw HeracrossPokedexEntry
 	dw SneaselPokedexEntry
 	dw TeddiursaPokedexEntry
 	dw UrsaringPokedexEntry
-	dw SlugmaPokedexEntry
 	dw MagcargoPokedexEntry
+	dw CorsolaPokedexEntry
 	dw SwinubPokedexEntry
 	dw PiloswinePokedexEntry
-	dw CorsolaPokedexEntry
+	dw SlugmaPokedexEntry
 	dw RemoraidPokedexEntry
 	dw OctilleryPokedexEntry
 	dw DelibirdPokedexEntry

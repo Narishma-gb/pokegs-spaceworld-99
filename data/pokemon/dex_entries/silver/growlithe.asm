@@ -3,6 +3,6 @@
 	dw 190 ; weight
 
 	db   "ちゅうじつな　せいかくで"
-	next "おや<NO><TRAINER><WO>まもるため"
-	next "ひっし<NI>あいて<NI>ほえかかる"
+	next "おやの　<TRAINER>を　まもるため"
+	next "ひっしに　あいてに　ほえかかる"
 	dex

@@ -1,8 +1,8 @@
-	db "がまん@" ; species name
+	db "シャドー@" ; species name
 	db 13 ; height
-	dw 285 ; weight
+	dw 105 ; weight
 
-	db   "ひかりや　ショック<WO>きらう。"
-	next "<KOUGEKI>されると　からだ<GA>ふくらみ"
-	next "はんげき<GA>きょうりょく<NI>なる"
+	db   "ひかりを　あびると　どんどん"
+	next "ぶんれつ　していくので　くらい"
+	next "どうくつで　ひっそり　くらしている"
 	dex

@@ -1,8 +1,8 @@
 	db "はこびや@" ; species name
-	db 9 ; height
-	dw 160 ; weight
+	db 8 ; height
+	dw 120 ; weight
 
-	db   "１にち　ずっと　えさをはこんでる。"
-	next "そうなんした　ひと<GA>デリバードの"
-	next "えさで　たすかった　はなしもある"
+	db   "１にちの　ほとんどを　えさはこびに"
+	next "ついやす。そうなんした　ひとが"
+	next "ギフトのえさで　たすかるときもある"
 	dex

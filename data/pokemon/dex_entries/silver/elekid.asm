@@ -2,7 +2,7 @@
 	db 6 ; height
 	dw 235 ; weight
 
-	db   "どんな<NI>はげしい　あらしでも"
-	next "かみなり<GA>な<TTE>いれば"
-	next "たのしそう<NI>あそびまわる"
+	db   "てんきの　よくない　ひは"
+	next "あおじろい　でんりゅうが"
+	next "ツノの　あいだに　ながれている"
 	dex

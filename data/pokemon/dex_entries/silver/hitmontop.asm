@@ -1,8 +1,8 @@
 	db "さかだち@" ; species name
-	db 14 ; height
-	dw 480 ; weight
+	db 16 ; height
+	dw 500 ; weight
 
-	db   "くるくる　まわ<TTE>　キックをはなつ。"
-	next "こうそくで　まわ<TTE>いると"
-	next "そのまま　じめん<NI>もぐ<TTE>いく"
+	db   "くるくる　まわって　キックをはなつ。"
+	next "こうそくで　まわっていると"
+	next "そのまま　じめんに　もぐってしまう"
 	dex

@@ -1,8 +1,8 @@
-	db "オーロラ@" ; species name
+	db "あまのがわ@" ; species name
 	db 20 ; height
 	dw 1870 ; weight
 
-	db   "いっしゅんで　きたなく　にごった"
-	next "みずも　きよめる　ちからをもつ。"
-	next "きたかぜ<NO>うまれかわり　という"
+	db   "きたなく　にごった　みずも"
+	next "いっしゅんで　きよめるという"
+	next "こうごうしい　いどう#"
 	dex

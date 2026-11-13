@@ -183,7 +183,7 @@ INCLUDE "data/moves/names.asm"
 INCLUDE "data/moves/moves.asm"
 INCLUDE "engine/pokemon/evolve.asm"
 
-/*
+
 SECTION "bank11", ROMX
 
 INCLUDE "engine/events/fruit_trees.asm"
@@ -194,7 +194,7 @@ SECTION "Pokemon Mail", ROMX
 
 INCLUDE "engine/pokemon/mail.asm"
 
-
+/*
 SECTION "bank14", ROMX
 
 INCLUDE "engine/pokemon/party_menu.asm"

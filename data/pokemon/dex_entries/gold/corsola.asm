@@ -1,8 +1,8 @@
 	db "さんご@" ; species name
 	db 6 ; height
-	dw 50 ; weight
+	dw 20 ; weight
 
-	db   "どんどん　そだ<TTE><WA>はえかわる"
-	next "あたま<NO>さき<WA>きれいなので"
-	next "たからも<NO>として　にんきがたかい"
+	db   "あたまの　さきは　あるていど"
+	next "そだつと　はえかわる。きれいなので"
+	next "たからものとして　にんきが　たかい"
 	dex

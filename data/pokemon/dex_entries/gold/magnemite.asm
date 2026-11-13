@@ -2,7 +2,7 @@
 	db 3 ; height
 	dw 60 ; weight
 
-	db   "でんぱ<NI>ひかれる　せいしつをもち"
-	next "#ギア<WO>つか<TTE>いると"
-	next "ちかよ<TTE>くる　こと<GA>あるらしい"
+	db   "じりょくに　ひかれる　せいしつが"
+	next "あるらしく　でんしゃに"
+	next "ちかづくことも　すくなくない"
 	dex

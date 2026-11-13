@@ -1,8 +1,8 @@
 	db "バーチャル@" ; species name
-	db 6 ; height
-	dw 325 ; weight
+	db 8 ; height
+	dw 365 ; weight
 
-	db   "さら<NI>けんきゅう<GA>すすめられ"
-	next "のうりょく<GA>たかまった。ときどき"
-	next "プログラムにない　しぐさ<WO>みせる"
+	db   "わくせい　かいはつが　できるよう"
+	next "ポリゴンを　バージョンアップしたが"
+	next "まだ　うちゅうへ　とんでいけない"
 	dex

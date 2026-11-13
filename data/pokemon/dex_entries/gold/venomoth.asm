@@ -2,7 +2,7 @@
 	db 15 ; height
 	dw 125 ; weight
 
-	db   "<KOUGEKI>　するとき<WA>はげしく"
-	next "おおきな　はね<WO>はばたかせ"
-	next "どくのこな<WO>ふりまく"
+	db   "こうげきのときは　はげしく"
+	next "おおきな　はねを　はばたかせ"
+	next "どくのこなを　ふりまく"
 	dex

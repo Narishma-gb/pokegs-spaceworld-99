@@ -1,8 +1,8 @@
 	db "ダーク@" ; species name
-	db 14 ; height
+	db 15 ; height
 	dw 350 ; weight
 
-	db   "ぶきみな　とおぼえ<WO>きいた"
-	next "#<WA>ふるえ　いちもくさんに"
-	next "じぶん<NO>す<NI>もどる"
+	db   "ひふの　いちぶが　かたまって"
+	next "まるで　ホネが　むきだしに"
+	next "なっているかのように　みえる"
 	dex

@@ -2,7 +2,7 @@
 	db 8 ; height
 	dw 300 ; weight
 
-	db   "でんき<GA>たま<TTE>くると"
-	next "きんにく<GA>しげきされ　いつもより"
-	next "<KOUGEKI>てき<NI>な<TTE>しまう"
+	db   "でんきが　たまってくると"
+	next "きんにくが　しげきされ　いつもより"
+	next "こうげきてきに　なってしまう"
 	dex

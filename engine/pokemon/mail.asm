@@ -310,7 +310,7 @@ _PlayerMailBoxMenu:
 	jp MenuTextboxBackup
 
 .EmptyMailboxText:
-	text "メール<WA>１つうも"
+	text "メールは　１つうも"
 	line "ありません"
 	prompt
 
@@ -444,6 +444,8 @@ MailboxPC:
 	ld hl, wNumItems
 	call ReceiveItem
 	jr c, .put_in_bag
+	ld hl, wNumItems
+	call TossItem
 	ld hl, .MailPackFullText
 	jp MenuTextboxBackup
 
@@ -456,17 +458,17 @@ MailboxPC:
 	jp MenuTextboxBackup
 
 .MailClearedPutAwayText:
-	text "ないよう<WO>けしたメールを"
+	text "ないようを　けしたメールを"
 	line "リュックに　いれました"
 	prompt
 
 .MailPackFullText:
-	text "リュック<GA>いっぱいなので"
-	line "メール<GA>はいりません！"
+	text "リュックが　いっぱいなので"
+	line "メールが　はいりません！"
 	prompt
 
 .MailMessageLostText:
-	text "ないよう<WA>きえてしまいますが"
+	text "ないようは　きえてしまいますが"
 	line "よろしいですか？"
 	done
 
@@ -527,16 +529,16 @@ MailboxPC:
 	jp CloseSubmenu
 
 .MailAlreadyHoldingItemText:
-	text "すでに　どうぐ<WO>もっているので"
-	line "メール<WO>もたせること<GA>できません"
+	text "すでに　どうぐを　もっているので"
+	line "メールを　もたせることが　できません"
 	prompt
 
 .MailEggText:
-	text "タマゴに<WA>もたせられない！"
+	text "タマゴには　もたせられない！"
 	prompt
 
 .MailMovedFromBoxText:
-	text "ボックスから　メール<WO>うつしました"
+	text "ボックスから　メールを　うつしました"
 	prompt
 
 .Cancel:
@@ -566,7 +568,7 @@ MailboxPC:
 .SubMenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "ないよう<WO>よむ@"
+	db "ないようを　よむ@"
 	db "リュックに　もどす@"
 	db "#に　もたせる@"
 	db "やめる@"

@@ -1,8 +1,8 @@
 	db "てつへび@" ; species name
 	db 92 ; height
-	dw 4000 ; weight
+	dw 4500 ; weight
 
-	db   "イワーク<GA>１００ねん　いじょう"
-	next "いきると　からだ<NO>せいぶんが"
-	next "ダイヤのよう<NI>へんかする　という"
+	db   "つちの　おもさで　あっしゅくされ"
+	next "ダイヤモンドよりも　はるかに　かたい"
+	next "からだを　もつようになった"
 	dex

@@ -66,10 +66,10 @@ ROMX $0f
 ROMX $10
 	"bank10"
 	"Evolutions and Attacks"
-; ROMX $11
-; 	"bank11"
-; 	"Pokedex Entries"
-; 	"Pokemon Mail"
+ROMX $11
+	"bank11"
+	"Pokedex Entries"
+	"Pokemon Mail"
 ROMX $12
 	org $4000
 	"Pic Pointers"

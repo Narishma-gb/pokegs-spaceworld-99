@@ -1,8 +1,8 @@
-	db "いつつぼし@" ; species name
+	db "ななつぼし@" ; species name
 	db 14 ; height
 	dw 356 ; weight
 
-	db   "よぞら<NI>ほし<GA>またたくとき"
-	next "かがやく　こな<WO>ふりまきながら"
+	db   "よぞらに　ほしが　またたくとき"
+	next "かがやく　こなを　ふりまきながら"
 	next "ひらひらと　とんでいく"
 	dex

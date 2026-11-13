@@ -2,7 +2,7 @@
 	db 11 ; height
 	dw 346 ; weight
 
-	db   "かず<GA>すくなく　つかまえにくい。"
-	next "つかまえた　<TRAINER>に"
-	next "しあわせ<WO>もたらすと　いわれる"
+	db   "かずが　すくなく　つかまえることが"
+	next "できた　<TRAINER>には"
+	next "しあわせを　もたらすと　いわれる"
 	dex

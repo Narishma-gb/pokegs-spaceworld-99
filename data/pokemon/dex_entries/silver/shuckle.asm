@@ -1,8 +1,8 @@
-	db "はっこう@" ; species name
+	db "やきもの@" ; species name
 	db 6 ; height
 	dw 205 ; weight
 
-	db   "こうら<NI>きのみ<WO>たくわえている。"
-	next "おそわれないよう<NI>いわ<NO>したに"
-	next "こも<TTE>　じっとしている"
+	db   "いつのまにか　おかれた　ツボに"
+	next "はいりこむ。ほんとうの　からだが"
+	next "どうなっているか　わかっていない"
 	dex

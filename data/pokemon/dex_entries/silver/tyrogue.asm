@@ -1,8 +1,8 @@
 	db "けんか@" ; species name
-	db 7 ; height
+	db 5 ; height
 	dw 210 ; weight
 
-	db   "てごろな　あいて<WO>みつけると"
-	next "すぐ<NI>なぐりかか<TTE>くるので"
+	db   "てごろな　あいてを　みつけると"
+	next "すぐに　なぐりかかってくるので"
 	next "ちいさくても　ゆだんならない"
 	dex

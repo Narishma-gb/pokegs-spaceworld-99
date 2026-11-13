@@ -1,8 +1,8 @@
-	db "オーロラ@" ; species name
+	db "あまのがわ@" ; species name
 	db 20 ; height
 	dw 1870 ; weight
 
-	db   "すがた<WO>あらわしたとき"
-	next "なぜか　きたかぜ<GA>ふくといわれる"
-	next "だいち<WO>かけめぐる　#"
+	db   "すがたを　みせるとき"
+	next "なぜか　きたかぜが　ふくといわれる"
+	next "だいちを　かけめぐる　#"
 	dex

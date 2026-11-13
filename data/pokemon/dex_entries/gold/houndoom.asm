@@ -1,8 +1,8 @@
 	db "ダーク@" ; species name
-	db 14 ; height
+	db 15 ; height
 	dw 350 ; weight
 
-	db   "くちから　ふきだす　ほのおで"
-	next "やけどすると　いつまでた<TTE>も"
-	next "キズぐち<GA>うずいてしまう"
+	db   "あいてを　ずたずたに　きりさいても"
+	next "たたかうことを　やめない"
+	next "とうそうほんのうの　かたまり"
 	dex

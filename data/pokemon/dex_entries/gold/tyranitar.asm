@@ -2,7 +2,7 @@
 	db 20 ; height
 	dw 2020 ; weight
 
-	db   "どんな　<KOUGEKI>にも　びくともしない"
-	next "からだ<WO>も<TTE>いるため"
-	next "どんどん　しょうぶ<WO>しかけてくる"
+	db   "どんな　こうげきにも　びくともしない"
+	next "からだを　もっているため"
+	next "どんどん　しょうぶを　しかけてくる"
 	dex

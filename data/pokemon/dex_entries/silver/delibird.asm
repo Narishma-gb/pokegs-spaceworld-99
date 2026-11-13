@@ -1,8 +1,8 @@
 	db "はこびや@" ; species name
-	db 9 ; height
-	dw 160 ; weight
+	db 8 ; height
+	dw 120 ; weight
 
-	db   "きりたった　がけ<NO>さきにある"
+	db   "きりたった　がけの　さきにある"
 	next "すで　まつ　ヒナたちのため"
-	next "１にちじゅう　えさ<WO>はこんでいる"
+	next "１にちじゅう　えさを　はこんでいる"
 	dex

@@ -2,7 +2,7 @@
 	db 15 ; height
 	dw 405 ; weight
 
-	db   "まわり<NO>ねつ<WO>うば<TTE>いる。"
-	next "とつぜん　さむけ<GA>するのは"
-	next "ゲンガー<GA>あらわれたからだ"
+	db   "いのちを　うばうため"
+	next "えものの　かげに　もぐりこんで"
+	next "チャンスを　ねらう"
 	dex

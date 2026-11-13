@@ -1,8 +1,8 @@
 	db "ようがん@" ; species name
-	db 7 ; height
-	dw 350 ; weight
+	db 8 ; height
+	dw 550 ; weight
 
-	db   "かざんちたい<NI>おおく　はっせい。"
-	next "あたたかい　ところ<WO>さがして"
-	next "のろのろ　はいずりまわ<TTE>いる"
+	db   "かざんちたいに　おおく　はっせい。"
+	next "あたたかい　ところを　さがして"
+	next "のろのろ　はいずりまわっている"
 	dex
