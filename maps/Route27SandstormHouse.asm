@@ -45,7 +45,7 @@ SandstormHouseWomanText1:
 
 	para "#　リーグか"
 	line "かちぬけるほど　つよい"
-	cont "きずな<WO>も<TTE>おるのか？"
+	cont "きずなを　もっておるのか？"
 
 	para "どれどれ　おぬし<NO>#<⋯>"
 	done
@@ -55,7 +55,7 @@ SandstormHouseWomanLoyalText:
 	line "いい<TRAINER>　みると　うれしいの"
 
 	para "これ<WA>せんべつ！"
-	line "も<TTE>　いきなさいよ"
+	line "もって　いきなさいよ"
 	done
 
 SandstormHouseSandstormDescription:
@@ -71,7 +71,7 @@ SandstormHouseWomanDisloyalText:
 	text "もうちっと　なついてもらわんと"
 	line "かちぬくの<WA>きびしそうじゃの"
 
-	para "<TRAINER>と　#<WO>つなぐのは"
+	para "<TRAINER>と　#を　つなぐのは"
 	line "しんらい　じゃからの"
 	done
 
@@ -89,4 +89,4 @@ Route27SandstormHouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, SandstormHouseBookshelf
 
 	def_object_events
-	object_event  2,  4, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SandstormHouseWoman, -1
+	object_event  5,  4, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SandstormHouseWoman, -1

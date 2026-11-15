@@ -118,21 +118,21 @@ FalknerIntroText:
 	line "ひこうタイプ<NO>#なんか"
 	cont "でんげきで　いちころ<⋯>"
 
-	para "そう　とり#<WO>ばかにする"
+	para "そう　とり#を　ばかにする"
 	line "おれ<WA>それ<GA>ゆるせない！"
 
-	para "おおぞら<WO>かれい<NI>まう"
+	para "おおぞらを　かれいに　まう"
 	line "とり#<NO>ほんとう<NO>すごさ"
 	cont "おもいしらせて　やるよ！"
 	done
 
 FalknerWinLossText:
 	text "<⋯>ちくしょう"
-	line "とうさん<GA>たいせつ<NI>していた"
+	line "とうさん<GA>たいせつに　していた"
 	cont "#が<⋯>"
 
 	para "わかった"
-	line "これ<WO>も<TTE>いけよ！"
+	line "これを　もっていけよ！"
 
 	para "#　リーグ　こうにん"
 	line "ウイングバッジ　だ！"
@@ -140,58 +140,58 @@ FalknerWinLossText:
 
 ReceivedZephyrBadgeText:
 	text "<PLAYER><WA>ハヤトから"
-	line "ウイングバッジ<WO>もらっ<TA!>"
+	line "ウイングバッジを　もらった！"
 	done
 
 FalknerZephyrBadgeText:
-	text "ウイングバッジ<WO>も<TTE>いると"
+	text "ウイングバッジを　もっていると"
 	line "きみ<NO>#の"
-	cont "<KOUGEKI>　りょく<GA>アップする！"
+	cont "こうげき　りょく<GA>アップする！"
 
 	para "あと　フラッシュ　という"
-	line "わざ<WO>おぼえている　#は"
-	cont "たたか<TTE>いない　ときでも"
+	line "わざを　おぼえている　#は"
+	cont "たたかっていない　ときでも"
 	cont "フラッシュ<GA>つかえる！"
 
-	para "それから　こいつも　も<TTE>いけよ"
+	para "それから　こいつも　もっていけよ"
 	done
 
 FalknerTMMudSlapText:
-	text "<TM><WO>つかえば"
+	text "<TM>を　つかえば"
 	line "いっしゅんで　#に"
-	cont "わざ<WO>おしえること<GA>できる！"
+	cont "わざを　おしえること<GA>できる！"
 
 	para "ただし　つかいすて　だから"
 	line "よく　かんがえて　つかわないとな"
 
-	para "ちなみ<NI><TM>３１<NO>なかには"
-	line "どろかけ　<GA>はい<TTE>いる"
+	para "ちなみに　<TM>３１<NO>なかには"
+	line "どろかけ　<GA>はいっている"
 
-	para "あいて<NO>めいちゅうりつ<WO>さげつつ"
-	line "ダメージ<WO>あたえる"
+	para "あいて<NO>めいちゅうりつを　さげつつ"
+	line "ダメージを　あたえる"
 
-	para "つまり　<KOUGEKI>と　まもりが"
-	line "どうじ<NI>できる　わざ　さ"
+	para "つまり　こうげきと　まもりが"
+	line "どうじに　できる　わざ　さ"
 	done
 
 FalknerFightDoneText:
 	text "このさき　いろんな　まちに"
 	line "#ジム<GA>あるから"
-	cont "そこで　うでだめし<WO>するといい"
+	cont "そこで　うでだめしを　するといい"
 
 	para "おれ<WA>さいきょうの"
-	line "とりつかい<NI>なるため"
-	cont "#と　おのれ<WO>きたえるよ！"
+	line "とりつかいに　なるため"
+	cont "#と　おのれを　きたえるよ！"
 	done
 
 BirdKeeperRodSeenText:
 	text "あいことば<WA>どこんじょうっ！！"
 
-	para "ここ<NI>あつまった　にんげんは"
-	line "とり#で　さいきょう<WO>めざし"
+	para "ここに　あつまった　にんげんは"
+	line "とり#で　さいきょうを　めざし"
 	cont "あさばん　とっくん　してる！"
 
-	para "かか<TTE>　こーいっ！"
+	para "かかって　こーいっ！"
 	done
 
 BirdKeeperRodBeatenText:
@@ -202,12 +202,12 @@ BirdKeeperRodAfterBattleText:
 	text "ハヤトさんの"
 	line "じつりょく<WA>ほんも<NO>だ！"
 
-	para "おれ<NI>かった　ぐらいで"
-	line "ちょうし<NI>のるなよ！"
+	para "おれに　かった　ぐらいで"
+	line "ちょうしに　のるなよ！"
 	done
 
 BirdKeeperAbeSeenText:
-	text "ハヤトさん<NI>ちょうせん　できるか"
+	text "ハヤトさんに　ちょうせん　できるか"
 	line "たしかめて　やるぜ！"
 	done
 
@@ -216,8 +216,8 @@ BirdKeeperAbeBeatenText:
 	done
 
 BirdKeeperAbeAfterBattleText:
-	text "<TRAINER><NI>なったばかりの"
-	line "やつ<NI>まけると<WA>なさけない<⋯>"
+	text "<TRAINER>に　なったばかりの"
+	line "やつに　まけると<WA>なさけない<⋯>"
 	done
 
 VioletGymGuideText:
@@ -227,7 +227,7 @@ VioletGymGuideText:
 
 	para "しんじろよ！"
 	line "しんじれば"
-	cont "チャンピオンだ<TTE>　ゆめ　じゃない！"
+	cont "チャンピオンだって　ゆめ　じゃない！"
 
 	para "そうか　きいてくれるか！"
 	line "いいか！"

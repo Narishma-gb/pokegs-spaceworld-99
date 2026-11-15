@@ -44,11 +44,11 @@ EXPORT DEF EggPic            EQU $7e32
 EXPORT DEF DummyPredef2F     EQU $4000
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
+EXPORT DEF SCENE_NEWBARKTOWN_NOOP           EQU 1
+EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL     EQU 1
+EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL EQU 1
+
 INCLUDE "main.asm"
-
-;SECTION "rom19", ROMX[$4000], BANK[19]
-; ROM $13 : $4C000 - $4FFFF
-
 
 SECTION "rom20", ROMX[$4000], BANK[20]
 ; ROM $14 : $50000 - $53FFF
@@ -258,6 +258,9 @@ BattleAnimCommands::
 SECTION "rom54", ROMX[$4000], BANK[54]
 ; ROM $36 : $D8000 - $DBFFF
 StdScripts::
+	drs PokecenterNurseScript, $0
+	drs DifficultBookshelfScript, $1
+	drs PictureBookshelfScript, $2
 	drs MagazineBookshelfScript, $3
 	drs IncenseBurnerScript, $5
 	drs MerchandiseShelfScript, $6
@@ -265,7 +268,17 @@ StdScripts::
 	drs WindowScript, $8
 	drs TVScript, $9
 	drs Radio1Script, $b
+	drs TrashCanScript, $d
+	drs GoldenrodRocketsScript, $12
+	drs RadioTowerRocketsScript, $13
+	drs DayToTextScript, $15
 	drs BugContestResultsWarpScript, $16
+	drs BugContestResultsScript, $17
+	drs InitializeEventsScript, $18
+	drs GymStatue1Script, $27
+	drs GymStatue2Script, $28
+	drs ReceiveItemScript, $29
+	drs ReceiveTogepiEggScript, $2a
 	drs PCScript, $2b
 
 

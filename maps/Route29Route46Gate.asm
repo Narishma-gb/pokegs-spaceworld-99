@@ -14,7 +14,7 @@ Route29Route46GateYoungsterScript:
 	jumptextfaceplayer Route29Route46GateYoungsterText
 
 Route29Route46GateOfficerText:
-	text "だんさ<WO>のぼること<WA>できない"
+	text "だんさを　のぼること<WA>できない"
 
 	para "でも　おりるとき<WA>はやくて"
 	line "なんだか　とくした　きぶん　だよね"
@@ -25,7 +25,7 @@ Route29Route46GateYoungsterText:
 	line "ちょっと　ちがうんだ"
 
 	para "いろんな　#　あつめるなら"
-	line "いろんな　ところ<WO>さがさないとな！"
+	line "いろんな　ところを　さがさないとな！"
 	done
 
 Route29Route46Gate_MapEvents:
@@ -42,5 +42,5 @@ Route29Route46Gate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29Route46GateOfficerScript, -1
-	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29Route46GateYoungsterScript, -1
+	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29Route46GateOfficerScript, -1
+	object_event  5,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29Route46GateYoungsterScript, -1

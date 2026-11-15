@@ -26,16 +26,14 @@ ElmsWifeText:
 	line "なんだか　いそがしそうだけど"
 	cont "むり　してないかしら？"
 
-	para "#<NO>けんきゅう<NI>なると"
+	para "#<NO>けんきゅうに　なると"
 	line "むちゅうで　ごはんも　たべないのよ"
 	done
 
 ElmsSonText:
-	text "ぼく　おおきくなったら"
-	line "おとうさん<NO>おてつだい<WO>する！"
+	text "ぼくだって　おつかい　できるもん！"
 
-	para "そして　すごい"
-	line "#はかせ<NI>なるんだ！"
+	para "ぼくも　#　ほしいのにな<⋯>"
 	done
 
 ElmsHouseLabFoodText: ; unreferenced
@@ -55,8 +53,8 @@ ElmsHousePCText:
 	para "なぜ　うまれてくる　しゅんかんを"
 	line "だれも　みたこと<GA>ないのか？"
 
-	para "<WATASHI><WA>それ<WO>しりたい！"
-	line "じんせい<NO>すべて<WO>かけて"
+	para "<WATASHI><WA>それを　しりたい！"
+	line "じんせい<NO>すべてを　かけて"
 	cont "けんきゅう　するつもりだ！"
 
 	para "<⋯>　<⋯>　<⋯>"

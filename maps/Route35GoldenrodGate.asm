@@ -63,8 +63,8 @@ RandyScript:
 
 GiftSpearowMail:
 	db FLOWER_MAIL
-	db   "くらやみ<NO>ほらあな　からは"
-	next "べつ<NO>みち<NI>つづいているよ@"
+	db   "くらやみ<NO>どうくつ　からは"
+	next "べつ<NO>みちに　つづいているよ@"
 
 GiftSpearowName:
 	db "ひきゃく@"
@@ -91,9 +91,9 @@ Route35GoldenrodGatePokefanFScript:
 Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText:
 	text "ねー　キミ　キミ！"
 
-	para "このメール<WO>もたせた　#を"
-	line "３１<ROUTE><NI>いる"
-	cont "ともだち<NI>とどけて　ほしいんだ"
+	para "このメールを　もたせた　#を"
+	line "３１<ROUTE>に　いる"
+	cont "ともだちに　とどけて　ほしいんだ"
 	cont "おねがい　できるかな？"
 	done
 
@@ -102,28 +102,28 @@ Route35GoldenrodGateRandyThanksText:
 
 	para "ともだち<WA>ふとった　おとこで"
 	line "いつも　いねむり　してるから"
-	cont "すぐ<NI>わかると　おもうよ！"
+	cont "すぐに　わかると　おもうよ！"
 	done
 
 Route35GoldenrodGatePlayerReceivedAMonWithMailText:
-	text "<PLAYER><WA>メール<WO>もった"
-	line "#<WO>あずかっ<TA!>"
+	text "<PLAYER><WA>メールを　もった"
+	line "#を　あずかった！"
 	done
 
 Route35GoldenrodGateRandyWeirdTreeBlockingRoadText:
-	text "メール<WO>よんでも　いいけど"
+	text "メールを　よんでも　いいけど"
 	line "なくさないでよ！"
 	cont "３１<ROUTE>　まで　たのむね！"
 
 	para "<⋯>おっと　そういえば"
 	line "ヘンテコな　き　が"
-	cont "みち<WO>ふさいでる　らしいけど"
-	cont "もう　とおれるよう<NI>なったのかな？"
+	cont "みちを　ふさいでる　らしいけど"
+	cont "もう　とおれるように　なったのかな？"
 	done
 
 Route35GoldenrodGateRandyCantCarryAnotherMonText:
 	text "それ　いじょう"
-	line "#<WO>もてない　みたいだね<⋯>"
+	line "#を　もてない　みたいだね<⋯>"
 	done
 
 Route35GoldenrodGateRandyOhNeverMindThenText:
@@ -134,7 +134,7 @@ Route35GoldenrodGateRandyOhNeverMindThenText:
 Route35GoldenrodGateRandySomethingForYourTroubleText:
 	text "ありがとう！"
 	line "ちゃんと　とどけて　くれたんだね！"
-	cont "おれい<WO>あげるよ！"
+	cont "おれいを　あげるよ！"
 	done
 
 Route35GoldenrodGateRandyMyPalWasSnoozingRightText:
@@ -144,10 +144,10 @@ Route35GoldenrodGateRandyMyPalWasSnoozingRightText:
 
 Route35GoldenrodGatePokefanFText:
 	text "はなしかけると　グネグネ　うごく"
-	line "き<GA>みち<WO>ふさいでるんです<TTE>"
+	line "き　<GA>みちを　ふさいでるのよ！"
 
-	para "ゼニガメじょうろで　みず<WO>かけたら"
-	line "あばれだした<TTE>　はなしも　きいたわ"
+	para "ゼニガメじょうろで"
+	line "みずを　かけちゃおうかしら"
 	done
 
 Route35GoldenrodGatePokefanFText_FoughtSudowoodo:
@@ -169,5 +169,5 @@ Route35GoldenrodGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RandyScript, -1
-	object_event  6,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route35GoldenrodGatePokefanFScript, -1
+	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RandyScript, -1
+	object_event  6,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route35GoldenrodGatePokefanFScript, -1

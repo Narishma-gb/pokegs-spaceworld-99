@@ -14,63 +14,32 @@ PlayersNeighborsHouseBookshelfScript:
 
 PlayersNeighborsHouseRadioScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .NormalRadio
-	checkevent EVENT_LISTENED_TO_INITIAL_RADIO
-	iftrue .AbbreviatedRadio
-	playmusic MUSIC_POKEMON_TALK
-	opentext
-	writetext PlayerNeighborRadioText1
-	pause 45
-	writetext PlayerNeighborRadioText2
-	pause 45
-	writetext PlayerNeighborRadioText3
-	pause 45
-	musicfadeout MUSIC_NEW_BARK_TOWN, 16
-	writetext PlayerNeighborRadioText4
-	pause 45
-	closetext
-	setevent EVENT_LISTENED_TO_INITIAL_RADIO
-	end
-.NormalRadio:
+	iffalse .NeighborsRadio
 	jumpstd Radio1Script
-.AbbreviatedRadio:
+.NeighborsRadio:
 	opentext
-	writetext PlayerNeighborRadioText4
-	pause 45
+	writetext PlayerNeighborRadioText
+	waitbutton
 	closetext
 	end
 
 PlayersNeighborsDaughterText:
-	text "ピカチュウ<WA>すで<NI>しんかした"
+	text "ピカチュウ<WA>すでに　しんかした"
 	line "#である！"
 
 	para "あ<NO>ウツギはかせ<NO>はっぴょうには"
-	line "<WATASHI>も　びっくり　しちゃっ<TA!>"
+	line "<WATASHI>も　びっくり　しちゃった！"
 
 	para "さす<GA>#しんかの"
 	line "けんきゅうで　ゆうめいな　はかせ"
 
 	para "はあ<⋯>　<WATASHI>も　あんな"
-	line "すごい　けんきゅうしゃ<NI>なりたいわ"
+	line "すごい　けんきゅうしゃに　なりたいわ"
 	done
 
-PlayerNeighborRadioText1:
-	text "オーキドはかせ<NO>#こうざ"
-	line "みんな　きいて　くださいね！"
-	done
-
-PlayerNeighborRadioText2:
-	text "こちら<WA>#チャンネル"
-	done
-
-PlayerNeighborRadioText3:
-	text "おあいては"
-	line "ディージェイ　クルミ　でし<TA!>"
-	done
-
-PlayerNeighborRadioText4:
+PlayerNeighborRadioText:
 	text "ポケ　モン"
-	line "#チャンネル　<⋯>"
+	line "#チャンネル　１２　<⋯>"
 	done
 
 PlayersNeighborsHouse_MapEvents:

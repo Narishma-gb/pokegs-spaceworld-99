@@ -106,9 +106,6 @@ MomScript:
 	closetext
 	end
 
-PlayersHouse1FTVScript:
-	jumptext PlayersHouse1FTVText
-
 PlayersHouse1FStoveScript:
 	jumptext PlayersHouse1FStoveText
 
@@ -140,11 +137,11 @@ ElmsLookingForYouText:
 	cont "さがしていたわよ"
 
 	para "なんでも　あなたに"
-	line "たのみたいこと<GA>あるんだ<TTE>"
+	line "たのみたいこと<GA>あるんだって"
 
 	para "そうだ！　わすれるとこだったわ"
-	line "しゅうり<NI>だしてた"
-	cont "#ギア　もど<TTE>きてたわよ"
+	line "しゅうりに　だしてた"
+	cont "#ギア　もどってきてたわよ"
 
 	para "はい！"
 	done
@@ -154,10 +151,10 @@ MomGivesPokegearText:
 	line "りゃくして　ポケギア"
 
 	para "いちにんまえ<NO><TRAINER>に"
-	line "なるなら　も<TTE>ないとね"
+	line "なるなら　もってないとね"
 
-	para "あら？　ようび<GA>はい<TTE>ないわよ"
-	line "つかうまえ<NI>きょうは"
+	para "あら？　ようび<GA>はいってないわよ"
+	line "つかうまえに　きょうは"
 	cont "なんようびか　いれておかないと"
 	done
 
@@ -167,24 +164,27 @@ DoYouKnowHowToUsePhoneText:
 	done
 
 KnowTheInstructionsText:
-	text "#ギア<NO>スイッチ<WO>いれて"
-	line "アイコン<WO>えらぶだけ　なんでしょ？"
+	text "ほんとう？"
+	line "じゃあ　つかってみせてよ"
+
+	para "#ギア<NO>スイッチを　いれて"
+	line "でんわアイコンを　えらぶんでしょ？"
 	done
 
 DontKnowTheInstructionsText:
-	text "じゃあ　せつめいしょ<WO>よむね"
+	text "じゃあ　せつめいしょを　よむね"
 
-	para "#ギア<NO>スイッチ<WO>いれて"
-	line "でんわアイコン<WO>えらぶのよ"
+	para "#ギア<NO>スイッチを　いれて"
+	line "でんわアイコンを　えらぶのよ"
 	done
 
 InstructionsNextText:
 	text "でんわばんごうは"
 	line "じどうで　とうろく　されているから"
-	cont "かけたい　あいて<WO>えらぶだけね"
+	cont "かけたい　あいてを　えらぶだけね"
 
-	para "こんな　かんたんに"
-	line "でんわ　できるなんて　すごいわね"
+	para "<PLAYER>"
+	line "おそくなるなら　でんわ　してね"
 	done
 
 HurryUpElmIsWaitingText:
@@ -194,12 +194,12 @@ HurryUpElmIsWaitingText:
 
 SoWhatWasProfElmsErrandText:
 	text "ウツギはかせの"
-	line "ようじ<TTE>　なんだったの？"
+	line "ようじって　なんだったの？"
 
 	para "<⋯>　<⋯>　<⋯>　"
 
 	para "そう　たいへん　そうね"
-	line "でも　ひと<NI>おねがい　される<TTE>"
+	line "でも　ひとに　おねがい　されるって"
 	cont "だいじなこと　なのよ！"
 	done
 
@@ -225,14 +225,6 @@ PlayersHouse1FFridgeText:
 	line "そして　あまーい　ミックスオレ！"
 	done
 
-PlayersHouse1FTVText:
-	text "テレビで　えいが<WO>や<TTE>る！"
-	line "おとこのこ<GA>ふたり　たびしてる"
-	cont "きしゃのまどから　ほし<GA>みえる<⋯>"
-
-	para "<⋯>　ぼくも　もう　いかなきゃ！"
-	done
-
 PlayersHouse1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -247,7 +239,6 @@ PlayersHouse1F_MapEvents:
 	bg_event  0,  1, BGEVENT_READ, PlayersHouse1FStoveScript
 	bg_event  1,  1, BGEVENT_READ, PlayersHouse1FSinkScript
 	bg_event  2,  1, BGEVENT_READ, PlayersHouse1FFridgeScript
-	bg_event  4,  1, BGEVENT_READ, PlayersHouse1FTVScript
 
 	def_object_events
 	object_event  7,  3, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_1

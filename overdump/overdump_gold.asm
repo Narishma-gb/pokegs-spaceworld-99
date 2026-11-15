@@ -58,6 +58,11 @@ INCLUDE "overdump/bank_0f.asm"
 	dw BattleCommand_StartLoop
 
 
+SECTION "Bank 13 Overdump", ROMX[$7ffd], BANK[19]
+
+	db $2f, $07
+
+
 SECTION "Bank 16 Overdump", ROMX[$7ff2], BANK[22]
 
 ; partial duplicate of Teacher M's pic

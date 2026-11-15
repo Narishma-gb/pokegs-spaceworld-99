@@ -543,6 +543,11 @@ SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 INCBIN "gfx/pokemon/electabuzz/front_gold.2bpp.lz", 403
 
 
+SECTION "Bank 13 Overdump", ROMX[$7ffd], BANK[19]
+
+	db $2f, $07
+
+
 SECTION "Bank 15 Overdump", ROMX[$7fb8], BANK[21]
 
 ; partial duplicate of Gold's PikachuBackpic

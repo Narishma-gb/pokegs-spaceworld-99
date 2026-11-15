@@ -787,7 +787,7 @@ ENDM
 MACRO refreshmap
 	db refreshmap_command
 ENDM
-/*
+
 	const writecmdqueue_command ; $7c
 MACRO writecmdqueue
 	db writecmdqueue_command
@@ -805,7 +805,7 @@ MACRO playmusic
 	db playmusic_command
 	dw \1 ; music_pointer
 ENDM
-
+/*
 	const encountermusic_command ; $7f
 MACRO encountermusic
 	db encountermusic_command
@@ -917,67 +917,67 @@ ENDM
 MACRO endall
 	db endall_command
 ENDM
-/*
-	const pokemart_command ; $93
+
+	const pokemart_command ; $92
 MACRO pokemart
 	db pokemart_command
 	db \1 ; dialog_id
 	dw \2 ; mart_id
 ENDM
 
-	const elevator_command ; $94
+	const elevator_command ; $93
 MACRO elevator
 	db elevator_command
 	dw \1 ; floor_list_pointer
 ENDM
 
-	const trade_command ; $95
+	const trade_command ; $94
 MACRO trade
 	db trade_command
 	db \1 ; trade_id
 ENDM
 
-	const askforphonenumber_command ; $96
+	const askforphonenumber_command ; $95
 MACRO askforphonenumber
 	db askforphonenumber_command
 	db \1 ; number
 ENDM
 
-	const phonecall_command ; $97
+	const phonecall_command ; $96
 MACRO phonecall
 	db phonecall_command
 	dw \1 ; caller_name
 ENDM
 
-	const hangup_command ; $98
+	const hangup_command ; $97
 MACRO hangup
 	db hangup_command
 ENDM
 
-	const describedecoration_command ; $99
+	const describedecoration_command ; $98
 MACRO describedecoration
 	db describedecoration_command
 	db \1 ; byte
 ENDM
 
-	const fruittree_command ; $9a
+	const fruittree_command ; $99
 MACRO fruittree
 	db fruittree_command
 	db \1 ; tree_id
 ENDM
 
-	const specialphonecall_command ; $9b
+	const specialphonecall_command ; $9a
 MACRO specialphonecall
 	db specialphonecall_command
 	dw \1 ; call_id
 ENDM
 
-	const checkphonecall_command ; $9c
+	const checkphonecall_command ; $9b
 MACRO checkphonecall
 	db checkphonecall_command
 ENDM
 
-	const verbosegiveitem_command ; $9d
+	const verbosegiveitem_command ; $9c
 MACRO verbosegiveitem
 	if _NARG == 1
 		verbosegiveitem \1, 1
@@ -987,7 +987,7 @@ MACRO verbosegiveitem
 		db \2 ; quantity
 	endc
 ENDM
-
+/*
 	const swarm_command ; $9e
 MACRO swarm
 	db swarm_command

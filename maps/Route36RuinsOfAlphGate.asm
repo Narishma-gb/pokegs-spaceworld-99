@@ -15,11 +15,11 @@ Route36RuinsOfAlphGateGrampsScript:
 
 Route36RuinsOfAlphGateOfficerText:
 	text "いったい　だれ<GA>なんのために"
-	line "こんなもの<WO>つくったんだろね？"
+	line "こんなものを　つくったんだろね？"
 	done
 
 Route36RuinsOfAlphGateGrampsText:
-	text "どうろ<NI>おかしな　き<GA>あっただろ"
+	text "どうろに　おかしな　き<GA>あっただろ"
 	line "そのせいか　わからんが"
 	cont "いせきも　きゃく<GA>へったわい"
 	done
@@ -38,5 +38,5 @@ Route36RuinsOfAlphGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route36RuinsOfAlphGateOfficerScript, -1
-	object_event  7,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route36RuinsOfAlphGateGrampsScript, -1
+	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route36RuinsOfAlphGateOfficerScript, -1
+	object_event  7,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route36RuinsOfAlphGateGrampsScript, -1

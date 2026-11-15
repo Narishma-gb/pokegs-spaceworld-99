@@ -9,6 +9,7 @@ roms_h := \
 rom_obj := \
 	home.o \
 	ram.o \
+	data/maps/map_data.o \
 	data/pokemon/egg_moves.o \
 	data/pokemon/evos_attacks.o \
 	gfx/sprites.o \
@@ -16,7 +17,6 @@ rom_obj := \
 	wip.o
 # 	audio.o \
 # 	main.o \
-# 	data/maps/map_data.o \
 # 	engine/movie/credits.o \
 # 	engine/overworld/events.o \
 # 	gfx/misc.o \

@@ -21,7 +21,7 @@ DayOfWeekSiblingsHousePokedexScript:
 	end
 
 DayOfWeekSiblingsHousePokedexText1:
-	text "<⋯>ノート<NI>なにか　かいてある！"
+	text "<⋯>ノートに　なにか　かいてある！"
 	line "よみますか？"
 	done
 
@@ -30,35 +30,35 @@ DayOfWeekSiblingsHousePokedexText2:
 	line "きょうりょく　することが"
 	cont "<WATASHI>たち　きょうだい<NO>よろこび"
 
-	para "<TRAINER><NI>はなしかけられたら"
-	line "べんりな　どうぐ<WO>あげましょう！"
+	para "<TRAINER>に　はなしかけられたら"
+	line "べんりな　どうぐを　あげましょう！"
 
 	para "おとうと　いもうと　たちへ"
-	line "ちょうじょ　ツキコ　より<⋯>"
+	line "ちょうじょ　つきこ　より<⋯>"
 
 	para "つぎ<NO>ページも　よむ？"
 	done
 
 DayOfWeekSiblingsHousePokedexText3:
-	text "げつようび<NO>ツキコ"
+	text "げつようび<NO>つきこ"
 	line "<⋯>　４０ばん　すいどう"
 
-	para "かようび<NO>ヒコ"
+	para "かようび<NO>ひこ"
 	line "<⋯>　２９<ROUTE>"
 
-	para "すいようび<NO>ミズオ"
+	para "すいようび<NO>みずお"
 	line "<⋯>　いかりのみずうみ"
 
-	para "もくようび<NO>モクオ"
+	para "もくようび　もくお"
 	line "<⋯>　３６<ROUTE>"
 
-	para "きんようび<NO>カネコ"
+	para "きんようび　かねこ"
 	line "<⋯>　３２<ROUTE>"
 
-	para "どようび<NO>ツチオ"
+	para "どようび　つちお"
 	line "<⋯>　フスベ　シティ"
 
-	para "にちようび<NO>ニチオ"
+	para "にちようび　にちお"
 	line "<⋯>　３７<ROUTE>"
 	done
 
@@ -74,4 +74,4 @@ DayOfWeekSiblingsHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  3, SPRITE_POKEDEX, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayOfWeekSiblingsHousePokedexScript, -1
+	object_event  4,  3, SPRITE_POKEDEX, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayOfWeekSiblingsHousePokedexScript, -1

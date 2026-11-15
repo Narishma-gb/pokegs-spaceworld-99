@@ -14,17 +14,17 @@ Route7UndergroundPathSignText:
 
 	para "さいきん　ちかつうろで"
 	line "マナー<NO>わるい　<TRAINER>たちが"
-	cont "#　しょうぶ<WO>しています"
+	cont "#　しょうぶを　しています"
 
 	para "ふきん　じゅうみん　から"
 	line "くじょう<GA>あったので"
-	cont "ちかつうろ<WO>へいさ　しまし<TA!>"
+	cont "ちかつうろを　へいさ　しました！"
 
 	para "<⋯>　タマムシ　けいさつ　より"
 	done
 
 Route7LockedDoorText:
-	text "カギ<GA>かか<TTE>いる！"
+	text "カギ<GA>かかっている！"
 	line "<⋯>あけられない！"
 	done
 

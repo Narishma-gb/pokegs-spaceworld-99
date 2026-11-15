@@ -22,8 +22,8 @@ VioletKylesHousePokefanMText:
 	text "ひとと　こうかんした　#は"
 	line "そだつの<GA>はやい！"
 
-	para "<⋯>でも　ジムバッジ　も<TTE>ないと"
-	line "いうこと<WO>きいてくれなくなるんだ"
+	para "<⋯>でも　ジムバッジ　もってないと"
+	line "いうことを　きいてくれなくなるんだ"
 	done
 
 VioletKylesHouse_MapEvents:

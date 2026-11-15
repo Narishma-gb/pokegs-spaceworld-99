@@ -87,12 +87,10 @@ ElmEggHatchedScript:
 	sjump ElmCheckGotEggAgain
 
 ElmCheckTogepiEgg:
-	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
-	iffalse ElmCheckGotEggAgain
 	checkevent EVENT_TOGEPI_HATCHED
 	iftrue ElmEggHatchedScript
 ElmCheckGotEggAgain:
-	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE ; why are we checking it again?
+	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
 	iftrue ElmWaitingEggHatchScript
 	checkflag ENGINE_ZEPHYRBADGE
 	iftrue ElmAideHasEggScript
@@ -667,29 +665,29 @@ AfterChikoritaMovement:
 
 ElmText_Intro:
 	text "ウツギ『やあ　<PLAYER>くん"
-	line "ま<TTE>いたよ！"
+	line "まっていたよ！"
 
-	para "きょう　きみ<WO>よんだのは"
+	para "きょう　きみを　よんだのは"
 	line "おねがい<GA>あるからなんだ！"
 
 	para "ぼく<NO>しりあいにね"
-	line "#じいさん　とい<TTE>"
+	line "#じいさん　といって"
 
-	para "へんなモノ<WO>みつけてきては"
-	line "だいはっけん！　<TTE>　おおさわぎする"
+	para "へんなモノを　みつけてきては"
+	line "だいはっけん！　って　おおさわぎする"
 	cont "おじいさん<GA>いるんだよ"
 
 	para "で　さっきね"
 	line "「こんどこそ<WA>ほんも<NO>ですぞ！」"
-	cont "<TTE>　メール<GA>きたんだ"
+	cont "って　メール<GA>きたんだ"
 
-	para "き<NI>なるんだけど"
+	para "きに　なるんだけど"
 	line "ぼくも　じょしゅも　#の"
 	cont "けんきゅうで　いそがしくてね"
-	cont "かわり<NI>い<TTE>きてほしいんだ"
+	cont "かわりに　いってきてほしいんだ"
 
 	para "もちろん　パートナーとなる"
-	line "#<WO>あげるよ"
+	line "#を　あげるよ"
 
 	para "さいきん　みつけたばかりの"
 	line "めずらしい　#　だよ"
@@ -697,19 +695,19 @@ ElmText_Intro:
 	done
 
 ElmText_LetYourMonBattleIt:
-	text "#<WO>も<TTE>いれば"
+	text "#を　もっていれば"
 	line "やせい<NO>#<GA>でてきても"
 	cont "たたかわせれば　いいんだよ！"
 	done
 
 LabWhereGoingText:
 	text "ウツギ『ちょっと　ちょっと"
-	line "どこ<NI>いくんだよ！"
+	line "どこに　いくんだよ！"
 	done
 
 TakeCyndaquilText:
 	text "ウツギ『ほのお<NO>#"
-	line "ヒノアラシ<NI>するのかい！？"
+	line "ヒノアラシに　するのかい！？"
 	done
 
 TakeTotodileText:
@@ -719,7 +717,7 @@ TakeTotodileText:
 
 TakeChikoritaText:
 	text "ウツギ『くさ<NO>#"
-	line "チコリータ<GA>き<NI>いったんだね！？"
+	line "チコリータ<GA>きに　いったんだね！？"
 	done
 
 DidntChooseStarterText:
@@ -737,7 +735,7 @@ ReceivedStarterText:
 	text "<PLAYER><WA>ウツギはかせ　から"
 	line "@"
 	text_ram wStringBuffer3
-	text "<WO>もらっ<TA!>"
+	text "を　もらった！"
 	done
 
 ElmDirectionsText1:
@@ -752,7 +750,7 @@ ElmDirectionsText1:
 ElmDirectionsText2:
 	text "#<GA>きずついたら"
 	line "そこ<NO>マシンで"
-	cont "#<WO>かいふく　させてあげてね"
+	cont "#を　かいふく　させてあげてね"
 	done
 
 ElmDirectionsText3:
@@ -763,16 +761,16 @@ ElmDirectionsText3:
 
 GotElmsNumberText:
 	text "<PLAYER><WA>ウツギはかせの"
-	line "でんわばんごう<WO>とうろく　し<TA!>"
+	line "でんわばんごうを　とうろく　した！"
 	done
 
 ElmDescribesMrPokemonText:
 	text "#じいさん　はね"
-	line "いろんな　ところ<NI>い<TTE>は"
-	cont "めずらしいモノ<WO>みつけるんだ"
+	line "いろんな　ところに　いっては"
+	cont "めずらしいモノを　みつけるんだ"
 
 	para "めずらしいだけで"
-	line "やく<NI>たたないんだけどね<⋯>"
+	line "やくに　たたないんだけどね<⋯>"
 
 	para "それじゃ"
 	line "<PLAYER>くん　よろしくね！"
@@ -780,7 +778,7 @@ ElmDescribesMrPokemonText:
 
 ElmPokeBallText:
 	text "ウツギはかせ<GA>みつけた"
-	line "#<GA>はい<TTE>る！"
+	line "#<GA>はいってる！"
 	done
 
 ElmsLabHealingMachineText1:
@@ -788,21 +786,21 @@ ElmsLabHealingMachineText1:
 	done
 
 ElmsLabHealingMachineText2:
-	text "#<NO>かいふく<WO>させますか？"
+	text "#<NO>かいふくを　させますか？"
 	done
 
 ElmAfterTheftText1:
 	text "ウツギ『<PLAYER>くん<⋯>"
-	line "たいへんな　め<NI>あったよ"
+	line "たいへんな　めに　あったよ"
 
 	para "あっ　そうそう"
 	line "#じいさんの"
-	cont "だいはっけん　<TTE>　なんだったの？"
+	cont "だいはっけん　って　なんだったの？"
 	done
 
 ElmAfterTheftText2:
 	text "<PLAYER><WA>ウツギはかせに"
-	line "ふしぎなタマゴ<WO><WATASHI><TA!>"
+	line "ふしぎなタマゴを　<WATASHI>た！"
 	done
 
 ElmAfterTheftText3:
@@ -819,17 +817,17 @@ ElmAfterTheftText4:
 
 ElmAfterTheftText5:
 	text "ウツギ『え？　オーキドはかせから"
-	line "#ずかん<WO>もらっ<TA!>？"
+	line "#ずかんを　もらった！？"
 
 	para "<PLAYER>くん　ほ　ほんとうかい？"
 	line "そ　そりゃ　すごいこと　だよ！"
 
-	para "なんた<TTE>　オーキドはかせは"
-	line "<TRAINER><NO>さいのう<WO>みぬく"
+	para "なんたって　オーキドはかせは"
+	line "<TRAINER><NO>さいのうを　みぬく"
 	cont "ちから<NO>もちぬし　だからね"
 
 	para "そうか　<PLAYER>くん　きみには"
-	line "チャンピオン<NI>なれるだけの"
+	line "チャンピオンに　なれるだけの"
 	cont "そしつ<GA>あるのかも　しれないね"
 
 	para "#も　なついてるようだし"
@@ -842,11 +840,11 @@ ElmAfterTheftText5:
 
 ElmAfterTheftText6:
 	text "<⋯>　<PLAYER>くん"
-	line "チャンピオン<WO>めざすのは"
-	cont "ながい　たび<NI>なるとおもう"
+	line "チャンピオンを　めざすのは"
+	cont "ながい　たびに　なるとおもう"
 
 	para "しゅっぱつ<NO>まえに"
-	line "おかあさん<NI>はなしておくんだよ"
+	line "おかあさんに　はなしておくんだよ"
 	done
 
 ElmStudyingEggText:
@@ -859,17 +857,17 @@ ElmAideHasEggText:
 	text "ウツギ『あれ　<PLAYER>くん"
 	line "ぼく<NO>じょしゅと　あわなかった？"
 
-	para "きみ<NI>タマゴ<WO>とどけるため"
+	para "きみに　タマゴを　とどけるため"
 	line "キキョウ<NO>#センターに"
-	cont "い<TTE>る　はず　なのに<⋯>"
+	cont "いってる　はず　なのに<⋯>"
 
 	para "いきちがい　かなあ？"
-	line "わるいけど　い<TTE>　あげてよ"
+	line "わるいけど　いって　あげてよ"
 	done
 
 ElmWaitingEggHatchText:
 	text "ウツギ『どうだい"
-	line "タマゴ<NI>へんかはあったかい？"
+	line "タマゴに　へんかはあったかい？"
 	done
 
 ElmThoughtEggHatchedText:
@@ -907,21 +905,21 @@ ElmGiveEverstoneText1:
 	cont "#<NO>なぞ<GA>わかりそうだよ"
 
 	para "これ<WA>ぼく<NO>かんしゃ<NO>きもち"
-	line "えんりょせず<NI>も<TTE>い<TTE>よ！"
+	line "えんりょせずに　もっていってよ！"
 	done
 
 ElmGiveEverstoneText2:
-	text "それ<WA>かわらずのいし！"
+	text "それ<WA>からわずのいし！"
 
-	para "#<WA>しゅるい<NI>よ<TTE>は"
+	para "#<WA>しゅるいに　よっては"
 	line "あるていど　そだつと"
-	cont "しんかして　すがた<WO>かえる"
+	cont "しんかして　すがたを　かえる"
 
 	para "そのとき　かわらずのいしを"
 	line "もたせていると　しんか　しないんだ"
 
 	para "いま<NO>すがたのまま　そだてたい"
-	line "#がいたら　つか<TTE>みてよ"
+	line "#がいたら　つかってみてよ"
 	done
 
 ElmText_CallYou:
@@ -934,24 +932,24 @@ AideText_AfterTheft:
 	line "<⋯>　とられた　#"
 	cont "いまごろ　どうしてるだろう<⋯>"
 
-	para "わるい　ひと<NI>そだてられると"
+	para "わるい　ひとに　そだてられると"
 	line "わるい#になる　といいますから"
 	done
 
 ElmGiveMasterBallText1:
 	text "ウツギ『やあ　<PLAYER>くん！"
 	line "きみ<NO>おかげで"
-	cont "けんきゅうも　はかど<TTE>いるよ"
+	cont "けんきゅうも　はかどっているよ"
 
 	para "これ<WA>ぼく<NO>きもち"
-	line "ぜひ　つか<TTE>よ！"
+	line "ぜひ　つかってよ！"
 	done
 
 ElmGiveMasterBallText2:
 	text "そ<NO>マスターボールは！！"
 
 	para "どんな　#でも"
-	line "ぜったい<NI>つかまえられる"
+	line "ぜったいに　つかまえられる"
 	cont "きゅうきょく<NO>モンスターボール"
 
 	para "#<NO>けんきゅうを"
@@ -960,35 +958,31 @@ ElmGiveMasterBallText2:
 
 	para "ぼくより　きみ<NO>ほうが"
 	line "うまく　つかえると　おもうからね"
-	cont "<PLAYER>くん<NI>あげるよ！"
+	cont "<PLAYER>くんに　あげるよ！"
 	done
 
 ElmGiveTicketText1:
 	text "ウツギ『やあ　<PLAYER>くん"
-	line "ま<TTE>いたよ！"
+	line "まっていたよ！"
 
-	para "きょう　きみ<WO>よんだのは"
-	line "あげたいもの<GA>あるからなんだ！"
+	para "きょう　きみを　よんだのは"
+	line "おはなし<GA>あるからなんだ！"
 
-	para "ほら！"
-	line "ふねのチケット"
-
-	para "これで　カントー<NO>#も"
-	line "つかまえられるよう<NI>なるね！"
+	para "あ<NO>オーキドはかせが"
+	line "ぜひ　きみに　あいたいって"
+	cont "これを　おくってきたんだよ"
 	done
 
 ElmGiveTicketText2:
-	text "こうそくせん<NI>のるなら"
+	text "こうそくせんに　のるなら"
 	line "アサギシティ　だよ！"
 
-	para "<⋯><TTE>　<PLAYER>くんの"
+	para "<⋯>って　<PLAYER>くんの"
 	line "ほう<GA>くわしいよね"
 
 	para "#と　いっしょに"
 	line "いろんなところ　まわったんだもんね"
-
-	para "じゃあ　カントー<NI>いったら"
-	line "オーキドはかせ<NI>よろしく！"
+	cont "じゃあ　オーキドはかせに　よろしく！"
 	done
 
 ElmsLabMonEggText: ; unreferenced
@@ -998,8 +992,8 @@ ElmsLabMonEggText: ; unreferenced
 
 AideText_GiveYouPotion:
 	text "<PLAYER>くん！"
-	line "おつかい<WO>してくれる　きみに"
-	cont "これ<WO>お<WATASHI>　します！"
+	line "おつかいを　してくれる　きみに"
+	cont "これを　お<WATASHI>　します！"
 	done
 
 AideText_AlwaysBusy:
@@ -1013,32 +1007,32 @@ AideText_TheftTestimony:
 	text "そとで　おおきな　おとがして<⋯>"
 
 	para "はかせと　みにいった　すきに"
-	line "#<WO>とられたようです<⋯>"
+	line "#を　とられたようです<⋯>"
 
-	para "ひと<NO>もの<WO>とる　だなんて"
+	para "ひと<NO>ものを　とる　だなんて"
 	line "しんじられない　ですよ！"
 
 	para "<⋯>　はあ"
 	line "<⋯>　とられた　#"
 	cont "いまごろ　どうしてるだろう<⋯>"
 
-	para "わるい　ひと<NI>そだてられると"
+	para "わるい　ひとに　そだてられると"
 	line "わるい#になる　といいますから"
 	done
 
 AideText_GiveYouBalls:
 	text "<PLAYER>くん！"
 
-	para "#ずかん<WO>つくる　きみに"
-	line "これ<WO>お<WATASHI>　します！"
+	para "#ずかんを　つくる　きみに"
+	line "これを　お<WATASHI>　します！"
 	done
 
 AideText_ExplainBalls:
-	text "#ずかん<WO>つくるには"
-	line "#<WO>つかまえないと！"
+	text "#ずかんを　つくるには"
+	line "#を　つかまえないと！"
 
 	para "モンスターボールを"
-	line "やせい<NO>#<NI>なげると"
+	line "やせい<NO>#に　なげると"
 	cont "つかまえること<GA>できるのです！"
 	done
 
@@ -1047,7 +1041,7 @@ ElmsLabOfficerText1:
 	line "#<GA>ぬすまれたそうで<⋯>"
 
 	para "いま　ウツギはかせ　から"
-	line "はなし<WO>きいていた　ところです"
+	line "はなしを　きいていた　ところです"
 	cont "なんでも　あかくて　ながい"
 	cont "かみのけ<NO>しょうねん　だそうで"
 
@@ -1055,15 +1049,15 @@ ElmsLabOfficerText1:
 	line "そんな　<TRAINER>と　たたかった？"
 
 	para "なまえ　とか"
-	line "い<TTE>ませんでしたか？"
+	line "いってませんでしたか？"
 	done
 
 ElmsLabOfficerText2:
-	text "わかりまし<TA!>"
+	text "わかりました！"
 	line "<RIVAL>と　いうのですね！"
 
 	para "ごきょうりょく"
-	line "ありがとう　ございまし<TA!>"
+	line "ありがとう　ございました！"
 	done
 
 ElmsLabWindowText1:
@@ -1072,20 +1066,20 @@ ElmsLabWindowText1:
 	done
 
 ElmsLabWindowText2:
-	text "ここから　はい<TTE>　きたんだ！"
+	text "ここから　はいって　きたんだ！"
 	done
 
 ElmsLabTravelTip1Text:
-	text "<PLAYER><WA>ほん<WO>とりだした"
+	text "<PLAYER><WA>ほんを　とりだした"
 
 	para "たんけん<NO>こころえ　その１"
 
-	para "スタート　ボタン<WO>ぷしゅ！"
+	para "スタート　ボタンを　ぷしゅ！"
 	line "メニュー<GA>ひらくなり！"
 	done
 
 ElmsLabTravelTip2Text:
-	text "<PLAYER><WA>ほん<WO>とりだした"
+	text "<PLAYER><WA>ほんを　とりだした"
 
 	para "たんけん<NO>こころえ　その２"
 
@@ -1094,22 +1088,22 @@ ElmsLabTravelTip2Text:
 	done
 
 ElmsLabTravelTip3Text:
-	text "<PLAYER><WA>ほん<WO>とりだした"
+	text "<PLAYER><WA>ほんを　とりだした"
 
 	para "たんけん<NO>こころえ　その３"
 
-	para "リュック<WO>ひろげて"
-	line "セレクト　ボタン<WO>ぷしゅ！"
+	para "リュックを　ひろげて"
+	line "セレクト　ボタンを　ぷしゅ！"
 	cont "どうぐ<NO>いれかえ<GA>できるなり！"
 	done
 
 ElmsLabTravelTip4Text:
-	text "<PLAYER><WA>ほん<WO>とりだした"
+	text "<PLAYER><WA>ほんを　とりだした"
 
 	para "たんけん<NO>こころえ　その４"
 
-	para "#<NO>つかえるわざ<WO>みて"
-	line "エー　ボタン<WO>ぷしゅ！"
+	para "#<NO>もちわざを　みて"
+	line "エー　ボタンを　ぷしゅ！"
 	cont "わざ<NO>いれかえ<GA>できるなり！"
 	done
 

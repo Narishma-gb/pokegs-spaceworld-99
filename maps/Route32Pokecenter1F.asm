@@ -43,9 +43,17 @@ Route32Pokecenter1FFishingGuruScript:
 Route32Pokecenter1FCooltrainerFScript:
 	jumptextfaceplayer Route32Pokecenter1FCooltrainerFText
 
+Route32Pokecenter1FQuagsireScript:
+	opentext
+	writetext Route32Pokecenter1FQuagsireText
+	cry QUAGSIRE
+	waitbutton
+	closetext
+	end
+
 Route32Pokecenter1FFishingGuruText_Question:
 	text "ここいら<WA>つりのめいしょ　でねえ"
-	line "みんな<GA>つ<TTE>いるの<WO>みて"
+	line "みんな<GA>つっているのを　みて"
 	cont "きみも　つり<GA>したくなったろ？"
 
 	para "よかったら　<WATASHI>の"
@@ -62,7 +70,7 @@ Route32Pokecenter1FFishingGuruText_GiveOldRod:
 
 	para "みず<NO>ある　ところなら"
 	line "うみ　だろう<GA>かわ　だろうが"
-	cont "どんどん　つりざお<WO>つか<TTE>ねえ！"
+	cont "どんどん　つりざおを　つかってねえ！"
 	done
 
 Route32Pokecenter1FFishingGuruText_No:
@@ -77,10 +85,14 @@ Route32Pokecenter1FFishingGuruText_After:
 
 Route32Pokecenter1FCooltrainerFText:
 	text "うーん　#に"
-	line "な<NI>もたせるか　まよっちゃうな"
+	line "なに　もたせるか　まよっちゃうな"
 
-	para "<KOUGEKI>りょく<WO>つよくする"
-	line "どうぐ<NI>しようかな"
+	para "こうげきりょくを　つよくする"
+	line "どうぐに　しようかな"
+	done
+
+Route32Pokecenter1FQuagsireText:
+	text "ヌオー『ぐぎょ！"
 	done
 
 Route32Pokecenter1F_MapEvents:
@@ -97,5 +109,6 @@ Route32Pokecenter1F_MapEvents:
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FNurseScript, -1
-	object_event  1,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FFishingGuruScript, -1
-	object_event  6,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FCooltrainerFScript, -1
+	object_event  1,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FFishingGuruScript, -1
+	object_event  6,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FCooltrainerFScript, -1
+	object_event  7,  2, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32Pokecenter1FQuagsireScript, -1

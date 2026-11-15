@@ -33,7 +33,7 @@ VioletNicknameSpeechHouseTeacherText:
 
 VioletNicknameSpeechHouseLassText:
 	text "あたし<NO>ポッポ"
-	line "イチゴちゃん　<TTE>　なまえなの！"
+	line "イチゴちゃん　って　なまえなの！"
 	done
 
 VioletNicknameSpeechHouseBirdText:

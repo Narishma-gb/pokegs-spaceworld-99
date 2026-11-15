@@ -2,6 +2,7 @@
 	const ROUTE35NATIONALPARKGATE_OFFICER1
 	const ROUTE35NATIONALPARKGATE_YOUNGSTER
 	const ROUTE35NATIONALPARKGATE_OFFICER2
+	const ROUTE35NATIONALPARKGATE_GENTLEMAN
 
 Route35NationalParkGate_MapScripts:
 	def_scene_scripts
@@ -41,12 +42,14 @@ Route35NationalParkGateCheckIfContestAvailableCallback:
 	iftrue Route35NationalParkBugContestIsRunningScript
 	disappear ROUTE35NATIONALPARKGATE_OFFICER1
 	appear ROUTE35NATIONALPARKGATE_YOUNGSTER
+	appear ROUTE35NATIONALPARKGATE_GENTLEMAN
 	appear ROUTE35NATIONALPARKGATE_OFFICER2
 	endcallback
 
 .SetContestOfficer:
 	appear ROUTE35NATIONALPARKGATE_OFFICER1
 	disappear ROUTE35NATIONALPARKGATE_YOUNGSTER
+	disappear ROUTE35NATIONALPARKGATE_GENTLEMAN
 	disappear ROUTE35NATIONALPARKGATE_OFFICER2
 	endcallback
 
@@ -55,7 +58,6 @@ Route35NationalParkGateLeavingContestEarlyScript:
 	turnobject ROUTE35NATIONALPARKGATE_OFFICER1, RIGHT
 	opentext
 	readvar VAR_CONTESTMINUTES
-	addval 1
 	getnum STRING_BUFFER_3
 	writetext Route35NationalParkGateOfficer1WantToFinishText
 	yesorno
@@ -92,11 +94,8 @@ Route35OfficerScriptContest:
 	iffalse Route35NationalParkGate_DeclinedToParticipate
 	readvar VAR_PARTYCOUNT
 	ifgreater 1, Route35NationalParkGate_LeaveTheRestBehind
-	special ContestDropOffMons
 	clearevent EVENT_LEFT_MONS_WITH_CONTEST_OFFICER
 Route35NationalParkGate_OkayToProceed:
-	setflag ENGINE_BUG_CONTEST_TIMER
-	special PlayMapMusic
 	writetext Route35NationalParkGateOfficer1GiveParkBallsText
 	promptbutton
 	writetext Route35NationalParkGatePlayerReceivedParkBallsText
@@ -105,6 +104,7 @@ Route35NationalParkGate_OkayToProceed:
 	writetext Route35NationalParkGateOfficer1ExplainsRulesText
 	waitbutton
 	closetext
+	setflag ENGINE_BUG_CONTEST_TIMER
 	special GiveParkBalls
 	scall Route35NationalParkGate_EnterContest
 	playsound SFX_ENTER_DOOR
@@ -131,8 +131,7 @@ Route35NationalParkGate_LeaveTheRestBehind:
 	ifequal 0, Route35NationalParkGate_NoRoomInBox
 
 Route35NationalParkGate_LessThanFullParty:
-	special CheckFirstMonIsEgg
-	ifequal TRUE, Route35NationalParkGate_FirstMonIsEgg
+	special GetFirstPokemonHappiness
 	writetext Route35NationalParkGateOfficer1AskToUseFirstMonText
 	yesorno
 	iffalse Route35NationalParkGate_DeclinedToLeaveMonsBehind
@@ -171,12 +170,6 @@ Route35NationalParkGate_NoRoomInBox:
 	closetext
 	end
 
-Route35NationalParkGate_FirstMonIsEgg:
-	writetext Route35NationalParkGateOfficer1EggAsFirstMonText
-	waitbutton
-	closetext
-	end
-
 Route35NationalParkGate_ContestIsOver:
 	writetext Route35NationalParkGateOfficer1ContestIsOverText
 	waitbutton
@@ -196,6 +189,9 @@ Route35NationalParkGateOfficerScript:
 	closetext
 	end
 
+Route35NationalParkGateGentlemanScript:
+	jumptextfaceplayer Route35NationalParkGateGentlemanText
+
 Route35NationalParkGateYoungsterScript:
 	jumptextfaceplayer Route35NationalParkGateYoungsterText
 
@@ -205,6 +201,13 @@ BugCatchingContestExplanationSign:
 Route35NationalParkGate_GetDayOfWeek:
 	jumpstd DayToTextScript
 	end
+
+Route35NationalParkGate_UnusedMovementData: ; unreferenced
+	step RIGHT
+	step UP
+	step UP
+	step UP
+	step_end
 
 Route35NationalParkGatePlayerApproachOfficer1Movement:
 	step DOWN
@@ -229,48 +232,48 @@ Route35NationalParkGateOfficer1AskToParticipateText:
 
 	para "ルール<WA>かんたん！"
 
-	para "てもち<NO>#　１ぴきで"
-	line "つよそうな　むし#を"
-	cont "つかまえられるか　くらべるだけです"
+	para "つよい　むし#を"
+	line "つかまえた　ひと<GA>ゆうしょうです！"
+
+	para "ただし！"
+	line "てもち<NO>#<WA>１たい　だけ！"
+	cont "ちゅういして　ください！"
 
 	para "さんか　しますか？"
 	done
 
 Route35NationalParkGateOfficer1GiveParkBallsText:
 	text "たいかいで　つかう"
-	line "せんよう<NO>ボール<WO>どうぞ！"
+	line "せんよう<NO>ボールです！"
+	cont "どうぞ！"
 	done
 
 Route35NationalParkGatePlayerReceivedParkBallsText:
 	text "<PLAYER>は"
-	line "パークボール<WO>{d:BUG_CONTEST_BALLS}こ　もらっ<TA!>"
+	line "パークボールを　{d:BUG_CONTEST_BALLS}こ　もらった！"
 	done
 
 Route35NationalParkGateOfficer1ExplainsRulesText:
-	text "いちばん　つよそうな　#を"
-	line "つかまえたひと<GA>ゆうしょうです！"
+	text "せいげん　じかん<WA>{d:BUG_CONTEST_MINUTES}ぷん！"
+	line "また　パークボールを　つかいきると"
+	cont "たいかい<WA>しゅうりょう　します！"
 
-	para "せいげん　じかん<WA>{d:BUG_CONTEST_MINUTES}ぷん！"
+	para "さいごに　つかまえた　#は"
+	line "さんかしゃ<NO>ものに　なりますよ！"
 
-	para "また　パークボール<GA>なくなると"
-	line "しゅうりょう　です！"
-
-	para "さいご<NI>つかまえた　#は"
-	line "さんかしゃ<NO>もの<NI>なります！"
-
-	para "がんば<TTE>　つよそうな"
-	line "#<WO>つかまえて　ください！"
+	para "がんばって　つよそうな"
+	line "#を　つかまえて　ください！"
 	done
 
 Route35NationalParkGateOfficer1AskToUseFirstMonText:
 	text "あれ？"
 	line "#<GA>１ぴきじゃ　ないですね！"
 
-	para "せんとう<NI>いる　#<⋯>"
+	para "せんとうに　いる　#<⋯>"
 	line "@"
 	text_ram wStringBuffer3
 	text "で"
-	cont "さんか　すること<NI>なります"
+	cont "さんか　することに　なります"
 	cont "よろしい　ですか？"
 	done
 
@@ -281,18 +284,18 @@ Route35NationalParkGateOfficer1WellHoldYourMonText:
 
 Route35NationalParkGatePlayersMonLeftWithHelperText:
 	text "<PLAYER><WA>かかりいんに"
-	line "#<WO>あずけ<TA!>"
+	line "#を　あずけた！"
 	done
 
 Route35NationalParkGateOfficer1ChooseMonAndComeBackText:
 	text "たいかいで　たたかわせる"
-	line "#<WO>きめてから"
+	line "#を　きめてから"
 	cont "もういちど　おねがいします"
 	done
 
 Route35NationalParkGateOfficer1TakePartInFutureText:
 	text "そうですか"
-	line "つぎ<WA>さんか　してくださいね！"
+	line "つぎ<WA>さんか　してください！"
 	done
 
 Route35NationalParkGateOfficer1FirstMonCantBattleText:
@@ -300,7 +303,7 @@ Route35NationalParkGateOfficer1FirstMonCantBattleText:
 	line "せんとう<NO>#が"
 	cont "たたかえない　みたい　ですね"
 
-	para "#<WO>いれかえてから"
+	para "#を　いれかえてから"
 	line "きてくださいね"
 	done
 
@@ -316,21 +319,12 @@ Route35NationalParkGateOfficer1MakeRoomText:
 	line "せいりして　きてくださいね"
 	done
 
-Route35NationalParkGateOfficer1EggAsFirstMonText:
-	text "あれ？"
-	line "せんとう<NO>#が"
-	cont "タマゴ　みたい　ですね"
-
-	para "#<WO>いれかえてから"
-	line "きてくださいね"
-	done
-
 Route35NationalParkGateOfficer1WantToFinishText:
 	text "のこり　じかんは"
 	line "あと　@"
 	text_ram wStringBuffer3
 	text "ふん　です"
-	cont "もう　おわり<NI>しますか？"
+	cont "もう　おわりに　しますか？"
 	done
 
 Route35NationalParkGateOfficer1WaitAtNorthGateText:
@@ -343,7 +337,7 @@ Route35NationalParkGateOfficer1WaitAtNorthGateText:
 Route35NationalParkGateOfficer1OkGoFinishText:
 	text "そうですか"
 	line "で<WA>のこり<NO>じかん"
-	cont "がんば<TTE>　きてくださいませ！"
+	cont "がんばって　きてくださいませ！"
 	done
 
 Route35NationalParkGateOfficer1ContestIsOverText:
@@ -358,6 +352,18 @@ Route35NationalParkGateOfficer1WeHoldContestsText:
 	cont "よかったら　きみも　さんか　しない？"
 	done
 
+Route35NationalParkGateGentlemanText:
+	text "<WATASHI><GA>むしとり　たいかいの"
+	line "しゅさいしゃ　なのだ！"
+
+	para "いやー　さいしょは"
+	line "さんかしゃ<GA>すくなかったけど"
+	cont "いまで<WA>だいせいきょう！"
+
+	para "みんな　たのしそうで"
+	line "<WATASHI><WA>うれしいよ！"
+	done
+
 Route35NationalParkGateYoungsterText:
 	text "むしとり　たいかい"
 	line "こんど<WA>いつ　かなあ？"
@@ -370,7 +376,7 @@ BugCatchingContestExplanationText:
 
 	para "さんかしょう<GA>もらえる　だけでなく"
 	line "つかまえた　むし#を"
-	cont "じぶんのもの<NI>すること<GA>できます"
+	cont "じぶんのものに　すること<GA>できます"
 	done
 
 Route35NationalParkGate_MapEvents:
@@ -389,5 +395,6 @@ Route35NationalParkGate_MapEvents:
 
 	def_object_events
 	object_event  2,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route35OfficerScriptContest, EVENT_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
-	object_event  6,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route35NationalParkGateYoungsterScript, EVENT_ROUTE_35_NATIONAL_PARK_GATE_YOUNGSTER
+	object_event  6,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route35NationalParkGateYoungsterScript, EVENT_ROUTE_35_NATIONAL_PARK_GATE_YOUNGSTER
 	object_event  0,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route35NationalParkGateOfficerScript, EVENT_ROUTE_35_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	object_event  6,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route35NationalParkGateGentlemanScript, EVENT_ROUTE_35_NATIONAL_PARK_GATE_YOUNGSTER

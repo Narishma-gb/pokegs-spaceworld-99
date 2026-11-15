@@ -32,32 +32,14 @@ PlayersHouse2FSetUpTileDecorationsCallback:
 PlayersHouseRadioScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue .NormalRadio
-	checkevent EVENT_LISTENED_TO_INITIAL_RADIO
-	iftrue .AbbreviatedRadio
-	playmusic MUSIC_POKEMON_TALK
 	opentext
 	writetext PlayersRadioText1
-	pause 45
-	writetext PlayersRadioText2
-	pause 45
-	writetext PlayersRadioText3
-	pause 45
-	musicfadeout MUSIC_NEW_BARK_TOWN, 16
-	writetext PlayersRadioText4
-	pause 45
+	waitbutton
 	closetext
-	setevent EVENT_LISTENED_TO_INITIAL_RADIO
 	end
 
 .NormalRadio:
 	jumpstd Radio1Script
-
-.AbbreviatedRadio:
-	opentext
-	writetext PlayersRadioText4
-	pause 45
-	closetext
-	end
 
 PlayersHouseBookshelfScript:
 	jumpstd PictureBookshelfScript
@@ -93,20 +75,18 @@ PlayersHouseGameConsoleScript:
 PlayersRadioText1:
 	text "オーキドはかせ<NO>#こうざ"
 	line "みんな　きいて　くださいね！"
+
+	para "こちら<WA>#チャンネル　１２"
+	line "おあいては"
+	cont "ディージェイ　クルミ　でした！"
+
+	para "ポケ　モン"
+	line "#チャンネル　１２　<⋯>"
 	done
 
-PlayersRadioText2:
-	text "こちら<WA>#チャンネル"
-	done
-
-PlayersRadioText3:
-	text "おあいては"
-	line "ディージェイ　クルミ　でし<TA!>"
-	done
-
-PlayersRadioText4:
+PlayersRadioText2: ; unreferenced
 	text "ポケ　モン"
-	line "#チャンネル　<⋯>"
+	line "#チャンネル　１２　<⋯>"
 	done
 
 PlayersHouse2F_MapEvents:

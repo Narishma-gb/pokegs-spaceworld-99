@@ -167,7 +167,7 @@ AcademyEarlIntroText:
 	para "ワタシ　つよく　なるため"
 	line "いろいろ　おしえまーす"
 
-	para "な<NI>しりたい？"
+	para "なに　しりたい？"
 	line "どうすれば　つよくなるか"
 	cont "しりたい　アルか？"
 	done
@@ -179,10 +179,10 @@ AcademyEarlTeachHowToWinText:
 	para "しょうぶ<NO>とき"
 	line "#　リストの"
 	cont "いちばん　うえ<NO>ポケモンが"
-	cont "さいしょ<NI>とびだしまーす！"
+	cont "さいしょに　とびだしまーす！"
 
 	para "リスト<NO>じゅんばん　かえると"
-	line "しょうぶ<GA>ゆうり<NI>なるかもねー！"
+	line "しょうぶ<GA>ゆうりに　なるかもねー！"
 
 	para "ほかにも　ききたい　アルか？"
 	done
@@ -202,8 +202,8 @@ AcademyEarlTeachHowToRaiseWellText:
 	cont "けいけんち<GA>もらえまーす！"
 
 	para "よわい　#を"
-	line "リスト<NO>うえ<NI>して"
-	cont "しょうぶのとき　すぐ<NI>こうたい！"
+	line "リスト<NO>うえに　して"
+	cont "しょうぶのとき　すぐに　こうたい！"
 
 	para "これで　よわい　#も"
 	line "そだつ　アルねー！"
@@ -221,8 +221,8 @@ EarlsPokemonAcademyYoungster1Text:
 	text "せんせい<NO>おはなし"
 	line "ノートにかいて　おぼえるんだ！"
 
-	para "こくばん<NI>かいてあることも"
-	line "ノート<NI>うつさなくちゃ<⋯>"
+	para "こくばんにも　かいてあることも"
+	line "ノートに　うつさなくちゃ<⋯>"
 	done
 
 EarlsPokemonAcademyGameboyKid1Text:
@@ -232,37 +232,37 @@ EarlsPokemonAcademyGameboyKid1Text:
 
 EarlsPokemonAcademyGameboyKid2Text:
 	text "あれ？　おくられてきた　#"
-	line "なにか　も<TTE>る！？"
+	line "なにか　もってる！？"
 	done
 
 EarlsPokemonAcademyYoungster2Text:
-	text "<⋯>#<NI>きのみ<WO>もたせると"
-	line "じぶんで　たいりょく<WO>かいふくする"
+	text "<⋯>#に　きのみを　もたせると"
+	line "じぶんで　たいりょくを　かいふくする"
 
 	para "#<GA>もてる　どうぐは"
 	line "ほかにも　たくさん<⋯>"
 
-	para "ノート<WO>ちゃんと　とるのは"
+	para "ノートを　ちゃんと　とるのは"
 	line "たいへんだなあ<⋯>"
 	done
 
 AcademyBlackboardText:
 	text "こくばんに"
-	line "#<GA>たたか<TTE>る　とき"
+	line "#<GA>たたかってる　とき"
 	cont "おこる　たいちょうの"
-	cont "へんか<NI>ついて　かかれてる"
+	cont "へんかに　ついて　かかれてる"
 	done
 
 AcademyBlackboardText2: ; unreferenced
-	text "ど<NO>こうもく<WO>みますか？"
+	text "ど<NO>こうもくを　みますか？"
 	done
 
 AcademyPoisonText:
-	text "どく<WO>うけると"
-	line "たいりょく<GA>へ<TTE>いきます"
+	text "どくを　うけると"
+	line "たいりょく<GA>へっていきます"
 
 	para "せんとうのあとも　どく<WA>のこるので"
-	line "あるくたび<NI>たいりょく<GA>へります"
+	line "あるくたびに　たいりょく<GA>へります"
 	cont "どくけしで　なおしましょう"
 	done
 
@@ -270,34 +270,35 @@ AcademyParalysisText:
 	text "まひすると　すばやさ<GA>さがり"
 	line "ときどき　わざ<GA>だせなくなります"
 
-	para "たたかい　おわ<TTE>も"
+	para "たたかい　おわっても"
 	line "まひした　ままです"
 	cont "まひなおしで　なおしましょう"
 	done
 
 AcademySleepText:
-	text "ねむ<TTE>　しまうと"
-	line "そ<NO>あいだ　<KOUGEKI>　できません"
+	text "ねむって　しまうと"
+	line "そ<NO>あいだ　こうげき　できません"
 
-	para "せんとう<GA>おわ<TTE>も"
+	para "せんとう<GA>おわっても"
 	line "ねむった　ままです"
 	cont "ねむけざましで　おこしてあげましょう"
 	done
 
 AcademyBurnText:
-	text "やけど<WA>たいりょく<GA>へ<TTE>いき"
-	line "<KOUGEKI>りょく<GA>さがります"
+	text "やけど<WA>たいりょく<GA>へっていき"
+	line "こうげきりょくや"
+	cont "すばやさも　さがります"
 
-	para "せんとう<GA>おわ<TTE>も"
+	para "せんとう<GA>おわっても"
 	line "やけど<NO>ままです"
 	cont "やけどなおしで　なおしましょう"
 	done
 
 AcademyFreezeText:
-	text "こお<TTE>　しまうと"
+	text "こおって　しまうと"
 	line "なにも　できなくなります"
 
-	para "たたかい　おわ<TTE>も"
+	para "たたかい　おわっても"
 	line "こおりついた　ままです"
 	cont "こおりなおしで　とかしましょう"
 	done
@@ -307,13 +308,13 @@ AcademyNotebookText:
 
 	para "#は"
 	line "モンスターボールで　つかまえて"
-	cont "どうじ<NI>６ぴき　もち　あるける"
+	cont "どうじに　６ぴき　もち　あるける"
 
 	para "つづきも　よむ？"
 	done
 
 AcademyNotebookText1:
-	text "モンスターボール<WO>なげる　ときは"
+	text "モンスターボールを　なげる　ときは"
 	line "#<NO>わざで"
 	cont "どく　とか　やけど　とか　にすると"
 	cont "つかまえ　やすい！"
@@ -326,11 +327,11 @@ AcademyNotebookText2:
 	line "こんらん　するときがある"
 
 	para "こんらん　すると"
-	line "たま<NI>まちがえて"
-	cont "じぶん<WO><KOUGEKI>　してしまう"
+	line "たまに　まちがえて"
+	cont "じぶんを　こうげき　してしまう"
 
 	para "いちどでも　せんとうから　はなれると"
-	line "もと<NI>もどる<⋯>"
+	line "もとに　もどる<⋯>"
 
 	para "つづきも　よむ？"
 	done
@@ -341,8 +342,8 @@ AcademyNotebookText3:
 	cont "#<TRAINER>と　いう"
 
 	para "<TRAINER><NO>もくひょうは"
-	line "かくち<NO>#ジム<NI>いる"
-	cont "つよい　<TRAINER><NI>かつこと！"
+	line "かくち<NO>#ジムに　いる"
+	cont "つよい　<TRAINER>に　かつこと！"
 
 	para "つづきは<⋯>"
 	line "まっしろ　だ！"
@@ -372,7 +373,7 @@ EarlsPokemonAcademy_MapEvents:
 	bg_event  4,  0, BGEVENT_READ, AcademyBlackboard
 
 	def_object_events
-	object_event  4,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AcademyEarl, EVENT_EARLS_ACADEMY_EARL
+	object_event  4,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AcademyEarl, EVENT_EARLS_ACADEMY_EARL
 	object_event  2,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyYoungster1Script, -1
 	object_event  3, 11, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyGameboyKid1Script, -1
 	object_event  4, 11, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyGameboyKid2Script, -1

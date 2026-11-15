@@ -24,12 +24,11 @@ VioletPokecenter1F_ElmsAideScript:
 	iffalse .RefusedEgg
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, .PartyFull
-	giveegg TOGEPI, EGG_LEVEL
+	giveegg TOGEPI, MIN_LEVEL
 	getstring STRING_BUFFER_4, .eggname
 	scall .AideGivesEgg
 	setevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
 	clearevent EVENT_ELMS_AIDE_IN_LAB
-	clearevent EVENT_TOGEPI_HATCHED
 	setmapscene ROUTE_32, SCENE_ROUTE32_OFFER_SLOWPOKETAIL
 	writetext VioletPokecenterElmsAideGiveEggText
 	waitbutton
@@ -105,13 +104,13 @@ MovementData_AideFinishesLeavingPokecenter:
 
 VioletPokecenterElmsAideFavorText:
 	text "<PLAYER>くん　おひさしぶりです"
-	line "ウツギはかせ<NI>たのまれて"
-	cont "きみ<WO>さがしてたんですよ"
+	line "ウツギはかせに　たのまれて"
+	cont "きみを　さがしてたんですよ"
 
 	para "じつはですね<⋯>"
 
 	para "#<NO>タマゴを"
-	line "も<TTE>い<TTE>　ほしいんですよ！"
+	line "もっていって　ほしいんですよ！"
 	done
 
 VioletPokecenterElmsAideGiveEggText:
@@ -121,10 +120,10 @@ VioletPokecenterElmsAideGiveEggText:
 	cont "うまれてこない　そうです！"
 
 	para "しかも　いつも　げんきな"
-	line "#<NO>そば<NI>いないと"
+	line "#<NO>そばに　いないと"
 	cont "いけない　らしいんですよ"
 
-	para "そういうこと<WO>おねがい　できるのは"
+	para "そういうことを　おねがい　できるのは"
 	line "<PLAYER>くん　だけですから"
 	cont "よろしく　たのみます！"
 
@@ -145,20 +144,20 @@ VioletPokecenterElmsAideRefuseText:
 
 VioletPokecenterElmsAideAskEggText:
 	text "<PLAYER>くん"
-	line "タマゴ<WO>も<TTE>い<TTE>　くれますか？"
+	line "タマゴを　もっていって　くれますか？"
 	done
 
 VioletPokecenter1FSuperNerdText:
 	text "つかまえた　#を"
-	line "<PC><NI>あずける　システム"
-	cont "マサキ<TTE>　やつ<GA>つくったんだ<TTE>"
+	line "<PC>に　あずける　システム"
+	cont "マサキって　やつ<GA>つくったんだって"
 	done
 
 VioletPokecenter1FGentlemanText:
 	text "３ねんほど　まえ<NO>はなし　だよ"
 
 	para "<ROCKET>　という　やつらが"
-	line "#<WO>つか<TTE>"
+	line "#を　つかって"
 	cont "わるいことばかり　してたのだよ"
 
 	para "だがね　あく<WA>ほろびる！"
@@ -171,8 +170,8 @@ VioletPokecenter1FYoungsterText:
 	line "そんけい　できる　<TRAINER>の"
 	cont "いうことじゃないと　きかないよ"
 
-	para "ジムバッジ<WO>も<TTE>いないと"
-	line "めいれい　きかず<NI>すきか<TTE>するよ"
+	para "ジムバッジを　もっていないと"
+	line "めいれい　きかずに　すきかってするよ"
 	done
 
 VioletPokecenter1F_MapEvents:

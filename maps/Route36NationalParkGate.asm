@@ -64,7 +64,6 @@ Route36NationalParkGateLeavingContestEarlyScript:
 	turnobject PLAYER, UP
 	opentext
 	readvar VAR_CONTESTMINUTES
-	addval 1
 	getnum STRING_BUFFER_3
 	writetext Route36NationalParkGateOfficer1WantToFinishText
 	yesorno
@@ -153,11 +152,8 @@ Route36OfficerScriptContest:
 	iffalse .DecidedNotToJoinContest
 	readvar VAR_PARTYCOUNT
 	ifgreater 1, .LeaveMonsWithOfficer
-	special ContestDropOffMons
 	clearevent EVENT_LEFT_MONS_WITH_CONTEST_OFFICER
 .ResumeStartingContest:
-	setflag ENGINE_BUG_CONTEST_TIMER
-	special PlayMapMusic
 	writetext Route36NationalParkGateOfficer1GiveParkBallsText
 	promptbutton
 	waitsfx
@@ -183,8 +179,7 @@ Route36OfficerScriptContest:
 	readvar VAR_BOXSPACE
 	ifequal 0, .BoxFull
 .ContinueLeavingMons:
-	special CheckFirstMonIsEgg
-	ifequal TRUE, .FirstMonIsEgg
+	special GetFirstPokemonHappiness
 	writetext Route36NationalParkGateOfficer1AskToUseFirstMonText
 	yesorno
 	iffalse .RefusedToLeaveMons
@@ -219,12 +214,6 @@ Route36OfficerScriptContest:
 
 .BoxFull:
 	writetext Route36NationalParkGateOfficer1MakeRoomText
-	waitbutton
-	closetext
-	end
-
-.FirstMonIsEgg:
-	writetext Route36NationalParkGateOfficer1EggAsFirstMonText
 	waitbutton
 	closetext
 	end
@@ -466,6 +455,17 @@ UnusedBugCatchingContestExplanationSign: ; unreferenced
 ; duplicate of BugCatchingContestExplanationSign in Route35NationalParkGate.asm
 	jumptext UnusedBugCatchingContestExplanationText
 
+Route36NationalParkGateUnusedMovementData: ; unreferenced
+	step LEFT
+	step LEFT
+	step_end
+
+Route36NationalParkGateUnusedMovementData2: ; unreferenced
+	step RIGHT
+	step RIGHT
+	turn_head UP
+	step_end
+
 Route36NationalParkGatePlayerWaitWithContestantsMovement:
 	big_step DOWN
 	big_step RIGHT
@@ -480,48 +480,48 @@ Route36NationalParkGateOfficer1AskToParticipateText:
 
 	para "ルール<WA>かんたん！"
 
-	para "てもち<NO>#　１ぴきで"
-	line "つよそうな　むし#を"
-	cont "つかまえられるか　くらべるだけです"
+	para "つよい　むし#を"
+	line "つかまえた　ひと<GA>ゆうしょうです！"
+
+	para "ただし！"
+	line "てもち<NO>#<WA>１たい　だけ！"
+	cont "ちゅういして　ください！"
 
 	para "さんか　しますか？"
 	done
 
 Route36NationalParkGateOfficer1GiveParkBallsText:
 	text "たいかいで　つかう"
-	line "せんよう<NO>ボール<WO>どうぞ！"
+	line "せんよう<NO>ボールです！"
+	cont "どうぞ！"
 	done
 
 Route36NationalParkGatePlayerReceivedParkBallsText:
 	text "<PLAYER>は"
-	line "パークボール<WO>{d:BUG_CONTEST_BALLS}こ　もらっ<TA!>"
+	line "パークボールを　{d:BUG_CONTEST_BALLS}こ　もらった！"
 	done
 
 Route36NationalParkGateOfficer1ExplainsRulesText:
-	text "いちばん　つよそうな　#を"
-	line "つかまえたひと<GA>ゆうしょうです！"
+	text "せいげん　じかん<WA>{d:BUG_CONTEST_MINUTES}ぷん！"
+	line "また　パークボールを　つかいきると"
+	cont "たいかい<WA>しゅうりょう　します！"
 
-	para "せいげん　じかん<WA>{d:BUG_CONTEST_MINUTES}ぷん！"
+	para "さいごに　つかまえた　#は"
+	line "さんかしゃ<NO>ものに　なりますよ！"
 
-	para "また　パークボール<GA>なくなると"
-	line "しゅうりょう　です！"
-
-	para "さいご<NI>つかまえた　#は"
-	line "さんかしゃ<NO>もの<NI>なります！"
-
-	para "がんば<TTE>　つよそうな"
-	line "#<WO>つかまえて　ください！"
+	para "がんばって　つよそうな"
+	line "#を　つかまえて　ください！"
 	done
 
 Route36NationalParkGateOfficer1AskToUseFirstMonText:
 	text "あれ？"
 	line "#<GA>１ぴきじゃ　ないですね！"
 
-	para "せんとう<NI>いる　#<⋯>"
+	para "せんとうに　いる　#<⋯>"
 	line "@"
 	text_ram wStringBuffer3
 	text "で"
-	cont "さんか　すること<NI>なります"
+	cont "さんか　することに　なります"
 	cont "よろしい　ですか？"
 	done
 
@@ -532,18 +532,18 @@ Route36NationalParkGateOfficer1WellHoldYourMonText:
 
 Route36NationalParkGatePlayersMonLeftWithHelperText:
 	text "<PLAYER><WA>かかりいんに"
-	line "#<WO>あずけ<TA!>"
+	line "#を　あずけた！"
 	done
 
 Route36NationalParkGateOfficer1ChooseMonAndComeBackText:
 	text "たいかいで　たたかわせる"
-	line "#<WO>きめてから"
+	line "#を　きめてから"
 	cont "もういちど　おねがいします"
 	done
 
 Route36NationalParkGateOfficer1TakePartInFutureText:
 	text "そうですか"
-	line "つぎ<WA>さんか　してくださいね！"
+	line "つぎ<WA>さんか　してください！"
 	done
 
 Route36NationalParkGateOfficer1FirstMonCantBattleText:
@@ -551,7 +551,7 @@ Route36NationalParkGateOfficer1FirstMonCantBattleText:
 	line "せんとう<NO>#が"
 	cont "たたかえない　みたい　ですね"
 
-	para "#<WO>いれかえてから"
+	para "#を　いれかえてから"
 	line "きてくださいね"
 	done
 
@@ -567,21 +567,12 @@ Route36NationalParkGateOfficer1MakeRoomText:
 	line "せいりして　きてくださいね"
 	done
 
-Route36NationalParkGateOfficer1EggAsFirstMonText:
-	text "あれ？"
-	line "せんとう<NO>#が"
-	cont "タマゴ　みたい　ですね"
-
-	para "#<WO>いれかえてから"
-	line "きてくださいね"
-	done
-
 Route36NationalParkGateOfficer1WantToFinishText:
 	text "のこり　じかんは"
 	line "あと　@"
 	text_ram wStringBuffer3
 	text "ふん　です"
-	cont "もう　おわり<NI>しますか？"
+	cont "もう　おわりに　しますか？"
 	done
 
 Route36NationalParkGateOfficer1WaitHereForAnnouncementText:
@@ -593,7 +584,7 @@ Route36NationalParkGateOfficer1WaitHereForAnnouncementText:
 Route36NationalParkGateOfficer1OkGoFinishText:
 	text "そうですか"
 	line "で<WA>のこり<NO>じかん"
-	cont "がんば<TTE>　きてくださいませ！"
+	cont "がんばって　きてくださいませ！"
 	done
 
 Route36NationalParkGateOfficer1ContestIsOverText:
@@ -608,22 +599,22 @@ Route36NationalParkGateOfficer1SomeMonOnlySeenInParkText:
 	done
 
 BugCatchingContestant1BText:
-	text "ミキヤス『ボク<WO>まかすなんて<⋯>"
+	text "ヤスオ『ボクを　まかすなんて<⋯>"
 	line "きみ　なかなか　やるね！"
 	done
 
 BugCatchingContestant1BStillCompetingText:
-	text "ミキヤス『#　でてくるかどうか"
+	text "ヤスオ『#　でてくるか　どうか"
 	line "うんも　だいじ　なんだよな"
 	done
 
 BugCatchingContestant2BText:
-	text "ヨウジ『うーん　うらやましい"
+	text "コウサク『うーん　うらやましい"
 	line "こんかい<WA>ちょうし　わるかったよ"
 	done
 
 BugCatchingContestant2BStillCompetingText:
-	text "ヨウジ『ひょっとして　おおきい"
+	text "コウサク『ひょっとして　おおきい"
 	line "#だと　ゆうしょう　なのかな？"
 	done
 
@@ -638,23 +629,23 @@ BugCatchingContestant3BStillCompetingText:
 	done
 
 BugCatchingContestant4BText:
-	text "アキヒト『きみ<NO>ゆうしょうか！"
-	line "どんな　#<WO>つかまえたんだい"
+	text "マサオ『ほう！　きみ<NO>ゆうしょうか"
+	line "どんな　#を　つかまえたんだい"
 	done
 
 BugCatchingContestant4BStillCompetingText:
-	text "アキヒト『ほしかった　#"
+	text "マサオ『ほしかった　#"
 	line "みつかったから　まんぞく　しとるよ"
 	done
 
 BugCatchingContestant5BText:
-	text "サダオ『おめでとう！"
+	text "タカシ『おめでとう！"
 	line "きみのこと　そんけい　しちゃうよ！"
 	done
 
 BugCatchingContestant5BStillCompetingText:
-	text "サダオ『このまえ"
-	line "ストライク<WO>つかまえたのに"
+	text "タカシ『このまえ"
+	line "ストライクを　つかまえたのに"
 	cont "ゆうしょう　できなかったんだ<⋯>"
 	done
 
@@ -673,8 +664,8 @@ BugCatchingContestant7BText:
 	text "サトミ『あなた<GA>ゆうしょう！？"
 	line "すごいんだ！！"
 
-	para "こんど　いっしょ<NI>むし#"
-	line "つかまえ<NI>いかない？"
+	para "こんど　いっしょに　むし#"
+	line "つかまえに　いかない？"
 	done
 
 BugCatchingContestant7BStillCompetingText:
@@ -683,13 +674,13 @@ BugCatchingContestant7BStillCompetingText:
 	done
 
 BugCatchingContestant8BText:
-	text "トモミチ『むし#とりで"
+	text "カズト『むし#とりで"
 	line "こ<NO>ボク<GA>まけるなんて<⋯>"
 	done
 
 BugCatchingContestant8BStillCompetingText:
-	text "トモミチ『キャタピーで"
-	line "ゆうしょうした　ひと<GA>いる<TTE>さ！"
+	text "カズト『キャタピーで　ゆうしょうした"
+	line "ひと<GA>いるんだって！"
 	done
 
 BugCatchingContestant9BText:
@@ -698,16 +689,16 @@ BugCatchingContestant9BText:
 
 BugCatchingContestant9BStillCompetingText:
 	text "コウタ『うーん　もっと"
-	line "ポイント　たかいと　おも<TTE>たのに"
+	line "ポイント　たかいと　おもってたのに"
 	done
 
 BugCatchingContestant10BText:
-	text "トモユキ『ぜひ　コツ<WO>おしえてよ！"
+	text "ケンタ『ぜひ　コツを　おしえてよ！"
 	line "べんきょう　したいんだよ！"
 	done
 
 BugCatchingContestant10BStillCompetingText:
-	text "トモユキ『べんきょう　してるけど<⋯>"
+	text "ケンタ『べんきょう　してるけど<⋯>"
 	line "それだけじゃ　かてないんだよね"
 	done
 
@@ -715,10 +706,10 @@ UnusedSilphScope2Text: ; unreferenced
 ; This text is referring to Sudowoodo.
 ; The SILPHSCOPE2 was later reworked into the SQUIRTBOTTLE.
 	text "おおきな　き　と　おなじ　すがたの"
-	line "#<GA>どこか<NI>いるらしいよ"
+	line "#<GA>どこかに　いるらしいよ"
 
 	para "シルフスコープ２<GA>あれば"
-	line "しょうたい<GA>わかるんだ<TTE>"
+	line "しょうたい<GA>わかるんだって"
 	done
 
 UnusedBugCatchingContestExplanationText:
@@ -729,7 +720,7 @@ UnusedBugCatchingContestExplanationText:
 
 	para "さんかしょう<GA>もらえる　だけでなく"
 	line "つかまえた　むし#を"
-	cont "じぶんのもの<NI>すること<GA>できます"
+	cont "じぶんのものに　すること<GA>できます"
 	done
 
 Route36NationalParkGateOfficer1WellHoldPrizeText:
@@ -738,7 +729,7 @@ Route36NationalParkGateOfficer1WellHoldPrizeText:
 
 	para "きょういっぱい　なら"
 	line "とりおきして　おきますので"
-	cont "にもつ<WO>せいりして　きてください"
+	cont "にもつを　せいりして　きてください"
 	done
 
 Route36NationalParkGateOfficer1HeresThePrizeText:
