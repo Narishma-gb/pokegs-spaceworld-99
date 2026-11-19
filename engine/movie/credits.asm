@@ -17,6 +17,28 @@ Credits::
 	call ClearTilemap
 	call ClearSprites
 
+	ld de, CreditsBorderGFX
+	ld hl, vTiles2 tile $20
+	lb bc, BANK(CreditsBorderGFX), 9
+	call Request2bpp
+
+	ld de, CopyrightGFX
+	ld hl, vTiles2 tile $60
+	lb bc, BANK(CopyrightGFX), 26
+	call Request2bpp
+
+	xor a
+	ld [wCreditsBorderFrame], a
+	ld [wCreditsBorderMon], a
+
+	call Credits_LoadBorderGFX
+	ld e, l
+	ld d, h
+	ld hl, vTiles2
+	lb bc, BANK(CreditsMonsGFX), 16
+	call Request2bpp
+	call ConstructCreditsTilemap
+
 	ld hl, wCreditsBlankFrame2bpp
 	ld c, (wCreditsBlankFrame2bppEnd - wCreditsBlankFrame2bpp) / 2
 	ld de, `22222222 ; eight pixels, each color #2 (dark)
@@ -31,35 +53,7 @@ Credits::
 	ld [hli], a
 	dec c
 	jr nz, .load_loop
-
-	ld de, CreditsBorderGFX
-	ld hl, vTiles2 tile $20
-	lb bc, BANK(CreditsBorderGFX), 9
-	call Request2bpp
-
-	ld de, CopyrightGFX
-	ld hl, vTiles2 tile $60
-	lb bc, BANK(CopyrightGFX), 26
-	call Request2bpp
-
-	ld de, TheEndGFX
-	ld hl, vTiles2 tile $40
-	lb bc, BANK(TheEndGFX), 16
-	call Request2bpp
-
-	ld a, $ff
-	ld [wCreditsBorderFrame], a
-	xor a
-	ld [wCreditsBorderMon], a
-
-	call Credits_LoadBorderGFX
-	ld e, l
-	ld d, h
-	ld hl, vTiles2
-	lb bc, BANK(CreditsMonsGFX), 16
-	call Request2bpp
-
-	call ConstructCreditsTilemap
+	
 	xor a
 	ld [wCreditsLYOverride], a
 
@@ -80,6 +74,13 @@ Credits::
 	ldh [hVBlank], a
 	ld a, TRUE
 	ldh [hInMenu], a
+
+	ld de, MUSIC_NONE
+	call PlayMusic
+	call DelayFrame
+	ld de, MUSIC_PROF_ELM
+	call PlayMusic
+
 	xor a
 	ldh [hBGMapMode], a
 	ld [wCreditsPos], a
@@ -121,7 +122,7 @@ Credits_HandleBButton:
 	ret z
 	ld hl, wCreditsPos
 	ld a, [hli]
-	cp $d
+	cp $9
 	jr nc, .okay
 	ld a, [hli]
 	and a
@@ -156,10 +157,6 @@ Credits_Jumptable:
 	dw Credits_UpdateGFXRequestPath
 	dw Credits_RequestGFX
 	dw Credits_LYOverride
-	dw Credits_Next
-	dw Credits_Next
-	dw Credits_Next
-	dw Credits_Next
 	dw Credits_LoopBack
 
 Credits_Next:
@@ -177,7 +174,8 @@ Credits_LoopBack:
 Credits_PrepBGMapUpdate:
 	xor a
 	ldh [hBGMapMode], a
-	jp Credits_Next
+	call Credits_Next
+	ret
 
 Credits_UpdateGFXRequestPath:
 	call Credits_LoadBorderGFX
@@ -189,14 +187,15 @@ Credits_UpdateGFXRequestPath:
 	ld [wRequested2bppDest], a
 	ld a, HIGH(vTiles2)
 	ld [wRequested2bppDest + 1], a
-	jr Credits_RequestGFX
+	; fallthrough
 
 Credits_RequestGFX:
 	xor a
 	ldh [hBGMapMode], a
 	ld a, 8
 	ld [wRequested2bppSize], a
-	jp Credits_Next
+	call Credits_Next
+	ret
 
 Credits_LYOverride:
 	ldh a, [rLY]
@@ -207,17 +206,14 @@ Credits_LYOverride:
 	inc a
 	ld [wCreditsLYOverride], a
 	ld hl, wLYOverrides + $1f
-	call .Fill
-	ld hl, wLYOverrides + $67
-	call .Fill
-	jp Credits_Next
-
-.Fill:
-	ld c, 8
-.loop
+rept 8
 	ld [hli], a
-	dec c
-	jr nz, .loop
+endr
+	ld hl, wLYOverrides + $67
+rept 8
+	ld [hli], a
+endr
+	call Credits_Next
 	ret
 
 ParseCredits:
@@ -233,7 +229,7 @@ ParseCredits:
 
 ; One tick has passed.
 	dec [hl]
-	jp .done
+	jr .done
 
 .parse
 ; First, let's clear the current text display,
@@ -252,19 +248,13 @@ ParseCredits:
 
 ; Commands:
 	cp CREDITS_END
-	jp z, .end
+	jr z, .end
 	cp CREDITS_WAIT
 	jr z, .wait
 	cp CREDITS_SCENE
 	jr z, .scene
 	cp CREDITS_CLEAR
 	jr z, .clear
-	cp CREDITS_MUSIC
-	jr z, .music
-	cp CREDITS_WAIT2
-	jr z, .wait2
-	cp CREDITS_THEEND
-	jr z, .theend
 
 ; If it's not a command, it's a string identifier.
 
@@ -307,11 +297,6 @@ ParseCredits:
 	call PlaceString
 	jr .loop
 
-.theend
-; Display "The End" graphic.
-	call Credits_TheEnd
-	jr .loop
-
 .scene
 ; Update the scene number and corresponding palette.
 	call .get
@@ -328,18 +313,6 @@ ParseCredits:
 	ld [wCreditsBorderFrame], a ; frame
 	jr .loop
 
-.music
-; Play the credits music.
-	ld de, MUSIC_CREDITS
-	call HallOfFame_PlayMusicDE
-	jr .loop
-
-.wait2
-; Wait for some amount of ticks.
-	call .get
-	ld [wCreditsTimer], a
-	jr .done
-
 .wait
 ; Wait for some amount of ticks, and do something else.
 	call .get
@@ -351,18 +324,13 @@ ParseCredits:
 	ldh [hBGMapMode], a
 
 .done
-	jp Credits_Next
+	call Credits_Next
+	ret
 
 .end
 ; Stop execution.
 	ld hl, wJumptableIndex
 	set JUMPTABLE_EXIT_F, [hl]
-	ld a, 32
-	ld [wMusicFade], a
-	ld a, LOW(MUSIC_POST_CREDITS)
-	ld [wMusicFadeID], a
-	ld a, HIGH(MUSIC_POST_CREDITS)
-	ld [wMusicFadeID + 1], a
 	ret
 
 .get
@@ -394,12 +362,17 @@ ConstructCreditsTilemap:
 
 	ld a, $28
 	hlcoord 0, 0
-	ld bc, SCREEN_AREA
+	ld bc, 4 * SCREEN_WIDTH
 	call ByteFill
 
 	ld a, $7f
 	hlcoord 0, 4
 	ld bc, 10 * SCREEN_WIDTH
+	call ByteFill
+
+	ld a, $28
+	ld bc, 14 * SCREEN_WIDTH ; overwritten
+	ld bc, 4 * SCREEN_WIDTH
 	call ByteFill
 
 	hlcoord 0, 4
@@ -606,20 +579,6 @@ Credits_LoadBorderGFX:
 	dw CreditsSentretGFX   + 16 tiles
 	dw CreditsSentretGFX   + 32 tiles
 	dw CreditsSentretGFX   + 48 tiles
-
-Credits_TheEnd:
-	ld a, $40
-	hlcoord 6, 8
-	call .Load
-	hlcoord 6, 9
-.Load:
-	ld c, 8
-.loop
-	ld [hli], a
-	inc a
-	dec c
-	jr nz, .loop
-	ret
 
 CreditsBorderGFX:    INCBIN "gfx/credits/border.2bpp"
 

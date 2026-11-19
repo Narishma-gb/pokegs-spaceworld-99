@@ -12,13 +12,14 @@ rom_obj := \
 	data/maps/map_data.o \
 	data/pokemon/egg_moves.o \
 	data/pokemon/evos_attacks.o \
+	engine/movie/credits.o \
 	gfx/misc.o \
 	gfx/sprites.o \
 	gfx/tilesets.o \
 	wip.o
 # 	audio.o \
 # 	main.o \
-# 	engine/movie/credits.o \
+
 # 	engine/overworld/events.o \
 
 # Distinguish asm files which are game-exclusive for building (*_[gold|silver].asm)
@@ -283,7 +284,7 @@ gfx/battle_anims/explosion.2bpp: tools/gfx += --remove-whitespace
 gfx/battle_anims/hit.2bpp: tools/gfx += --remove-whitespace
 gfx/battle_anims/horn.2bpp: tools/gfx += --remove-whitespace
 gfx/battle_anims/lightning.2bpp: tools/gfx += --remove-whitespace
-gfx/battle_anims/misc.2bpp: tools/gfx += --remove-duplicates --remove-xflip
+gfx/battle_anims/misc.2bpp: tools/gfx += --remove-duplicates --remove-xflip --remove-whitespace --preserve=0x11
 gfx/battle_anims/noise.2bpp: tools/gfx += --remove-whitespace
 gfx/battle_anims/objects.2bpp: tools/gfx += --remove-whitespace --remove-xflip
 gfx/battle_anims/pokeball.2bpp: tools/gfx += --remove-xflip --keep-whitespace

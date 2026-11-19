@@ -106,9 +106,9 @@ ROMX $1f
 ROMX $20
 	"Trainer Pic Pointers"
 	"Pics 13"
-; ROMX $21
-; 	"bank21"
-; 	"Credits"
+ROMX $21
+	"bank21"
+	"Credits"
 ; ROMX $22
 ; 	"Map Scripts 2"
 ; ROMX $23

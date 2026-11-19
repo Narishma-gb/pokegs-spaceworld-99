@@ -49,17 +49,6 @@ EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL EQU 1
 
 INCLUDE "main.asm"
 
-SECTION "rom33", ROMX[$4000], BANK[33]
-; ROM $21 : $84000 - $87FFF
-
-	dr _PrinterReceive, $42d5
-	dr PrintDexEntry, $4427
-	dr PrintUnownStamp, $4521
-	dr PrintPartymon, $45ba
-	dr _PrintDiploma, $45f2
-	dr _HallOfFamePC, $6827
-
-
 SECTION "rom34", ROMX[$4000], BANK[34]
 ; ROM $22 : $88000 - $8BFFF
 
@@ -252,6 +241,8 @@ SECTION "rom56", ROMX[$4000], BANK[56]
 ; ROM $38 : $E0000 - $E3FFF
 
 	dr _Diploma, $4002
+	dr PlaceDiplomaOnScreen, $4009
+	dr PrintDiplomaPage2, $40e1
 	dr RotateUnownFrontpic, $46b9
 	dr _CardFlip, $47a7
 	dr _UnownPuzzle, $587f
@@ -316,6 +307,8 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr LoadHPBar, $4081
 	dr StatsScreen_LoadFont, $40a6
 	dr LoadStatsScreenPageTilesGFX, $40d9
+	dr FontExtra, $40f2
+	dr StatsScreenPageTilesGFX, $4aa2
 	dr EnemyHPBarBorderGFX, $4bb2
 	dr HPExpBarBorderGFX, $4bd2
 	dr ExpBarGFX, $4c02

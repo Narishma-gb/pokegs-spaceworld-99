@@ -440,16 +440,7 @@ PrinterDataPacket6: ; unreferenced
 	dw 15
 
 _PrinterReceive::
-	ld a, [wPrinterOpcode]
-	add a
-	ld e, a
-	ld d, 0
-	ld hl, .Jumptable
-	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jp hl
+	jumptable .Jumptable, wPrinterOpcode
 
 .Jumptable:
 	dw Printer_DoNothing ; 00
@@ -529,9 +520,10 @@ Printer_SendPrinterData4:
 Printer_SendNextByte:
 	; decrement 16-bit counter
 	ld hl, wPrinterSendByteCounter
-	ld a, [hli]
+	ld e, [hl]
+	inc hl
 	ld d, [hl]
-	ld e, a
+	ld a, e
 	or d
 	jr z, .done
 	dec de

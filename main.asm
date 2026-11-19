@@ -217,7 +217,7 @@ INCLUDE "data/pokemon/base_stats.asm"
 INCLUDE "data/pokemon/names.asm"
 INCLUDE "data/pokemon/unused_pic_banks.asm"
 
-/*
+
 SECTION "bank21", ROMX
 
 INCLUDE "engine/printer/printer_serial.asm"
@@ -225,7 +225,7 @@ INCLUDE "engine/printer/printer.asm"
 INCLUDE "gfx/battle_anims.asm"
 INCLUDE "engine/events/halloffame.asm"
 
-
+/*
 SECTION "bank23", ROMX
 
 INCLUDE "engine/menus/savemenu_copytilemapatonce.asm"

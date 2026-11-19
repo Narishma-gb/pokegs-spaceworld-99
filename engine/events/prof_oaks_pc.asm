@@ -14,6 +14,9 @@ ProfOaksPC:
 ProfOaksPCBoot:
 	ld hl, OakPCText2
 	call PrintText
+	; fallthrough
+
+ProfOaksPCRating:
 	ld hl, wPokedexSeen
 	ld b, wEndPokedexSeen - wPokedexSeen
 	call CountSetBits

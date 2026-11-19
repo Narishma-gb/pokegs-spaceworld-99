@@ -42,14 +42,9 @@ Printer_ExitPrinter:
 	ret
 
 PrintDexEntry:
-	ld hl, vTiles1
-	ld de, FontInversed
-	lb bc, BANK(FontInversed), $80
-	call Request1bpp
-
 	xor a
 	ldh [hPrinter], a
-	call Printer_PlayMusic
+	call Printer_StopMusic
 
 	ldh a, [rIE]
 	push af
@@ -57,6 +52,8 @@ PrintDexEntry:
 	ldh [rIF], a
 	ld a, IE_SERIAL | IE_VBLANK
 	ldh [rIE], a
+	xor a
+	ldh [hBGMapMode], a
 
 	call Printer_StartTransmission
 	ln a, 1, 3
@@ -69,10 +66,6 @@ PrintDexEntry:
 	ld bc, SCREEN_WIDTH
 	ld a, $32
 	call ByteFill
-	call ClearTilemap
-	ld a, %11100100
-	call DmgToCgbBGPals
-	call DelayFrame
 
 	ld hl, hVBlank
 	ld a, [hl]
@@ -84,6 +77,10 @@ PrintDexEntry:
 	ldh [hVBlank], a
 	call Printer_CleanUpAfterSend
 
+	hlcoord 0, 0, wPrinterTilemapBuffer
+	decoord 0, 0
+	ld bc, 17 * SCREEN_WIDTH
+	call CopyBytes
 	xor a
 	ldh [rIF], a
 	pop af
@@ -111,7 +108,7 @@ PrintPCBox:
 	xor a
 	ldh [hPrinter], a
 	ld [wFinishedPrintingBox], a
-	call Printer_PlayMusic
+	call Printer_StopMusic
 
 	ldh a, [rIE]
 	push af
@@ -186,7 +183,7 @@ Printer_ResetRegistersAndStartDataSend:
 PrintUnownStamp:
 	xor a
 	ldh [hPrinter], a
-	call Printer_PlayMusic
+	call Printer_StopMusic
 
 	ldh a, [rIE]
 	push af
@@ -203,7 +200,7 @@ PrintUnownStamp:
 	xor a
 	ldh [hBGMapMode], a
 	call LoadTilemapToTempTilemap
-	farcall PlaceUnownPrinterFrontpic
+	call PlaceUnownPrinterFrontpic
 	ln a, 0, 0 ; to be loaded to wPrinterMargins
 	call Printer_PrepareTilemapForPrint
 	call SafeLoadTempTilemapToTilemap
@@ -244,7 +241,7 @@ PrintUnownStamp:
 PrintMailAndExit:
 	xor a
 	ldh [hPrinter], a
-	call Printer_PlayMusic
+	call Printer_StopMusic
 
 	ldh a, [rIE]
 	push af
@@ -281,7 +278,7 @@ PrintMailAndExit:
 PrintPartymon:
 	xor a
 	ldh [hPrinter], a
-	call Printer_PlayMusic
+	call Printer_StopMusic
 
 	ldh a, [rIE]
 	push af
@@ -320,7 +317,7 @@ _PrintDiploma:
 
 	xor a
 	ldh [hPrinter], a
-	call Printer_PlayMusic
+	call Printer_StopMusic
 
 	ldh a, [rIE]
 	push af
@@ -426,9 +423,9 @@ Printer_ResetJoypadRegisters:
 	ldh [hJoyLast], a
 	ret
 
-Printer_PlayMusic:
-	ld de, MUSIC_PRINTER
-	call PlayMusic2
+Printer_StopMusic:
+	ld de, MUSIC_NONE
+	call PlayMusic
 	ret
 
 Printer_RestartMapMusic:
@@ -868,6 +865,18 @@ Printer_PlaceEmptyBoxSlotString:
 
 .EmptyBoxSlotString:
 	db "ーーーーー　／ーーーーー@"
+
+PlaceUnownPrinterFrontpic:
+	hlcoord 0, 0
+	ld bc, SCREEN_AREA
+	ld a, '　'
+	call ByteFill
+	hlcoord 7, 11
+	ld a, $31
+	ldh [hGraphicStartTile], a
+	lb bc, 7, 7
+	predef PlaceGraphic
+	ret
 
 PrintPartyMon:
 	call ClearBGPalettes
