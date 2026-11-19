@@ -497,7 +497,7 @@ LoadPinkPage:
 	db "で@"
 
 .PkrsStr:
-	db "ポケルス@"
+	db "ウイルス@"
 
 StatsScreen_PlaceVerticalDivider:
 	hlcoord 7, 0
@@ -680,19 +680,7 @@ StatsScreen_PlaceFrontpic:
 	ld hl, wTempMonDVs
 	call GetUnownLetter
 	hlcoord 0, 1
-	ld a, [wCurPartySpecies]
-	cp UNOWN
-	jr z, .unown
-
 	call PrepMonFrontpic
-	jr .play_cry
-
-.unown
-	xor a
-	ld [wBoxAlignment], a
-	call _PrepMonFrontpic
-
-.play_cry
 	ld a, [wCurPartySpecies]
 	call PlayMonCry
 	pop bc
@@ -708,15 +696,7 @@ EggStatsScreen:
 	hlcoord 2, 9
 	ld de, EggString
 	call PlaceString
-	hlcoord 9, 1
-	ld de, IDNoOTString
-	call PlaceString
-	hlcoord 12, 1
-	ld de, FiveQMarkString
-	call PlaceString
-	hlcoord 12, 3
-	ld de, FiveQMarkString
-	call PlaceString
+	call LoadBluePage.PlaceOTInfo
 	ld a, [wTempMonHappiness] ; egg status
 	ld de, EggSoonString
 	cp $6
@@ -737,19 +717,11 @@ EggStatsScreen:
 	call SetDefaultBGPAndOBP
 	hlcoord 0, 1
 	call PrepMonFrontpic
-	ld a, [wTempMonHappiness]
-	cp 6
-	ret nc
-	ld de, SFX_2_BOOPS
-	call PlaySFX
-	call WaitSFX
-	ret
+	ld a, [wCurPartySpecies]
+	jp PlayMonCry
 
 EggString:
 	db "タマゴ@"
-
-FiveQMarkString:
-	db "？？？？？@"
 
 EggSoonString:
 	db   "なかから　おとが"
@@ -759,8 +731,8 @@ EggSoonString:
 EggCloseString:
 	db   "ときどき　なかで"
 	next "うごいて　いるようだ"
-	next "うまれるまで"
-	next "もうちょっと　かな？@"
+	next "うまれるまで　もう"
+	next "そんなに　かからなそう@"
 
 EggMoreTimeString:
 	db   "なにが　うまれて"

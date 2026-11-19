@@ -1,4 +1,4 @@
-SelectMonFromParty:
+SelectMonFromParty::
 	call DisableSpriteUpdates
 	xor a
 	ld [wPartyMenuActionText], a
@@ -126,7 +126,31 @@ PlacePartyHPBar:
 	call PartyMenuCheckEgg
 	jr z, .skip
 	push hl
-	call PlacePartymonHPBar
+	ld a, b
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld hl, wPartyMon1HP
+	call AddNTimes
+	ld a, [hli]
+	or [hl]
+	jr z, .fainted
+
+	dec hl
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld e, a
+	predef ComputeHPBarPixels
+	jr .draw
+
+.fainted
+	xor a
+	ld e, a
+	ld c, a
+.draw
 	pop hl
 	ld d, $6
 	ld b, $0
@@ -151,32 +175,6 @@ PlacePartyHPBar:
 	jr nz, .loop
 	ld b, SCGB_PARTY_MENU
 	call GetSGBLayout
-	ret
-
-PlacePartymonHPBar:
-	ld a, b
-	ld bc, PARTYMON_STRUCT_LENGTH
-	ld hl, wPartyMon1HP
-	call AddNTimes
-	ld a, [hli]
-	or [hl]
-	jr nz, .not_fainted
-	xor a
-	ld e, a
-	ld c, a
-	ret
-
-.not_fainted
-	dec hl
-	ld a, [hli]
-	ld b, a
-	ld a, [hli]
-	ld c, a
-	ld a, [hli]
-	ld d, a
-	ld a, [hli]
-	ld e, a
-	predef ComputeHPBarPixels
 	ret
 
 PlacePartyMenuHPDigits:
@@ -718,7 +716,6 @@ PrintPartyMenuActionText:
 	dw .HealthReturnedText
 	dw .RevitalizedText
 	dw .GrewToLevelText
-	dw .CameToItsSensesText
 
 .RecoveredSomeHPText:
 	text_ram wStringBuffer1
@@ -778,11 +775,6 @@ PrintPartyMenuActionText:
 	sound_dex_fanfare_50_79 ; plays SFX_DEX_FANFARE_50_79, identical to SFX_LEVEL_UP
 	text_promptbutton
 	text_end
-
-.CameToItsSensesText:
-	text_ram wStringBuffer1
-	text "<WA>しょうきに　もどった！"
-	done
 
 .PrintText:
 	ld e, a

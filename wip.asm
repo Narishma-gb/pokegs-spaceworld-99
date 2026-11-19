@@ -40,7 +40,6 @@ MACRO drs
 ENDM
 
 
-EXPORT DEF EggPic            EQU $7e32
 EXPORT DEF DummyPredef2F     EQU $4000
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
@@ -49,51 +48,6 @@ EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL     EQU 1
 EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL EQU 1
 
 INCLUDE "main.asm"
-
-SECTION "rom20", ROMX[$4000], BANK[20]
-; ROM $14 : $50000 - $53FFF
-
-	dr SelectMonFromParty, $4000
-	dr SelectTradeOrDayCareMon, $401d
-	dr LoadPartyMenuGFX, $404f
-	dr WritePartyMenuTilemap, $405f
-	dr InitPartyMenuGFX, $4346
-	dr InitPartyMenuWithCancel, $436b
-	dr InitPartyMenuNoCancel, $4393
-	dr PartyMenuSelect, $43bd
-	dr PlacePartyMenuText, $4400
-	dr PrintPartyMenuActionText, $44c5
-	dr LoadFishingGFX, $45bb
-	dr SweetScentFromMenu, $4787
-	dr _Squirtbottle, $480b
-	dr _CardKey, $4866
-	dr _BasementKey, $48a1
-	dr CopyMonToTempMon, $48d3
-	dr PrintMonTypes, $4996
-	dr PrintMoveType, $49c3
-	dr PrintType, $49dc
-	dr GetTypeName, $49ed
-	dr DrawPlayerHP, $4b6b
-	dr DrawEnemyHP, $4b6f
-	dr StatsScreenInit, $4bdc
-	dr PrintTempMonStats, $51e7
-	dr GetGender, $5237
-	dr ListMovePP, $52aa
-	dr Unused_PlaceEnemyHPLevel, $532a
-	dr PlaceNonFaintStatus, $536e
-	dr ListMoves, $53a9
-	dr InitList, $53f3
-	dr CalcLevel, $5455
-	dr CalcExpAtLevel, $547c
-	dr _SwitchPartyMons, $5547
-	dr GetUnownLetter, $5675
-	dr GetMonFrontpic, $56ac
-	dr GetMonBackpic, $5713
-	dr GetTrainerPic, $57a5
-	dr DecompressGet2bpp, $57f5
-	dr BaseData, $59ba
-	dr PokemonNames, $791a
-
 
 SECTION "rom33", ROMX[$4000], BANK[33]
 ; ROM $21 : $84000 - $87FFF
@@ -106,8 +60,10 @@ SECTION "rom33", ROMX[$4000], BANK[33]
 	dr _HallOfFamePC, $6827
 
 
-;SECTION "rom34", ROMX[$4000], BANK[34]
+SECTION "rom34", ROMX[$4000], BANK[34]
 ; ROM $22 : $88000 - $8BFFF
+
+	dr BasementDoorScript, $429e
 
 
 SECTION "rom35", ROMX[$4000], BANK[35]
@@ -173,6 +129,8 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 	dr ScriptEvents, $6b7b
 	dr CallCallback, $7358
 	dr WarpToSpawnPoint, $7a21
+	dr CanEncounterWildMon, $7af6
+	dr ChooseWildEncounter_BugContest, $7b20
 	dr ClearCmdQueue, $7bf6
 
 
@@ -184,8 +142,10 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 ; ROM $27 : $9C000 - $9FFFF
 
 
-;SECTION "rom40", ROMX[$4000], BANK[40]
+SECTION "rom40", ROMX[$4000], BANK[40]
 ; ROM $28 : $A0000 - $A3FFF
+
+	dr CardKeySlotScript, $53b3
 
 
 ;SECTION "rom41", ROMX[$4000], BANK[41]
@@ -226,8 +186,10 @@ SECTION "rom46", ROMX[$6300], BANK[46]
 	dr ItemIsMail, $7fd4
 
 
-;SECTION "rom47", ROMX[$4000], BANK[47]
+SECTION "rom47", ROMX[$4000], BANK[47]
 ; ROM $2f : $BC000 - $BFFFF
+
+	dr WateredWeirdTreeScript, $587d
 
 
 SECTION "rom50", ROMX[$4000], BANK[50]
@@ -297,6 +259,7 @@ SECTION "rom56", ROMX[$4000], BANK[56]
 	dr _DepositPKMN, $6aa0
 	dr _WithdrawPKMN, $6c6b
 	dr _MovePKMNWithoutMail, $6e38
+	dr StatsScreenDPad, $7645
 	dr _ChangeBox, $7ba6
 
 
@@ -351,6 +314,7 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr _LoadFontsBattleExtra, $4032
 	dr LoadBattleFontsHPBar, $4066
 	dr LoadHPBar, $4081
+	dr StatsScreen_LoadFont, $40a6
 	dr LoadStatsScreenPageTilesGFX, $40d9
 	dr EnemyHPBarBorderGFX, $4bb2
 	dr HPExpBarBorderGFX, $4bd2

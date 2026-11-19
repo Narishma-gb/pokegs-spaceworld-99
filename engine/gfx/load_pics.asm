@@ -49,16 +49,9 @@ GetUnownLetter:
 	ret
 
 GetMonFrontpic:
+	push de
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
-	and a
-	ret z
-	cp NUM_POKEMON + 1
-	ret z
-	cp EGG + 1
-	ret nc
-
-	push de
 	call GetBaseData
 	ld a, [wBasePicSize]
 	and $f
@@ -110,17 +103,10 @@ GetMonFrontpic:
 	ldh a, [hROMBank]
 	ld b, a
 	call Get2bpp
-	jp CloseSRAM
+	call CloseSRAM
+	ret
 
 GetMonBackpic:
-	ld a, [wCurPartySpecies]
-	and a
-	ret z
-	cp NUM_POKEMON + 1
-	ret z
-	cp EGG + 1
-	ret nc
-
 	push de
 	ld a, BANK(sDecompressBuffer)
 	call OpenSRAM
@@ -224,12 +210,6 @@ Intro_GetMonFrontpic:
 	ret
 
 GetTrainerPic:
-	ld a, [wTrainerClass]
-	and a
-	ret z
-	cp NUM_TRAINER_CLASSES + 1
-	ret nc
-	ld a, 0
 	call WaitBGMap
 	xor a
 	ldh [hBGMapMode], a

@@ -15,11 +15,13 @@ To set up the repository, see [INSTALL.md](INSTALL.md).
 ## Credits
 
 - The whole repository structure, most ASM files, tools and build scripts originate from pret [**pokegold**][pokegold].
-- [**Emulicious**][emulicious] debugger features have been invaluable, navigating the ROM to look for differences with the US release.
+- [**Emulicious**][emulicious] debugger features have been invaluable, navigating the ROM to look for differences in the code.
+- The prototype's documentation at [**The Cutting Room Floor**][tcrf] provided a great insight into ROM structure and helped locating differences with the final build.
 
 ## Note
 
 The base ROMs of Gold & Silver are required to build, these should be placed at the top-level directory: `baserom_sw99_g.bin` and `baserom_sw99_s.bin`.
 
 [pokegold]: https://github.com/pret/pokegold
-[emulicious]:https://www.emulicious.net
+[emulicious]: https://www.emulicious.net
+[tcrf]: https://tcrf.net/Proto:Pok%C3%A9mon_Gold_and_Silver/Spaceworld_1999_Demo

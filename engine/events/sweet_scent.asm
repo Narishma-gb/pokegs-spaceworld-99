@@ -13,15 +13,10 @@ SweetScentFromMenu:
 	waitbutton
 	callasm SweetScentEncounter
 	iffalse SweetScentNothing
-	checkflag ENGINE_BUG_CONTEST_TIMER
-	iftrue .BugCatchingContest
 	randomwildmon
 	startbattle
 	reloadmapafterbattle
 	end
-
-.BugCatchingContest:
-	farsjump BugCatchingContestBattleScript
 
 SweetScentNothing:
 	writetext SweetScentNothingText

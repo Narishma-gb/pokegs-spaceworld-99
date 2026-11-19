@@ -5,9 +5,6 @@ CalcLevel:
 	ld d, 1
 .next_level
 	inc d
-	ld a, d
-	cp LOW(MAX_LEVEL + 1)
-	jr z, .got_level
 	call CalcExpAtLevel
 	push hl
 	ld hl, wTempMonExp + 2
@@ -26,7 +23,6 @@ CalcLevel:
 	pop hl
 	jr nc, .next_level
 
-.got_level
 	dec d
 	ret
 

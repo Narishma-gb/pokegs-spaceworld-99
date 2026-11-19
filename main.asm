@@ -194,7 +194,7 @@ SECTION "Pokemon Mail", ROMX
 
 INCLUDE "engine/pokemon/mail.asm"
 
-/*
+
 SECTION "bank14", ROMX
 
 INCLUDE "engine/pokemon/party_menu.asm"
@@ -204,7 +204,6 @@ INCLUDE "engine/events/sweet_scent.asm"
 INCLUDE "engine/events/squirtbottle.asm"
 INCLUDE "engine/events/card_key.asm"
 INCLUDE "engine/events/basement_key.asm"
-INCLUDE "engine/events/sacred_ash.asm"
 INCLUDE "engine/pokemon/tempmon.asm"
 INCLUDE "engine/pokemon/types.asm"
 INCLUDE "engine/battle/getgen1trainerclassname.asm"
@@ -218,7 +217,7 @@ INCLUDE "data/pokemon/base_stats.asm"
 INCLUDE "data/pokemon/names.asm"
 INCLUDE "data/pokemon/unused_pic_banks.asm"
 
-
+/*
 SECTION "bank21", ROMX
 
 INCLUDE "engine/printer/printer_serial.asm"

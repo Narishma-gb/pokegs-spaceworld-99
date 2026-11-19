@@ -84,10 +84,7 @@ DoPoisonStep::
 	or c
 	jr nz, .not_fainted
 
-; the mon has fainted, reset its status, set carry, and return %10
-	ld a, MON_STATUS
-	call GetPartyParamLocation
-	ld [hl], 0
+; the mon has fainted, set carry, and return %10
 	ld c, %10
 	scf
 	ret
