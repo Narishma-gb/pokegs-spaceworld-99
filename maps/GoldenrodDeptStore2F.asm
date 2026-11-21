@@ -41,14 +41,14 @@ GoldenrodDeptStore2FElevatorButton:
 
 GoldenrodDeptStore2FUnusedText1: ; unreferenced
 	text "ここで<WA>#<GA>もてる"
-	line "どうぐ<WO>いろいろ　うるつもりだよ"
+	line "どうぐを　いろいろ　うるつもりだよ"
 
 	para "これ<WA>サービス"
-	line "#<NI>もたせてあげてよ"
+	line "#に　もたせてあげてよ"
 	done
 
 GoldenrodDeptStore2FUnusedText2: ; unreferenced
-	text "#<NI>どうぐ<WO>もたせると"
+	text "#に　どうぐを　もたせると"
 	line "しょうぶのとき"
 	cont "いろいろ　かけひき<GA>うまれそうだね"
 	done
@@ -68,7 +68,7 @@ GoldenrodDeptStore2FCooltrainerFText:
 	done
 
 GoldenrodDeptStore2FGentlemanText:
-	text "ひゃっかてん<NI>くると"
+	text "ひゃっかてんに　くると"
 	line "コガネ<WA>とかいだなあと　おもうね"
 
 	para "こ<NO>しなぞろえ<NO>よさ"

@@ -2,16 +2,15 @@ DEF GOLDENRODGAMECORNER_TM25_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_TM14_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_TM38_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_ABRA_COINS      EQU 200
-DEF GOLDENRODGAMECORNER_SANDSHREW_COINS EQU 700
-DEF GOLDENRODGAMECORNER_EKANS_COINS     EQU 700
+DEF GOLDENRODGAMECORNER_GROWLITHE_COINS EQU 700
+DEF GOLDENRODGAMECORNER_VULPIX_COINS    EQU 700
 DEF GOLDENRODGAMECORNER_DRATINI_COINS   EQU 2100
 
 	object_const_def
 	const GOLDENRODGAMECORNER_CLERK
 	const GOLDENRODGAMECORNER_RECEPTIONIST1
 	const GOLDENRODGAMECORNER_RECEPTIONIST2
-	const GOLDENRODGAMECORNER_PHARMACIST1
-	const GOLDENRODGAMECORNER_PHARMACIST2
+	const GOLDENRODGAMECORNER_PHARMACIST
 	const GOLDENRODGAMECORNER_POKEFAN_M1
 	const GOLDENRODGAMECORNER_COOLTRAINER_M
 	const GOLDENRODGAMECORNER_POKEFAN_F
@@ -145,7 +144,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	verticalmenu
 	closewindow
 	ifequal 1, .Gold_Abra
-	ifequal 2, .Gold_Ekans
+	ifequal 2, .Gold_Vulpix
 	ifequal 3, .Gold_Dratini
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
@@ -165,20 +164,20 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	takecoins GOLDENRODGAMECORNER_ABRA_COINS
 	sjump .Gold_Loop
 
-.Gold_Ekans:
-	checkcoins GOLDENRODGAMECORNER_EKANS_COINS
+.Gold_Vulpix:
+	checkcoins GOLDENRODGAMECORNER_VULPIX_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, EKANS
+	getmonname STRING_BUFFER_3, VULPIX
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke EKANS, 10
-	takecoins GOLDENRODGAMECORNER_EKANS_COINS
+	givepoke VULPIX, 10
+	takecoins GOLDENRODGAMECORNER_VULPIX_COINS
 	sjump .Gold_Loop
 
 .Gold_Dratini:
@@ -207,7 +206,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
 	db "ケーシィ　　　　　２００@"
-	db "アーボ　　　　　　７００@"
+	db "ロコン　　　　　　７００@"
 	db "ミニリュウ　　　２１００@"
 	db "やめる@"
 
@@ -217,7 +216,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	verticalmenu
 	closewindow
 	ifequal 1, .Silver_Abra
-	ifequal 2, .Silver_Sandshrew
+	ifequal 2, .Silver_Growlithe
 	ifequal 3, .Silver_Dratini
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
@@ -237,20 +236,20 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	takecoins GOLDENRODGAMECORNER_ABRA_COINS
 	sjump .Silver_Loop
 
-.Silver_Sandshrew:
-	checkcoins GOLDENRODGAMECORNER_SANDSHREW_COINS
+.Silver_Growlithe:
+	checkcoins GOLDENRODGAMECORNER_GROWLITHE_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	getmonname STRING_BUFFER_3, SANDSHREW
+	getmonname STRING_BUFFER_3, GROWLITHE
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke SANDSHREW, 10
-	takecoins GOLDENRODGAMECORNER_SANDSHREW_COINS
+	givepoke GROWLITHE, 10
+	takecoins GOLDENRODGAMECORNER_GROWLITHE_COINS
 	sjump .Silver_Loop
 
 .Silver_Dratini:
@@ -279,7 +278,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
 	db "ケーシィ　　　　　２００@"
-	db "サンド　　　　　　７００@"
+	db "ガーディ　　　　　７００@"
 	db "ミニリュウ　　　２１００@"
 	db "やめる@"
 
@@ -289,7 +288,7 @@ GoldenrodGameCornerPharmacistScript:
 	writetext GoldenrodGameCornerPharmacistText
 	waitbutton
 	closetext
-	turnobject LAST_TALKED, LEFT
+	turnobject GOLDENRODGAMECORNER_PHARMACIST, LEFT
 	end
 
 GoldenrodGameCornerPokefanM1Script:
@@ -323,29 +322,13 @@ GoldenrodGameCornerCooltrainerFScript:
 	jumptextfaceplayer GoldenrodGameCornerCooltrainerFText
 
 GoldenrodGameCornerGentlemanScript:
-	faceplayer
-	opentext
-	writetext GoldenrodGameCornerGentlemanText
-	waitbutton
-	closetext
-	turnobject GOLDENRODGAMECORNER_GENTLEMAN, RIGHT
-	end
+	jumptextfaceplayer GoldenrodGameCornerGentlemanText
 
 GoldenrodGameCornerPokefanM2Script:
 	jumptextfaceplayer GoldenrodGameCornerPokefanM2Text
 
 GoldenrodGameCornerSlotsMachineScript:
-	random 6
-	ifequal 0, GoldenrodGameCornerLuckySlotsMachineScript
 	reanchormap
-	setval FALSE
-	special SlotMachine
-	closetext
-	end
-
-GoldenrodGameCornerLuckySlotsMachineScript:
-	reanchormap
-	setval TRUE
 	special SlotMachine
 	closetext
 	end
@@ -398,7 +381,7 @@ GoldenrodGameCornerPrizeVendorNoCoinCaseText:
 
 GoldenrodGameCornerPharmacistText:
 	text "いつも　こ<NO>スロットで　あそんでる"
-	line "なんだか　ほか<NI>くらべて"
+	line "なんだか　ほかに　くらべて"
 	cont "でやすいような　き<GA>するんだ"
 	done
 
@@ -408,15 +391,17 @@ GoldenrodGameCornerPokefanM1Text:
 	cont "ちょうせん　しがい<GA>あるよ！"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 GoldenrodGameCornerCooltrainerMText:
 	text "じんせい　いっぱつ　しょうぶ！"
-	line "めく<TTE>　めくりまくるぜ！"
+	line "めくって　めくりまくるぜ！"
 	done
 
 GoldenrodGameCornerPokefanFText:
 	text "カードめくり<⋯>"
 
-	para "じぶんで　よそう<WO>たてやすいから"
+	para "じぶんで　よそうを　たてやすいから"
 	line "ばいりつ<WA>ひくくても"
 	cont "スロットより　すきなのよ"
 	done
@@ -427,9 +412,9 @@ GoldenrodGameCornerCooltrainerFText:
 
 GoldenrodGameCornerGentlemanText:
 	text "じぶん<NO>#に"
-	line "ふぶき<WO>おぼえさせたよ"
+	line "ふぶきを　おぼえさせたよ"
 
-	para "コイン<WO>ためる<NO>たいへんだったが"
+	para "コインを　ためる<NO>たいへんだったが"
 	line "それだけ<NO>かち<GA>あるよ"
 	done
 
@@ -437,8 +422,8 @@ GoldenrodGameCornerPokefanM2Text:
 	text "スロットでも　かてない"
 	line "カードめくりでも　かてない"
 
-	para "あたま<NI>きたから　ちかつうろに"
-	line "コインケース<WO>すてたよ！"
+	para "あたまに　きたから　ちかつうろに"
+	line "コインケースを　すてたよ！"
 	done
 
 GoldenrodGameCorner_MapEvents:
@@ -458,7 +443,7 @@ GoldenrodGameCorner_MapEvents:
 	bg_event  6, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event  6, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
 	bg_event  7,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  7,  7, BGEVENT_READ, GoldenrodGameCornerLuckySlotsMachineScript
+	bg_event  7,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event  7,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event  7,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
 	bg_event  7, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
@@ -483,14 +468,13 @@ GoldenrodGameCorner_MapEvents:
 	bg_event 18, 11, BGEVENT_RIGHT, GoldenrodGameCornerCardFlipMachineScript
 
 	def_object_events
-	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCoinVendorScript, -1
-	object_event 16,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerTMVendorScript, -1
-	object_event 18,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPrizeMonVendorScript, -1
-	object_event  8,  7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
-	object_event  8,  7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, NITE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
-	object_event 11, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanM1Script, -1
-	object_event 14,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCooltrainerMScript, -1
-	object_event 17,  6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanFScript, -1
-	object_event 10,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCooltrainerFScript, -1
-	object_event  5, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerGentlemanScript, -1
-	object_event  2,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanM2Script, -1
+	object_event  3,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCoinVendorScript, -1
+	object_event 16,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerTMVendorScript, -1
+	object_event 18,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPrizeMonVendorScript, -1
+	object_event  8,  7, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPharmacistScript, -1
+	object_event 11, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanM1Script, -1
+	object_event 14,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCooltrainerMScript, -1
+	object_event 17,  6, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanFScript, -1
+	object_event 10,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerCooltrainerFScript, -1
+	object_event  5, 10, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerGentlemanScript, -1
+	object_event  2,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGameCornerPokefanM2Script, -1

@@ -59,8 +59,6 @@ GoldenrodDeptStore5FClerkScript:
 GoldenrodDeptStore5FReceptionistScript:
 	faceplayer
 	opentext
-	readvar VAR_WEEKDAY
-	ifnotequal SUNDAY, .EventIsOver
 	checkflag ENGINE_GOLDENROD_DEPT_STORE_TM27_RETURN
 	iftrue .EventIsOver
 	special GetFirstPokemonHappiness
@@ -145,7 +143,7 @@ GoldenrodDeptStore5FReceptionistOhYourMonDotDotDotText:
 	done
 
 GoldenrodDeptStore5FReceptionistThisMoveShouldBePerfectText:
-	text "と<TTE>も　なついてるわね"
+	text "とっても　なついてるわね"
 	line "あなたたち<NO>コンビネーションなら"
 	cont "こ<NO>わざ　つかいこなせそうね"
 	done
@@ -153,7 +151,7 @@ GoldenrodDeptStore5FReceptionistThisMoveShouldBePerfectText:
 GoldenrodDeptStore5FReceptionistItsAdorableText:
 	text "かわいいわね！"
 
-	para "<TM>　つか<TTE>"
+	para "<TM>　つかって"
 	line "いい　わざ　おしえて　あげてね！"
 	done
 
@@ -185,15 +183,15 @@ GoldenrodDeptStore5FCarrieMysteryGiftRequiresGBCText:
 
 GoldenrodDeptStore5FLassText:
 	text "にちようび　にくる　おねーさん"
-	line "#<NO>ようす<WO>みて"
-	cont "<TM><WO>くれたりするのよ"
+	line "#<NO>ようすを　みて"
+	cont "<TM>を　くれたりするのよ"
 	done
 
 GoldenrodDeptStore5FPokefanMText:
 	text "ひとから　もらった　#は"
-	line "なまえ<WO>かえること<WA>できないよ"
+	line "なまえを　かえること<WA>できないよ"
 
-	para "なまえ<WO>つけた　ひとの"
+	para "なまえを　つけた　ひとの"
 	line "きもち<GA>こめられているからね"
 	done
 

@@ -98,30 +98,26 @@ GoldenrodMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement:
 	step_end
 
 GoldenrodMagnetTrainStationOfficerTheTrainHasntComeInText:
-	text "でんしゃ<GA>こない！"
-
-	para "こうなりゃ　かわり<NI><WATASHI>が"
-	line "おきゃくさん<WO>せお<TTE><⋯>"
-
-	para "そりゃ　むりか"
+	text "ただいま　こうじちゅう　です"
+	line "できるまで　おまちください"
 	done
 
 GoldenrodMagnetTrainStationOfficerAreYouComingAboardText:
 	text "ヤマブキ　いき"
 	line "まもなく　しゅっぱつ　です"
-	cont "おのり<NI>なられますか？"
+	cont "おのりに　なられますか？"
 	done
 
 GoldenrodMagnetTrainStationOfficerRightThisWayText:
-	text "じょうしゃけん<WO>かくにん　します！"
+	text "じょうしゃけんを　かくにん　します！"
 
 	para "はい！"
-	line "こちら<NI>どうぞ！"
+	line "こちらに　どうぞ！"
 	done
 
 GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText:
 	text "あっと　おきゃくさん"
-	line "じょうしゃけん<WO>おもちでないですね"
+	line "じょうしゃけんを　おもちでないですね"
 	done
 
 GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText:
@@ -142,9 +138,6 @@ GoldenrodMagnetTrainStationGentlemanText:
 
 	para "#よりも　はやい　てつどう！"
 	line "それ<GA>ゆめ　だったんだ！"
-
-	para "これで　ジョウトと　カントーが"
-	line "ぐぐーんと　ちかくなったよ！"
 	done
 
 GoldenrodMagnetTrainStation_MapEvents:

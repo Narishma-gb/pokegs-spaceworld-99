@@ -53,8 +53,8 @@ CelebrityText1:
 
 CelebrityText2:
 	text "うれっこアイドル<WA>つらいわ"
-	line "どこ<NI>い<TTE>も　ひと<GA>くるもの"
-	cont "しずか<NI>くらしたいのに<⋯>"
+	line "どこに　いっても　ひと<GA>くるもの"
+	cont "しずかに　くらしたいのに<⋯>"
 	done
 
 CelebritysFearowText:
@@ -75,5 +75,5 @@ Route28SteelWingHouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, CelebrityHouseBookshelf
 
 	def_object_events
-	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Celebrity, -1
-	object_event  6,  5, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CelebritysFearow, -1
+	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Celebrity, -1
+	object_event  6,  5, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CelebritysFearow, -1

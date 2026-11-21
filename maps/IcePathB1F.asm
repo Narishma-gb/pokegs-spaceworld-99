@@ -55,7 +55,7 @@ IcePathB1FSetUpStoneTableCallback:
 	end
 
 .BoulderFellThroughText:
-	text "いわ<WA>した<NI>おち<TA!>"
+	text "いわ<WA>したに　おちた！"
 	done
 
 .BoulderFallsThrough:
@@ -69,8 +69,11 @@ IcePathB1FBoulder:
 IcePathB1FIron:
 	itemball IRON
 
-IcePathB1FHiddenMaxPotion:
-	hiddenitem MAX_POTION, EVENT_ICE_PATH_B1F_HIDDEN_MAX_POTION
+IcePathB1FHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_ICE_PATH_B1F_HIDDEN_ESCAPE_ROPE
+
+IcePathB1FHiddenFullRestore:
+	hiddenitem FULL_RESTORE, EVENT_ICE_PATH_B1F_HIDDEN_FULL_RESTORE
 
 IcePathB1F_MapEvents:
 	db 0, 0 ; filler
@@ -88,7 +91,8 @@ IcePathB1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 15, 31, BGEVENT_ITEM, IcePathB1FHiddenMaxPotion
+	bg_event 17,  8, BGEVENT_ITEM, IcePathB1FHiddenEscapeRope
+	bg_event 15, 31, BGEVENT_ITEM, IcePathB1FHiddenFullRestore
 
 	def_object_events
 	object_event 11,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IcePathB1FBoulder, EVENT_BOULDER_IN_ICE_PATH_1

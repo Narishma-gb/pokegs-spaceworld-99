@@ -1,7 +1,6 @@
 	object_const_def
 	const ROUTE34ILEXFORESTGATE_TEACHER
 	const ROUTE34ILEXFORESTGATE_BUTTERFREE
-	const ROUTE34ILEXFORESTGATE_LASS
 
 Route34IlexForestGate_MapScripts:
 	def_scene_scripts
@@ -33,16 +32,13 @@ Route34IlexForestGateButterfreeScript:
 	closetext
 	end
 
-Route34IlexForestGateLassScript:
-	jumptextfaceplayer Route34IlexForestGateLassText
-
 Route34IlexForestGateTeacherText:
 	text "あん　あなた"
-	line "#ずかん　つく<TTE>るの？"
+	line "#ずかん　つくってるの？"
 
 	para "#<GA>でてこないと　たいへんね"
 	line "よかったら　こ<NO><TM>"
-	cont "つか<TTE>みたら　どうかしらん？"
+	cont "つかってみたら　どうかしらん？"
 	done
 
 Route34IlexForestGateTeacher_GotSweetScent:
@@ -51,21 +47,12 @@ Route34IlexForestGateTeacher_GotSweetScent:
 	para "#<GA>でてきそうな"
 	line "ばしょで　つかうと<⋯>"
 
-	para "あまいかおり<NI>さそわれて"
+	para "あまいかおりに　さそわれて"
 	line "#<GA>あらわれるんだからあ"
 	done
 
 Route34IlexForestGateButterfreeText:
 	text "バタフリー『フイイイッ！"
-	done
-
-Route34IlexForestGateLassText:
-	text "あなた　もりのかみさまの"
-	line "ほこら<NI>おまいりした？"
-
-	para "もりのかみさま<WA>じかん<WO>こえて"
-	line "もり<WO>みまも<TTE>　くれてるのよ"
-	cont "きっと　くさ#　なのね"
 	done
 
 Route34IlexForestGate_MapEvents:
@@ -82,6 +69,5 @@ Route34IlexForestGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  9,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateTeacherScript, -1
-	object_event  9,  4, SPRITE_BUTTERFREE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateButterfreeScript, -1
-	object_event  3,  4, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateLassScript, -1
+	object_event  9,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateTeacherScript, -1
+	object_event  9,  4, SPRITE_BUTTERFREE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateButterfreeScript, -1

@@ -106,7 +106,7 @@ GoldenrodClangText:
 
 	para "@"
 	text_ram wStringBuffer3
-	text "<GA>でてき<TA!>"
+	text "<GA>でてきた！"
 	done
 
 GoldenrodVendingNoMoneyText:
@@ -121,7 +121,7 @@ GoldenrodDeptStore6FLassText:
 	text "ねえ　あなた　ラジオ<NO>"
 	line "ラッキーチャンネル　きいてる？"
 
-	para "あれ<TTE>　いろんな　ひとと"
+	para "あれって　いろんな　ひとと"
 	line "#こうかん　して"
 	cont "いろんな　アイディ　あつめたほうが"
 	cont "あたりやすく　なるのよね"
@@ -134,7 +134,7 @@ GoldenrodDeptStore6FSuperNerdText:
 	done
 
 GoldenrodDeptStore6FDirectoryText:
-	text "おかいもの<NI>つかれたら"
+	text "おかいものに　つかれたら"
 	line "６かい<⋯>いこい<NO>ひろば"
 	done
 
@@ -157,4 +157,4 @@ GoldenrodDeptStore6F_MapEvents:
 
 	def_object_events
 	object_event 10,  2, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FLassScript, -1
-	object_event  8,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FSuperNerdScript, -1
+	object_event  8,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore6FSuperNerdScript, -1

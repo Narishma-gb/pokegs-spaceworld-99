@@ -41,15 +41,15 @@ GoldenrodPokecenter1FPersonText:
 	line "#<GA>いるんだろうな"
 
 	para "３ねんまえ　オーキドはかせは"
-	line "１５０しゅるい　いる<TTE>"
+	line "１５０しゅるい　いるって"
 	cont "はっぴょう　してたけどな"
 	done
 
 GoldenrodPokecenter1FLassText:
-	text "どんな<NI>レベル<GA>たかくた<TTE>"
+	text "どんなに　レベル<GA>たかくたって"
 	line "タイプ<NO>あいしょう<GA>あるの"
 
-	para "ぜったい<NI>つよい　#<TTE>のは"
+	para "ぜったいに　つよい　#ってのは"
 	line "そうそう　いないでしょうね"
 	done
 

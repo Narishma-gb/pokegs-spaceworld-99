@@ -10,11 +10,9 @@ GoldenrodFlowerShop_MapScripts:
 FlowerShopTeacherScript:
 	checkevent EVENT_GOT_SQUIRTBOTTLE
 	iftrue .Lalala
-	checkflag ENGINE_PLAINBADGE
-	iffalse .Lalala
 	faceplayer
 	opentext
-	writetext GoldenrodFlowerShopTeacherBetterThanWhitneyText
+	writetext GoldenrodFlowerShopTeacherGrowingTreesText
 	promptbutton
 	verbosegiveitem SQUIRTBOTTLE
 	setevent EVENT_GOT_SQUIRTBOTTLE
@@ -29,20 +27,7 @@ FlowerShopTeacherScript:
 	end
 
 FlowerShopFloriaScript:
-	faceplayer
-	opentext
-	checkflag ENGINE_PLAINBADGE
-	iffalse .NoPlainBadge
-	writetext GoldenrodFlowerShopFloriaJumpsInSurpriseText
-	waitbutton
-	closetext
-	end
-
-.NoPlainBadge:
-	writetext GoldenrodFlowerShopFloriaMustBeAMonText
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer GoldenrodFlowerShopFloriaText
 
 FlowerShopShelf1: ; unreferenced
 	jumpstd PictureBookshelfScript
@@ -53,38 +38,34 @@ FlowerShopShelf2: ; unreferenced
 FlowerShopRadio: ; unreferenced
 	jumpstd Radio2Script
 
-GoldenrodFlowerShopTeacherBetterThanWhitneyText:
-	text "あら？　あなた"
-	line "アカネちゃんより　つよいんだ"
+GoldenrodFlowerShopTeacherGrowingTreesText:
+	text "コガネって　とかい　だから"
+	line "みどり<GA>すくないでしょ"
+	cont "なんだか　おちつかないのよね"
 
-	para "うごく　き　<TTE>　し<TTE>る？"
+	para "だから　こうして　いえ<NO>なかで"
+	line "きを　そだててるの"
 
-	para "ゼニガメじょうろで　みず<WO>かけると"
-	line "おそいかか<TTE>　くるんだけど"
-	cont "そんな<NI>バッジ　も<TTE>るなら"
-	cont "だいじょうぶ　そうね！"
+	para "よかったら　あなたも"
+	line "いろんな　きに　おみずを　あげて"
+	done
+
+GoldenrodFlowerShopPlayerReceivedSquirtbottle: ; unreferenced
+	text "<PLAYER>は"
+	line "ゼニガメじょうろを　もらった！"
 	done
 
 GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText:
 	text "ラララ　ララララ"
-	line "たーっぷり　おみず<WO>あげるわよ"
+	line "たーっぷり　おみずを　あげるわよ"
 	done
 
-GoldenrodFlowerShopFloriaMustBeAMonText:
-	text "３６<ROUTE>の"
-	line "うごく　き<NI>みず<WO>かけてあげたら"
-	cont "おどろいて　とびあがったの"
+GoldenrodFlowerShopFloriaText:
+	text "うごく　き　って　しってる？"
 
-	para "きっと　#だと　おもうけど"
-	line "ジムリーダー<NO>アカネちゃん　くらい"
-	cont "つよくないと　かてないわよ<⋯>"
-	done
-
-GoldenrodFlowerShopFloriaJumpsInSurpriseText:
-	text "うごく　き　<TTE>　し<TTE>る？"
-
-	para "おみず<WO>かけてあげたら"
-	line "おどろいて　とびあがるのよ！"
+	para "おみずを　かけてあげたら"
+	line "おどろいて　とびあがったの"
+	cont "とても　おもしろかったよ　フフフ"
 	done
 
 GoldenrodFlowerShop_MapEvents:

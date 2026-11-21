@@ -38,7 +38,7 @@ GoldenrodDeptStore1FGentlemanText:
 
 	para "でもね　このまちの"
 	line "ゲームコーナー<NO>けいひん　でないと"
-	cont "て<NI>はいらない　ものも　あるんだよ"
+	cont "てに　はいらない　ものも　あるんだよ"
 	done
 
 GoldenrodDeptStore1FPokefanFText:
@@ -50,7 +50,7 @@ GoldenrodDeptStore1FBugCatcherText:
 	text "おかあさん<WA>かいも<NO>じょうず"
 
 	para "ちょっと　やすい　ねだんで"
-	line "どうぐ<WO>か<TTE>　くるよ"
+	line "どうぐを　かって　くるよ"
 	done
 
 GoldenrodDeptStore1FDirectoryText:

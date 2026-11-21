@@ -174,10 +174,12 @@ GoldenrodGymStatue:
 
 BridgetWalksUpMovement:
 	step LEFT
+	step LEFT
 	turn_head UP
 	step_end
 
 BridgetWalksAwayMovement:
+	step RIGHT
 	step RIGHT
 	turn_head LEFT
 	step_end
@@ -186,7 +188,7 @@ WhitneyBeforeText:
 	text "はーい！"
 	line "うち<GA>アカネちゃーん！！"
 
-	para "みんな　#　や<TTE>るやん"
+	para "みんな　#　やってるやん"
 	line "うちも　はじめたら"
 	cont "もー　めっちゃ　かわいーて！"
 
@@ -201,7 +203,7 @@ WhitneyShouldntBeSoSeriousText:
 	para "<⋯>　うわーん！！"
 	line "ひどいよ　ひどいよ！！"
 
-	para "むき<NI>なんないでよ！！"
+	para "むきに　なんないでよ！！"
 	line "もお　こども　なんやから<⋯>"
 	done
 
@@ -227,12 +229,12 @@ WhitneyWhatDoYouWantText:
 
 PlayerReceivedPlainBadgeText:
 	text "<PLAYER><WA>アカネから"
-	line "レギュラーバッジ<WO>もらっ<TA!>"
+	line "レギュラーバッジを　もらった！"
 	done
 
 WhitneyPlainBadgeText:
-	text "レギュラーバッジ<WO>も<TTE>ると"
-	line "たたか<TTE>ない　ときでも"
+	text "レギュラーバッジを　もってると"
+	line "たたかってない　ときでも"
 	cont "かいりき<NO>わざ<GA>つかえるし"
 	cont "#<NO>すばやさも　あがるんよ"
 
@@ -242,20 +244,20 @@ WhitneyPlainBadgeText:
 WhitneyAttractText:
 	text "なかみ<WA>メロメロ　ゆーて"
 	line "#<NO>みりょくを"
-	cont "さいだいげん<NI>つかう　わざ　やねん"
-	cont "かわいー　うち<NI>ぴったし　やろ？"
+	cont "さいだいげんに　つかう　わざ　やねん"
+	cont "かわいー　うちに　ぴったし　やろ？"
 	done
 
 WhitneyGoodCryText:
 	text "ふう！"
-	line "ないたら　すっきり　しちゃっ<TA!>"
+	line "ないたら　すっきり　しちゃった！"
 
-	para "ほな　また　あそび<NI>おいでーな！"
+	para "ほな　また　あそびに　おいでーな！"
 	line "バイバイ！"
 	done
 
 LassCarrieSeenText:
-	text "おんなのこ　だから<TTE>"
+	text "おんなのこ　だからって"
 	line "ゆだん　しないほう<GA>いいわよ！"
 	done
 
@@ -274,7 +276,7 @@ LassBridgetSeenText:
 	text "つよい　#　より"
 	line "かわいい　#<GA>すきー！"
 
-	para "でも　あたし<GA>も<TTE>るのは"
+	para "でも　あたし<GA>もってるのは"
 	line "つよくて　かわいい　#よ！"
 	done
 
@@ -283,8 +285,8 @@ LassBridgetBeatenText:
 	done
 
 LassBridgetAfterBattleText:
-	text "アカネちゃん<NI>かてるよう"
-	line "がんば<TTE>るの<NI>まだまだ　なのかな"
+	text "アカネちゃんに　かてるよう"
+	line "がんばってるのに　まだまだ　なのかな"
 	cont "なーんか　おちこんじゃう<⋯>"
 
 	para "なーんてね"
@@ -302,35 +304,34 @@ BridgetWhitneyCriesText:
 
 BeautyVictoriaSeenText:
 	text "あら　かわいい　<TRAINER>ね！"
-	line "おねーさん　きにいっちゃっ<TA!>"
+	line "おねーさん　きにいっちゃった！"
 	cont "でも　てかげん<WA>しないわよ！"
 	done
 
 BeautyVictoriaBeatenText:
 	text "えーと<⋯>"
-	line "あら　おわ<TTE>る？"
+	line "あら　おわってる？"
 	done
 
 BeautyVictoriaAfterBattleText:
-	text "おねーさん<WO>まかすなんて"
+	text "おねーさんを　まかすなんて"
 	line "すごい　すごーい！"
-	cont "そ<NO>ちょうしで　がんば<TTE>ね"
+	cont "そ<NO>ちょうしで　がんばってね"
 	done
 
 BeautySamanthaSeenText:
-	text "ほんきで　こないと"
-	line "きつーい<NO>おみまい　しちゃうわよ！"
+	text "<WATASHI><NO>#ちゃん　ゴースとか"
+	line "こわそうな　#　にがてなの"
 	done
 
 BeautySamanthaBeatenText:
 	text "いやーん！！"
-	line "ごめんね　<WATASHI><NO>ニャースちゃん"
+	line "ごめんね　<WATASHI><NO>#ちゃん"
 	done
 
 BeautySamanthaAfterBattleText:
-	text "どんな　タイプ<NO>#も"
-	line "<KOUGEKI>　できるように"
-	cont "わざ<WO>おしえたんだけどな"
+	text "<WATASHI>も　くらいところ　あるくの"
+	line "なんとなく　にがてなのよね"
 	done
 
 GoldenrodGymGuideText:
@@ -339,7 +340,7 @@ GoldenrodGymGuideText:
 
 	para "こ<NO>ジムは"
 	line "ノーマルタイプ　#の"
-	cont "つかいて<GA>あつま<TTE>いる！"
+	cont "つかいて<GA>あつまっている！"
 
 	para "たたかわせる　なら"
 	line "かくとうタイプの"
@@ -347,8 +348,8 @@ GoldenrodGymGuideText:
 	done
 
 GoldenrodGymGuideWinText:
-	text "かったか？　それ<WA>よかっ<TA!>"
-	line "おれ<WA>おんなのこ<NI>みとれていたよ"
+	text "かったか？　それ<WA>よかった！"
+	line "おれ<WA>おんなのこに　みとれていたよ"
 	done
 
 GoldenrodGym_MapEvents:
@@ -368,7 +369,7 @@ GoldenrodGym_MapEvents:
 	def_object_events
 	object_event  8,  3, SPRITE_WHITNEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGymWhitneyScript, -1
 	object_event  9, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerLassCarrie, -1
-	object_event  9,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerLassBridget, -1
+	object_event 10,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerLassBridget, -1
 	object_event  0,  2, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBeautyVictoria, -1
-	object_event 19,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBeautySamantha, -1
+	object_event 19,  7, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerBeautySamantha, -1
 	object_event  5, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGymGuideScript, -1

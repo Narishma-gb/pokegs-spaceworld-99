@@ -412,14 +412,14 @@ GoldenrodUndergroundNoEntrySign:
 GoldenrodUndergroundHiddenParlyzHeal:
 	hiddenitem PARLYZ_HEAL, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_PARLYZ_HEAL
 
-GoldenrodUndergroundHiddenSuperPotion:
-	hiddenitem SUPER_POTION, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_SUPER_POTION
+GoldenrodUndergroundHiddenHyperPotion:
+	hiddenitem HYPER_POTION, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_HYPER_POTION
 
 GoldenrodUndergroundHiddenAntidote:
 	hiddenitem ANTIDOTE, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_ANTIDOTE
 
 SupernerdEricSeenText:
-	text "#　つか<TTE>"
+	text "#　つかって"
 	line "いかさま　しようとしたら　バレて"
 	cont "ゲームコーナーから　おいだされた<⋯>"
 	done
@@ -435,9 +435,9 @@ SupernerdEricAfterBattleText:
 
 SupernerdTeruSeenText:
 	text "きみ　#の"
-	line "あいしょう<WO>かんがえてる？"
+	line "あいしょうを　かんがえてる？"
 
-	para "タイプ<NO>あいしょう<WO>し<TTE>ると"
+	para "タイプ<NO>あいしょうを　しってると"
 	line "#　つよくなれるぞ！"
 	done
 
@@ -453,7 +453,7 @@ SupernerdTeruAfterBattleText:
 
 PokemaniacIssacSeenText:
 	text "さんぱつ　したて<NO>#ちゃん！"
-	line "そ<NO>つよさ<WO>みせてやれ！"
+	line "そ<NO>つよさを　みせてやれ！"
 	done
 
 PokemaniacIssacBeatenText:
@@ -467,7 +467,7 @@ PokemaniacIssacAfterBattleText:
 
 PokemaniacDonaldSeenText:
 	text "きみ　なんだか"
-	line "めずらしそうな　#　も<TTE>るね"
+	line "めずらしそうな　#　もってるね"
 	cont "ちょっと　みせてくれよ"
 	done
 
@@ -477,10 +477,10 @@ PokemaniacDonaldBeatenText:
 	done
 
 PokemaniacDonaldAfterBattleText:
-	text "#ずかん<WO>つく<TTE>る？"
-	line "じゃあ　と<TTE>おき<NO>じょうほう！"
+	text "#ずかんを　つくってる？"
+	line "じゃあ　とっておき<NO>じょうほう！"
 
-	para "３３ばんどうろ<NI>いる"
+	para "３３ばんどうろに　いる"
 	line "やまおとこ<NO>ツトムさん"
 
 	para "めずらしい　#　みかけると"
@@ -488,7 +488,7 @@ PokemaniacDonaldAfterBattleText:
 	done
 
 GoldenrodUndergroundTheDoorsLockedText:
-	text "カギ<GA>かか<TTE>いる！"
+	text "カギ<GA>かかっている！"
 	done
 
 GoldenrodUndergroundTheDoorIsOpenText:
@@ -496,8 +496,8 @@ GoldenrodUndergroundTheDoorIsOpenText:
 	done
 
 GoldenrodUndergroundBasementKeyOpenedDoorText:
-	text "ちかのカギ<WO>つかっ<TA!>"
-	line "とびら<GA>あい<TA!>"
+	text "ちかのカギを　つかった！"
+	line "とびら<GA>あいた！"
 	done
 
 GoldenrodUndergroundOlderHaircutBrotherOfferHaircutText:
@@ -505,16 +505,16 @@ GoldenrodUndergroundOlderHaircutBrotherOfferHaircutText:
 	line "うち<WA>#　びようしつ！"
 
 	para "うで<NO>たしかな　ボク"
-	line "びようし　きょうだい　あ<NI>が"
-	cont "{d:GOLDENRODUNDERGROUND_OLDER_HAIRCUT_PRICE}円で　あなた<NO>#を"
-	cont "きれい<NI>して　あげますよ！"
+	line "びようし　きょうだい　あに　が"
+	cont "{d:GOLDENRODUNDERGROUND_OLDER_HAIRCUT_PRICE}えんで　あなた<NO>#を"
+	cont "うつくしく　して　あげますよ！"
 
 	para "どうする？"
-	line "きれい<NI>するかい？"
+	line "うつくしく　するかい？"
 	done
 
 GoldenrodUndergroundOlderHaircutBrotherAskWhichMonText:
-	text "ど<NO>#<WO>うつくしく　する？"
+	text "ど<NO>#を　うつくしく　する？"
 	done
 
 GoldenrodUndergroundOlderHaircutBrotherWatchItBecomeBeautifulText:
@@ -547,15 +547,15 @@ GoldenrodUndergroundYoungerHaircutBrotherOfferHaircutText:
 	line "びようし　きょうだい　おとうと！"
 
 	para "ねだん<NO>やすいの<GA>うり！"
-	line "{d:GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_PRICE}円で　あなた<NO>#を"
-	cont "きれい<NI>して　あげますよ！"
+	line "{d:GOLDENRODUNDERGROUND_YOUNGER_HAIRCUT_PRICE}えんで　あなた<NO>#を"
+	cont "かっこよく　して　あげますよ！"
 
 	para "どうする？"
-	line "ボク<NI>まかせて　みるかい？"
+	line "ボクに　まかせて　みるかい？"
 	done
 
 GoldenrodUndergroundYoungerHaircutBrotherAskWhichMonText:
-	text "ど<NO>#<WO>かっこよく　する？"
+	text "ど<NO>#を　かっこよく　する？"
 	done
 
 GoldenrodUndergroundYoungerHaircutBrotherIllMakeItLookCoolText:
@@ -599,11 +599,11 @@ HaircutBrosText_MuchHappier:
 	text "@"
 	text_ram wStringBuffer3
 	text "は"
-	line "と<TTE>も　うれしそうだ！"
+	line "とっても　うれしそうだ！"
 	done
 
 GoldenrodUndergroundWeAreNotOpenTodayText:
-	text "きょう<WA>や<TTE>ないよ"
+	text "きょう<WA>やってないよ"
 	done
 
 GoldenrodUndergroundNoEntryText:
@@ -627,14 +627,14 @@ GoldenrodUnderground_MapEvents:
 	bg_event 18,  6, BGEVENT_READ, BasementDoorScript
 	bg_event 19,  6, BGEVENT_READ, GoldenrodUndergroundNoEntrySign
 	bg_event  6, 13, BGEVENT_ITEM, GoldenrodUndergroundHiddenParlyzHeal
-	bg_event  4, 18, BGEVENT_ITEM, GoldenrodUndergroundHiddenSuperPotion
+	bg_event  4, 18, BGEVENT_ITEM, GoldenrodUndergroundHiddenHyperPotion
 	bg_event 17,  8, BGEVENT_ITEM, GoldenrodUndergroundHiddenAntidote
 
 	def_object_events
-	object_event  5, 31, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdEric, -1
+	object_event  5, 31, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSupernerdEric, -1
 	object_event  6,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSupernerdTeru, -1
 	object_event  3, 27, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPokemaniacIssac, -1
-	object_event  2,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacDonald, -1
+	object_event  2,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPokemaniacDonald, -1
 	object_event  7, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundCoinCase, EVENT_GOLDENROD_UNDERGROUND_COIN_CASE
 	object_event  7, 11, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BargainMerchantScript, EVENT_GOLDENROD_UNDERGROUND_GRAMPS
 	object_event  7, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OlderHaircutBrotherScript, EVENT_GOLDENROD_UNDERGROUND_OLDER_HAIRCUT_BROTHER

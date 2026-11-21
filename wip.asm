@@ -43,17 +43,12 @@ ENDM
 EXPORT DEF DummyPredef2F     EQU $4000
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
-EXPORT DEF SCENE_NEWBARKTOWN_NOOP           EQU 1
-EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL     EQU 1
-EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL EQU 1
+EXPORT DEF SCENE_BURNEDTOWER1F_FIREBREATHER_DICK EQU 1
+EXPORT DEF SCENE_NEWBARKTOWN_NOOP                EQU 1
+EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL          EQU 1
+EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL      EQU 1
 
 INCLUDE "main.asm"
-
-SECTION "rom34", ROMX[$4000], BANK[34]
-; ROM $22 : $88000 - $8BFFF
-
-	dr BasementDoorScript, $429e
-
 
 SECTION "rom35", ROMX[$4000], BANK[35]
 ; ROM $23 : $8C000 - $8FFFF
@@ -219,9 +214,13 @@ StdScripts::
 	drs WindowScript, $8
 	drs TVScript, $9
 	drs Radio1Script, $b
+	drs Radio2Script, $c
 	drs TrashCanScript, $d
+	drs StrengthBoulderScript, $e
+	drs SmashRockScript, $f
 	drs GoldenrodRocketsScript, $12
 	drs RadioTowerRocketsScript, $13
+	drs ElevatorButtonScript, $14
 	drs DayToTextScript, $15
 	drs BugContestResultsWarpScript, $16
 	drs BugContestResultsScript, $17
@@ -231,6 +230,7 @@ StdScripts::
 	drs ReceiveItemScript, $29
 	drs ReceiveTogepiEggScript, $2a
 	drs PCScript, $2b
+	drs GameCornerCoinVendorScript, $2c
 
 
 ;SECTION "rom55", ROMX[$4000], BANK[55]

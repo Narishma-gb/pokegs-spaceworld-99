@@ -30,20 +30,20 @@ GoldenrodDeptStore3FElevatorButton:
 GoldenrodDeptStore3FSuperNerdText:
 	text "お　おれ　せ　せっかち　だから"
 	line "ポ　#　バトル<NO>ときも"
-	cont "スピーダー　つか<TTE>"
+	cont "スピーダー　つかって"
 	cont "ポ　#<NO>すばやさ　あげてる！"
 	done
 
 GoldenrodDeptStore3FRockerText:
 	text "おう　たたかうとき　#に"
-	line "スペシャルアップ<WA>つか<TTE>るか？"
+	line "スペシャルアップ<WA>つかってるか？"
 
-	para "とくしゅ　のうりょく<GA>あが<TTE>"
+	para "とくしゅ　のうりょく<GA>あがって"
 	line "ばっちり　いいかんじ　だぜ！"
 	done
 
 GoldenrodDeptStore3FDirectoryText:
-	text "しょうぶ<NI>かつために"
+	text "しょうぶに　かつために"
 	line "３かい<⋯>バトル　コレクション"
 	done
 

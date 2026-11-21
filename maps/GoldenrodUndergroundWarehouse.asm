@@ -85,8 +85,8 @@ GoldenrodUndergroundWarehouseDirectorScript:
 	closetext
 	end
 
-GoldenrodUndergroundWarehouseMaxEther:
-	itemball MAX_ETHER
+GoldenrodUndergroundWarehouseElixer:
+	itemball ELIXER
 
 GoldenrodUndergroundWarehouseTMSleepTalk:
 	itemball TM_SLEEP_TALK
@@ -99,20 +99,20 @@ GruntM24SeenText:
 	done
 
 GruntM24BeatenText:
-	text "しまつ　され<TA!>"
+	text "しまつ　された！"
 	done
 
 GruntM24AfterBattleText:
 	text "おれたち<WA>サカキさまが"
-	line "おもどり<NI>なられるまで"
-	cont "<ROCKET><WO>まもりつづけるぞ"
+	line "おもどりに　なられるまで"
+	cont "<ROCKET>を　まもりつづけるぞ"
 
-	para "たとえ　どんなこと<WO>してでもな"
+	para "たとえ　どんなことを　してでもな"
 	done
 
 GruntM14SeenText:
 	text "くそう！"
-	line "これいじょう　さき<NI>いかせるか！"
+	line "これいじょう　さきに　いかせるか！"
 
 	para "オレ<WA>あいて<GA>こども　だろうが"
 	line "てかげん　しない　おとこだぜ！"
@@ -131,7 +131,7 @@ GruntM15SeenText:
 	text "ひゃひゃひゃっ！"
 
 	para "おまえのこと　おぼえてるぜ"
-	line "アジトじゃ　せわ<NI>なったからな"
+	line "アジトじゃ　せわに　なったからな"
 	done
 
 GruntM15BeatenText:
@@ -146,15 +146,15 @@ GruntM15AfterBattleText:
 
 DirectorIntroText:
 	text "きょくちょう『<⋯>　き　きみは？"
-	line "そうか　たすけ<NI>きてくれたのか"
+	line "そうか　たすけに　きてくれたのか"
 	cont "ありがとう　れいをいうよ"
 
 	para "そ　そうだ！"
-	line "ラジオとう<WA>どうな<TTE>る？"
+	line "ラジオとう<WA>どうなってる？"
 
-	para "な<NI><ROCKET>で　いっぱい！"
-	line "わかっ<TA!>"
-	cont "こ<NO>カードキー<WO>わたそう"
+	para "なに　<ROCKET>で　いっぱい！"
+	line "わかった！"
+	cont "こ<NO>カードキーを　わたそう"
 	done
 
 DirectorCardKeyText:
@@ -163,16 +163,16 @@ DirectorCardKeyText:
 	done
 
 DirectorAfterText:
-	text "たのむ　ラジオ<WO>のっとられたら"
-	line "なに<WO>されるか　わからない"
+	text "たのむ　ラジオを　のっとられたら"
+	line "なにを　されるか　わからない"
 
-	para "おかしな　でんぱ<WO>ながして"
-	line "#<WO>あやつることだ<TTE>"
+	para "おかしな　でんぱを　ながして"
+	line "#を　あやつることだって"
 	cont "できてしまうかも　しれない"
 
 	para "たのめるの<WA>きみだけ　なんだ"
 	line "ラジオとうを<⋯>"
-	cont "ぜんこく<NO>#<WO>たすけてくれ"
+	cont "ぜんこく<NO>#を　たすけてくれ"
 	done
 
 GoldenrodUndergroundWarehouse_MapEvents:
@@ -192,5 +192,5 @@ GoldenrodUndergroundWarehouse_MapEvents:
 	object_event  8, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM14, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 14,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM15, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 12,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodUndergroundWarehouseDirectorScript, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 18, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundWarehouseMaxEther, EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_MAX_ETHER
+	object_event 18, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundWarehouseElixer, EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_ELIXER
 	object_event 13,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundWarehouseTMSleepTalk, EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_TM_SLEEP_TALK

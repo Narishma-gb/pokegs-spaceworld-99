@@ -47,11 +47,11 @@ GoldenrodBikeShopBicycle:
 
 GoldenrodBikeShopClerkIntroText:
 	text "はあ<⋯>"
-	line "わざわざ　コガネ<NI>きたけど"
+	line "わざわざ　コガネに　きたけど"
 	cont "じてんしゃ　ぜんぜん　うれない"
 
 	para "どうだろう？"
-	line "きみ　じてんしゃ<NI>のりまく<TTE>"
+	line "きみ　じてんしゃに　のりまくって"
 	cont "せんでん　してくれない？"
 	done
 
@@ -60,12 +60,12 @@ GoldenrodBikeShopClerkAgreedText:
 
 	para "じゃあ　なまえと　でんわばんごう"
 	line "おしえてよ"
-	cont "じてんしゃ<WO>かすからさ"
+	cont "じてんしゃを　かすからさ"
 	done
 
 BorrowedABicycleText:
 	text "<PLAYER>は"
-	line "じてんしゃ<WO>かり<TA!>"
+	line "じてんしゃを　かりた！"
 	done
 
 GoldenrodBikeShopClerkFirstRateBikesText:
@@ -76,25 +76,25 @@ GoldenrodBikeShopClerkFirstRateBikesText:
 
 GoldenrodBikeShopClerkRefusedText:
 	text "はあ<⋯>"
-	line "ひと<NO>やさしさ<NI>ふれたいよ"
+	line "ひと<NO>やさしさに　ふれたいよ"
 	done
 
 UnusedBikeShopPhoneCallerText: ; unreferenced
 	text "やあ　<PLAYER>くん"
 	line "さいきん　じてんしゃ　うれてるよ！"
 
-	para "きみ<GA>じてんしゃ<NI>の<TTE>"
+	para "きみ<GA>じてんしゃに　のって"
 	line "せんでん　してくれてるからだね"
 
 	para "おれい　といっちゃ　なんだけど"
 	line "かしている　じてんしゃ"
-	cont "きみ<NO>もの<NI>してください！"
+	cont "きみ<NO>ものに　してください！"
 
 	para "ほんと　ありがとう　だよ"
 	done
 
 GoldenrodBikeShopJustReleasedCompactBikeText:
-	text "つい<NI>はつばい！"
+	text "ついに　はつばい！"
 	line "さいこうきゅう　コンパクト　サイクル"
 	done
 

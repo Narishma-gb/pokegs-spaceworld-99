@@ -1,20 +1,100 @@
 	object_const_def
-	const MOUNTMORTAR1FOUTSIDE_POKE_BALL1
-	const MOUNTMORTAR1FOUTSIDE_POKE_BALL2
+	const MOUNTMORTAR1FOUTSIDE_KIYO
 
 MountMortar1FOutside_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-MountMortar1FOutsideEther:
-	itemball ETHER
+MountMortar1FOutsideKiyoScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_TYROGUE_FROM_KIYO
+	iftrue .GotTyrogue
+	checkevent EVENT_BEAT_BLACKBELT_KIYO
+	iftrue .BeatKiyo
+	writetext MountMortar1FOutsideKiyoIntroText
+	waitbutton
+	closetext
+	winlosstext MountMortar1FOutsideKiyoWinText, 0
+	loadtrainer BLACKBELT_T, KIYO
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_BLACKBELT_KIYO
+	opentext
+.BeatKiyo:
+	writetext MountMortar1FOutsideTyrogueRewardText
+	promptbutton
+	waitsfx
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, .NoRoom
+	writetext MountMortar1FOutsideReceiveMonText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	givepoke TYROGUE, 10
+	setevent EVENT_GOT_TYROGUE_FROM_KIYO
+.GotTyrogue:
+	writetext MountMortar1FOutsideKiyoGotTyrogueText
+	waitbutton
+	closetext
+	end
 
-MountMortar1FOutsideGuardSpec:
-	itemball GUARD_SPEC
+.NoRoom:
+	writetext MountMortar1FOutsideKiyoFullPartyText
+	waitbutton
+	closetext
+	end
 
-MountMortar1FOutsideHiddenHyperPotion:
-	hiddenitem HYPER_POTION, EVENT_MOUNT_MORTAR_1F_OUTSIDE_HIDDEN_HYPER_POTION
+MountMortar1FOutsideKiyoIntroText:
+	text "オスッ！"
+	line "わし<GA>カラテ　だいおう　である！"
+
+	para "くらい　どうくつで　ひとり"
+	line "しゅぎょうを　する　おとこだ！"
+
+	para "おい！"
+	line "おぬし！"
+	cont "わしと　たたかえっ！"
+	cont "トオリャー！"
+	done
+
+MountMortar1FOutsideKiyoWinText:
+	text "ウオリャ！"
+	line "だー！　やられたあー！"
+	done
+
+MountMortar1FOutsideTyrogueRewardText:
+	text "むむ<⋯>　むねんっ！"
+	line "まだ　しゅぎょう<GA>たりぬか<⋯>！"
+
+	para "くやしい<GA>まけ<WA>まけ！"
+	line "いさぎよく　みとめるぞ！"
+
+	para "おぬし！　かった　あかしとして"
+	line "わし<NO>だいじな"
+	cont "かくとう　#を　わたす！"
+	done
+
+MountMortar1FOutsideReceiveMonText:
+	text "<PLAYER><WA>カラテ　だいおうから"
+	line "ゴングを　もらった！"
+	done
+
+MountMortar1FOutsideKiyoGotTyrogueText:
+	text "ゴング<WA>かくとうタイプ！"
+
+	para "そだてると　つよーい　#に"
+	line "しんか　するらしいのだ！"
+
+	para "おぬしも　がんばれっ！"
+	line "わしも　しゅぎょうを　つづけるのだ！"
+	cont "ウオッスッ！"
+	done
+
+MountMortar1FOutsideKiyoFullPartyText:
+	text "ウスッ！"
+	line "いっぱいで　もてないぞ！"
+	done
 
 MountMortar1FOutside_MapEvents:
 	db 0, 0 ; filler
@@ -33,8 +113,6 @@ MountMortar1FOutside_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 25, 22, BGEVENT_ITEM, MountMortar1FOutsideHiddenHyperPotion
 
 	def_object_events
-	object_event 13, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMortar1FOutsideEther, EVENT_MOUNT_MORTAR_1F_OUTSIDE_ETHER
-	object_event 31, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMortar1FOutsideGuardSpec, EVENT_MOUNT_MORTAR_1F_OUTSIDE_REVIVE
+	object_event 31, 18, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MountMortar1FOutsideKiyoScript, -1

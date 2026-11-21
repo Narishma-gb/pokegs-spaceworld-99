@@ -108,8 +108,10 @@ BillsHouseRadio:
 
 BillTakeThisEeveeText:
 	text "マサキ『おお　<PLAYER>　やん"
-	line "そや　たのみごと　あるねん"
-	cont "イーブイ　ひきと<TTE>ーな"
+	line "タイムカプセル　つこてる？"
+
+	para "そや　たのみごと　あるねん"
+	line "イーブイ　ひきとってーな"
 
 	para "こいつ　タイムカプセルの"
 	line "ちょうせい　してたら"
@@ -117,7 +119,7 @@ BillTakeThisEeveeText:
 
 	para "だれか　めんどうみたらな　あかんけど"
 	line "わい　そとにでる<NO>すきちゃうし"
-	cont "<PLAYER><GA>あそんだ<TTE>えな"
+	cont "<PLAYER><GA>あそんだってえな"
 	done
 
 BillImCountingOnYouText:
@@ -132,18 +134,17 @@ BillImCountingOnYouText:
 
 ReceivedEeveeText:
 	text "<PLAYER>は"
-	line "イーブイ<WO>もらっ<TA!>"
+	line "イーブイを　もらった！"
 	done
 
 BillEeveeMayEvolveText:
 	text "マサキ『イーブイに<WA>あたらしい"
-	line "しんか<NO>かのうせい　ある<TTE>"
+	line "しんか<NO>かのうせい　あるって"
 	cont "ウツギはかせ　はっぴょう　してたで"
 	done
 
 BillPartyFullText:
-	text "<TTE>　あかんがな"
-	line "それいじょう　#　もてへんやん"
+	text "ぎょーさん　#　つれてるなあ"
 	done
 
 BillNoEeveeText:
@@ -159,9 +160,9 @@ BillPopWontWorkText:
 BillsMomText_BeforeEcruteak:
 	text "あら　あなた　#あつめてるの"
 	line "<WATASHI><NO>むすこも"
-	cont "#<NI>くわしいのよ"
+	cont "#に　くわしいのよ"
 
-	para "マサキ<TTE>　いうんだけど"
+	para "マサキって　いうんだけど"
 	line "いま　エンジュ<NO>#センターに"
 	cont "よばれて　いったわ"
 	done
@@ -180,15 +181,15 @@ BillsYoungerSisterUsefulNumberText:
 
 RecordedBillsNumberText:
 	text "<PLAYER><WA>マサキの"
-	line "でんわばんごう<WO>とうろく　し<TA!>"
+	line "でんわばんごうを　とうろく　した！"
 	done
 
 BillsYoungerSisterRefusedNumberText:
-	text "<PC>で　#<WO>あずかる"
-	line "システム<WO>つくったの"
+	text "<PC>で　#を　あずかる"
+	line "システムを　つくったの"
 	cont "あたし<NO>おにいちゃん　なの"
 
-	para "あなた<NI>マサキにいちゃんの"
+	para "あなたに　マサキにいちゃんの"
 	line "でんわばんごうを"
 	cont "おしえてあげようと　おもったのにぃ"
 	done

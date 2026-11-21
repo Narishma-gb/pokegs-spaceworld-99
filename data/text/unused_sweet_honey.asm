@@ -10,16 +10,16 @@
 
 UnusedSweetHoneyText: ; unreferenced
 	text "<WATASHI><NO>#"
-	line "あまいミツ<WO>あつめるのが"
-	cont "と<TTE>も　じょうず"
+	line "あまいミツを　あつめるのが"
+	cont "とっても　じょうず"
 
 	para "よかったら　あなたにも　わけてあげる"
 	done
 
 UnusedSweetHoneyBagFullText: ; unreferenced
 	text "あん"
-	line "あまいミツ<WO>わけてあげたいのに"
-	cont "それじゃ　も<TTE>いけないわね"
+	line "あまいミツを　わけてあげたいのに"
+	cont "それじゃ　もっていけないわね"
 	done
 
 UnusedSweetHoneyGiveText: ; unreferenced
@@ -29,25 +29,25 @@ UnusedSweetHoneyGiveText: ; unreferenced
 
 UnusedGotSweetHoneyText: ; unreferenced
 	text "<PLAYER><WA>おねえさんから"
-	line "あまいミツ<WO>わけてもらっ<TA!>"
+	line "あまいミツを　わけてもらった！"
 	done
 
 UnusedSweetHoneyAfterText1: ; unreferenced
 	text "<WATASHI><NO>おとうとも"
-	line "まいにち　あまいミツ<WO>もら<TTE>は"
-	cont "どこか<NI>い<TTE>るの"
+	line "まいにち　あまいミツを　もらっては"
+	cont "どこかに　いってるの"
 
 	para "なにしてるのかしらね？"
 	done
 
 UnusedSweetHoneyAfterText2: ; unreferenced
-	text "あまいミツ<WO>き<NI>ぬったの？"
-	line "ぬった　ばしょ　どうな<TTE>るかしら"
+	text "あまいミツを　きに　ぬったの？"
+	line "ぬった　ばしょ　どうなってるかしら"
 	done
 
 UnusedSweetHoneyAfterText3: ; unreferenced
-	text "あまいミツ<WO>き<NI>ぬったの？"
-	line "#<GA>におい<NI>さそわれるまで"
+	text "あまいミツを　きに　ぬったの？"
+	line "#<GA>においに　さそわれるまで"
 	cont "１にち　くらい　かかるそうよ"
 	done
 

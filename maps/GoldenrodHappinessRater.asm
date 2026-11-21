@@ -71,7 +71,7 @@ HappinessRatersHouseRadio:
 
 GoldenrodHappinessRaterTeacherText:
 	text "#もね"
-	line "だいじ<NI>してあげると　なつくのよ"
+	line "だいじに　してあげると　なつくのよ"
 
 	para "あら？"
 	line "あなた<NO>@"
@@ -80,9 +80,9 @@ GoldenrodHappinessRaterTeacherText:
 	done
 
 GoldenrodHappinessRatingText_LovesYouALot:
-	text "と<TTE>も　しあわせそう！"
+	text "とっても　しあわせそう！"
 	line "きっと　ものすごく"
-	cont "あなた<NI>なついているのね！"
+	cont "あなたに　なついているのね！"
 	done
 
 GoldenrodHappinessRatingText_ReallyTrustsYou:
@@ -91,7 +91,7 @@ GoldenrodHappinessRatingText_ReallyTrustsYou:
 	done
 
 GoldenrodHappinessRatingText_SortOfHappy:
-	text "あなた<NI>なついてるのね"
+	text "あなたに　なついてるのね"
 	line "なんだか　しあわせ　そうだわ"
 	done
 
@@ -100,8 +100,8 @@ GoldenrodHappinessRatingText_QuiteCute:
 	done
 
 GoldenrodHappinessRatingText_NotUsedToYou:
-	text "もっと　かわいが<TTE>あげたら　どう？"
-	line "まだ　あなた<NI>なれてないみたいよ"
+	text "もっと　かわいがってあげたら　どう？"
+	line "まだ　あなたに　なれてないみたいよ"
 	done
 
 GoldenrodHappinessRatingText_LooksMean:
@@ -111,15 +111,15 @@ GoldenrodHappinessRatingText_LooksMean:
 
 GoldenrodHappinessRaterPokefanMText:
 	text "いつも　#しょうぶで　まけて"
-	line "ひんし<NI>させてばかり<⋯>"
+	line "ひんしに　させてばかり<⋯>"
 
 	para "それ<GA>りゆう　なのか"
 	line "#　なついてくれないんだよ"
 	done
 
 GoldenrodHappinessRaterTwinText:
-	text "#<NI>どうぐ　つか<TTE>あげると"
-	line "すごく　うれしそう<NI>するの！"
+	text "#に　どうぐ　つかってあげると"
+	line "すごく　うれしそうに　するの！"
 	done
 
 GoldenrodHappinessRater_MapEvents:

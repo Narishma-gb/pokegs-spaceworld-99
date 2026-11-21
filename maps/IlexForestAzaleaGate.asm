@@ -1,6 +1,5 @@
 	object_const_def
 	const ILEXFORESTAZALEAGATE_OFFICER
-	const ILEXFORESTAZALEAGATE_GRANNY
 
 IlexForestAzaleaGate_MapScripts:
 	def_scene_scripts
@@ -10,17 +9,9 @@ IlexForestAzaleaGate_MapScripts:
 IlexForestAzaleaGateOfficerScript:
 	jumptextfaceplayer IlexForestAzaleaGateOfficerText
 
-IlexForestAzaleaGateGrannyScript:
-	jumptextfaceplayer IlexForestAzaleaGateGrannyText
-
 IlexForestAzaleaGateOfficerText:
 	text "ウバメのもり<WA>ひろいからね"
-	line "まよわないよう　き<WO>つけてね！"
-	done
-
-IlexForestAzaleaGateGrannyText:
-	text "もりに<WA>かみさま<GA>いるという<⋯>"
-	line "わるさをしたら　いかんぞい"
+	line "まよわないよう　きを　つけてね！"
 	done
 
 IlexForestAzaleaGate_MapEvents:
@@ -37,5 +28,4 @@ IlexForestAzaleaGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, IlexForestAzaleaGateOfficerScript, -1
-	object_event  1,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, IlexForestAzaleaGateGrannyScript, -1
+	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestAzaleaGateOfficerScript, -1

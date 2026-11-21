@@ -14,8 +14,11 @@ GoldenrodNameRater:
 	closetext
 	end
 
-GoldenrodNameRaterBookshelf:
-	jumpstd DifficultBookshelfScript
+GoldenrodNameRaterBookshelf1:
+	jumpstd PictureBookshelfScript
+
+GoldenrodNameRaterBookshelf2:
+	jumpstd MagazineBookshelfScript
 
 GoldenrodNameRaterRadio:
 	jumpstd Radio2Script
@@ -32,8 +35,8 @@ GoldenrodNameRater_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, GoldenrodNameRaterBookshelf
-	bg_event  1,  1, BGEVENT_READ, GoldenrodNameRaterBookshelf
+	bg_event  0,  1, BGEVENT_READ, GoldenrodNameRaterBookshelf1
+	bg_event  1,  1, BGEVENT_READ, GoldenrodNameRaterBookshelf2
 	bg_event  7,  1, BGEVENT_READ, GoldenrodNameRaterRadio
 
 	def_object_events

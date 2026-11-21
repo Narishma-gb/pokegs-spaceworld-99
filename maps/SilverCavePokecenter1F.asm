@@ -14,9 +14,9 @@ SilverCavePokecenter1FGrannyScript:
 	jumptextfaceplayer SilverCavePokecenter1FGrannyText
 
 SilverCavePokecenter1FGrannyText:
-	text "つよさ<WO>もとめる　<TRAINER>は"
-	line "きけん<WO>かえりみず"
-	cont "シロガネやま<NI>のぼるという<⋯>"
+	text "つよさを　もとめる　<TRAINER>は"
+	line "きけんを　かえりみず"
+	cont "シロガネやまに　のぼるという<⋯>"
 
 	para "しんらい　している　#と"
 	line "いっしょなら　どこへでも"

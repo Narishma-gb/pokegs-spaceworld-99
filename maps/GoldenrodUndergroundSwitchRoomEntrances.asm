@@ -120,8 +120,6 @@ UndergroundRivalScene2:
 	end
 
 UndergroundRivalBattleScript:
-	checkevent EVENT_RIVAL_BURNED_TOWER
-	iftrue .Continue
 	setevent EVENT_RIVAL_BURNED_TOWER
 	setmapscene BURNED_TOWER_1F, SCENE_BURNEDTOWER1F_FIREBREATHER_DICK
 .Continue:
@@ -344,6 +342,7 @@ GoldenrodUndergroundSwitchRoomEntrances_DontToggle:
 	end
 
 GoldenrodUndergroundSwitchRoomEntrances_UpdateDoors:
+	writetext SwitchRoomText_ShutterSound
 	readmem wUndergroundSwitchPositions
 	ifequal 0, .Position0
 	ifequal 1, .Position1
@@ -526,10 +525,10 @@ UndergroundRivalRetreatMovement2:
 UndergroundRivalBeforeText:
 	text "まてよ！"
 
-	para "おまえ<NO>すがた<WO>みかけたからさ"
-	line "あと<WO>つけたのさ"
+	para "おまえ<NO>すがたを　みかけたからさ"
+	line "あとを　つけたのさ"
 
-	para "また　<ROCKET><WO>つぶすの"
+	para "また　<ROCKET>を　つぶすの"
 	line "じゃま　されちゃ　たまらないからな"
 
 	para "<⋯>　おもいだした"
@@ -544,44 +543,44 @@ UndergroundRivalWinText:
 	text "<⋯>　なぜだ"
 	line "なぜ　まける"
 
-	para "さいきょう<NO>#<WO>そろえた"
+	para "さいきょう<NO>#を　そろえた"
 	line "てかげんも　してない<⋯>"
 
-	para "なの<NI>どうしてだ？"
+	para "なのに　どうしてだ？"
 	done
 
 UndergroundRivalAfterText:
 	text "<⋯>　くっ　わからない"
 
-	para "あ<NO>ワタル<TTE>　やつ<GA>いうように"
+	para "あ<NO>ワタルって　やつ<GA>いうように"
 	line "オレに<WA>#への"
 
 	para "あいじょうが<⋯>"
 
 	para "しんらいが<⋯>"
 
-	para "たりないから　かてない　<TTE>のか"
+	para "たりないから　かてない　ってのか"
 
 	para "なんのことだか　わかんない"
 
 	para "だ<GA>このまま　おわれるかよ"
 
-	para "こんなことで　さいきょう<NI>なる<TTE>"
+	para "こんなことで　さいきょうに　なるって"
 	line "ゆめ　あきらめられるかよ<⋯>"
 	done
 
 UndergroundRivalLossText:
 	text "これ<GA>オレ<NO>じつりょく"
 
-	para "このまま　<ROCKET><WO>つぶし"
-	line "あ<NO>ワタル<TTE>　やつも"
-	cont "かんぜん<NI>うちまかして　やるさ"
+	para "このまま　<ROCKET>を　つぶし"
+	line "あ<NO>ワタルって　やつも"
+	cont "かんぜんに　うちまかして　やるさ"
 	done
 
 GoldenrodUndergroundSwitchRoomEntrances_SuperNerdText:
 	text "ふう<⋯>"
 	line "ちかで　#しょうぶ　いどまれて"
-	cont "たいへんな　め<NI>あった"
+	cont "たいへんな　めに　あった"
 	cont "　"
 	line "きみも　きをつけた　ほう<GA>いいよ"
 	done
@@ -596,18 +595,18 @@ GoldenrodUndergroundSwitchRoomEntrances_TeacherText:
 GruntM11SeenText:
 	text "どこか<NO>シャッター<GA>あけば"
 	line "どこか<NO>シャッター<GA>しまる"
-	cont "もくてきち<NI>たどりつけるかな？"
+	cont "もくてきちに　たどりつけるかな？"
 	done
 
 GruntM11BeatenText:
 	text "くっ！　たたかいかた"
-	line "まよ<TTE>しまったか"
+	line "まよってしまったか"
 	done
 
 GruntM11AfterBattleText:
-	text "<⋯>　おれも　まよ<TTE>んだよ"
+	text "<⋯>　おれも　まよってんだよ"
 
-	para "さいしょ<NI>おすのは"
+	para "さいしょに　おすのは"
 	line "おく<NO>スイッチ　だったはずだけど"
 	done
 
@@ -615,9 +614,9 @@ GruntM25SeenText:
 	text "くはは！"
 
 	para "シャッター<NO>しくみ<GA>わからなくて"
-	line "こま<TTE>るな"
+	line "こまってるな"
 
-	para "オレさま<NI>かてたら"
+	para "オレさまに　かてたら"
 	line "いいこと　おしえてやるぜ"
 	done
 
@@ -644,15 +643,15 @@ BurglarDuncanBeatenText:
 	done
 
 BurglarDuncanAfterBattleText:
-	text "ひと<NO>もの<WO>ぬすんで"
-	line "しょうばい<WO>する<⋯>"
+	text "ひと<NO>ものを　ぬすんで"
+	line "しょうばいを　する<⋯>"
 	cont "これぞ　わる<NO>やりかた"
 	done
 
 BurglarEddieSeenText:
 	text "<KOKO_WA>かいはつ　とちゅうで"
 	line "ほうりだされた　ばしょ<⋯>"
-	cont "なにか　ないかと　さぐ<TTE>るのさ"
+	cont "なにか　ないかと　さぐってるのさ"
 	done
 
 BurglarEddieBeatenText:
@@ -660,7 +659,7 @@ BurglarEddieBeatenText:
 	done
 
 BurglarEddieAfterBattleText:
-	text "ちかそうこ<NI>いくのか？"
+	text "ちかそうこに　いくのか？"
 
 	para "やめとけ"
 	line "あそこにゃ　なんにも　ないよ"
@@ -668,7 +667,7 @@ BurglarEddieAfterBattleText:
 
 GruntM13SeenText:
 	text "まいごだろう<GA>なんだろうが"
-	line "おれ<NO>まえ<NI>あらわれる　やつは"
+	line "おれ<NO>まえに　あらわれる　やつは"
 	cont "ぜんいん　たおしてやるぜ！"
 	done
 
@@ -678,20 +677,20 @@ GruntM13BeatenText:
 	done
 
 GruntM13AfterBattleText:
-	text "<ROCKET><NI>はむかうとは"
+	text "<ROCKET>に　はむかうとは"
 	line "こわいものしらず　というか<⋯>"
 	done
 
 SwitchRoomText_Switch1:
-	text "スイッチ<NI>１　と　かかれている"
+	text "スイッチに　１　と　かかれている"
 	done
 
 GruntF3SeenText:
 	text "まよったの？　いや　ちがうわね"
 
-	para "そんな　おびえた　め<WO>してないもの"
+	para "そんな　おびえた　めを　してないもの"
 	line "じゃあ　おねえさん<GA>おしえたげる"
-	cont "ほんと<NO>こわさ<TTE>　やつを！"
+	cont "ほんと<NO>こわさって　やつを！"
 	done
 
 GruntF3BeatenText:
@@ -700,31 +699,35 @@ GruntF3BeatenText:
 
 GruntF3AfterBattleText:
 	text "もう　いいわよ"
-	line "いきたい　ところ　どこへでも　い<TTE>"
+	line "いきたい　ところ　どこへでも　いって"
 	cont "まよっちゃいなさいよ！"
 	done
 
 SwitchRoomText_OffTurnOn:
-	text "オフ　<NI>な<TTE>いますが"
+	text "オフ　に　なっていますが"
 	line "オン　にしますか？"
 	done
 
 SwitchRoomText_OnTurnOff:
-	text "オン　<NI>な<TTE>いますが"
+	text "オン　に　なっていますが"
 	line "オフ　にしますか？"
 	done
 
 SwitchRoomText_Switch2:
-	text "スイッチ<NI>２　と　かかれている"
+	text "スイッチに　２　と　かかれている"
 	done
 
 SwitchRoomText_Switch3:
-	text "スイッチ<NI>３　と　かかれている"
+	text "スイッチに　３　と　かかれている"
 	done
 
 SwitchRoomText_Emergency:
-	text "スイッチ<NI>ひじょうよう"
+	text "スイッチに　かいじょ"
 	line "と　かかれている"
+	done
+
+SwitchRoomText_ShutterSound:
+	text "シャッター<NO>おとがする<⋯>"
 	done
 
 GoldenrodUndergroundSwitchRoomEntrances_MapEvents:
@@ -754,12 +757,12 @@ GoldenrodUndergroundSwitchRoomEntrances_MapEvents:
 	bg_event  1,  8, BGEVENT_ITEM, GoldenrodUndergroundSwitchRoomEntrancesHiddenRevive
 
 	def_object_events
-	object_event  9, 12, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerBurglarDuncan, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  4,  8, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerBurglarEddie, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  9, 13, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerBurglarDuncan, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  4,  9, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerBurglarEddie, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 17,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM13, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 11,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM11, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  3,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM25, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 19, 12, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerGruntF3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 19, 12, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntF3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  3, 27, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodUndergroundSwitchRoomEntrancesTeacherScript, -1
 	object_event 19, 27, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodUndergroundSwitchRoomEntrancesSuperNerdScript, -1
 	object_event  1, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundSwitchRoomEntrancesSmokeBall, EVENT_GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES_SMOKE_BALL

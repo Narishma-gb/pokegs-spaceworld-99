@@ -109,8 +109,8 @@ ROMX $20
 ROMX $21
 	"bank21"
 	"Credits"
-; ROMX $22
-; 	"Map Scripts 2"
+ROMX $22
+	"Map Scripts 2"
 ; ROMX $23
 ; 	"bank23"
 ; ROMX $24

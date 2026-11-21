@@ -817,18 +817,17 @@ MACRO musicfadeout
 	dw \1 ; music
 	db \2 ; fadetime
 ENDM
-
-	const playmapmusic_command ; $81
+*/	const_next $80
+	const playmapmusic_command ; $80
 MACRO playmapmusic
 	db playmapmusic_command
 ENDM
 
-	const dontrestartmapmusic_command ; $82
+	const dontrestartmapmusic_command ; $81
 MACRO dontrestartmapmusic
 	db dontrestartmapmusic_command
 ENDM
-*/
-	const_next $82
+
 	const cry_command ; $82
 MACRO cry
 	db cry_command

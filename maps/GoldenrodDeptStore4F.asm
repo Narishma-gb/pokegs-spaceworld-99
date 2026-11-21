@@ -39,8 +39,8 @@ GoldenrodDeptStore4FElevatorButton:
 
 GoldenrodDeptStore4FCooltrainerMText:
 	text "つよい　#<GA>すきでよ"
-	line "タウリン　あげまく<TTE>"
-	cont "<KOUGEKI>りょく　あげまくり　だぜ！"
+	line "タウリン　あげまくって"
+	cont "こうげきりょく　あげまくり　だぜ！"
 	done
 
 GoldenrodDeptStore4FBugCatcherText:
@@ -49,12 +49,12 @@ GoldenrodDeptStore4FBugCatcherText:
 	done
 
 GoldenrodDeptStore4FGameboyKidText:
-	text "つうしんケーブル<WO>とおることで"
+	text "つうしんケーブルを　とおることで"
 	line "しんか　する　#も　いるよ"
 
 	para "ゴーリキー　ユンゲラー　ゴースト"
 	line "ゴローン<NO>４しゅるい　だけど"
-	cont "ほかにも　いる<TTE>　はなし　だな"
+	cont "ほかにも　いるって　はなし　だな"
 	done
 
 GoldenrodDeptStore4FDirectoryText:

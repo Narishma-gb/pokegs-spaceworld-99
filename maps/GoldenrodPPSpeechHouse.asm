@@ -23,16 +23,16 @@ GoldenrodPPSpeechHouseRadio:
 	jumpstd Radio2Script
 
 GoldenrodPPSpeechHouseFisherText:
-	text "このまえ　たたか<TTE>るとき"
-	line "#　わざ<WO>だせなくなった"
+	text "このまえ　たたかってるとき"
+	line "#　わざを　だせなくなった"
 
 	para "パワーポイントが"
-	line "ゼロ<NI>な<TTE>たんだ"
+	line "ゼロに　なってたんだ"
 	done
 
 GoldenrodPPSpeechHouseLassText:
 	text "#<GA>げんきいっぱい　でも"
-	line "わざ<WO>つかえないことも　あるわ！"
+	line "わざを　つかえないことも　あるわ！"
 
 	para "そんなとき<WA>#センターか"
 	line "どうぐで　なおしてあげなきゃ！"
