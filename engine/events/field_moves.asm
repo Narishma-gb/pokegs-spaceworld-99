@@ -304,7 +304,7 @@ FlyFromAnim:
 	xor a
 	ld [wStateFlags], a
 	call FlyFunction_InitGFX
-	depixel 10, 10, 4, 0
+	depixel 10, 10, 8, 0
 	ld a, SPRITE_ANIM_OBJ_RED_WALK
 	call InitSpriteAnimStruct
 	ld hl, SPRITEANIMSTRUCT_TILE_ID
@@ -338,7 +338,7 @@ FlyToAnim:
 	xor a
 	ld [wStateFlags], a
 	call FlyFunction_InitGFX
-	depixel 31, 10, 4, 0
+	depixel 0, 10, 0, 0
 	ld a, SPRITE_ANIM_OBJ_RED_WALK
 	call InitSpriteAnimStruct
 	ld hl, SPRITEANIMSTRUCT_TILE_ID
@@ -366,25 +366,6 @@ FlyToAnim:
 .exit
 	pop af
 	ld [wStateFlags], a
-	call .RestorePlayerSprite_DespawnLeaves
-	ret
-
-.RestorePlayerSprite_DespawnLeaves:
-	ld hl, wShadowOAMSprite00TileID
-	xor a
-	ld c, 4
-.OAMloop
-	ld [hli], a ; tile id
-rept OBJ_SIZE - 1
-	inc hl
-endr
-	inc a
-	dec c
-	jr nz, .OAMloop
-	ld hl, wShadowOAMSprite04
-	ld bc, wShadowOAMEnd - wShadowOAMSprite04
-	xor a
-	call ByteFill
 	ret
 
 FlyFunction_InitGFX:

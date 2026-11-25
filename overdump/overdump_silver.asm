@@ -572,3 +572,9 @@ SECTION "Bank 1e Overdump", ROMX[$7fca], BANK[30]
 
 ; partial duplicate of Gold's UnownIBackpic
 INCBIN "gfx/pokemon/unown_i/back.2bpp.lz", 46
+
+
+SECTION "Bank 23 Overdump", ROMX[$79e4], BANK[35]
+
+; partial duplicate of BigmonIcon
+INCBIN "gfx/icons/bigmon.2bpp", 102

@@ -76,12 +76,14 @@ AnimSeq_PartyMon:
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], 0
+	call Function8d163
 	ret
 
 AnimSeq_PartyMonSwitch:
 	ld hl, SPRITEANIMSTRUCT_XCOORD
 	add hl, bc
 	ld [hl], 8 * 3
+	call Function8d163
 
 	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
@@ -91,10 +93,6 @@ AnimSeq_PartyMonSwitch:
 	and $f
 	ret nz
 
-	ld hl, SPRITEANIMSTRUCT_VAR2
-	add hl, bc
-	ld e, [hl]
-
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld a, d
@@ -102,7 +100,7 @@ AnimSeq_PartyMonSwitch:
 	jr z, .load_zero
 	ld a, e
 	and a
-	jr z, .load_minus_two
+	jr z, .load_minus_four
 	cp $1
 	jr z, .load_minus_one
 .load_zero
@@ -115,10 +113,32 @@ AnimSeq_PartyMonSwitch:
 	ld [hl], a
 	ret
 
-.load_minus_two
-	ld a, -2
+.load_minus_four
+	ld a, -4
 	ld [hl], a
 	ret
+
+Function8d163:
+	ld hl, SPRITEANIMSTRUCT_INDEX
+	add hl, bc
+	ld e, [hl]
+	dec e
+	ld d, 0
+	ld hl, wHPPals
+	add hl, de
+	ld e, [hl]
+	ld hl, .speeds
+	add hl, de
+	ld a, [hl]
+	ld hl, SPRITEANIMSTRUCT_DURATIONOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.speeds
+	db $00 ; HP_GREEN
+	db $20 ; HP_YELLOW
+	db $40 ; HP_RED
 
 AnimSeq_PartyMonSelected:
 	ld a, [wMenuCursorY]
@@ -432,7 +452,7 @@ AnimSeq_GSIntroPikachu:
 	call AnimSeqs_IncAnonJumptableIndex
 	ld hl, SPRITEANIMSTRUCT_VAR2
 	add hl, bc
-	ld [hl], $30
+	ld [hl], $40
 	ld a, SPRITE_ANIM_FRAMESET_GS_INTRO_PIKACHU_2
 	call _ReinitSpriteAnimFrame
 	ret
@@ -516,7 +536,7 @@ AnimSeq_GSIntroPikachuTail:
 
 	ld hl, SPRITEANIMSTRUCT_VAR2
 	add hl, bc
-	ld [hl], $30
+	ld [hl], $40
 	ld a, SPRITE_ANIM_FRAMESET_GS_INTRO_PIKACHU_TAIL_2
 	call _ReinitSpriteAnimFrame
 	ret
@@ -1419,7 +1439,7 @@ AnimSeq_FlyTo:
 	ld hl, SPRITEANIMSTRUCT_YCOORD
 	add hl, bc
 	ld a, [hl]
-	cp 10 * TILE_WIDTH + 4
+	cp 11 * TILE_WIDTH
 	ret z
 
 	ld hl, SPRITEANIMSTRUCT_YCOORD

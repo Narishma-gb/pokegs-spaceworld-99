@@ -10,17 +10,10 @@ DEF BATTLETRANSITION_BLACK  EQU '９' ; $ff
 
 DoBattleTransition:
 	call .InitGFX
-	ldh a, [rBGP]
-	ld [wBGP], a
-	ldh a, [rOBP0]
-	ld [wOBP0], a
-	ldh a, [rOBP1]
-	ld [wOBP1], a
 	call DelayFrame
 	ld hl, hVBlank
 	ld a, [hl]
 	push af
-	vc_hook Reduce_battle_transition_flashing
 	ld [hl], VBLANK_CUTSCENE
 
 .loop
@@ -38,7 +31,6 @@ DoBattleTransition:
 	call ByteFill
 
 	ld a, %11111111
-	ld [wBGP], a
 	call DmgToCgbBGPals
 	call DelayFrame
 	xor a
@@ -48,15 +40,12 @@ DoBattleTransition:
 	ldh [hSCY], a
 
 	pop af
-	vc_hook Stop_reducing_battle_transition_flashing
 	ldh [hVBlank], a
 	call DelayFrame
 	ret
 
 .InitGFX:
 	farcall ReanchorBGMap_NoOAMUpdate
-	call UpdateSprites
-	call DelayFrame
 	call LoadBattleTransitionGFX
 	call CGBOnly_CopyTilemapAtOnce
 
@@ -234,7 +223,6 @@ StartTrainerBattle_Flash:
 	ld a, [hl]
 	cp %00000001
 	jr z, .done
-	ld [wBGP], a
 	call DmgToCgbBGPals
 	and a
 	ret
@@ -261,7 +249,6 @@ StartTrainerBattle_Flash:
 	dc 0, 0, 0, 1
 
 StartTrainerBattle_SetUpForWavyOutro:
-	vc_hook Stop_reducing_battle_transition_flashing_WavyOutro
 	farcall RespawnPlayerAndOpponent
 
 	call StartTrainerBattle_NextScene
@@ -318,7 +305,6 @@ StartTrainerBattle_SineWave:
 	ret
 
 StartTrainerBattle_SetUpForSpinOutro:
-	vc_hook Stop_reducing_battle_transition_flashing_SpinOutro
 	farcall RespawnPlayerAndOpponent
 	call StartTrainerBattle_NextScene
 	xor a
@@ -459,7 +445,6 @@ ENDM
 .wedge5: db 4, 0, 3, 0, 3, 0, 2, 0, 2, 0, 1, 0, 1, 0, 1, -1
 
 StartTrainerBattle_SetUpForRandomScatterOutro:
-	vc_hook Stop_reducing_battle_transition_flashing_ScatterOutro
 	farcall RespawnPlayerAndOpponent
 	call StartTrainerBattle_NextScene
 	ld a, $10
@@ -677,7 +662,6 @@ StartTrainerBattle_DrawSineWave:
 	calc_sine_wave
 
 StartTrainerBattle_ZoomToBlack:
-	vc_hook Stop_reducing_battle_transition_flashing_ZoomToBlack
 	farcall RespawnPlayerAndOpponent
 	ld de, .boxes
 

@@ -51,10 +51,6 @@ SpriteAnimFrameData:
 	dw .Frameset_Leaf
 	dw .Frameset_CutTree
 	dw .Frameset_EggCrack
-	dw .Frameset_EggHatch1
-	dw .Frameset_EggHatch2
-	dw .Frameset_EggHatch3
-	dw .Frameset_EggHatch4
 	dw .Frameset_GSIntroHoOhLugia
 	dw .Frameset_HeadbuttTree
 	assert_table_length NUM_SPRITE_ANIM_FRAMESETS
@@ -355,22 +351,6 @@ ENDC
 
 .Frameset_EggCrack:
 	oamframe SPRITE_ANIM_OAMSET_EGG_CRACK, 32
-	oamend
-
-.Frameset_EggHatch1:
-	oamframe SPRITE_ANIM_OAMSET_EGG_HATCH, 32
-	oamend
-
-.Frameset_EggHatch2:
-	oamframe SPRITE_ANIM_OAMSET_EGG_HATCH, 32, B_OAM_XFLIP
-	oamend
-
-.Frameset_EggHatch3:
-	oamframe SPRITE_ANIM_OAMSET_EGG_HATCH, 32, B_OAM_YFLIP
-	oamend
-
-.Frameset_EggHatch4:
-	oamframe SPRITE_ANIM_OAMSET_EGG_HATCH, 32, B_OAM_XFLIP, B_OAM_YFLIP
 	oamend
 
 .Frameset_GSIntroHoOhLugia:

@@ -50,42 +50,6 @@ EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL      EQU 1
 
 INCLUDE "main.asm"
 
-SECTION "rom35", ROMX[$4000], BANK[35]
-; ROM $23 : $8C000 - $8FFFF
-
-	dr DummyPredef35, $4000
-	dr DummyPredef36, $4000
-	dr UpdateTimeOfDayPal, $4001
-	dr _TimeOfDayPals, $4011
-	dr _UpdateTimePals, $4042
-	dr FadeInFromWhite, $404b
-	dr FadeOutToWhite, $4056
-	dr FadeInFromBlack, $4064
-	dr FadeOutToBlack, $406f
-	dr ReplaceTimeOfDayPals, $4094
-	dr DoBattleTransition, $41be
-	dr PlayWhirlpoolSound, $46ee
-	dr BlindingFlash, $46fb
-	dr ShakeHeadbuttTree, $471e
-	dr OWCutAnimation, $4848
-	dr FlyFromAnim, $49f5
-	dr FlyToAnim, $4a3b
-	dr MagnetTrain, $4af0
-	dr ClearSpriteAnims, $4dce
-	dr PlaySpriteAnimationsAndDelayFrame, $4ddd
-	dr PlaySpriteAnimations, $4de4
-	dr _InitSpriteAnimStruct, $4e51
-	dr _ReinitSpriteAnimFrame, $4f87
-	set_gs_diff $1a
-	drd AnimateEndOfExpBar, $633a
-	drd ClearSpriteAnims2, $63b1
-	drd LoadOverworldMonIcon, $63c8
-	drd LoadMenuMonIcon, $63dc
-	drd FreezeMonIcons, $6521
-	drd UnfreezeMonIcons, $6548
-	drd HoldSwitchmonIcon, $6563
-
-
 SECTION "rom36", ROMX[$4000], BANK[36]
 ; ROM $24 : $90000 - $93FFF
 
@@ -94,6 +58,8 @@ SECTION "rom36", ROMX[$4000], BANK[36]
 	dr SetDayOfWeek, $4943
 	dr PrintHour, $4a7e
 	dr PokeGear, $4ad2
+	dr AnimatePokegearModeIndicatorArrow, $4c7f
+	dr AnimateTuningKnob, $5742
 	dr _TownMap, $5976
 	dr PlayRadio, $5a7f
 	dr PokegearMap, $5b05
@@ -101,6 +67,8 @@ SECTION "rom36", ROMX[$4000], BANK[36]
 	dr Pokedex_GetArea, $5d33
 	dr Fish, $67ed
 	dr _SlotMachine, $6aa1
+	dr Slots_AnimateGolem, $7610
+	dr Slots_AnimateChansey, $769f
 
 
 SECTION "rom37", ROMX[$4000], BANK[37]
@@ -240,13 +208,16 @@ StdScripts::
 SECTION "rom56", ROMX[$4000], BANK[56]
 ; ROM $38 : $E0000 - $E3FFF
 
+	dr AnimateUnusedPikachu, $4000
 	dr _Diploma, $4002
 	dr PlaceDiplomaOnScreen, $4009
 	dr PrintDiplomaPage2, $40e1
 	dr RotateUnownFrontpic, $46b9
+	dr UnusedCursor_InterpretJoypad_AnimateCursor, $47a6
 	dr _CardFlip, $47a7
 	dr _UnownPuzzle, $587f
 	dr _MemoryGame, $6564
+	dr MemoryGame_InterpretJoypad_AnimateCursor, $68b0
 	dr _DepositPKMN, $6aa0
 	dr _WithdrawPKMN, $6c6b
 	dr _MovePKMNWithoutMail, $6e38
@@ -268,6 +239,7 @@ SECTION "rom57", ROMX[$4000], BANK[57]
 	set_gs_diff $17a
 	drd _Option, $4a35
 	drd SplashScreen, $4d8e
+	drd GameFreakPresents_UpdateLogoPal, $4f06
 	drd GoldSilverIntro, $5097
 
 

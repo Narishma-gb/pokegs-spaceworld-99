@@ -83,7 +83,6 @@ DEF NUM_SPRITEANIMDICT_ENTRIES EQU 10
 	const SPRITE_ANIM_OBJ_EGG_CRACK                 ; 2b
 	const SPRITE_ANIM_OBJ_GS_INTRO_HO_OH_LUGIA      ; 2c
 	const SPRITE_ANIM_OBJ_HEADBUTT                  ; 2d
-	const SPRITE_ANIM_OBJ_EGG_HATCH                 ; 2e
 DEF NUM_SPRITE_ANIM_OBJS EQU const_value
 
 ; DoSpriteAnimFrame.Jumptable indexes (see engine/sprite_anims/functions.asm)
@@ -184,12 +183,8 @@ DEF NUM_SPRITE_ANIM_FUNCS EQU const_value
 	const SPRITE_ANIM_FRAMESET_LEAF                      ; 2f
 	const SPRITE_ANIM_FRAMESET_CUT_TREE                  ; 30
 	const SPRITE_ANIM_FRAMESET_EGG_CRACK                 ; 31
-	const SPRITE_ANIM_FRAMESET_EGG_HATCH_1               ; 32
-	const SPRITE_ANIM_FRAMESET_EGG_HATCH_2               ; 33
-	const SPRITE_ANIM_FRAMESET_EGG_HATCH_3               ; 34
-	const SPRITE_ANIM_FRAMESET_EGG_HATCH_4               ; 35
-	const SPRITE_ANIM_FRAMESET_GS_INTRO_HO_OH_LUGIA      ; 36
-	const SPRITE_ANIM_FRAMESET_HEADBUTT                  ; 37
+	const SPRITE_ANIM_FRAMESET_GS_INTRO_HO_OH_LUGIA      ; 32
+	const SPRITE_ANIM_FRAMESET_HEADBUTT                  ; 33
 DEF NUM_SPRITE_ANIM_FRAMESETS EQU const_value
 
 ; SpriteAnimOAMData indexes (see data/sprite_anims/oam.asm)
@@ -279,13 +274,12 @@ DEF NUM_SPRITE_ANIM_FRAMESETS EQU const_value
 	const SPRITE_ANIM_OAMSET_CUT_TREE_3                  ; 52
 	const SPRITE_ANIM_OAMSET_CUT_TREE_4                  ; 53
 	const SPRITE_ANIM_OAMSET_EGG_CRACK                   ; 54
-	const SPRITE_ANIM_OAMSET_EGG_HATCH                   ; 55
-	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_1      ; 56
-	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_2      ; 57
-	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_3      ; 58
-	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_4      ; 59
-	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_5      ; 5a
-	const SPRITE_ANIM_OAMSET_HEADBUTT_TREE_2             ; 5b
+	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_1      ; 55
+	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_2      ; 56
+	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_3      ; 57
+	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_4      ; 58
+	const SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_LUGIA_5      ; 59
+	const SPRITE_ANIM_OAMSET_HEADBUTT_TREE_2             ; 5a
 DEF NUM_SPRITE_ANIM_OAMSETS EQU const_value
 
 assert NUM_SPRITE_ANIM_OAMSETS <= FIRST_OAM_CMD, \

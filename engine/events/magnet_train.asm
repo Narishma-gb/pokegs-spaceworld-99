@@ -27,11 +27,11 @@ MagnetTrain:
 	push af
 	ldh a, [hSCY]
 	push af
-	call MagnetTrain_LoadGFX_PlayMusic
 	ld hl, hVBlank
 	ld a, [hl]
 	push af
 	ld [hl], VBLANK_CUTSCENE
+	call MagnetTrain_LoadGFX
 .loop
 	ld a, [wJumptableIndex]
 	bit JUMPTABLE_EXIT_F, a
@@ -44,8 +44,6 @@ MagnetTrain:
 	jr .loop
 
 .done
-	pop af
-	ldh [hVBlank], a
 	call ClearBGPalettes
 	xor a
 	ldh [hLCDCPointer], a
@@ -60,6 +58,8 @@ MagnetTrain:
 	call ClearTilemap
 
 	pop af
+	ldh [hVBlank], a
+	pop af
 	ldh [hSCY], a
 	pop af
 	ldh [hSCX], a
@@ -69,17 +69,29 @@ MagnetTrain:
 
 MagnetTrain_UpdateLYOverrides:
 	ld hl, wLYOverridesBackup
-	ld c, 6 * TILE_WIDTH - 1
+	ld c, 4 * TILE_WIDTH - 1
 	ld a, [wMagnetTrainOffset]
-	add a
 	ldh [hSCX], a
+	call .loadloop
+	ld c, 2 * TILE_WIDTH
+	ld a, [wMagnetTrainOffset]
+	ld b, a
+	srl b
+	add b
 	call .loadloop
 	ld c, 6 * TILE_WIDTH
 	ld a, [wMagnetTrainPosition]
 	call .loadloop
-	ld c, 6 * TILE_WIDTH + 1
+	ld c, 2 * TILE_WIDTH
 	ld a, [wMagnetTrainOffset]
 	add a
+	call .loadloop
+	ld c, 4 * TILE_WIDTH + 1
+	ld a, [wMagnetTrainOffset]
+	ld b, a
+	srl b
+	add a
+	add b
 	call .loadloop
 
 	ld a, [wMagnetTrainDirection]
@@ -97,7 +109,7 @@ MagnetTrain_UpdateLYOverrides:
 	jr nz, .loadloop
 	ret
 
-MagnetTrain_LoadGFX_PlayMusic:
+MagnetTrain_LoadGFX:
 	call ClearBGPalettes
 	call ClearSprites
 	call DisableLCD
@@ -123,32 +135,7 @@ MagnetTrain_LoadGFX_PlayMusic:
 	call Request2bpp
 
 	call MagnetTrain_InitLYOverrides
-
-	ld a, [wTimeOfDayPal]
-	push af
-	ld a, [wEnvironment]
-	push af
-
-	ld a, [wTimeOfDay]
-	maskbits NUM_DAYTIMES
-	ld [wTimeOfDayPal], a
-	ld a, TOWN
-	ld [wEnvironment], a
-	ld b, SCGB_MAPPALS
-	call GetSGBLayout
-	call UpdateTimePals
-
-	ldh a, [rBGP]
-	ld [wBGP], a
-	ldh a, [rOBP0]
-	ld [wOBP0], a
-	ldh a, [rOBP1]
-	ld [wOBP1], a
-
-	pop af
-	ld [wEnvironment], a
-	pop af
-	ld [wTimeOfDayPal], a
+	call SetDefaultBGPAndOBP
 
 	ld hl, wJumptableIndex
 	xor a
@@ -157,9 +144,6 @@ MagnetTrain_LoadGFX_PlayMusic:
 	ld [hli], a ; wMagnetTrainOffset
 	ld [hli], a ; wMagnetTrainPosition
 	ld [hli], a ; wMagnetTrainWaitCounter
-
-	ld de, MUSIC_MAGNET_TRAIN
-	call PlayMusic2
 	ret
 
 DrawMagnetTrain:
@@ -244,8 +228,13 @@ SetMagnetTrainPals:
 
 	; bushes
 	hlbgcoord 0, 0
-	ld bc, 4 * TILEMAP_WIDTH
+	ld bc, 3 * TILEMAP_WIDTH
 	ld a, PAL_BG_GREEN
+	call ByteFill
+
+	hlbgcoord 0, 3
+	ld bc, TILEMAP_WIDTH
+	ld a, PAL_BG_BROWN
 	call ByteFill
 
 	; train
@@ -256,14 +245,13 @@ SetMagnetTrainPals:
 
 	; more bushes
 	hlbgcoord 0, 14
-	ld bc, 4 * TILEMAP_WIDTH
+	ld bc, 3 * TILEMAP_WIDTH
 	ld a, PAL_BG_GREEN
 	call ByteFill
 
-	; train window
-	hlbgcoord 7, 8
-	ld bc, 6
-	ld a, PAL_BG_YELLOW
+	hlbgcoord 0, 17
+	ld bc, TILEMAP_WIDTH
+	ld a, PAL_BG_BROWN
 	call ByteFill
 
 	ld a, 0
@@ -368,8 +356,6 @@ MagnetTrain_Jumptable:
 .TrainArrived:
 	ld a, JUMPTABLE_EXIT
 	ld [wJumptableIndex], a
-	ld de, SFX_TRAIN_ARRIVED
-	call PlaySFX
 	ret
 
 

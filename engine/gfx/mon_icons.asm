@@ -71,8 +71,25 @@ PartyMenu_InitAnimatedMonIcon:
 	ld [hl], a
 
 	call .SpawnItemIcon
-	call SetPartyMonIconAnimSpeed
+
+	ld hl, wHPPals
+	ld d, 0
+	ldh a, [hObjectStructIndex]
+	ld e, a
+	add hl, de
+	ld e, [hl]
+	ld hl, .speeds
+	add hl, de
+	ld a, [hl]
+	ld hl, SPRITEANIMSTRUCT_DURATIONOFFSET
+	add hl, bc
+	ld [hl], a
 	ret
+
+.speeds
+	db $00 ; HP_GREEN
+	db $10 ; HP_YELLOW
+	db $20 ; HP_RED
 
 .SpawnItemIcon:
 	push bc
@@ -101,38 +118,6 @@ PartyMenu_InitAnimatedMonIcon:
 	add hl, bc
 	ld [hl], a
 	ret
-
-SetPartyMonIconAnimSpeed:
-	push bc
-	ldh a, [hObjectStructIndex]
-	ld b, a
-	call .getspeed
-	ld a, b
-	pop bc
-	ld hl, SPRITEANIMSTRUCT_DURATIONOFFSET
-	add hl, bc
-	ld [hl], a
-	rlca
-	rlca
-	ld hl, SPRITEANIMSTRUCT_VAR2
-	add hl, bc
-	ld [hl], a
-	ret
-
-.getspeed
-	farcall PlacePartymonHPBar
-	call GetHPPal
-	ld e, d
-	ld d, 0
-	ld hl, .speeds
-	add hl, de
-	ld b, [hl]
-	ret
-
-.speeds
-	db $00 ; HP_GREEN
-	db $40 ; HP_YELLOW
-	db $80 ; HP_RED
 
 NamingScreen_InitAnimatedMonIcon:
 	ld a, [wTempIconSpecies]
