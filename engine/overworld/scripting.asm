@@ -192,40 +192,37 @@ ScriptCommandTable:
 	dw Script_delcmdqueue                ; 7d
 	dw Script_playmusic                  ; 7e
 	dw Script_encountermusic             ; 7f
-	dw Script_musicfadeout               ; 80
-	dw Script_playmapmusic               ; 81
-	dw Script_dontrestartmapmusic        ; 82
-	dw Script_cry                        ; 83
-	dw Script_playsound                  ; 84
-	dw Script_waitsfx                    ; 85
-	dw Script_warpsound                  ; 86
-	dw Script_specialsound               ; 87
-	dw Script_autoinput                  ; 88
-	dw Script_newloadmap                 ; 89
-	dw Script_pause                      ; 8a
-	dw Script_deactivatefacing           ; 8b
-	dw Script_sdefer                     ; 8c
-	dw Script_warpcheck                  ; 8d
-	dw Script_stopandsjump               ; 8e
-	dw Script_endcallback                ; 8f
-	dw Script_end                        ; 90
-	dw Script_reloadend                  ; 91
-	dw Script_endall                     ; 92
-	dw Script_pokemart                   ; 93
-	dw Script_elevator                   ; 94
-	dw Script_trade                      ; 95
-	dw Script_askforphonenumber          ; 96
-	dw Script_phonecall                  ; 97
-	dw Script_hangup                     ; 98
-	dw Script_describedecoration         ; 99
-	dw Script_fruittree                  ; 9a
-	dw Script_specialphonecall           ; 9b
-	dw Script_checkphonecall             ; 9c
-	dw Script_verbosegiveitem            ; 9d
-	dw Script_swarm                      ; 9e
-	dw Script_halloffame                 ; 9f
-	dw Script_credits                    ; a0
-	dw Script_warpfacing                 ; a1
+	dw Script_playmapmusic               ; 80
+	dw Script_dontrestartmapmusic        ; 81
+	dw Script_cry                        ; 82
+	dw Script_playsound                  ; 83
+	dw Script_waitsfx                    ; 84
+	dw Script_warpsound                  ; 85
+	dw Script_specialsound               ; 86
+	dw Script_autoinput                  ; 87
+	dw Script_newloadmap                 ; 88
+	dw Script_pause                      ; 89
+	dw Script_deactivatefacing           ; 8a
+	dw Script_sdefer                     ; 8b
+	dw Script_warpcheck                  ; 8c
+	dw Script_stopandsjump               ; 8d
+	dw Script_endcallback                ; 8e
+	dw Script_end                        ; 8f
+	dw Script_reloadend                  ; 90
+	dw Script_endall                     ; 91
+	dw Script_pokemart                   ; 92
+	dw Script_elevator                   ; 93
+	dw Script_trade                      ; 94
+	dw Script_askforphonenumber          ; 95
+	dw Script_phonecall                  ; 96
+	dw Script_hangup                     ; 97
+	dw Script_describedecoration         ; 98
+	dw Script_fruittree                  ; 99
+	dw Script_specialphonecall           ; 9a
+	dw Script_checkphonecall             ; 9b
+	dw Script_verbosegiveitem            ; 9c
+	dw Script_swarm                      ; 9d
+	dw Script_halloffame                 ; 9e
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -370,7 +367,6 @@ Script_yesorno:
 	ld a, TRUE
 .no
 	ld [wScriptVar], a
-	vc_hook Unknown_yesorno_ret
 	ret
 
 Script_loadmenu:
@@ -711,16 +707,6 @@ Script_playmusic:
 	call PlayMusic
 	ret
 
-Script_musicfadeout:
-	call GetScriptByte
-	ld [wMusicFadeID], a
-	call GetScriptByte
-	ld [wMusicFadeID + 1], a
-	call GetScriptByte
-	and ~(1 << MUSIC_FADE_IN_F)
-	ld [wMusicFade], a
-	ret
-
 Script_playsound:
 	call GetScriptByte
 	ld e, a
@@ -1056,7 +1042,7 @@ Script_loadtemptrainer:
 	ret
 
 Script_loadwildmon:
-	ld a, (1 << 7)
+	ld a, (1 << 7) | 1
 	ld [wBattleScriptFlags], a
 	call GetScriptByte
 	ld [wTempWildMonSpecies], a
@@ -1942,16 +1928,6 @@ Script_xycompare:
 	ld [wXYComparePointer + 1], a
 	ret
 
-Script_warpfacing:
-	call GetScriptByte
-	maskbits NUM_DIRECTIONS
-	ld c, a
-	ld a, [wPlayerSpriteSetupFlags]
-	set PLAYERSPRITESETUP_CUSTOM_FACING_F, a
-	or c
-	ld [wPlayerSpriteSetupFlags], a
-; fallthrough
-
 Script_warp:
 ; This seems to be some sort of error handling case.
 	call GetScriptByte
@@ -2101,13 +2077,7 @@ UnusedClosetextScript: ; unreferenced
 	closetext
 
 Script_closetext:
-	ldh a, [hOAMUpdate]
-	push af
-	ld a, $1
-	ldh [hOAMUpdate], a
 	call WaitBGMap
-	pop af
-	ldh [hOAMUpdate], a
 	call CloseText
 	ret
 
@@ -2216,16 +2186,7 @@ Script_endall:
 	ret
 
 Script_halloffame:
-	ld hl, wGameTimerPaused
-	res GAME_TIMER_COUNTING_F, [hl]
 	farcall HallOfFame
-	ld hl, wGameTimerPaused
-	set GAME_TIMER_COUNTING_F, [hl]
-	jr ReturnFromCredits
-
-Script_credits:
-	farcall RedCredits
-ReturnFromCredits:
 	call Script_endall
 	ld a, MAPSTATUS_DONE
 	call LoadMapStatus

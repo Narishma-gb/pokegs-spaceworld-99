@@ -805,19 +805,12 @@ MACRO playmusic
 	db playmusic_command
 	dw \1 ; music_pointer
 ENDM
-/*
+
 	const encountermusic_command ; $7f
 MACRO encountermusic
 	db encountermusic_command
 ENDM
 
-	const musicfadeout_command ; $80
-MACRO musicfadeout
-	db musicfadeout_command
-	dw \1 ; music
-	db \2 ; fadetime
-ENDM
-*/	const_next $80
 	const playmapmusic_command ; $80
 MACRO playmapmusic
 	db playmapmusic_command
@@ -986,30 +979,16 @@ MACRO verbosegiveitem
 		db \2 ; quantity
 	endc
 ENDM
-/*
-	const swarm_command ; $9e
+
+	const swarm_command ; $9d
 MACRO swarm
 	db swarm_command
 	map_id \1 ; map
 ENDM
 
-	const halloffame_command ; $9f
+	const halloffame_command ; $9e
 MACRO halloffame
 	db halloffame_command
 ENDM
 
-	const credits_command ; $a0
-MACRO credits
-	db credits_command
-ENDM
-
-	const warpfacing_command ; $a1
-MACRO warpfacing
-	db warpfacing_command
-	db \1 ; facing
-	map_id \2 ; map
-	db \3 ; x
-	db \4 ; y
-ENDM
-*/
 DEF NUM_EVENT_COMMANDS EQU const_value

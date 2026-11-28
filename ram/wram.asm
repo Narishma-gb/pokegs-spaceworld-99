@@ -2258,11 +2258,11 @@ wTimeCyclesSinceLastCall:: db
 wReceiveCallDelay_MinsRemaining:: db
 wReceiveCallDelay_StartTime:: ds 3
 
-	ds 7
+	ds 3
 
 wMapStatusEnd::
 
-	ds 2
+	ds 6
 
 ; used only in _ResetWRAM
 wGameEngineEnd::

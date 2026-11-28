@@ -117,13 +117,6 @@ EnterMap:
 	call EnableEvents
 .dont_enable
 
-	ldh a, [hMapEntryMethod]
-	cp MAPSETUP_RELOADMAP
-	jr nz, .dontresetpoison
-	xor a
-	ld [wPoisonStepCount], a
-.dontresetpoison
-
 	xor a ; end map entry
 	ldh [hMapEntryMethod], a
 	ld a, MAPSTATUS_HANDLE
@@ -183,6 +176,7 @@ ResetOverworldDelay:
 NextOverworldFrame:
 	ld a, [wOverworldDelay]
 	and a
+	ldh [hff9c], a
 	ret z
 	ld c, a
 	call DelayFrames
@@ -195,9 +189,6 @@ HandleMapTimeAndJoypad:
 
 	call UpdateTime
 	call GetJoypad
-IF DEF(_DEBUG)
-	farcall Debug_UpdateToolgear
-ENDC
 	call TimeOfDayPals
 	ret
 
@@ -210,9 +201,6 @@ HandleMapObjects:
 HandleMapBackground:
 	farcall _UpdateSprites
 	farcall ScrollScreen
-IF DEF(_DEBUG)
-	call Function1e76
-ENDC
 	ret
 
 CheckPlayerState:
@@ -284,10 +272,6 @@ PlayerEvents:
 CheckTrainerEvent:
 	nop
 	nop
-IF DEF(_DEBUG)
-	call CheckBPressedDebug
-	jr nz, .nope
-ENDC
 	call CheckTrainerBattle
 	jr nc, .nope
 
@@ -312,10 +296,6 @@ CheckTileEvent:
 	jr c, .warp_tile
 
 .connections_disabled
-IF DEF(_DEBUG)
-	call CheckBPressedDebug
-	jr nz, .ok
-ENDC
 	call CheckCoordEventsEnabled
 	jr z, .coord_events_disabled
 
@@ -615,36 +595,20 @@ ObjectEventTypeArray:
 	ret
 
 .three
-IF DEF(_DEBUG)
-	jp HandleInvalidScript
-ELSE
 	xor a
 	ret
-ENDC
 
 .four
-IF DEF(_DEBUG)
-	jp HandleInvalidScript
-ELSE
 	xor a
 	ret
-ENDC
 
 .five
-IF DEF(_DEBUG)
-	jp HandleInvalidScript
-ELSE
 	xor a
 	ret
-ENDC
 
 .six
-IF DEF(_DEBUG)
-	jp HandleInvalidScript
-ELSE
 	xor a
 	ret
-ENDC
 
 TryBGEvent:
 	call CheckFacingBGEvent
@@ -841,18 +805,6 @@ CheckMenuOW:
 	bit B_PAD_START, a
 	jr z, .NoMenu
 
-IF DEF(_DEBUG)
-	call CheckBPressedDebug
-	jr z, .StartMenu
-	call PlayTalkObject
-	ld a, BANK(FieldDebugMenuScript)
-	ld hl, FieldDebugMenuScript
-	call CallScript
-	scf
-	ret
-
-.StartMenu
-ENDC
 	ld a, BANK(StartMenuScript)
 	ld hl, StartMenuScript
 	call CallScript
@@ -878,12 +830,6 @@ StartMenuScript:
 SelectMenuScript:
 	callasm SelectMenu
 	sjump SelectMenuCallback
-
-IF DEF(_DEBUG)
-FieldDebugMenuScript:
-	callasm FieldDebugMenu
-	sjump SelectMenuCallback
-ENDC
 
 StartMenuCallback:
 SelectMenuCallback:
@@ -993,9 +939,6 @@ DoPlayerEvent:
 	cp PLAYEREVENT_MAPSCRIPT ; run script
 	ret z
 
-	cp NUM_PLAYER_EVENTS
-	ret nc
-
 	ld c, a
 	ld b, 0
 	ld hl, PlayerEventScriptPointers
@@ -1023,8 +966,7 @@ PlayerEventScriptPointers:
 	dba OverworldWhiteoutScript ; PLAYEREVENT_WHITEOUT
 	dba HatchEggScript          ; PLAYEREVENT_HATCH
 	dba ChangeDirectionScript   ; PLAYEREVENT_JOYCHANGEFACING
-	dba InvalidEventScript      ; (NUM_PLAYER_EVENTS)
-	assert_table_length NUM_PLAYER_EVENTS + 1
+	assert_table_length NUM_PLAYER_EVENTS
 
 InvalidEventScript:
 	end
@@ -1180,7 +1122,7 @@ RandomEncounter::
 
 .bug_contest
 	call _TryWildEncounter_BugContest
-	jr nc, .nope
+	jr nz, .nope
 	jr .ok_bug_contest
 
 .nope
@@ -1201,9 +1143,6 @@ RandomEncounter::
 .done
 	call CallScript
 	scf
-IF DEF(_DEBUG)
-	call Function97b85
-ENDC
 	ret
 
 WildBattleScript:
@@ -1211,21 +1150,6 @@ WildBattleScript:
 	startbattle
 	reloadmapafterbattle
 	end
-
-IF DEF(_DEBUG)
-Function97b85:
-	push af
-	ld hl, wd91d
-	ld d, [hl]
-	inc hl
-	ld e, [hl]
-	inc de
-	ld [hl], e
-	dec hl
-	ld [hl], d
-	pop af
-	ret
-ENDC
 
 CanEncounterWildMon::
 	ld hl, wStatusFlags
@@ -1253,9 +1177,7 @@ CanEncounterWildMon::
 _TryWildEncounter_BugContest:
 	call TryWildEncounter_BugContest
 	ret nc
-	call ChooseWildEncounter_BugContest
-	farcall CheckRepelEffect
-	ret
+	; fallthrough
 
 ChooseWildEncounter_BugContest::
 ; Pick a random mon out of ContestMons.
@@ -1307,6 +1229,20 @@ ChooseWildEncounter_BugContest::
 .GotLevel:
 	ld [wCurPartyLevel], a
 
+	ld a, [wRepelEffect]
+	and a
+	jr z, .encounter
+
+	ld a, [wPartyMon1Level]
+	ld c, a
+	ld a, [wCurPartyLevel]
+	cp c
+	jr nc, .encounter
+	ld a, 1
+	and a
+	ret
+
+.encounter:
 	xor a
 	ret
 
@@ -1319,7 +1255,6 @@ TryWildEncounter_BugContest:
 
 .ok
 	farcall ApplyMusicEffectOnEncounterRate
-	farcall ApplyCleanseTagEffectOnEncounterRate
 	call Random
 	ldh a, [hRandomAdd]
 	cp b

@@ -17,7 +17,7 @@ hMinutes:: db
 hSeconds:: db
 	ds 1
 
-	ds 1
+hff9c:: db
 
 hVBlankCounter:: db
 

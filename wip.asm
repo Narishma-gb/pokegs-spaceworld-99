@@ -61,14 +61,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 
 	dr MapScenes, $4000
 	dr MapGroupPointers, $40e5
-	dr OverworldLoop, $65f1
-	dr EnableScriptMode, $6b73
-	dr ScriptEvents, $6b7b
-	dr CallCallback, $7358
-	dr WarpToSpawnPoint, $7a21
-	dr CanEncounterWildMon, $7af6
-	dr ChooseWildEncounter_BugContest, $7b20
-	dr ClearCmdQueue, $7bf6
 
 
 ;SECTION "rom38", ROMX[$4000], BANK[38]
@@ -274,6 +266,7 @@ LoadMusicByte::
 	dr _PlayCry, $4b80
 	dr _PlaySFX, $4c0b
 	dr ClearChannels, $4fd2
+	dr PlayTrainerEncounterMusic, $4ff3
 
 
 ;SECTION "rom59", ROMX[$4000], BANK[59]
@@ -360,3 +353,5 @@ TilesetPlayersRoomAnim::
 TilesetRuinsOfAlphAnim::
 TilesetRadioTowerAnim::
 TilesetUndergroundAnim::
+	dr NPCTrade, $497e
+	dr MomTriesToBuySomething, $4eca

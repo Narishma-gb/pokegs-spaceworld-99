@@ -587,3 +587,27 @@ INCBIN "gfx/slots/slots_3.2bpp.lz", 348
 
 ; another partial overdump of Slots3LZ
 INCBIN "gfx/slots/slots_3.2bpp.lz", 502
+
+
+SECTION "Bank 25 Overdump", ROMX[$7daa], BANK[37]
+
+INCLUDE "overdump/bank_25.asm"
+
+; another partial overdump of StartBattleWithMapTrainerScript
+	dwb wRunningTrainerBattleScript, -1
+
+Overdump2_AlreadyBeatenTrainerScript:
+	scripttalkafter
+
+; another partial overdump of StartBattleWithMapTrainerScript
+	trainertext TRAINERTEXT_SEEN
+	waitbutton
+	closetext
+	loadtemptrainer
+	startbattle
+	reloadmapafterbattle
+	trainerflagaction SET_FLAG
+	loadmem wRunningTrainerBattleScript, -1
+
+Overdump3_AlreadyBeatenTrainerScript:
+	scripttalkafter
