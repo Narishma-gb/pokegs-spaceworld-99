@@ -539,7 +539,7 @@ SECTION "Bank 11 Overdump", ROMX[$7f45], BANK[17]
 
 SECTION "Bank 12 Overdump", ROMX[$7fac], BANK[18]
 
-; partial duplicate of Gold's ElectabuzzFrontpic
+; partial overdump of Gold's ElectabuzzFrontpic
 INCBIN "gfx/pokemon/electabuzz/front_gold.2bpp.lz", 403
 
 
@@ -550,19 +550,19 @@ SECTION "Bank 13 Overdump", ROMX[$7ffd], BANK[19]
 
 SECTION "Bank 15 Overdump", ROMX[$7fb8], BANK[21]
 
-; partial duplicate of Gold's PikachuBackpic
+; partial overdump of Gold's PikachuBackpic
 INCBIN "gfx/pokemon/pikachu/back.2bpp.lz", 282
 
 
 SECTION "Bank 17 Overdump", ROMX[$7ffe], BANK[23]
 
-; partial duplicate of Gold's "Bank 17 Overdump"
+; partial overdump of Gold's "Bank 17 Overdump"
 INCBIN "gfx/pokemon/mew/back.2bpp.lz", 333
 
 
 SECTION "Bank 1c Overdump", ROMX[$7fbc], BANK[28]
 
-; partial duplicate of Gold's UnownZBackpic
+; partial overdump of Gold's UnownZBackpic
 INCBIN "gfx/pokemon/unown_z/back.2bpp.lz", 60
 
 	db $ff
@@ -570,11 +570,20 @@ INCBIN "gfx/pokemon/unown_z/back.2bpp.lz", 60
 
 SECTION "Bank 1e Overdump", ROMX[$7fca], BANK[30]
 
-; partial duplicate of Gold's UnownIBackpic
+; partial overdump of Gold's UnownIBackpic
 INCBIN "gfx/pokemon/unown_i/back.2bpp.lz", 46
 
 
 SECTION "Bank 23 Overdump", ROMX[$79e4], BANK[35]
 
-; partial duplicate of BigmonIcon
+; partial overdump of BigmonIcon
 INCBIN "gfx/icons/bigmon.2bpp", 102
+
+
+SECTION "Bank 24 Overdump", ROMX[$7e30], BANK[36]
+
+; partial overdump of Slots3LZ
+INCBIN "gfx/slots/slots_3.2bpp.lz", 348
+
+; another partial overdump of Slots3LZ
+INCBIN "gfx/slots/slots_3.2bpp.lz", 502

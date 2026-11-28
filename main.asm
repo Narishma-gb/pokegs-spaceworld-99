@@ -235,7 +235,7 @@ INCLUDE "engine/events/magnet_train.asm"
 INCLUDE "engine/sprite_anims/core.asm"
 INCLUDE "engine/gfx/mon_icons.asm"
 
-/*
+
 SECTION "bank24", ROMX
 
 INCLUDE "engine/phone/phone.asm"
@@ -245,7 +245,7 @@ INCLUDE "engine/overworld/landmarks.asm"
 INCLUDE "engine/events/fish.asm"
 INCLUDE "engine/games/slot_machine.asm"
 
-
+/*
 SECTION "bank2E", ROMX
 
 INCLUDE "engine/events/checkforhiddenitems.asm"

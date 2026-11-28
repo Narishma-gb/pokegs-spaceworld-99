@@ -65,25 +65,25 @@ SECTION "Bank 13 Overdump", ROMX[$7ffd], BANK[19]
 
 SECTION "Bank 16 Overdump", ROMX[$7ff2], BANK[22]
 
-; partial duplicate of Teacher M's pic
+; partial overdump of Teacher M's pic
 INCBIN "gfx/trainers/teacher_m.2bpp.lz", 329
 
 
 SECTION "Bank 17 Overdump", ROMX[$7fd1], BANK[23]
 
-; partial duplicate of Mew's back pic
+; partial overdump of Mew's back pic
 INCBIN "gfx/pokemon/mew/back.2bpp.lz", 288
 
 
 SECTION "Bank 18 Overdump", ROMX[$7fe7], BANK[24]
 
-; partial duplicate of Xatu's back pic
+; partial overdump of Xatu's back pic
 INCBIN "gfx/pokemon/xatu/back.2bpp.lz", 295
 
 
 SECTION "Bank 19 Overdump", ROMX[$7fed], BANK[25]
 
-; partial duplicate of Igglybuff's back pic
+; partial overdump of Igglybuff's back pic
 INCBIN "gfx/pokemon/igglybuff/back.2bpp.lz", 239
 
 

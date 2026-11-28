@@ -109,13 +109,11 @@ BrokenPlaceFarString:
 CheckPhoneCall::
 ; Check if the phone is ringing in the overworld.
 
-	call CheckStandingOnEntrance
-	jr z, .no_call
-
 	call .timecheck
 	nop
 	jr nc, .no_call
 
+	call .dummy
 	; 50% chance for a call
 	call Random
 	ld b, a
@@ -147,7 +145,7 @@ CheckPhoneCall::
 	farcall CheckReceiveCallTimer
 	ret
 
-.unused ; unreferenced
+.dummy
 	ret
 
 FarInitCallReceiveDelay: ; unreferenced
@@ -568,7 +566,7 @@ Phone_StartRinging:
 	call PlaySFX
 	call Phone_CallerTextbox
 	call UpdateSprites
-	farcall PhoneRing_CopyTilemapAtOnce
+	call ApplyTilemap
 	ret
 
 HangUp_Wait20Frames:
@@ -577,7 +575,7 @@ HangUp_Wait20Frames:
 Phone_Wait20Frames:
 	ld c, 20
 	call DelayFrames
-	farcall PhoneRing_CopyTilemapAtOnce
+	call ApplyTilemap
 	ret
 
 Phone_TextboxWithName:

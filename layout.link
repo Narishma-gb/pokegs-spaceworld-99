@@ -113,8 +113,8 @@ ROMX $22
 	"Map Scripts 2"
 ROMX $23
 	"bank23"
-; ROMX $24
-; 	"bank24"
+ROMX $24
+	"bank24"
 ; ROMX $25
 ; 	"Maps"
 ; 	"Events"

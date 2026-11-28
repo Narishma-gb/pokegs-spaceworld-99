@@ -46,9 +46,9 @@ Landmarks:
 	landmark 108,  36, Route43Name
 	landmark 108,  28, LakeOfRageName
 	landmark 120,  44, Route44Name
-	landmark 130,  38, IcePathName
 	landmark 132,  44, BlackthornCityName
 	landmark 132,  36, DragonsDenName
+	landmark 130,  38, IcePathName
 	landmark 132,  64, Route45Name
 	landmark 112,  72, DarkCaveName
 	landmark 124,  88, Route46Name
@@ -66,7 +66,6 @@ Landmarks:
 	landmark 100,  44, Route24Name
 	landmark 108,  36, Route25Name
 	landmark 100,  60, Route5Name
-	landmark 108,  76, UndergroundName
 	landmark 100,  76, Route6Name
 	landmark 100,  84, VermilionCityName
 	landmark  88,  60, DiglettsCaveName
@@ -204,5 +203,4 @@ FastShipName:        db "こうそくせん@"
 ViridianForestName:  db "トキワのもり@" ; unreferenced
 DiglettsCaveName:    db "ディグダのあな@"
 TohjoFallsName:      db "トージョウのたき@"
-UndergroundName:     db "ちかつうろ@"
 SpecialMapName:      db "スペシャル@"

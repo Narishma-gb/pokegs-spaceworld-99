@@ -567,7 +567,8 @@ PokegearMap_Init:
 	ret
 
 PokegearMap_KantoMap:
-	call TownMap_GetKantoLandmarkLimits
+	ld d, LANDMARK_ROUTE_28
+	ld e, LANDMARK_PALLET_TOWN
 	jr PokegearMap_ContinueMap
 
 PokegearMap_JohtoMap:
@@ -732,19 +733,6 @@ PokegearMap_UpdateCursorPosition:
 	ld [hl], d
 	ret
 
-TownMap_GetKantoLandmarkLimits:
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_HALL_OF_FAME_F, a
-	jr z, .not_hof
-	ld d, LANDMARK_ROUTE_28
-	ld e, LANDMARK_PALLET_TOWN
-	ret
-
-.not_hof
-	ld d, LANDMARK_ROUTE_28
-	ld e, LANDMARK_VICTORY_ROAD
-	ret
-
 PokegearRadio_Init:
 	call InitPokegearTilemap
 	depixel 4, 10, 4, 4
@@ -818,14 +806,10 @@ PokegearPhone_Init:
 	ret
 
 PokegearPhone_Joypad:
-	ld hl, hJoyPressed
+	ld hl, hJoyLast
 	ld a, [hl]
 	and PAD_B
 	jr nz, .b
-	ld a, [hl]
-	and PAD_A
-	jr nz, .a
-	ld hl, hJoyLast
 	ld a, [hl]
 	and PAD_LEFT
 	jr nz, .left
@@ -833,6 +817,9 @@ PokegearPhone_Joypad:
 	and PAD_RIGHT
 	jr nz, .right
 	call PokegearPhone_GetDPad
+	ldh a, [hJoyPressed]
+	and PAD_A
+	jr nz, .a
 	ret
 
 .left
@@ -1303,16 +1290,8 @@ Pokegear_SwitchPage:
 
 ExitPokegearRadio_HandleMusic:
 	ld a, [wPokegearRadioMusicPlaying]
-	cp RESTART_MAP_MUSIC
-	jr z, .restart_map_music
 	cp ENTER_MAP_MUSIC
-	call z, PlayMapMusicBike
-	xor a
-	ld [wPokegearRadioMusicPlaying], a
-	ret
-
-.restart_map_music
-	call RestartMapMusic
+	call z, RestartMapMusic
 	xor a
 	ld [wPokegearRadioMusicPlaying], a
 	ret
@@ -1471,7 +1450,6 @@ RadioChannels:
 	dbw 64, .PlacesAndPeople        ; 16.5
 	dbw 72, .LetsAllSing            ; 18.5
 	dbw 78, .PokeFluteRadio         ; 20.0
-	dbw 80, .EvolutionRadio         ; 20.5
 	db -1
 
 .PKMNTalkAndPokedexShow:
@@ -1517,21 +1495,6 @@ RadioChannels:
 	bit POKEGEAR_EXPN_CARD_F, a
 	jr z, .NoSignal
 	jp LoadStation_PokeFluteRadio
-
-.EvolutionRadio:
-; This station airs in the Lake of Rage area when Team Rocket is still in Mahogany.
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_ROCKET_SIGNAL_F, a
-	jr z, .NoSignal
-	ld a, [wPokegearMapPlayerIconLandmark]
-	cp LANDMARK_MAHOGANY_TOWN
-	jr z, .ok
-	cp LANDMARK_ROUTE_43
-	jr z, .ok
-	cp LANDMARK_LAKE_OF_RAGE
-	jr nz, .NoSignal
-.ok
-	jp LoadStation_EvolutionRadio
 
 .NoSignal:
 	call NoRadioStation
@@ -1651,17 +1614,6 @@ LoadStation_PokeFluteRadio:
 	ld de, PokeFluteStationName
 	ret
 
-LoadStation_EvolutionRadio:
-	ld a, EVOLUTION_RADIO
-	ld [wCurRadioLine], a
-	xor a
-	ld [wNumRadioLinesPrinted], a
-	ld a, BANK(PlayRadioShow)
-	ld hl, PlayRadioShow
-	call Radio_BackUpFarCallParams
-	ld de, UnownStationName
-	ret
-
 DummyLoadStation: ; unreferenced
 	ret
 
@@ -1672,19 +1624,8 @@ RadioMusicRestartDE:
 	ld de, MUSIC_NONE
 	call PlayMusic
 	pop de
-	ld a, e
+	ld e, a
 	ld [wMapMusic], a
-	call PlayMusic
-	ret
-
-RadioMusicRestartPokemonChannel:
-	push de
-	ld a, RESTART_MAP_MUSIC
-	ld [wPokegearRadioMusicPlaying], a
-	ld de, MUSIC_NONE
-	call PlayMusic
-	pop de
-	ld de, MUSIC_POKEMON_CHANNEL
 	call PlayMusic
 	ret
 
@@ -1793,7 +1734,8 @@ _TownMap:
 	jr .resume
 
 .kanto
-	call TownMap_GetKantoLandmarkLimits
+	ld d, LANDMARK_ROUTE_28
+	ld e, LANDMARK_PALLET_TOWN
 	call .loop
 
 .resume
@@ -1910,12 +1852,9 @@ PlayRadio:
 .stop
 	pop af
 	ld [wOptions], a
-	call ExitPokegearRadio_HandleMusic
 	ret
 
 .PlayStation:
-	ld a, ENTER_MAP_MUSIC
-	ld [wPokegearRadioMusicPlaying], a
 	ld hl, PlayRadioStationPointers
 	ld d, 0
 	add hl, de
@@ -2294,8 +2233,6 @@ Pokedex_GetArea:
 ; e: Current landmark
 	ld a, [wTownMapPlayerIconLandmark]
 	push af
-	ld a, [wTownMapCursorLandmark]
-	push af
 	ld a, e
 	ld [wTownMapPlayerIconLandmark], a
 	call ClearSprites
@@ -2327,7 +2264,7 @@ Pokedex_GetArea:
 	call SetDefaultBGPAndOBP
 	xor a
 	ldh [hBGMapMode], a
-	xor a ; JOHTO_REGION
+	ld e, JOHTO_REGION
 	call .GetAndPlaceNest
 .loop
 	call JoyTextDelay
@@ -2351,8 +2288,6 @@ Pokedex_GetArea:
 .a_b
 	call ClearSprites
 	pop af
-	ld [wTownMapCursorLandmark], a
-	pop af
 	ld [wTownMapPlayerIconLandmark], a
 	ret
 
@@ -2372,13 +2307,14 @@ Pokedex_GetArea:
 	call ClearSprites
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
-	xor a ; JOHTO_REGION
+	ld e, JOHTO_REGION
 	call .GetAndPlaceNest
 	ret
 
 .right
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_HALL_OF_FAME_F, a
+	ld c, SPAWN_INDIGO
+	call HasVisitedSpawn
+	and a
 	ret z
 	ldh a, [hWY]
 	and a
@@ -2386,7 +2322,7 @@ Pokedex_GetArea:
 	call ClearSprites
 	xor a
 	ldh [hWY], a
-	ld a, KANTO_REGION
+	ld e, KANTO_REGION
 	call .GetAndPlaceNest
 	ret
 
@@ -2438,8 +2374,6 @@ Pokedex_GetArea:
 	db "の　すみか@"
 
 .GetAndPlaceNest:
-	ld [wTownMapCursorLandmark], a
-	ld e, a
 	farcall FindNest ; load nest landmarks into wTilemap[0,0]
 	decoord 0, 0
 	ld hl, wShadowOAMSprite00
@@ -2476,8 +2410,6 @@ Pokedex_GetArea:
 	ret
 
 .HideNestsShowPlayer:
-	call .CheckPlayerLocation
-	ret c
 	ld a, [wTownMapPlayerIconLandmark]
 	ld e, a
 	farcall GetLandmarkCoords
@@ -2518,37 +2450,6 @@ Pokedex_GetArea:
 	db  0 * TILE_WIDTH, -1 * TILE_WIDTH, 2 ; bottom left
 	db  0 * TILE_WIDTH,  0 * TILE_WIDTH, 3 ; bottom right
 	db $80 ; terminator
-
-.CheckPlayerLocation:
-; Don't show the player's sprite if you're
-; not in the same region as what's currently
-; on the screen.
-	ld a, [wTownMapPlayerIconLandmark]
-	cp LANDMARK_FAST_SHIP
-	jr z, .johto
-	cp KANTO_LANDMARK
-	jr c, .johto
-; kanto
-	ld a, [wTownMapCursorLandmark]
-	and a
-	jr z, .clear
-	jr .ok
-
-.johto
-	ld a, [wTownMapCursorLandmark]
-	and a
-	jr nz, .clear
-.ok
-	and a
-	ret
-
-.clear
-	ld hl, wShadowOAM
-	ld bc, wShadowOAMEnd - wShadowOAM
-	xor a
-	call ByteFill
-	scf
-	ret
 
 .GetPlayerOrFastShipIcon:
 	ld a, [wTownMapPlayerIconLandmark]
@@ -2740,7 +2641,7 @@ INCBIN "gfx/pokegear/dexmap_nest_icon.2bpp"
 FlyMapLabelBorderGFX:
 INCBIN "gfx/pokegear/flymap_label_border.1bpp"
 
-EntireFlyMap: ; unreferenced except in _DEBUG builds
+EntireFlyMap: ; unreferenced
 ; Similar to _FlyMap, but scrolls through the entire
 ; Flypoints data of both regions.
 	xor a

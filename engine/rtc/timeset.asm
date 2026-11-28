@@ -527,7 +527,7 @@ GetTimeOfDayString:
 	ld a, c
 	cp MORN_HOUR
 	jr c, .nite
-	cp DAY_HOUR
+	cp DAY_HOUR + 1
 	jr c, .morn
 	cp NITE_HOUR
 	jr c, .day

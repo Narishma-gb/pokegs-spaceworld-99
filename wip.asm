@@ -39,6 +39,12 @@ MACRO drs
 	dr \1StdScript, (\2) * 3 + $4000
 ENDM
 
+; Phone scripts
+MACRO drc
+	dr \1CalleeScript, \2
+	dr \1CallerScript, \3
+ENDM
+
 
 EXPORT DEF DummyPredef2F     EQU $4000
 EXPORT DEF HiddenPowerDamage EQU $7bf5
@@ -49,27 +55,6 @@ EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL          EQU 1
 EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL      EQU 1
 
 INCLUDE "main.asm"
-
-SECTION "rom36", ROMX[$4000], BANK[36]
-; ROM $24 : $90000 - $93FFF
-
-	dr GetCallerLocation, $4417
-	dr InitClock, $466f
-	dr SetDayOfWeek, $4943
-	dr PrintHour, $4a7e
-	dr PokeGear, $4ad2
-	dr AnimatePokegearModeIndicatorArrow, $4c7f
-	dr AnimateTuningKnob, $5742
-	dr _TownMap, $5976
-	dr PlayRadio, $5a7f
-	dr PokegearMap, $5b05
-	dr _FlyMap, $5b17
-	dr Pokedex_GetArea, $5d33
-	dr Fish, $67ed
-	dr _SlotMachine, $6aa1
-	dr Slots_AnimateGolem, $7610
-	dr Slots_AnimateChansey, $769f
-
 
 SECTION "rom37", ROMX[$4000], BANK[37]
 ; ROM $25 : $94000 - $97FFF
@@ -133,6 +118,7 @@ SECTION "rom46", ROMX[$6300], BANK[46]
 	dr PrintTodaysLuckyNumber, $6754
 	dr CheckPartyFullAfterContest, $6766
 	dr GiveANickname_YesNo, $6877
+	dr PlayRadioShow, $689d
 	dr ReadPartyMonMail, $7507
 	dr ReadAnyMail, $7515
 	dr ItemIsMail, $7fd4
@@ -159,6 +145,7 @@ BattleAnimCommands::
 	dr PlayBattleAnim, $4001
 	dr BattleAnimCmd_RaiseSub, $44cc
 	dr BattleAnimCmd_MinimizeOpp, $4551
+	dr BattleAnim_Sine_e, $6561
 
 
 ;SECTION "rom52", ROMX[$4000], BANK[52]
@@ -199,6 +186,40 @@ StdScripts::
 	drs ReceiveTogepiEggScript, $2a
 	drs PCScript, $2b
 	drs GameCornerCoinVendorScript, $2c
+	dr UnusedPhoneScript, $4c2b
+	dr MomPhoneCalleeScript, $4c35
+	dr MomPhoneLectureScript, $4d44
+	drc BillPhone, $4d57, $4d92
+	drc ElmPhone, $4d97, $4e01
+	drc JackPhone, $4e4a, $4e54
+	drc BeverlyPhone, $4e6f, $4e79
+	drc HueyPhone, $4e94, $4e9e
+	drc GavenPhone, $4eb9, $4ec3
+	drc BethPhone, $4ee5, $4eef
+	drc JosePhone, $4f11, $4f1b
+	drc ReenaPhone, $4f44, $4f4e
+	drc JoeyPhone, $4f70, $4f7a
+	drc WadePhone, $4fa2, $4fc7
+	drc RalphPhone, $500a, $5014
+	drc LizPhone, $5058, $5062
+	drc AnthonyPhone, $508a, $5094
+	drc ToddPhone, $50d6, $50e0
+	drc GinaPhone, $5108, $5118
+	drc IrwinPhone, $5146, $5156
+	drc ArniePhone, $517e, $5188
+	drc AlanPhone, $51c4, $51ce
+	drc DanaPhone, $51f0, $51fa
+	drc ChadPhone, $521c, $5226
+	drc DerekPhone, $5262, $5287
+	drc ChrisPhone, $52c4, $52ce
+	drc BrentPhone, $52f0, $52fa
+	drc TiffanyPhone, $5323, $532d
+	drc VancePhone, $5356, $5360
+	drc WiltonPhone, $5382, $538c
+	drc KenjiPhone, $53ca, $53d4
+	drc ParryPhone, $53f6, $5400
+	drc ErinPhone, $543c, $5446
+	dr BikeShopPhoneCallerScript, $566b
 
 
 ;SECTION "rom55", ROMX[$4000], BANK[55]
@@ -284,6 +305,7 @@ SECTION "rom62", ROMX[$4000], BANK[62]
 	dr EnemyHPBarBorderGFX, $4bb2
 	dr HPExpBarBorderGFX, $4bd2
 	dr ExpBarGFX, $4c02
+	dr TownMapGFX, $4c92
 	dr Footprints, $519a
 	dr UnownFont, $719a
 	dr CollisionPermissionTable, $734a

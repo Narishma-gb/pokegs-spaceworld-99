@@ -107,10 +107,6 @@ _SlotMachine:
 	call PlayMusic
 	call DelayFrame
 	call DisableLCD
-	hlbgcoord 0, 0
-	ld bc, vBGMap1 - vBGMap0
-	ld a, '　'
-	call ByteFill
 	ld b, SCGB_SLOT_MACHINE
 	call GetSGBLayout
 	callfar ClearSpriteAnims
@@ -148,7 +144,10 @@ _SlotMachine:
 	xor a
 	call ByteFill
 	call Slots_InitReelTiles
-	call Slots_GetPals
+	ld a, %11100100
+	call DmgToCgbBGPals
+	lb de, %11100100, %11100100
+	call DmgToCgbObjPals
 	ld a, SPRITE_ANIM_DICT_SLOTS
 	ld hl, wSpriteAnimDict
 	ld [hli], a
@@ -166,18 +165,6 @@ _SlotMachine:
 	ret nz
 	ld a, TRUE
 	ld [wKeepSevenBiasChance], a ; 12.5% chance
-	ret
-
-Slots_GetPals:
-	ld a, %11100100
-	call DmgToCgbBGPals
-	lb de, %11100100, %11100100
-	ldh a, [hCGB]
-	and a
-	jr nz, .cgb
-	lb de, %11000000, %11100100
-.cgb
-	call DmgToCgbObjPals
 	ret
 
 SlotsLoop:
@@ -362,7 +349,7 @@ SlotsAction_WaitStopReel1:
 	ld a, [wReel1ReelAction]
 	cp REEL_ACTION_DO_NOTHING
 	ret nz
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	ld bc, wReel1
 	ld de, wReel1Stopped
@@ -382,7 +369,7 @@ SlotsAction_WaitStopReel2:
 	ld a, [wReel2ReelAction]
 	cp REEL_ACTION_DO_NOTHING
 	ret nz
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	ld bc, wReel2
 	ld de, wReel2Stopped
@@ -402,7 +389,7 @@ SlotsAction_WaitStopReel3:
 	ld a, [wReel3ReelAction]
 	cp REEL_ACTION_DO_NOTHING
 	ret nz
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	ld bc, wReel3
 	ld de, wReel3Stopped
@@ -441,7 +428,8 @@ SlotsAction_FlashScreen:
 	ret
 
 .done
-	call Slots_GetPals
+	lb de, %11100100, %11100100
+	call DmgToCgbObjPals
 	call SlotsAction_Next
 	ret
 
@@ -1086,7 +1074,7 @@ ReelAction_SetUpReel2SkipTo7:
 	ret
 
 .no_match
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	ld hl, REEL_ACTION
 	add hl, bc
@@ -1139,7 +1127,7 @@ ReelAction_InitGolem:
 
 	call Slots_CheckMatchedAllThreeReels
 	ret c
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	call Slots_WaitSFX
 	ld hl, REEL_ACTION
@@ -1202,7 +1190,7 @@ ReelAction_InitChansey:
 
 	call Slots_CheckMatchedAllThreeReels
 	ret c
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	call Slots_WaitSFX
 	ld hl, REEL_ACTION
@@ -1276,7 +1264,7 @@ ReelAction_DropReel:
 ReelAction_Unused:
 	call Slots_CheckMatchedAllThreeReels
 	ret c
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	call Slots_WaitSFX
 	ld hl, REEL_ACTION
@@ -1335,7 +1323,7 @@ ReelAction_StartSlowAdvanceReel3:
 
 	call Slots_CheckMatchedAllThreeReels
 	ret c
-	ld a, SFX_STOP_SLOT
+	ld a, SFX_SWITCH_POKEMON
 	call Slots_PlaySFX
 	call Slots_WaitSFX
 	ld hl, REEL_SPIN_RATE
@@ -1643,7 +1631,7 @@ Slots_InitBias:
 	and a
 	ret z
 	ld hl, .Normal
-	ld a, [wScriptVar]
+	ld a, [wKeepSevenBiasChance]
 	and a
 	jr z, .okay
 	ld hl, .Lucky
