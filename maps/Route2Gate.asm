@@ -7,17 +7,38 @@ Route2Gate_MapScripts:
 	def_callbacks
 
 Route2GateScientistScript:
-	jumptextfaceplayer Route2GateScientistText
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_SACRED_ASH
+	iftrue .GotSacredAsh
+	writetext Route2GateScientistText
+	promptbutton
+	verbosegiveitem SACRED_ASH, 1
+	iffalse .NoRoom
+	setevent EVENT_GOT_SACRED_ASH
+.GotSacredAsh:
+	writetext Route2GateScientistText_GotSacredAsh
+	waitbutton
+.NoRoom:
+	closetext
+	end
 
 Route2GateScientistText:
 	text "あなた<GA><PLAYER>くん？"
 
-	para "オーキドはかせ<NO>じょしゅを"
-	line "している　ものです"
+	para "オーキドはかせが"
+	line "マサラ<NO>けんきゅうじょで"
+	cont "まってますよ！"
 
-	para "もう　ここまで　きていたんですね！"
-	line "オーキドはかせ<NO>けんきゅうじょは"
-	cont "こ<NO>ちかく<NO>マサラ　タウンですよ"
+	para "そうそう　これを　<WATASHI>てくれと"
+	line "オーキドはかせから　あずかってます"
+	done
+
+Route2GateScientistText_GotSacredAsh:
+	text "せいなるはい　は"
+	line "ひんし　した　すべて<NO>#を"
+	cont "げんきに　かいふくする"
+	cont "すばらしい　どうぐですよ！"
 	done
 
 Route2Gate_MapEvents:
@@ -34,4 +55,4 @@ Route2Gate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  6,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route2GateScientistScript, -1
+	object_event  6,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route2GateScientistScript, -1

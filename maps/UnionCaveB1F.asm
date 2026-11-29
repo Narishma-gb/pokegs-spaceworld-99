@@ -3,9 +3,8 @@
 	const UNIONCAVEB1F_POKEFAN_M2
 	const UNIONCAVEB1F_SUPER_NERD1
 	const UNIONCAVEB1F_SUPER_NERD2
-	const UNIONCAVEB1F_POKE_BALL1
+	const UNIONCAVEB1F_POKE_BALL
 	const UNIONCAVEB1F_BOULDER
-	const UNIONCAVEB1F_POKE_BALL2
 
 UnionCaveB1F_MapScripts:
 	def_scene_scripts
@@ -59,14 +58,14 @@ TrainerHikerLeonard:
 UnionCaveB1FTMSwift:
 	itemball TM_SWIFT
 
-UnionCaveB1FXDefend:
-	itemball X_DEFEND
-
 UnionCaveB1FBoulder:
 	jumpstd StrengthBoulderScript
 
+UnionCaveB1FHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_UNION_CAVE_B1F_HIDDEN_ESCAPE_ROPE
+
 HikerPhillipSeenText:
-	text "ああ　ひさしぶり<NI>ひと<WO>みた<⋯>"
+	text "ああ　ひさしぶりに　ひとを　みた<⋯>"
 	line "じゃあ　さっそく　#だな！"
 	done
 
@@ -75,7 +74,7 @@ HikerPhillipBeatenText:
 	done
 
 HikerPhillipAfterBattleText:
-	text "ずーっと　まよ<TTE>て<⋯>"
+	text "ずーっと　まよってて<⋯>"
 
 	para "ここから　でられないの<WA>かまわんが"
 	line "はら　へったなあ　もう"
@@ -98,7 +97,7 @@ HikerLeonardAfterBattleText:
 
 PokemaniacAndrewSeenText:
 	text "だれ？　ぼくと　#しか"
-	line "いない　せかい<WO>じゃましないでよ！"
+	line "いない　せかいを　じゃましないでよ！"
 	done
 
 PokemaniacAndrewBeatenText:
@@ -113,7 +112,7 @@ PokemaniacAndrewAfterBattleText:
 
 PokemaniacCalvinSeenText:
 	text "#のこと　しらべるため"
-	line "こんなところまで　や<TTE>きましたあ"
+	line "こんなところまで　やってきましたあ"
 
 	para "ぼく<NO>ちょうさけっか"
 	line "じっせんで　おしえてあげよう！"
@@ -128,7 +127,7 @@ PokemaniacCalvinAfterBattleText:
 	line "まとめて　はっぴょう　しようかな"
 
 	para "そうすりゃ　ウツギはかせ　みたいに"
-	line "ゆうめい<NI>なれるかも"
+	line "ゆうめいに　なれるかも"
 	done
 
 UnionCaveB1F_MapEvents:
@@ -144,12 +143,12 @@ UnionCaveB1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event 10,  8, BGEVENT_ITEM, UnionCaveB1FHiddenEscapeRope
 
 	def_object_events
 	object_event 10,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerHikerPhillip, -1
 	object_event 17, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerLeonard, -1
 	object_event  5, 32, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacAndrew, -1
 	object_event 17, 30, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacCalvin, -1
-	object_event  2, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB1FTMSwift, EVENT_UNION_CAVE_B1F_TM_SWIFT
+	object_event  2, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB1FTMSwift, EVENT_UNION_CAVE_B1F_TM_SWIFT
 	object_event  7, 10, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, UnionCaveB1FBoulder, -1
-	object_event 17, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB1FXDefend, EVENT_UNION_CAVE_B1F_X_DEFEND

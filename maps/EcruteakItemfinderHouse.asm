@@ -41,13 +41,6 @@ EcruteakHistoryBook:
 
 .ReadBook:
 	writetext EcruteakTwoTowersText
-	yesorno
-	iftrue .KeepReading
-	closetext
-	end
-
-.KeepReading:
-	writetext EcruteakThreeMonText
 	waitbutton
 	closetext
 	end
@@ -57,7 +50,7 @@ ItemFinderHouseRadio:
 
 EcruteakItemfinderAdventureText:
 	text "ほう！　#と　いっしょに"
-	line "たんけん<NO>たび<WO>しているのか"
+	line "たんけん<NO>たびを　しているのか"
 
 	para "たんけんと　いえば　たからさがし！"
 	line "そう　おもうだろ？"
@@ -65,22 +58,22 @@ EcruteakItemfinderAdventureText:
 
 EcruteakItemfinderTrueSpiritText:
 	text "おお！"
-	line "おとこ<NO>ロマン<GA>わか<TTE>るな"
+	line "おとこ<NO>ロマン<GA>わかってるな"
 
-	para "きにいっ<TA!>"
-	line "これ<WO>も<TTE>いきな！"
+	para "きにいった！"
+	line "これを　もっていきな！"
 	done
 
 ItemfinderExplanationText:
 	text "みえなくても　あちこちに"
 	line "どうぐ<GA>おちている"
 
-	para "ダウジングマシン<WO>つかうと"
+	para "ダウジングマシンを　つかうと"
 	line "きみ<NO>ちかくに"
 	cont "どうぐ<GA>おちているか　どうか"
 	cont "しらべること<GA>できる"
 
-	para "ただし　どこ<NI>おちているかまでは"
+	para "ただし　どこに　おちているかまでは"
 	line "わからないから　じぶんで　さがせよ"
 
 	para "そうだ！"
@@ -105,25 +98,7 @@ EcruteakTwoTowersText:
 	cont "まいおりる　ばしょ　でした"
 
 	para "です<GA>とう<GA>もえていらい"
-	line "#<WO>みかけなくなった<⋯>"
-	cont "そう　つたえられています"
-
-	para "つづき<WO>よみますか？"
-	done
-
-EcruteakThreeMonText:
-	text "また　エンジュには"
-	line "まち<NO>まわり<WO>かけめぐる"
-	cont "#たち<GA>いました"
-
-	para "それぞれ"
-	line "かみなり　ほのお　みず　の"
-	cont "うまれかわり　と　いわれてました"
-
-	para "です<GA>じぶんたちの"
-	line "つよすぎる　ちから<WO>もてあまし"
-	cont "あちこち<NO>くさむらを"
-	cont "かぜのよう<NI>かけぬけていた<⋯>"
+	line "#を　みかけなくなった<⋯>"
 	cont "そう　つたえられています"
 	done
 

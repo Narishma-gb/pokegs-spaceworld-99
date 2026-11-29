@@ -103,7 +103,7 @@ TrainerSailorHuey:
 
 SailorHueySeenText:
 	text "うみ<NO>おとこは"
-	line "いつだ<TTE>　ケンカ　したいのだ！"
+	line "いつだって　ケンカ　したいのだ！"
 	done
 
 SailorHueyBeatenText:
@@ -112,8 +112,8 @@ SailorHueyBeatenText:
 	done
 
 SailorHueyAfterBattleText:
-	text "そ<NO>つよさ　きにいっ<TA!>"
-	line "いっしょ<NI>がいこくへ　いこうか？"
+	text "そ<NO>つよさ　きにいった！"
+	line "いっしょに　がいこくへ　いこうか？"
 	done
 
 GentlemanAlfredSeenText:
@@ -127,7 +127,7 @@ GentlemanAlfredBeatenText:
 
 GentlemanAlfredAfterBattleText:
 	text "いちばん　うえに<WA>#がいて"
-	line "いつも　ひか<TTE>る"
+	line "いつも　ひかってる"
 
 	para "でも　いま<WA>びょうき　だそうだ"
 	line "しかも　ふつう<NO>キズぐすり　じゃ"

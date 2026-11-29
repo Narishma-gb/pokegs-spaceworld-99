@@ -42,13 +42,13 @@ TrainerSailorTerrell:
 	closetext
 	end
 
-OlivineLighthouse3FEther:
-	itemball ETHER
+OlivineLighthouse3FMaxPotion:
+	itemball MAX_POTION
 
 BirdKeeperTheoSeenText:
 	text "きみ<WA>なんなんだ？"
 	line "おみまいか？　ひやかしか？"
-	cont "ひやかしなら　かえ<TTE>もらうよ！"
+	cont "ひやかしなら　かえってもらうよ！"
 	done
 
 BirdKeeperTheoBeatenText:
@@ -57,14 +57,14 @@ BirdKeeperTheoBeatenText:
 	done
 
 BirdKeeperTheoAfterBattleText:
-	text "どうや<TTE>　うえ<NI>のぼるんだ？"
-	line "おみまい<NI>いきたいのに"
-	cont "いけなくて　こま<TTE>るんだよ"
+	text "どうやって　うえに　のぼるんだ？"
+	line "おみまいに　いきたいのに"
+	cont "いけなくて　こまってるんだよ"
 	done
 
 SailorTerrellSeenText:
 	text "うみのおとこ<WA>つよさと　やさしさ"
-	line "そ<NO>２つ<WO>かねそなえている"
+	line "そ<NO>２つを　かねそなえている"
 	cont "きみ<WA>どうなんだ？"
 	done
 
@@ -74,16 +74,16 @@ SailorTerrellBeatenText:
 	done
 
 SailorTerrellAfterBattleText:
-	text "アサギ<NI>もどるたび"
-	line "#ジム<NI>よ<TTE>たのだが<⋯>"
+	text "アサギに　もどるたび"
+	line "#ジムに　よってたのだが<⋯>"
 
 	para "ジムリーダー<NO>つかう　#の"
-	line "タイプ<GA>いつのまにか　かわ<TTE>たよ"
+	line "タイプ<GA>いつのまにか　かわってたよ"
 	done
 
 GentlemanPrestonSeenText:
-	text "<WATASHI><WA>せかい<WO>たびして"
-	line "#<WO>きたえている"
+	text "<WATASHI><WA>せかいを　たびして"
+	line "#を　きたえている"
 	cont "ちょっと　しょうぶ　してもらいますぞ"
 	done
 
@@ -95,7 +95,7 @@ GentlemanPrestonBeatenText:
 GentlemanPrestonAfterBattleText:
 	text "ミカンさん<WA>もともと"
 	line "イワークなど　いわタイプの"
-	cont "#<WO>つかう"
+	cont "#を　つかう"
 	cont "#<TRAINER>　だったのだ"
 	done
 
@@ -118,7 +118,7 @@ OlivineLighthouse3F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  9,  2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSailorTerrell, -1
-	object_event 13,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerGentlemanPreston, -1
+	object_event  8,  2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSailorTerrell, -1
+	object_event 14,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerGentlemanPreston, -1
 	object_event  3,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperTheo, -1
-	object_event  8,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, OlivineLighthouse3FEther, EVENT_OLIVINE_LIGHTHOUSE_3F_ETHER
+	object_event  9,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, OlivineLighthouse3FMaxPotion, EVENT_OLIVINE_LIGHTHOUSE_3F_MAX_POTION

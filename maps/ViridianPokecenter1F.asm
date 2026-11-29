@@ -36,8 +36,8 @@ ViridianPokecenter1FBugCatcherScript:
 
 ViridianPokecenter1FCooltrainerMText:
 	text "トキワ<NO>ジムリーダー"
-	line "どこ<NI>いったのかな"
-	cont "ちょうせん　したかった　のに"
+	line "どこに　いったのかな"
+	cont "ちょうせん　したかったのに"
 	done
 
 ViridianPokecenter1FCooltrainerMText_BlueReturned:
@@ -45,7 +45,7 @@ ViridianPokecenter1FCooltrainerMText_BlueReturned:
 	line "ジム　<TRAINER><GA>いないんだ"
 
 	para "とりまき　なんか　いなくても　かつ"
-	line "<TTE>の<GA>リーダー<NO>ポリシーだ<TTE>"
+	line "っての<GA>リーダー<NO>ポリシーだって"
 	done
 
 ViridianPokecenter1FCooltrainerFText:
@@ -53,11 +53,11 @@ ViridianPokecenter1FCooltrainerFText:
 	line "なくなっちゃった　みたいよ"
 
 	para "リーダー<NO>カツラさん"
-	line "どこで　な<NI>してる<NO>かしら？"
+	line "どこで　なに　してる<NO>かしら？"
 	done
 
 ViridianPokecenter1FBugCatcherText:
-	text "ジムリーダー<NI>なることが"
+	text "ジムリーダーに　なることが"
 	line "ぼく<NO>ゆめ　なんだ！"
 	done
 
@@ -75,6 +75,6 @@ ViridianPokecenter1F_MapEvents:
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FNurseScript, -1
-	object_event  8,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FCooltrainerMScript, -1
-	object_event  5,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FCooltrainerFScript, -1
-	object_event  1,  6, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FBugCatcherScript, -1
+	object_event  8,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FCooltrainerMScript, -1
+	object_event  5,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FCooltrainerFScript, -1
+	object_event  1,  6, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianPokecenter1FBugCatcherScript, -1

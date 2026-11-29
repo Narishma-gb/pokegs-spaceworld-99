@@ -64,11 +64,6 @@ INCLUDE "maps/SilverCavePokecenter1F.asm"
 INCLUDE "maps/Route28SteelWingHouse.asm"
 
 
-/*
-INCLUDE "maps/SilverCaveOutside.asm"
-INCLUDE "maps/Route4.asm"
-
-
 SECTION "Map Scripts 3", ROMX
 
 INCLUDE "maps/RuinsOfAlphOutside.asm"
@@ -107,6 +102,10 @@ INCLUDE "maps/ViridianPokecenter2FBeta.asm"
 INCLUDE "maps/Route2NuggetHouse.asm"
 INCLUDE "maps/Route2Gate.asm"
 INCLUDE "maps/VictoryRoadGate.asm"
+
+/*
+INCLUDE "maps/SilverCaveOutside.asm"
+INCLUDE "maps/Route4.asm"
 
 
 SECTION "Map Scripts 4", ROMX

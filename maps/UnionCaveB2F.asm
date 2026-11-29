@@ -68,11 +68,14 @@ TrainerCooltrainerfEmma:
 	closetext
 	end
 
-UnionCaveB2FElixer:
-	itemball ELIXER
+UnionCaveB2FSilverPowder:
+	itemball SILVERPOWDER
 
-UnionCaveB2FHyperPotion:
-	itemball HYPER_POTION
+UnionCaveB2FSmokeBall:
+	itemball SMOKE_BALL
+
+UnionCaveB2FHiddenRevive:
+	hiddenitem REVIVE, EVENT_UNION_CAVE_B2F_HIDDEN_REVIVE
 
 CooltrainermNickSeenText:
 	text "よのなかに<WA>２しゅるいの"
@@ -83,18 +86,18 @@ CooltrainermNickSeenText:
 	done
 
 CooltrainermNickBeatenText:
-	text "きらり　ひか<TTE>いる！"
+	text "きらり　ひかっている！"
 	done
 
 CooltrainermNickAfterBattleText:
 	text "きみ<NO>#<NO>センス"
-	line "みどころ<GA>あった　ひか<TTE><TA!>"
+	line "みどころ<GA>あった　ひかってた！"
 	cont "きっと　つよく　なるよ！"
 	done
 
 CooltrainerfGwenSeenText:
 	text "ただいま　ここで　とっくん　してるの"
-	line "あなた　つきあ<TTE>　くださらない？"
+	line "あなた　つきあって　くださらない？"
 	done
 
 CooltrainerfGwenBeatenText:
@@ -109,7 +112,7 @@ CooltrainerfGwenAfterBattleText:
 
 CooltrainerfEmmaSeenText:
 	text "すきな　#<GA>いるのなら"
-	line "どんなところにだ<TTE>　いくわ"
+	line "どんなところにだって　いくわ"
 	cont "それ<GA><TRAINER>　なのよ！"
 	done
 
@@ -120,10 +123,10 @@ CooltrainerfEmmaBeatenText:
 
 CooltrainerfEmmaAfterBattleText:
 	text "まいしゅう　１どだけ"
-	line "みずべ<NI>#<GA>や<TTE>くるの"
+	line "みずべに　#<GA>やってくるの"
 
-	para "そ<NO>#<NI>あいたいなあ<⋯>"
-	line "なんて　おも<TTE>るの"
+	para "そ<NO>#に　あいたいなあ<⋯>"
+	line "なんて　おもってるの"
 	done
 
 UnionCaveB2F_MapEvents:
@@ -135,11 +138,12 @@ UnionCaveB2F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  9,  3, BGEVENT_ITEM, UnionCaveB2FHiddenRevive
 
 	def_object_events
-	object_event 17, 23, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainermNick, -1
-	object_event  5, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainerfGwen, -1
+	object_event 17, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainermNick, -1
+	object_event  5, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfGwen, -1
 	object_event  3, 28, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfEmma, -1
-	object_event 16,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB2FElixer, EVENT_UNION_CAVE_B2F_ELIXER
-	object_event 12, 19, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB2FHyperPotion, EVENT_UNION_CAVE_B2F_HYPER_POTION
+	object_event 16,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB2FSilverPowder, EVENT_UNION_CAVE_B2F_SILVERPOWDER
+	object_event 12, 19, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, UnionCaveB2FSmokeBall, EVENT_UNION_CAVE_B2F_SMOKE_BALL
 	object_event 11, 31, SPRITE_SURF, SPRITEMOVEDATA_SWIM_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, UnionCaveLapras, EVENT_UNION_CAVE_B2F_LAPRAS

@@ -53,13 +53,13 @@ VictoryRoadGateStepDownMovement:
 
 VictoryRoadGateOfficerText:
 	text "ここから　さきは"
-	line "ほんとう<NI>つよい"
+	line "ほんとうに　つよい"
 	cont "#<TRAINER>だけ　とおれます"
 	done
 
 VictoryRoadGateNotEnoughBadgesText:
 	text "あなた<WA>まだ　ジョウト<NO>バッジを"
-	line "すべて　も<TTE>　ませんね！"
+	line "すべて　もって　ませんね！"
 
 	para "きまり　ですから"
 	line "とおす　わけに<WA>いきません！"
@@ -68,7 +68,7 @@ VictoryRoadGateNotEnoughBadgesText:
 VictoryRoadGateEightBadgesText:
 	text "おおーッ！"
 	line "それ<WA>ジョウト<NO>８つ<NO>バッジ！"
-	cont "どうぞ　おとおりください！"
+	cont "どうぞ　とおって　ください！"
 	done
 
 VictoryRoadGateLeftBlackBeltText:
@@ -80,8 +80,10 @@ VictoryRoadGateLeftBlackBeltText:
 VictoryRoadGateRightBlackBeltText:
 	text "#　リーグ　ちょうせんか？"
 	line "こわい　ほど　つよい　してんのうが"
-	cont "ちょうせん<WO>ま<TTE>いるぞ！"
+	cont "ちょうせんを　まっているぞ！"
 	done
+
+	db "　<LINE>" ; unreferenced
 
 VictoryRoadGate_MapEvents:
 	db 0, 0 ; filler

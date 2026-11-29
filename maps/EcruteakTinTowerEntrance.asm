@@ -1,126 +1,56 @@
 	object_const_def
 	const ECRUTEAKTINTOWERENTRANCE_SAGE1
 	const ECRUTEAKTINTOWERENTRANCE_SAGE2
-	const ECRUTEAKTINTOWERENTRANCE_SAGE3
 	const ECRUTEAKTINTOWERENTRANCE_GRAMPS
 
 EcruteakTinTowerEntrance_MapScripts:
 	def_scene_scripts
-	scene_script EcruteakTinTowerEntranceNoop1Scene, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS
-	scene_script EcruteakTinTowerEntranceNoop2Scene, SCENE_ECRUTEAKTINTOWERENTRANCE_NOOP
 
 	def_callbacks
-
-EcruteakTinTowerEntranceNoop1Scene:
-	end
-
-EcruteakTinTowerEntranceNoop2Scene:
-	end
-
-EcruteakTinTowerEntranceSageBlocksLeft:
-	checkevent EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_RIGHT
-	iftrue EcruteakTinTowerEntranceAlreadyBlocked
-	applymovement ECRUTEAKTINTOWERENTRANCE_SAGE2, EcruteakTinTowerEntranceSageBlocksLeftMovement
-	moveobject ECRUTEAKTINTOWERENTRANCE_SAGE1, 4, 6
-	appear ECRUTEAKTINTOWERENTRANCE_SAGE1
-	pause 5
-	disappear ECRUTEAKTINTOWERENTRANCE_SAGE2
-	end
-
-EcruteakTinTowerEntranceSageBlocksRight:
-	checkevent EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_LEFT
-	iftrue EcruteakTinTowerEntranceAlreadyBlocked
-	applymovement ECRUTEAKTINTOWERENTRANCE_SAGE1, EcruteakTinTowerEntranceSageBlocksRightMovement
-	moveobject ECRUTEAKTINTOWERENTRANCE_SAGE2, 5, 6
-	appear ECRUTEAKTINTOWERENTRANCE_SAGE2
-	pause 5
-	disappear ECRUTEAKTINTOWERENTRANCE_SAGE1
-	end
-
-EcruteakTinTowerEntranceAlreadyBlocked:
-	end
 
 EcruteakTinTowerEntranceSageScript:
 	faceplayer
 	opentext
-	checkflag ENGINE_FOGBADGE
-	iftrue .BlockPassage_GotFogBadge
+	checkevent EVENT_GOT_RAINBOW_WING
+	iftrue .GotRainbowWing
 	writetext EcruteakTinTowerEntranceSageText
 	waitbutton
 	closetext
 	end
 
-.BlockPassage_GotFogBadge:
-	writetext EcruteakTinTowerEntranceSageText_GotFogBadge
+.GotRainbowWing:
+	writetext EcruteakTinTowerEntranceSageText_GotRainbowWing
 	waitbutton
 	closetext
 	end
 
 EcruteakTinTowerEntranceWanderingSageScript:
-	faceplayer
-	opentext
-	checkevent EVENT_GOT_RAINBOW_WING
-	iftrue .GotRainbowWing
-	writetext EcruteakTinTowerEntranceWanderingSageText
-	waitbutton
-	closetext
-	end
-
-.GotRainbowWing:
-	writetext EcruteakTinTowerEntranceWanderingSageText_GotRainbowWing
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer EcruteakTinTowerEntranceWanderingSageText
 
 EcruteakTinTowerEntranceGrampsScript:
 	jumptextfaceplayer EcruteakTinTowerEntranceGrampsText
 
-EcruteakTinTowerEntranceSageBlocksLeftMovement:
-	fix_facing
-	big_step LEFT
-	remove_fixed_facing
-	turn_head DOWN
-	step_end
-
-EcruteakTinTowerEntranceSageBlocksRightMovement:
-	fix_facing
-	big_step RIGHT
-	remove_fixed_facing
-	turn_head DOWN
-	step_end
-
 EcruteakTinTowerEntranceSageText:
-	text "スズのとう<WA>エンジュの"
-	line "ジムバッジ<WO>もつ　ものだけが"
-	cont "のぼれる　しんせいな　とう"
+	text "このさき<NO>すずのとうに"
+	line "なにやら　ぬすっとが"
+	cont "しのびこんだ　ようす<⋯>"
 
-	para "もうしわけないが"
-	line "おひきとり　くださいまし"
+	para "です<GA>#<TRAINER>でない"
+	line "<WATASHI>たちに　なに<GA>できましょう"
+	cont "オロオロ<⋯>"
 	done
 
-EcruteakTinTowerEntranceSageText_GotFogBadge:
-	text "スズのとう<WA>エンジュの"
-	line "ジムバッジ<WO>もつ　ものだけが"
-	cont "のぼれる　しんせいな　とう"
+EcruteakTinTowerEntranceSageText_GotRainbowWing:
+	text "すずのとう<GA>ゆれた！"
 
-	para "おお！"
-
-	para "それ<WA>エンジュ<NO>ジムバッジ！"
-
-	para "どうぞ　おとおり　くださいまし"
+	para "きっと　いちばん　うえに"
+	line "#<GA>もどってきたのです！"
 	done
 
 EcruteakTinTowerEntranceWanderingSageText:
-	text "こ<NO>さきにある　スズのとうは"
-	line "おおぞら<WO>とぶ　#<GA>やすむ"
-	cont "ばしょ　として　つくられました"
-	done
-
-EcruteakTinTowerEntranceWanderingSageText_GotRainbowWing:
-	text "スズのとう<GA>ゆれまし<TA!>"
-
-	para "きっと　いちばん　うえに"
-	line "#<GA>もど<TTE>きたのです！"
+	text "こ<NO>さきにある　すずのとうは"
+	line "おおぞらを　とぶ　#が"
+	cont "やすむ　ばしょ　として　つくらました"
 	done
 
 EcruteakTinTowerEntranceGrampsText:
@@ -142,13 +72,10 @@ EcruteakTinTowerEntrance_MapEvents:
 	warp_event 17,  3, ECRUTEAK_TIN_TOWER_BACK_ENTRANCE, 3
 
 	def_coord_events
-	coord_event  4,  7, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS, EcruteakTinTowerEntranceSageBlocksLeft
-	coord_event  5,  7, SCENE_ECRUTEAKTINTOWERENTRANCE_SAGE_BLOCKS, EcruteakTinTowerEntranceSageBlocksRight
 
 	def_bg_events
 
 	def_object_events
-	object_event  4,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceSageScript, EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_LEFT
-	object_event  5,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceSageScript, EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_RIGHT
+	object_event  4,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceSageScript, -1
 	object_event  6,  9, SPRITE_SAGE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceWanderingSageScript, -1
 	object_event  3, 11, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakTinTowerEntranceGrampsScript, -1

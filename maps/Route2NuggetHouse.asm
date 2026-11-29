@@ -31,12 +31,12 @@ Route2NuggetHouseFisherText:
 	line "ひさしぶり<NO>おきゃくさんだ！"
 
 	para "おじさん　すごく　うれしいよ！"
-	line "これ　きみ<NI>あげよう！"
+	line "これ　きみに　あげよう！"
 	done
 
 Route2NuggetHouseFisherText_GotNugget:
 	text "それ<WA>おじさん<NO>きんのたま！"
-	line "ゆうこう<NI>かつようして　くれ！"
+	line "ゆうこうに　かつようして　くれ！"
 	cont "おじさん<NO>きんのたま　だからね！"
 	done
 
@@ -52,4 +52,4 @@ Route2NuggetHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  4, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route2NuggetHouseFisherScript, -1
+	object_event  2,  4, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route2NuggetHouseFisherScript, -1

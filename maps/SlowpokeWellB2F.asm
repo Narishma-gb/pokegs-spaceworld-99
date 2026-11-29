@@ -27,26 +27,29 @@ SlowpokeWellB2FGymGuideScript:
 	closetext
 	end
 
-SlowpokeWellB2FTMRainDance:
+SlowpokeWellB2FFullRestore:
+	itemball FULL_RESTORE
+
+SlowpokeWellB2FUnusedTMRainDance: ; unreferenced
 	itemball TM_RAIN_DANCE
 
 SlowpokeWellB2FGymGuideText:
 	text "ぼく<WA>ここで"
 	line "ヤドン<GA>しんかする　しゅんかんを"
-	cont "ま<TTE>いるんだよ"
+	cont "まっているんだよ"
 
 	para "かんさつしてて　わかったのは"
-	line "おうじゃのしるし<WO>も<TTE>る"
+	line "おうじゃのしるしを　もってる"
 	cont "ヤドン<WA>どうしてだか"
-	cont "シェルダー<NI>よく　かみつかれる"
+	cont "シェルダーに　よく　かみつかれる"
 
 	para "そうだ　きみにも"
 	line "おうじゃのしるし　わけてあげよう！"
 	done
 
 SlowpokeWellB2FGymGuideText_GotKingsRock:
-	text "ヤドン<WO>まねして　きながに"
-	line "しんかする　しゅんかん<WO>まつよ"
+	text "ヤドンを　まねして　きながに"
+	line "しんかする　しゅんかんを　まつよ"
 	done
 
 SlowpokeWellB2F_MapEvents:
@@ -61,4 +64,4 @@ SlowpokeWellB2F_MapEvents:
 
 	def_object_events
 	object_event  5,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 1, SlowpokeWellB2FGymGuideScript, -1
-	object_event 15,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SlowpokeWellB2FTMRainDance, EVENT_SLOWPOKE_WELL_B2F_TM_RAIN_DANCE
+	object_event 15,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SlowpokeWellB2FFullRestore, EVENT_SLOWPOKE_WELL_B2F_FULL_RESTORE

@@ -115,11 +115,8 @@ RuinsOfAlphResearchCenterScientist2Script:
 
 RuinsOfAlphResearchCenterComputer:
 	opentext
-	checkevent EVENT_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
-	iftrue .SkipChecking
 	readvar VAR_UNOWNCOUNT
 	ifequal NUM_UNOWN, .GotAllUnown
-.SkipChecking:
 	writetext RuinsOfAlphResearchCenterComputerText
 	waitbutton
 	closetext
@@ -128,25 +125,22 @@ RuinsOfAlphResearchCenterComputer:
 .GotAllUnown:
 	writetext RuinsOfAlphResearchCenterComputerText_GotAllUnown
 	waitbutton
+	special UnownPrinter
 	closetext
 	end
 
 RuinsOfAlphResearchCenterPrinter:
 	opentext
-	checkevent EVENT_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
-	iftrue .SkipChecking
 	readvar VAR_UNOWNCOUNT
-	ifequal NUM_UNOWN, .PrinterAvailable
-.SkipChecking:
+	ifequal NUM_UNOWN, RuinsOfAlphResearchCenterComputer.GotAllUnown
 	writetext RuinsOfAlphResearchCenterPrinterText_DoesntWork
 	waitbutton
 	closetext
 	end
 
-.PrinterAvailable:
+.PrinterAvailable: ; unreferenced
 	writetext RuinsOfAlphResearchCenterUnownPrinterText
 	waitbutton
-	special UnownPrinter
 	closetext
 	end
 
@@ -177,16 +171,16 @@ RuinsOfAlphResearchCenterModifiedDexText:
 	para "#ずかん<NO>かいぞうが"
 	line "おわったぞ！"
 
-	para "オプション<NI>アンノーンずかんを"
+	para "オプションに　アンノーンずかんを"
 	line "ついかさせて　もらったよ"
 
 	para "つかまえた　じゅんばんで"
-	line "きろくするよう<NI>したんだよ"
+	line "きろくするように　したんだよ"
 	done
 
 RuinsOfAlphResearchCenterDexUpgradedText:
 	text "<PLAYER>の"
-	line "#ずかん<GA>パワーアップし<TA!>"
+	line "#ずかん<GA>パワーアップした！"
 	done
 
 RuinsOfAlphResearchCenterScientist3Text:
@@ -198,22 +192,22 @@ RuinsOfAlphResearchCenterScientist3Text:
 	done
 
 RuinsOfAlphResearchCenterScientist3_PrinterAvailable:
-	text "アンノーン<WO>ぜんしゅるい"
+	text "アンノーンを　ぜんしゅるい"
 	line "つかまえたのか！"
 	cont "それ<WA>すごい！！"
 
-	para "こ<NO>けんきゅうしつ<NI>ある"
+	para "こ<NO>けんきゅうしつに　ある"
 	line "プリンタで　アンノーン<NO>すがたを"
-	cont "プリントできるよう<NI>してみたんだ"
+	cont "プリントできるように　してみたんだ"
 
-	para "ぜひ　つか<TTE>みてくれ！"
+	para "ぜひ　つかってみてくれ！"
 	done
 
 RuinsOfAlphResearchCenterScientist1Text:
 	text "およそ　１５００ねん　まえに"
 	line "いせき<WA>つくられたのですが"
-	cont "だれ<GA>なんのため<NI>つくったのか"
-	cont "まだ　わか<TTE>　いません<⋯>"
+	cont "だれ<GA>なんのために　つくったのか"
+	cont "まだ　わかって　いません<⋯>"
 	done
 
 RuinsOfAlphResearchCenterScientist1Text_GotUnownDex:
@@ -222,7 +216,7 @@ RuinsOfAlphResearchCenterScientist1Text_GotUnownDex:
 	done
 
 RuinsOfAlphResearchCenterScientist1Text_UnownAppeared:
-	text "いせき<NI>#が"
+	text "いせきに　#が"
 	line "しゅつげん　したんですか！？"
 
 	para "これ<WA>だいじけん！"
@@ -230,8 +224,8 @@ RuinsOfAlphResearchCenterScientist1Text_UnownAppeared:
 	done
 
 RuinsOfAlphResearchCenterScientist2Text:
-	text "カベ<NI>かかれた　もようが"
-	line "いせき<NO>ナゾ<WO>とく　カギ！"
+	text "カベに　かかれた　もようが"
+	line "いせき<NO>ナゾを　とく　カギ！"
 
 	para "<⋯>だと　おもうんだけどなあ"
 	done
@@ -244,7 +238,7 @@ RuinsOfAlphResearchCenterScientist2Text_UnownAppeared:
 	para "<⋯>ふむ"
 
 	para "だとすると　たくさん<NO>しゅるいが"
-	line "いせき<NI>いるんだろうか<⋯>"
+	line "いせきに　いるんだろうか<⋯>"
 	done
 
 RuinsOfAlphResearchCenterComputerText:
@@ -294,6 +288,6 @@ RuinsOfAlphResearchCenter_MapEvents:
 	bg_event  7,  1, BGEVENT_READ, RuinsOfAlphResearchCenterPrinter
 
 	def_object_events
-	object_event  4,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist1Script, -1
-	object_event  5,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist2Script, -1
-	object_event  2,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist3Script, EVENT_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
+	object_event  4,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist1Script, -1
+	object_event  5,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist2Script, -1
+	object_event  2,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist3Script, EVENT_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST

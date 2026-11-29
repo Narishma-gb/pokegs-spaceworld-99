@@ -30,7 +30,7 @@ EcruteakLugiaSpeechHouseGrampsText:
 
 EcruteakLugiaSpeechHouseYoungsterText:
 	text "そんな　でっかい　#"
-	line "ほんとう<NI>いるのかな？"
+	line "ほんとうに　いるのかな？"
 	cont "いたら　すっげー　つよそうだけど"
 	done
 

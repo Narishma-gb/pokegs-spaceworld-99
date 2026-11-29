@@ -65,14 +65,14 @@ LeaderBlueBeforeText:
 	text "グリーン『よお　きたな"
 
 	para "グレンじゃ　ちょっと"
-	line "ナーバス<NI>なった　けど"
+	line "ナーバスに　なった　けど"
 	cont "いま<WA>むしょうに"
 	cont "たたかいたい　きぶん　だぜ！"
 
 	para "<⋯>　<⋯>　<⋯>"
 
 	para "おまえ<GA>ジョウトのジムを"
-	line "ぜんぶ　せい<WA>した<TTE>？"
+	line "ぜんぶ　せい<WA>したって？"
 
 	para "ジョウト<NO>レベルが"
 	line "ひくいんじゃ　ねえのか？"
@@ -95,21 +95,21 @@ LeaderBlueWinText:
 	para "<⋯>　<⋯>　<⋯>"
 	line "<⋯>　ちっ　しょうがねえ"
 	cont "ほら　グリーンバッジだ"
-	cont "おまえ<NI>やるよ！"
+	cont "おまえに　やるよ！"
 	done
 
 Text_ReceivedEarthBadge:
 	text "<PLAYER><WA>グリーンから"
-	line "グリーンバッジ<WO>もらっ<TA!>"
+	line "グリーンバッジを　もらった！"
 	done
 
 LeaderBlueAfterText:
 	text "グリーン『<⋯>　<⋯>　<⋯>"
 
-	para "オレ<GA>まちが<TTE>たよ"
+	para "オレ<GA>まちがってたよ"
 	line "おまえ<WA>ほんも<NO>だよ"
 	cont "つよい　<TRAINER>だ！"
-	cont "すなお<NI>みとめるぜ！"
+	cont "すなおに　みとめるぜ！"
 
 	para "だがな！"
 	line "わすれるな！"

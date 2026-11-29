@@ -49,9 +49,11 @@ RuinsOfAlphHoOhChamberAncientReplicaText:
 	done
 
 RuinsOfAlphHoOhChamberDescriptionText:
-	text "にじいろ<NI>かがやく　ハネで"
-	line "おおぞら<WO>ゆうが<NI>まう　#"
+	text "にじいろに　かがやく　ハネで"
+	line "おおぞらを　ゆうがに　まう　#"
 	done
+
+	db "　<LINE>" ; unreferenced
 
 RuinsOfAlphHoOhChamber_MapEvents:
 	db 0, 0 ; filler

@@ -92,6 +92,24 @@ EcruteakPokecenter1FPlayerMovement1:
 	step UP
 	step_end
 
+EcruteakPokecenter1F_UnusedBillText1: ; unreferenced
+	text "わい　マサキ"
+	line "きみは<⋯>？"
+
+	para "ふうん　<PLAYER>　ゆーんか"
+	line "#あずかりシステム　つこてる？"
+	cont "あれ　べんり　やろ"
+	cont "つくったん　わい　なんやで"
+
+	para "そや　でんわばんごう　おしえとくし"
+	line "なんか　あったら　れんらく　してーな"
+	done
+
+EcruteakPokecenter1F_UnusedBillText2: ; unreferenced
+	text "<PLAYER><WA>マサキの"
+	line "でんわばんごうを　とうろく　した！"
+	done
+
 EcruteakPokecenter1F_BillText1:
 	text "わい　マサキ"
 	line "きみは<⋯>？"
@@ -104,8 +122,8 @@ EcruteakPokecenter1F_BillText2:
 	text "いまな　タイムカプセルの"
 	line "ちょうせい<GA>おわったとこ　やねん"
 
-	para "きみも　し<TTE>のとおり"
-	line "#<TTE>　こうかん　できるやろ"
+	para "きみも　しってのとおり"
+	line "#って　こうかん　できるやろ"
 
 	para "それで　むかし<NO>ひととも"
 	line "こうかん　できるよう"
@@ -116,21 +134,21 @@ EcruteakPokecenter1F_BillText2:
 	cont "おくること<GA>できひんねん"
 	cont "<PC><GA>パンクしよる　からな"
 
-	para "そやから　こっちで　むかし<NI>"
+	para "そやから　こっちで　むかしに　"
 	line "なかったもん<WA>はずさな　あかん"
 
 	para "はっきり　ゆーたら"
 	line "あたらしい　#"
-	cont "あたらしい　わざは"
+	cont "あたらしい　わざ　そして　どうぐは"
 	cont "タイムカプセルでは"
 	cont "つうしんこうかん　できひんねん"
 
 	para "まっ　そのへん　ちょうせい　すんだし"
-	line "あした<NI>なったら"
+	line "あしたに　なったら"
 	cont "ぜんこく<NO>#センターで"
 	cont "タイムカプセル　つかえる　はずやで"
 
-	para "ほな　わい　コガネ<NI>かえるわ"
+	para "ほな　わい　コガネに　かえるわ"
 	line "たまに<WA>おやこうこう　せんとな"
 
 	para "ほな　バイバイ！"
@@ -146,8 +164,8 @@ EcruteakPokecenter1FCooltrainerFText:
 	line "すてきだわあ"
 	cont "あ<NO>クールなところ<GA>いいの"
 
-	para "それ<NI>#も"
-	line "と<TTE>も　つよいんだから"
+	para "それに　#も"
+	line "とっても　つよいんだから"
 	done
 
 EcruteakPokecenter1FGymGuideText:

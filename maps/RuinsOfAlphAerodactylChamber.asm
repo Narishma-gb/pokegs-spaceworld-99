@@ -50,7 +50,7 @@ RuinsOfAlphAerodactylChamberAncientReplicaText:
 
 RuinsOfAlphAerodactylChamberDescriptionText:
 	text "のこぎりのような　キバで"
-	line "えもの<WO>おそった　そら<NO>#"
+	line "えものを　おそった　そら<NO>#"
 	done
 
 RuinsOfAlphAerodactylChamber_MapEvents:

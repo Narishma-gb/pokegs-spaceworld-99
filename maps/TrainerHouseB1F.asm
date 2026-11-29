@@ -112,7 +112,7 @@ Movement_TrainerHouseTurnBack:
 TrainerHouseB1FIntroText:
 	text "<KOKO_WA>れんしゅう　じょう！"
 	line "１にち　１かい　ですが"
-	cont "<TRAINER><WO>あいてに"
+	cont "<TRAINER>を　あいてに"
 	cont "たいせん<GA>できます！"
 	done
 
@@ -124,12 +124,12 @@ TrainerHouseB1FYourOpponentIsText:
 	done
 
 TrainerHouseB1FAskWantToBattleText:
-	text "たいせん<WO>しますか？"
+	text "たいせんを　しますか？"
 	done
 
 TrainerHouseB1FGoRightInText:
 	text "どうぞ　おはいり　ください"
-	line "すぐ<NI>たいせん<GA>はじまります！"
+	line "すぐに　たいせん<GA>はじまります！"
 	done
 
 TrainerHouseB1FPleaseComeAgainText:
@@ -153,7 +153,7 @@ TrainerHouseB1FCalBeatenText:
 
 TrainerHouseB1FCalBeforeText:
 	text "おまえと　たたかうために"
-	line "はるばる　や<TTE>きたぜ！"
+	line "はるばる　やってきたぜ！"
 	done
 
 TrainerHouseB1F_MapEvents:
@@ -168,5 +168,5 @@ TrainerHouseB1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  7,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event  6, 11, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  7,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  6, 11, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

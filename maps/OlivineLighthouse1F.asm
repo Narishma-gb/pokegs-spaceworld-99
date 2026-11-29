@@ -18,15 +18,15 @@ OlivineLighthouse1FSailorText:
 	line "しゅぎょう<NO>ばしょでも　ある"
 
 	para "<TRAINER>　いっぱい　いるから"
-	line "かんたん<NI>のぼれないよ"
+	line "かんたんに　のぼれないよ"
 	done
 
 OlivineLighthouse1FPokefanFText:
 	text "アサギじゃ　ふるくから　#が"
-	line "よる<NO>うみ<WO>てらしていたの"
+	line "よる<NO>うみを　てらしていたの"
 
-	para "それ<WO>おまつりして　できたのが"
-	line "こ<NO>とうだい　です<TTE>"
+	para "それを　おまつりして　できたのが"
+	line "こ<NO>とうだい　ですって"
 	done
 
 OlivineLighthouse1F_MapEvents:

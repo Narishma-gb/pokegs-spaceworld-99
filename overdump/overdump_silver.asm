@@ -611,3 +611,9 @@ Overdump2_AlreadyBeatenTrainerScript:
 
 Overdump3_AlreadyBeatenTrainerScript:
 	scripttalkafter
+
+
+SECTION "Bank 26 Overdump", ROMX[$7feb], BANK[38]
+
+; partial overdump of VictoryRoadGate_MapEvents
+	db HIGH(EVENT_FOUGHT_SNORLAX)

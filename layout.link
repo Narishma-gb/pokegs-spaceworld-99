@@ -119,9 +119,8 @@ ROMX $25
 ; 	"Maps"
 	org $65f1
 	"Events"
-; 	; "Garbage 37"
-; ROMX $26
-; 	"Map Scripts 3"
+ROMX $26
+	"Map Scripts 3"
 ; ROMX $27
 ; 	"Map Scripts 4"
 ; ROMX $28

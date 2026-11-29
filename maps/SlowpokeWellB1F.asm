@@ -7,7 +7,6 @@
 	const SLOWPOKEWELLB1F_SLOWPOKE2
 	const SLOWPOKEWELLB1F_KURT
 	const SLOWPOKEWELLB1F_BOULDER
-	const SLOWPOKEWELLB1F_POKE_BALL
 
 SlowpokeWellB1F_MapScripts:
 	def_scene_scripts
@@ -121,9 +120,6 @@ SlowpokeWellB1FTaillessSlowpokeScript:
 SlowpokeWellB1FBoulder:
 	jumpstd StrengthBoulderScript
 
-SlowpokeWellB1FSuperPotion:
-	itemball SUPER_POTION
-
 KurtSlowpokeWellVictoryMovementData:
 	step LEFT
 	step LEFT
@@ -145,12 +141,12 @@ KurtSlowpokeWellVictoryMovementData:
 SlowpokeWellB1FKurtText:
 	text "ガンテツ『おう　<PLAYER>か"
 
-	para "うえで　みは<TTE>た　やつは"
+	para "うえで　みはってた　やつは"
 	line "おおごえで　しかりとばしたら"
 	cont "にげよったがな<⋯>"
 
 	para "わし　いどから　おちてしもて"
-	line "こし<WO>う<TTE>　うごけんのじゃ"
+	line "こしを　うって　うごけんのじゃ"
 
 	para "くそう<⋯>　げんきなら"
 	line "わし<NO>#が"
@@ -158,7 +154,7 @@ SlowpokeWellB1FKurtText:
 
 	para "まあええ　<PLAYER>！　"
 	line "わし<NO>かわりに"
-	cont "<TRAINER>だましい<WO>みせるのじゃ！"
+	cont "<TRAINER>だましいを　みせるのじゃ！"
 	done
 
 KurtLeaveSlowpokeWellText:
@@ -171,14 +167,14 @@ KurtLeaveSlowpokeWellText:
 	done
 
 GruntM29SeenText:
-	text "ちくしょう　うえで　みは<TTE>いたのに"
+	text "ちくしょう　うえで　みはっていたのに"
 	line "なんだ　あ<NO>じいさん"
 
 	para "いきなり　おおごえ　だすから"
-	line "おどろいて　いど<NI>おちてしまった"
+	line "おどろいて　いどに　おちてしまった"
 
 	para "ええい　うさばらしに"
-	line "おまえ<WO>いじめると　するか！"
+	line "おまえを　いじめると　するか！"
 	done
 
 GruntM29BeatenText:
@@ -188,12 +184,12 @@ GruntM29BeatenText:
 
 GruntM29AfterBattleText:
 	text "そうだよ　おれたちが"
-	line "ヤドン<NO>シッポ<WO>き<TTE>は"
-	cont "う<TTE>いたんだよ"
+	line "ヤドン<NO>シッポを　きっては"
+	cont "うっていたんだよ"
 
 	para "それも　これも　かねもうけ<NO>ためさ"
 	line "そう　かね<NO>ためなら"
-	cont "なんだ<TTE>するの<GA><ROCKET>！"
+	cont "なんだってするの<GA><ROCKET>！"
 	done
 
 GruntM1SeenText:
@@ -210,20 +206,21 @@ GruntM1BeatenText:
 	done
 
 TrainerGruntM1WhenTalkText:
-	text "たしか<NI>われら　<ROCKET>は"
-	line "３ねんまえ<NI>かいさんした"
+	text "たしかに　われら　<ROCKET>は"
+	line "３ねんまえに　かいさんした"
 
-	para "だがな　こうして　ちか<NI>もぐり"
-	line "かつどう<WO>つづけていたのだ"
+	para "だがな　こうして　ちかに　もぐり"
+	line "かつどうを　つづけていたのだ"
 
-	para "これから　なに<GA>おきるか"
-	line "たのしみ<NI>してる<GA>いいぜ！"
+	para "それも　これも　すべての"
+	line "#を　しはいする　という"
+	cont "おおきな　もくてき<NO>ためにな<⋯>"
 	done
 
 GruntM2SeenText:
-	text "シッポ<WO>とるの<WO>やめろ<TTE>？"
+	text "シッポを　とるのを　やめろって？"
 
-	para "ひと<NI>いわれて　やめてたら"
+	para "ひとに　いわれて　やめてたら"
 	line "<ROCKET><NO>な<GA>すたるぜ！"
 	done
 
@@ -233,16 +230,16 @@ GruntM2BeatenText:
 
 GruntM2AfterBattleText:
 	text "かねもうけ　と<WA>いえ"
-	line "ヤドンのシッポ<WO>うるなんて<⋯>"
+	line "ヤドンのシッポを　うるなんて<⋯>"
 
 	para "したっぱ<WA>つらいぜ<⋯>"
 	done
 
 GruntF1SeenText:
-	text "シッポ<WO>とるの<WO>やめろ<TTE>？"
+	text "シッポを　とるのを　やめろって？"
 
 	para "じゃあ　<WATASHI>たち"
-	line "ぜんいん<WO>たおして　ごらん！"
+	line "ぜんいんを　たおして　ごらん！"
 	done
 
 GruntF1BeatenText:
@@ -251,21 +248,21 @@ GruntF1BeatenText:
 
 GruntF1AfterBattleText:
 	text "ヤドンのシッポ　なんて"
-	line "すぐ<NI>はえてくる　じゃない"
-	cont "それ<WO>う<TTE>　なに<GA>わるいのよ！"
+	line "すぐに　はえてくる　じゃない"
+	cont "それを　うって　なに<GA>わるいのよ！"
 	done
 
 SlowpokeWellB1FSlowpokeWithMailText:
 	text "ヤドンだ<⋯>"
-	line "シッポ<WO>きられている<⋯>"
+	line "シッポを　きられている<⋯>"
 
-	para "おや　メール<WO>も<TTE>いる"
+	para "おや　メールを　もっている"
 	line "よんでみる？"
 	done
 
 SlowpokeWellB1FSlowpokeMailText:
 	text "<PLAYER>は"
-	line "メール<WO>よんでみ<TA!>"
+	line "メールを　よんでみた！"
 
 	para "おじいさんと　ヤドンと　なかよく"
 	line "おるすばんしてね　　　おとうさんより"
@@ -273,7 +270,7 @@ SlowpokeWellB1FSlowpokeMailText:
 
 SlowpokeWellB1FTaillessSlowpokeText:
 	text "ヤドンだ<⋯>"
-	line "シッポ<WO>きられている<⋯>"
+	line "シッポを　きられている<⋯>"
 	done
 
 SlowpokeWellB1F_MapEvents:
@@ -287,13 +284,12 @@ SlowpokeWellB1F_MapEvents:
 
 	def_bg_events
 
-	def_object_events
+	def_object_events 10 ; bug: there are only 8 object_event
 	object_event 14,  8, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM29, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event  5,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM1, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event  5,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM2, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event 13,  2, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerGruntF1, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 13,  2, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntF1, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event  7,  4, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FSlowpokeWithMailScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
 	object_event  6,  2, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FTaillessSlowpokeScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
 	object_event 16, 14, SPRITE_KURT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FKurtScript, EVENT_SLOWPOKE_WELL_KURT
 	object_event  3,  2, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FBoulder, -1
-	object_event 10,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SlowpokeWellB1FSuperPotion, EVENT_SLOWPOKE_WELL_B1F_SUPER_POTION

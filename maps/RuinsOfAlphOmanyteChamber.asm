@@ -49,8 +49,8 @@ RuinsOfAlphOmanyteChamberAncientReplicaText:
 	done
 
 RuinsOfAlphOmanyteChamberDescriptionText:
-	text "１０ぽん<NO>あし<WO>くねらせ"
-	line "うみ<WO>ただよ<TTE>いた　#"
+	text "１０ぽん<NO>あしを　くねらせ"
+	line "うみを　ただよっていた　#"
 	done
 
 RuinsOfAlphOmanyteChamber_MapEvents:

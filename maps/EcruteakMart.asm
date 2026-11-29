@@ -22,10 +22,10 @@ EcruteakMartGrannyScript:
 
 EcruteakMartSuperNerdText:
 	text "ぼく<NO>イーブイ"
-	line "エーフィ<NI>しんか　したよ"
+	line "エーフィに　しんか　したよ"
 
 	para "でも　ともだち<NO>イーブイは"
-	line "ブラッキー<NI>しんか　したよ"
+	line "ブラッキーに　しんか　したよ"
 
 	para "なに<GA>ちがったんだろな"
 	line "ふたりとも　ずっと　イーブイのまま"
@@ -33,7 +33,7 @@ EcruteakMartSuperNerdText:
 	done
 
 EcruteakMartGrannyText:
-	text "げんきのかけら<WO>つか<TTE>あげると"
+	text "げんきのかけらを　つかってあげると"
 	line "ひんし<NO>#も　とびおきますよ"
 	done
 

@@ -47,40 +47,40 @@ TrainerHouse1FCooltrainerMText:
 	text "トキワ<WA>セキエイこうげんに"
 	line "いちばん　ちかい　まち"
 
-	para "セキエイこうげん<WO>めざす"
+	para "セキエイこうげんを　めざす"
 	line "<TRAINER><GA>たくさん　たちよるから"
 	cont "こ<NO>しせつ<GA>できたのさ"
 	done
 
 TrainerHouse1FCooltrainerFText:
 	text "ちか<NO>へやで"
-	line "れんしゅう　じあい<WO>してるの"
+	line "れんしゅう　じあいを　してるの"
 
 	para "ジョウト<NO><TRAINER><NO>じつりょく"
 	line "みせて　ほしいわ！"
 	done
 
 TrainerHouse1FYoungsterText:
-	text "いろんな　まちへ　い<TTE>"
+	text "いろんな　まちへ　いって"
 	line "いろんな　ひとと　たたかわないと"
-	cont "チャンピオン<NI>なれない　かなあ"
+	cont "チャンピオンに　なれない　かなあ"
 
 	para "マサラ<NO>チャンピオンも"
 	line "カントー　ぜんぶ<NO>まちを"
-	cont "たびして　あるいたんだ<TTE>！"
+	cont "たびして　あるいたんだって！"
 	done
 
 TrainerHouse1FGentlemanText:
 	text "ふー<⋯>"
-	line "#　しょうぶ<NI>つかれたから"
+	line "#　しょうぶに　つかれたから"
 	cont "ひとやすみ<⋯>"
 	done
 
 TrainerHouseSign1Text:
 	text "ちか　トレーニングじょう"
-	line "れんしゅう　じあい<WO>かいさい！"
+	line "れんしゅう　じあいを　かいさい！"
 	cont "うでじまん<NO><TRAINER>は"
-	cont "ふる<TTE>　ごさんか　ください！"
+	cont "ふるって　ごさんか　ください！"
 	done
 
 TrainerHouseSign2Text:
@@ -90,7 +90,7 @@ TrainerHouseSign2Text:
 	done
 
 TrainerHouseIllegibleText:
-	text "<⋯>　な<NI>なに"
+	text "<⋯>　なに　なに"
 	line "たいせん　こうりゃく　メモ<⋯>？"
 
 	para "イワーク<GA>あるいた　あと"
@@ -113,8 +113,8 @@ TrainerHouse1F_MapEvents:
 	bg_event  7, 10, BGEVENT_READ, TrainerHouseIllegibleBook
 
 	def_object_events
-	object_event  0, 11, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FReceptionistScript, -1
+	object_event  0, 11, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FReceptionistScript, -1
 	object_event  7, 11, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FCooltrainerMScript, -1
-	object_event  6,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FCooltrainerFScript, -1
-	object_event  4,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FYoungsterScript, -1
+	object_event  6,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FCooltrainerFScript, -1
+	object_event  4,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FYoungsterScript, -1
 	object_event  2,  4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TrainerHouse1FGentlemanScript, -1

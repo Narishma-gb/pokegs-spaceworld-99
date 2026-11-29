@@ -125,8 +125,8 @@ OlivineLighthouseAmphy:
 	special FadeInFromWhite
 	end
 
-OlivineLighthouse6FSuperPotion:
-	itemball SUPER_POTION
+OlivineLighthouse6FTMSwagger:
+	itemball TM_SWAGGER
 
 OlivineLighthouseJasmineLeavesUpMovement:
 	slow_step UP
@@ -161,7 +161,7 @@ OlivineLighthouseJasmineLeavesRightMovement:
 
 JasmineCianwoodPharmacyText:
 	text "ミカン『<⋯>　こ<NO>#　いつも"
-	line "うみ<WO>てらして　くれてたの"
+	line "うみを　てらして　くれてたの"
 
 	para "<⋯>　でも　"
 	line "いきなり　ぐったり　して"
@@ -177,8 +177,8 @@ JasmineCianwoodPharmacyText:
 
 JasmineGetSomeMedicineText:
 	text "<⋯>　あ　あのう　おねがいです"
-	line "<WATASHI><NO>かわり<NI>くすりを"
-	cont "もら<TTE>きて　いただけませんか？"
+	line "<WATASHI><NO>かわりに　くすりを"
+	cont "もらってきて　いただけませんか？"
 	done
 
 JasmineCureAmphyText:
@@ -188,16 +188,16 @@ JasmineCureAmphyText:
 
 PlayerHandedSecretpotionText:
 	text "<PLAYER><WA>ミカンに"
-	line "ひでんのくすり<WO><WATASHI>た"
+	line "ひでんのくすりを　<WATASHI>た"
 	done
 
 JasmineDontBeOffendedText:
 	text "ミカン『<⋯>　あ　あの"
-	line "き<WO>わるく　しないでくださいね"
+	line "きを　わるく　しないでくださいね"
 
 	para "<⋯>　アカリちゃん"
 	line "<WATASHI>いがい<NO>ひと　から"
-	cont "もの<WO>うけとらないから"
+	cont "ものを　うけとらないから"
 	done
 
 JasmineAmphyHowAreYouFeelingText:
@@ -208,13 +208,13 @@ JasmineAmphyHowAreYouFeelingText:
 
 JasmineThankYouText:
 	text "ミカン『<⋯>　ああ　よかった"
-	line "ほんと<NI>よかったです"
+	line "ほんとに　よかったです"
 
 	para "ありがとう　ございます"
 	line "あなた<NO>おかげ　です"
 
 	para "<⋯>　で<WA><WATASHI>"
-	line "ジム<NI>もどります"
+	line "ジムに　もどります"
 	done
 
 JasmineISeeText:
@@ -222,7 +222,7 @@ JasmineISeeText:
 	done
 
 JasmineAmphyHangOnText:
-	text "<⋯>　アカリちゃん　がんば<TTE>！"
+	text "<⋯>　アカリちゃん　がんばって！"
 	done
 
 AmphyPalPalooText:
@@ -231,7 +231,7 @@ AmphyPalPalooText:
 	done
 
 AmphyBreathingLaboredText:
-	text "いき<WO>するのも　くるしそう"
+	text "いきを　するのも　くるしそう"
 	done
 
 AmphyPaluPaluluText:
@@ -253,4 +253,4 @@ OlivineLighthouse6F_MapEvents:
 	def_object_events
 	object_event  8,  8, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineLighthouseJasmine, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
 	object_event  9,  8, SPRITE_MONSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, OlivineLighthouseAmphy, -1
-	object_event  3,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, OlivineLighthouse6FSuperPotion, EVENT_OLIVINE_LIGHTHOUSE_6F_SUPER_POTION
+	object_event  3,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, OlivineLighthouse6FTMSwagger, EVENT_OLIVINE_LIGHTHOUSE_6F_TM_SWAGGER

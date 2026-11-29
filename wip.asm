@@ -49,6 +49,7 @@ ENDM
 EXPORT DEF DummyPredef2F     EQU $4000
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
+EXPORT DEF SCENE_AZALEATOWN_RIVAL_BATTLE         EQU 1
 EXPORT DEF SCENE_BURNEDTOWER1F_FIREBREATHER_DICK EQU 1
 EXPORT DEF SCENE_NEWBARKTOWN_NOOP                EQU 1
 EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL          EQU 1
@@ -61,10 +62,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 
 	dr MapScenes, $4000
 	dr MapGroupPointers, $40e5
-
-
-;SECTION "rom38", ROMX[$4000], BANK[38]
-; ROM $26 : $98000 - $9BFFF
 
 
 ;SECTION "rom39", ROMX[$4000], BANK[39]
@@ -172,6 +169,13 @@ StdScripts::
 	drs BugContestResultsWarpScript, $16
 	drs BugContestResultsScript, $17
 	drs InitializeEventsScript, $18
+	drs AskNumber1MScript, $19
+	drs AskNumber2MScript, $1a
+	drs RegisteredNumberMScript, $1b
+	drs NumberAcceptedMScript, $1c
+	drs NumberDeclinedMScript, $1d
+	drs PhoneFullMScript, $1e
+	drs RematchMScript, $1f
 	drs GymStatue1Script, $27
 	drs GymStatue2Script, $28
 	drs ReceiveItemScript, $29

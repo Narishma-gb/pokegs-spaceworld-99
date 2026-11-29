@@ -31,7 +31,6 @@ EcruteakGymMortyScript:
 	setflag ENGINE_FOGBADGE
 	readvar VAR_BADGES
 	scall EcruteakGymActivateRockets
-	setmapscene ECRUTEAK_TIN_TOWER_ENTRANCE, SCENE_ECRUTEAKTINTOWERENTRANCE_NOOP
 .FightDone:
 	checkevent EVENT_GOT_TM30_SHADOW_BALL
 	iftrue .GotShadowBall
@@ -140,25 +139,25 @@ MortyIntroText:
 
 	para "エンジュでは"
 	line "むかしから　#を"
-	cont "かみさまとして　まつ<TTE>いた"
+	cont "かみさまとして　まつっていた"
 
-	para "そして　しん<NO>じつりょく<WO>もつ"
+	para "そして　しん<NO>じつりょくを　もつ"
 	line "<TRAINER><NO>まえに"
 	cont "でんせつの#<WA>まいおりる<⋯>"
 	cont "そう　つたえられている"
 
-	para "ぼく<WA>そ<NO>いいつたえ<WO>しんじ"
+	para "ぼく<WA>そ<NO>いいつたえを　しんじ"
 	line "うまれたときから　ずっと　ここで"
-	cont "ひみつ<NO>しゅぎょう<WO>している"
+	cont "ひみつ<NO>しゅぎょうを　している"
 
 	para "そ<NO>おかげで"
 	line "ほか<NO>ひとに<WA>みえない　ものも"
-	cont "みえるよう<NI>なった"
+	cont "みえるように　なった"
 
 	para "もうすこし<⋯>"
 
 	para "もうすこしで"
-	line "でんせつ<NO>#<NI>あえる"
+	line "でんせつ<NO>#に　あえる"
 	cont "そんな　みらい<GA>みえそうなんだ"
 
 	para "そのため<NO>しゅぎょう"
@@ -175,13 +174,13 @@ MortyWinLossText:
 
 Text_ReceivedFogBadge:
 	text "<PLAYER><WA>マツバから"
-	line "ファントムバッジ<WO>もらっ<TA!>"
+	line "ファントムバッジを　もらった！"
 	done
 
 MortyText_FogBadgeSpeech:
-	text "ファントムバッジ<WO>も<TTE>いると"
+	text "ファントムバッジを　もっていると"
 	line "レベル５０まで<NO>#なら"
-	cont "どんな#も　きみ<NI>したがう"
+	cont "どんな#も　きみに　したがう"
 
 	para "あと　なみのり　という"
 	line "わざ<GA>つかえるようになる"
@@ -192,8 +191,8 @@ MortyText_FogBadgeSpeech:
 MortyText_ShadowBallSpeech:
 	text "なかみ<WA>シャドーボール"
 
-	para "ただ　<KOUGEKI>　するだけでなく"
-	line "まれ<NI>とくしゅぼうぎょも　さげる"
+	para "ただ　こうげき　するだけでなく"
+	line "まれに　とくしゅぼうぎょも　さげる"
 
 	para "きにいったら　つかうと　いいよ"
 	done
@@ -201,7 +200,7 @@ MortyText_ShadowBallSpeech:
 MortyFightDoneText:
 	text "そうか"
 
-	para "きみ<WA>いろんなところ<WO>ぼうけんし"
+	para "きみ<WA>いろんなところを　ぼうけんし"
 	line "ぼく<NO>しらない　ものを"
 	cont "いろいろと　みてきたんだね<⋯>"
 
@@ -209,7 +208,7 @@ MortyFightDoneText:
 	done
 
 SageJeffreySeenText:
-	text "#と　いっしょ<NI>はるをすごし"
+	text "#と　いっしょに　はるをすごし"
 	line "なつから　あき　そして　ふゆ"
 	cont "すると　また　はる<GA>きて<⋯>"
 
@@ -228,7 +227,7 @@ SageJeffreyAfterBattleText:
 
 SagePingSeenText:
 	text "<WATASHI>たち<NO>#に"
-	line "ダメージ<WO>あたえられるか？"
+	line "ダメージを　あたえられるか？"
 	done
 
 SagePingBeatenText:
@@ -239,8 +238,8 @@ SagePingAfterBattleText:
 	text "<WATASHI>たち<GA>くりだす　#は"
 	line "ゴーストタイプ　ばかり"
 
-	para "ノーマルタイプ<NO><KOUGEKI>　じゃ"
-	line "ダメージ<WO>あたえられない！"
+	para "ノーマルタイプ<NO>こうげき　じゃ"
+	line "ダメージを　あたえられない！"
 	done
 
 MediumMarthaSeenText:
@@ -257,9 +256,9 @@ MediumMarthaAfterBattleText:
 	done
 
 MediumGraceSeenText:
-	text "みえない　ゆか<NI>とまど<TTE>おるな"
-	line "<WATASHI><NI>かてたら"
-	cont "いいこと<WO>おしえてやるぞよ！"
+	text "みえない　ゆかに　とまどっておるな"
+	line "<WATASHI>に　かてたら"
+	cont "いいことを　おしえてやるぞよ！"
 	done
 
 MediumGraceBeatenText:
@@ -271,15 +270,15 @@ MediumGraceAfterBattleText:
 	line "みえない　ゆか<NO>なぞ　おしえよう"
 
 	para "<WATASHI>たち<NO>め<NO>まえ"
-	line "そこ<NI>みち<WA>ある！"
+	line "そこに　みち<WA>ある！"
 	done
 
 EcruteakGymGuideText:
 	text "ここ<NO><TRAINER>たちは"
-	line "ひみつ<NO>もくてき<GA>あ<TTE>"
-	cont "しゅぎょう<WO>つづけていると　いう"
+	line "ひみつ<NO>もくてき<GA>あって"
+	cont "しゅぎょうを　つづけていると　いう"
 
-	para "かてば　エンジュ<NO>ひみつ<NI>ついて"
+	para "かてば　エンジュ<NO>ひみつに　ついて"
 	line "なにか　おしえて　もらえるかもな"
 	done
 

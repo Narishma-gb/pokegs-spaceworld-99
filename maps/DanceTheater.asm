@@ -143,7 +143,7 @@ KimonoGirlNaokoAfterBattleText:
 
 KimonoGirlSayoSeenText:
 	text "いつも　だいじな　#と"
-	line "いっしょ<NI>おど<TTE>るんよ"
+	line "いっしょに　おどってるんよ"
 	cont "もちろん　#も　そだててるんよ"
 	done
 
@@ -164,12 +164,12 @@ KimonoGirlZukiSeenText:
 
 KimonoGirlZukiBeatenText:
 	text "もう　たたかえる　#"
-	line "おらんよう<NI>なったわ"
+	line "おらんように　なったわ"
 	done
 
 KimonoGirlZukiAfterBattleText:
 	text "はなかんざしね　まいつき"
-	line "きまった　はな<WO>さしてるんよ"
+	line "きまった　はなを　さしてるんよ"
 	done
 
 KimonoGirlKuniSeenText:
@@ -184,7 +184,7 @@ KimonoGirlKuniBeatenText:
 
 KimonoGirlKuniAfterBattleText:
 	text "ぎょうさん　おけいこ　して"
-	line "いちにんまえ<NI>なった　つもりやけど"
+	line "いちにんまえに　なった　つもりやけど"
 	cont "まだまだ　やったわ"
 	done
 
@@ -201,7 +201,7 @@ KimonoGirlMikiBeatenText:
 KimonoGirlMikiAfterBattleText:
 	text "うちら<NO>おどり　みて"
 	line "よろこんでくれる　ひと<GA>いて"
-	cont "#も　そば<NI>おるから"
+	cont "#も　そばに　おるから"
 	cont "どんなことでも　がんばれるんどす"
 	done
 
@@ -215,30 +215,32 @@ SurfGuyNeverLeftAScratchText:
 
 SurfGuyLadGiftText:
 	text "ぼん！"
-	line "まいこはん　ぜんいん<NI>かてたら"
-	cont "わし<GA>いいもの<WO>あげよう！"
+	line "まいこはん　ぜんいんに　かてたら"
+	cont "わし<GA>いいものを　あげよう！"
 	done
 
 SurfGuyLikeADanceText:
-	text "それ<NI>くらべ"
+	text "それに　くらべ"
 	line "きみ<NO>#<NO>たたかいかた"
-	cont "まさ<NI>おどるようだっ<TA!>"
+	cont "まさに　おどるようだった！"
 
 	para "ええも<NO>みせて　もらったよ！"
 
 	para "これ<WA>ほん<NO>きもちだ"
-	line "きにせず　と<TTE>おきなさい！"
+	line "きにせず　とっておきなさい！"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 SurfGuySurfExplanationText:
-	text "それ<WA>なみのり　とい<TTE>"
+	text "それ<WA>なみのり　といって"
 	line "みず<NO>うえを"
 	cont "すいすい　すすめる　わざ　なんだよ！"
 	done
 
 SurfGuyElegantKimonoGirlsText:
 	text "わし<NO>#も　あんなふうに"
-	line "あでやか<NI>な<TTE>ほしいんだよ"
+	line "あでやかに　なってほしいんだよ"
 	done
 
 RhydonText:
@@ -259,7 +261,7 @@ DanceTheaterCooltrainerMText:
 DanceTheaterGrannyText:
 	text "まいこはん　きれい　やの<⋯>"
 
-	para "しかし　ひとまえ<NI>でるには"
+	para "しかし　ひとまえに　でるには"
 	line "きびしい　しきたりや　しゅぎょうを"
 	cont "こなさないと　いかん！"
 

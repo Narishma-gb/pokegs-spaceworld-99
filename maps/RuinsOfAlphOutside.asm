@@ -128,8 +128,8 @@ RuinsOfAlphOutsideScientistText:
 
 	para "こ<NO>#は？"
 
-	para "いせき<NO>カベ<NI>かかれた"
-	line "ナゾのもよう<NI>にている<⋯>"
+	para "いせき<NO>カベに　かかれた"
+	line "ナゾのもように　にている<⋯>"
 
 	para "あ<NO>もよう<GA>#だとすると"
 	line "もっと　たくさん　いるはず<⋯>"
@@ -156,7 +156,7 @@ SuperNerdEricUnusedAfterBattleText:
 	line "いまから　１５００ねんほど　まえだ"
 
 	para "でも　だれ<GA>つくったか　とか"
-	line "#ぞう<NI>いみがあるのか　とか"
+	line "#ぞうに　いみがあるのか　とか"
 	cont "わからないこと　ばかり　でね<⋯>"
 	done
 
@@ -170,7 +170,7 @@ PsychicNathanBeatenText:
 	done
 
 PsychicNathanAfterBattleText:
-	text "いせきで　かんがえごと<WO>するのが"
+	text "いせきで　かんがえごとを　するのが"
 	line "だいすき　なんだよ"
 	done
 

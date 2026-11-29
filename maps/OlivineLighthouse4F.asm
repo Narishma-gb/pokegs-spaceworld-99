@@ -15,7 +15,6 @@ TrainerLassConnie:
 	opentext
 	writetext LassConnie1AfterBattleText
 	waitbutton
-	closetext
 	end
 
 TrainerSailorKent:
@@ -42,7 +41,7 @@ SailorKentBeatenText:
 SailorKentAfterBattleText:
 	text "くすり<⋯>"
 	line "そうだ！　タンバに<WA>うでのいい"
-	cont "くすりや<GA>いる<TTE>　はなしだ！"
+	cont "くすりや<GA>いるって　はなしだ！"
 	done
 
 LassConnie1SeenText:
@@ -58,10 +57,10 @@ LassConnie1BeatenText:
 	done
 
 LassConnie1AfterBattleText:
-	text "そうね　だれだ<TTE>　#"
+	text "そうね　だれだって　#"
 	line "きずついたら　しんぱい　するわよね"
 
-	para "ミカンちゃん<GA>ジム<NI>もどれるよう"
+	para "ミカンちゃん<GA>ジムに　もどれるよう"
 	line "<WATASHI>　おいのり　するわ"
 	done
 

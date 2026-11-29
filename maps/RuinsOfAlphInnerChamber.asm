@@ -39,7 +39,7 @@ RuinsOfAlphInnerChamberStatue:
 	jumptext RuinsOfAlphInnerChamberStatueText
 
 RuinsOfAlphStrangePresenceText:
-	text "なにか<NO>けはい<WO>かんじる<⋯>"
+	text "なにか<NO>けはいを　かんじる<⋯>"
 	done
 
 RuinsOfAlphInnerChamberFisherText:
@@ -48,13 +48,13 @@ RuinsOfAlphInnerChamberFisherText:
 	done
 
 RuinsOfAlphInnerChamberTeacherText:
-	text "こうごうしい　<TTE>　いうのかしら"
+	text "こうごうしい　って　いうのかしら"
 	line "しんぴてきな　ばしょね"
 	done
 
 RuinsOfAlphInnerChamberGrampsText:
 	text "おおむかし<NO>たてものと　いうと"
-	line "おうさま<NO>はか<WO>れんそう　する"
+	line "おうさま<NO>はかを　れんそう　するの"
 	cont "ピラミッドとか　こふん　とか<⋯>"
 	done
 
@@ -108,6 +108,6 @@ RuinsOfAlphInnerChamber_MapEvents:
 	bg_event 17, 24, BGEVENT_READ, RuinsOfAlphInnerChamberStatue
 
 	def_object_events
-	object_event  3,  7, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphInnerChamberFisherScript, EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	object_event  3,  7, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphInnerChamberFisherScript, EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
 	object_event 14, 13, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphInnerChamberTeacherScript, EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
-	object_event 11, 19, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphInnerChamberGrampsScript, EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS
+	object_event 11, 19, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphInnerChamberGrampsScript, EVENT_RUINS_OF_ALPH_INNER_CHAMBER_TOURISTS

@@ -67,8 +67,8 @@ RuinsOfAlphKabutoChamberAncientReplicaText:
 	done
 
 RuinsOfAlphKabutoChamberDescriptionText:
-	text "かいてい<NI>かくれて<WA>せなかの"
-	line "めで　あたり<WO>みていた　#"
+	text "かいていに　かくれて<WA>せなかの"
+	line "めで　あたりを　みていた　#"
 	done
 
 RuinsOfAlphKabutoChamber_MapEvents:
