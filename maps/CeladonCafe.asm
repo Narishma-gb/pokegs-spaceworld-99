@@ -139,7 +139,7 @@ Fisher2Text_GulpChew:
 
 Fisher2Text_Quantity:
 	text "ゴハン<WA>あじ　よりも　りょう！"
-	line "まんぷく<NI>なれば　まんぞく！"
+	line "まんぷくに　なれば　まんぞく！"
 	done
 
 Fisher3Text_MunchMunch:
@@ -157,7 +157,7 @@ TeacherText_CrunchCrunch:
 	done
 
 TeacherText_NoCoinCase:
-	text "こ<NO>おみせ<NI>コインケースを"
+	text "こ<NO>おみせに　コインケースを"
 	line "くれる　ひと<WA>いないわよ"
 	cont "ジョウトで　さがして　みてよ"
 	done
@@ -183,12 +183,12 @@ FoundLeftoversText:
 	text "<PLAYER>は"
 	line "@"
 	text_ram wStringBuffer3
-	text "<WO>みつけ<TA!>"
+	text "を　みつけた！"
 	done
 
 NoRoomForLeftoversText:
 	text "しかし　<PLAYER>は"
-	line "これ　いじょう　どうぐ<WO>もてない！"
+	line "これ　いじょう　どうぐを　もてない！"
 	done
 
 CeladonCafe_MapEvents:
@@ -205,8 +205,8 @@ CeladonCafe_MapEvents:
 	bg_event  7,  1, BGEVENT_READ, CeladonCafeTrashcan
 
 	def_object_events
-	object_event  9,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCafeChef, -1
+	object_event  9,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeChef, -1
 	object_event  4,  6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher1, -1
-	object_event  1,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher2, -1
+	object_event  1,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher2, -1
 	object_event  1,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeFisher3, -1
 	object_event  4,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCafeTeacher, -1

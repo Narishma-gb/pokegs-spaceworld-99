@@ -37,16 +37,16 @@ Route16GateOfficerText:
 	text "ここから　サイクリング　ロード"
 
 	para "じてんしゃで　はしると"
-	line "サイコー<NI>きもち　いい！"
+	line "サイコーに　きもち　いい！"
 
-	para "リニアや　ふね　じゃ"
-	line "あじわえない　ここちよさ　だよ"
+	para "でも　ちかごろ　リニアとか　ふねとか"
+	line "じてんしゃ　にんき　なくなっちゃった"
 	done
 
 Route16GateCannotPassText:
 	text "はい！　キミ！　ストップ！"
 
-	para "じてんしゃ<WO>も<TTE>ない　ひとは"
+	para "じてんしゃを　もってない　ひとは"
 	line "サイクリング　ロードに"
 	cont "はいっちゃ　ダメ　だよ！"
 	done
@@ -67,4 +67,4 @@ Route16Gate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route16GateOfficerScript, -1
+	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route16GateOfficerScript, -1

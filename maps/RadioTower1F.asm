@@ -247,11 +247,11 @@ RadioTower1FLuckyNumberManDotDotDotText:
 
 RadioTower1FLuckyNumberManComeAgainText:
 	text "つぎ<NO>はっぴょうを"
-	line "おたのしみ<NI>おまちください"
+	line "おたのしみに　おまちください"
 	done
 
 RadioTower1FLuckyNumberManPerfectMatchText:
-	text "な　なんと　５ケタあ<TTE>ます！"
+	text "な　なんと　５ケタあってます！"
 	line "１とう！　１とうです！"
 
 	para "１とう　しょうひんは"
@@ -259,7 +259,7 @@ RadioTower1FLuckyNumberManPerfectMatchText:
 	done
 
 RadioTower1FLuckyNumberManOkayMatchText:
-	text "なんと　しも３ケタあ<TTE>ます！"
+	text "なんと　しも３ケタあってます！"
 	line "２とう　です！"
 
 	para "２とう　しょうひんは"
@@ -267,8 +267,8 @@ RadioTower1FLuckyNumberManOkayMatchText:
 	done
 
 RadioTower1FLuckyNumberManWeakMatchText:
-	text "しも２ケタ　あ<TTE>まし<TA!>"
-	line "３とう　<GA>あたりまし<TA!>"
+	text "しも２ケタ　あってました！"
+	line "３とう　<GA>あたりました！"
 
 	para "３とう　しょうひんは"
 	line "ポイントアップ　です！"
@@ -281,27 +281,27 @@ RadioTower1FLuckyNumberManNoneOfYourIDNumbersMatchText:
 
 RadioTower1FLuckyNumberManNoRoomForYourPrizeText:
 	text "にもつ<GA>いっぱい<NO>ようですね"
-	line "にもつ<WO>へらして　はやめに"
+	line "にもつを　へらして　はやめに"
 	cont "おこしください"
 	done
 
 RadioTower1FRadioCardWomanOfferQuizText:
 	text "ただいま　キャンペーンちゅう！"
 
-	para "クイズ<NI>５もん　つづけて"
+	para "クイズに　５もん　つづけて"
 	line "せいかい　すると"
-	cont "ラジオカード<WO>プレゼント！"
+	cont "ラジオカードを　プレゼント！"
 
-	para "ポケギア<NI>させば"
+	para "ポケギアに　させば"
 	line "いつでも　どこでも　ラジオがきけます"
-	cont "クイズ<NI>ちょうせん　しますか？"
+	cont "クイズに　ちょうせん　しますか？"
 	done
 
 RadioTower1FRadioCardWomanQuestion1Text:
 	text "で<WA>だい１もん！"
 
 	para "#ギアで　タウンマップを"
-	line "みられるよう<NI>できる？"
+	line "みられるように　できる？"
 	done
 
 RadioTower1FRadioCardWomanQuestion2Text:
@@ -317,7 +317,7 @@ RadioTower1FRadioCardWomanQuestion3Text:
 	line "つづいて　だい３もん！"
 
 	para "ボールしょくにん<NO>ガンテツさん"
-	line "ざいりょう<NI>つかうの<WA>ボンゴレ？"
+	line "ざいりょうに　つかうの<WA>ボンゴレ？"
 	done
 
 RadioTower1FRadioCardWomanQuestion4Text:
@@ -345,7 +345,7 @@ RadioTower1FRadioCardWomanYouWinText:
 
 RadioTower1FPokegearIsARadioText:
 	text "<PLAYER><NO>#ギアで"
-	line "ラジオ<GA>きけるよう<NI>なっ<TA!>"
+	line "ラジオ<GA>きけるように　なった！"
 	done
 
 RadioTower1FRadioCardWomanTuneInText:
@@ -356,7 +356,7 @@ RadioTower1FRadioCardWomanTuneInText:
 RadioTower1FRadioCardWomanWrongAnswerText:
 	text "あらあら　まちがっちゃいましたね"
 	line "ざんねん"
-	cont "また<NO>ちょうせん<WO>どうぞ！"
+	cont "また<NO>ちょうせんを　どうぞ！"
 	done
 
 RadioTower1FRadioCardWomanNotTakingQuizText:
@@ -379,12 +379,12 @@ RadioTower1FYoungsterText:
 	done
 
 GruntM3SeenText:
-	text "つい<NI>ラジオとう<WO>のっとっ<TA!>"
+	text "ついに　ラジオとうを　のっとった！"
 	line "<ROCKET><NO>おそろしさを"
-	cont "ぜんこく<NI>しらせてやるのだ！"
+	cont "ぜんこくに　しらせてやるのだ！"
 
-	para "まず<WA>おまえ<NI>おれたちの"
-	line "おそろしさ<WO>おもいしらせてやる！"
+	para "まず<WA>おまえに　おれたちの"
+	line "おそろしさを　おもいしらせてやる！"
 	done
 
 GruntM3BeatenText:
@@ -396,7 +396,7 @@ GruntM3AfterBattleText:
 	text "おまえ　つよすぎる"
 
 	para "このままで<WA>けいかく<GA>だいなしだ"
-	line "なかま<NI>しらせないと<⋯>"
+	line "なかまに　しらせないと<⋯>"
 	done
 
 RadioTower1FDirectoryText:
@@ -430,9 +430,9 @@ RadioTower1F_MapEvents:
 	bg_event 13,  0, BGEVENT_READ, RadioTower1FLuckyChannelSign
 
 	def_object_events
-	object_event  5,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FReceptionistScript, -1
-	object_event 16,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FLassScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 15,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FYoungsterScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event  5,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FReceptionistScript, -1
+	object_event 16,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FLassScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 15,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FYoungsterScript, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 14,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  8,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 12,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower1FRadioCardWomanScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event  8,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 12,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FRadioCardWomanScript, EVENT_GOLDENROD_CITY_CIVILIANS

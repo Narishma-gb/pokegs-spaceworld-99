@@ -34,13 +34,13 @@ CeladonMansionRoofHousePharmacistScript:
 	end
 
 CeladonMansionRoofHousePharmacistIntroText:
-	text "<WATASHI><GA>と<TTE>おきの"
-	line "こわーい　はなし<WO>きかせよう<⋯>"
+	text "<WATASHI><GA>とっておきの"
+	line "こわーい　はなしを　きかせよう<⋯>"
 	done
 
 CeladonMansionRoofHousePharmacistNotNightText:
 	text "<⋯>　おっと！"
-	line "あかるいとき<NI>はなしても"
+	line "あかるいときに　はなしても"
 	cont "ぜんぜん　おもしろく　ないね！"
 
 	para "たいよう<GA>しずんだら　きてよ！"
@@ -48,7 +48,7 @@ CeladonMansionRoofHousePharmacistNotNightText:
 
 CeladonMansionRoofHousePharmacistStoryText:
 	text "ある　おとこのこ<GA>しんぴんの"
-	line "じてんしゃ<WO>か<TTE>もらった<⋯>"
+	line "じてんしゃを　かってもらった<⋯>"
 
 	para "おとこのこ<WA>うれしくて　さっそく"
 	line "じてんしゃで　あそびにいった<⋯>"
@@ -58,10 +58,10 @@ CeladonMansionRoofHousePharmacistStoryText:
 	cont "うれしくて　きづかなかったのだ<⋯>"
 
 	para "とつぜん　じてんしゃ<NO>スピードが"
-	line "がくん　と　おそくなっ<TA!>"
-	cont "ペダル<GA>おもくなっ<TA!>"
-	cont "こぐの<WO>やめると　じてんしゃは"
-	cont "ずるずると　うしろへ　さが<TTE>いく！"
+	line "がくん　と　おそくなった！"
+	cont "ペダル<GA>おもくなった！"
+	cont "こぐのを　やめると　じてんしゃは"
+	cont "ずるずると　うしろへ　さがっていく！"
 
 	para "のろい<NO>じてんしゃ<GA>おとこのこを"
 	line "じごくへ　つれていくかのように<⋯>"
@@ -73,19 +73,19 @@ CeladonMansionRoofHousePharmacistStoryText:
 	para "ぎゃーーーーーっ！！"
 
 	para "そこ<WA>サイクリング　ロードの"
-	line "のぼりざか　だっ<TA!>"
+	line "のぼりざか　だった！"
 
 	para "<⋯>　<⋯>　<⋯>"
 	line "おあと<GA>よろしい　ようで<⋯>"
 
-	para "はなし<WO>きいてくれた　きみには"
+	para "はなしを　きいてくれた　きみには"
 	line "はい　これ　<TM>０３！"
 	done
 
 CeladonMansionRoofHousePharmacistCurseText:
 	text "<TM>０３<WA>のろい！"
 	line "あいて<NO>たいりょくを"
-	cont "じわじわ　けず<TTE>いく"
+	cont "じわじわ　けずっていく"
 	cont "おそろしい　わざ　だよ！"
 	done
 
@@ -101,4 +101,4 @@ CeladonMansionRoofHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  2, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofHousePharmacistScript, -1
+	object_event  3,  2, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansionRoofHousePharmacistScript, -1

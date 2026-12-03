@@ -49,14 +49,14 @@ CeladonDeptStore3FDirectory:
 
 CeladonDeptStore3FYoungsterText:
 	text "ど<NO>#に"
-	line "<TM><WO>つかおうか<⋯>"
+	line "<TM>を　つかおうか<⋯>"
 	cont "うー　まようなー"
 	done
 
 CeladonDeptStore3FGameboyKid1Text:
 	text "あれ！"
-	line "アップグレード<WO>もたせたまま"
-	cont "こうかん<NI>だしちゃっ<TA!>"
+	line "アップグレードを　もたせたまま"
+	cont "こうかんに　だしちゃった！"
 	done
 
 CeladonDeptStore3FGameboyKid2Text:
@@ -74,12 +74,12 @@ CeladonDeptStore3FGameboyKid2Text:
 
 CeladonDeptStore3FSuperNerdText:
 	text "<TM>·ショップには"
-	line "めずらしい　<TM><GA>う<TTE>るよ"
+	line "めずらしい　<TM><GA>うってるよ"
 	done
 
 CeladonDeptStore3FDirectoryText:
 	text "３かい　<⋯>　<TM>·ショップ"
-	line "あなた<NO>#<WO>つよくする！"
+	line "あなた<NO>#を　つよくする！"
 	done
 
 CeladonDeptStore3F_MapEvents:
@@ -97,8 +97,8 @@ CeladonDeptStore3F_MapEvents:
 	bg_event  3,  0, BGEVENT_READ, CeladonDeptStore3FElevatorButton
 
 	def_object_events
-	object_event  7,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FClerkScript, -1
-	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FYoungsterScript, -1
-	object_event  9,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FGameboyKid1Script, -1
-	object_event 10,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FGameboyKid2Script, -1
-	object_event 13,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FSuperNerdScript, -1
+	object_event  7,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FClerkScript, -1
+	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FYoungsterScript, -1
+	object_event  9,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FGameboyKid1Script, -1
+	object_event 10,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FGameboyKid2Script, -1
+	object_event 13,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonDeptStore3FSuperNerdScript, -1

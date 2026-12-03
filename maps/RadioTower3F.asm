@@ -113,13 +113,13 @@ TrainerGruntM9:
 	closetext
 	end
 
-TrainerScientistMarc:
-	trainer SCIENTIST, MARC, EVENT_BEAT_SCIENTIST_MARC, ScientistMarcSeenText, ScientistMarcBeatenText, 0, .Script
+TrainerSupernerdRuss:
+	trainer SUPER_NERD, RUSS, EVENT_BEAT_SUPER_NERD_RUSS, SupernerdRussSeenText, SupernerdRussBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext ScientistMarcAfterBattleText
+	writetext SupernerdRussAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -155,16 +155,16 @@ RadioTower3FPokemonMusicSign:
 	jumptext RadioTower3FPokemonMusicSignText
 
 RadioTower3FSuperNerdText:
-	text "いままで<NI>みつかった　#の"
+	text "いままでに　みつかった　#の"
 	line "なきごえ<WA>ぜんぶ　そろえているよ！"
 	cont "２００しゅるい　くらい　あるね！"
 	done
 
 RadioTower3FGymGuideText_Rockets:
-	text "#<TTE>の<WA><TRAINER>にと<TTE>"
+	text "#っての<WA><TRAINER>にとって"
 	line "だいじな　パートナーだろ"
 
-	para "なの<NI>あんな　めいれい　するなんて"
+	para "なのに　あんな　めいれい　するなんて"
 	line "#<GA>かわいそう　すぎるよ！"
 	done
 
@@ -178,9 +178,9 @@ RadioTower3FGymGuideText:
 
 RadioTower3FCooltrainerFPleaseSaveDirectorText:
 	text "こいつら<NO>ボスが"
-	line "とびら<NO>むこう<NI>たてこもったの"
+	line "とびら<NO>むこうに　たてこもったの"
 
-	para "なかから　カギ<WO>かけられたけど"
+	para "なかから　カギを　かけられたけど"
 	line "きょくちょう　なら　あけられるわ！"
 
 	para "きょくちょう<WA>５かいよ！"
@@ -210,7 +210,7 @@ GruntM7SeenText:
 	text "<⋯>　おれ<NO>にんむ"
 
 	para "<ROCKET><NO>じゃまする　やつを"
-	line "さいきふのう<NI>すること！"
+	line "さいきふのうに　すること！"
 	done
 
 GruntM7BeatenText:
@@ -223,7 +223,7 @@ GruntM7AfterBattleText:
 	done
 
 GruntM8SeenText:
-	text "#<NI>わるいこと"
+	text "#に　わるいこと"
 	line "めいれい　するの<WA>きぶん　いいぜ！"
 	done
 
@@ -248,23 +248,23 @@ GruntM9BeatenText:
 
 GruntM9AfterBattleText:
 	text "なにい！"
-	line "ちかつうろ<WO>とっぱ　し<TA!>？"
+	line "ちかつうろを　とっぱ　した！？"
 	cont "なんて　やつ！"
 	done
 
-ScientistMarcSeenText:
+SupernerdRussSeenText:
 	text "みなれぬ　こども<GA>うろちょろと<⋯>"
 	line "なんなんだ　きみは！？"
 	done
 
-ScientistMarcBeatenText:
+SupernerdRussBeatenText:
 	text "ちっ"
 	line "みくびったか"
 	done
 
-ScientistMarcAfterBattleText:
+SupernerdRussAfterBattleText:
 	text "くくく<⋯>　ここから　なら"
-	line "おもうぞんぶん　でんぱ<WO>ながせる"
+	line "おもうぞんぶん　でんぱを　ながせる"
 	done
 
 RadioTower3FCardKeySlotText:
@@ -273,7 +273,7 @@ RadioTower3FCardKeySlotText:
 
 InsertedTheCardKeyText:
 	text "<PLAYER>は"
-	line "カードキー<WO>さしこんだ！"
+	line "カードキーを　さしこんだ！"
 	done
 
 RadioTower3FPersonnelSignText:
@@ -301,10 +301,10 @@ RadioTower3F_MapEvents:
 	bg_event 14,  2, BGEVENT_UP, CardKeySlotScript
 
 	def_object_events
-	object_event  7,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower3FSuperNerdScript, EVENT_RADIO_TOWER_CIVILIANS_AFTER
-	object_event  3,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower3FGymGuideScript, -1
-	object_event 11,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower3FCooltrainerFScript, -1
+	object_event  3,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower3FSuperNerdScript, EVENT_RADIO_TOWER_CIVILIANS_AFTER
+	object_event  3,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower3FGymGuideScript, -1
+	object_event 11,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower3FCooltrainerFScript, -1
 	object_event  5,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM7, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  6,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM8, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 16,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM9, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  9,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerScientistMarc, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  9,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerSupernerdRuss, EVENT_RADIO_TOWER_ROCKET_TAKEOVER

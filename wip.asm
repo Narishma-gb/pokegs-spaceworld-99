@@ -64,16 +64,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 	dr MapGroupPointers, $40e5
 
 
-;SECTION "rom39", ROMX[$4000], BANK[39]
-; ROM $27 : $9C000 - $9FFFF
-
-
-SECTION "rom40", ROMX[$4000], BANK[40]
-; ROM $28 : $A0000 - $A3FFF
-
-	dr CardKeySlotScript, $53b3
-
-
 ;SECTION "rom41", ROMX[$4000], BANK[41]
 ; ROM $29 : $A4000 - $A7FFF
 
@@ -152,6 +142,7 @@ StdScripts::
 	drs DifficultBookshelfScript, $1
 	drs PictureBookshelfScript, $2
 	drs MagazineBookshelfScript, $3
+	drs TeamRocketOathScript, $4
 	drs IncenseBurnerScript, $5
 	drs MerchandiseShelfScript, $6
 	drs TownMapScript, $7
@@ -176,6 +167,13 @@ StdScripts::
 	drs NumberDeclinedMScript, $1d
 	drs PhoneFullMScript, $1e
 	drs RematchMScript, $1f
+	drs AskNumber1FScript, $20
+	drs AskNumber2FScript, $21
+	drs RegisteredNumberFScript, $22
+	drs NumberAcceptedFScript, $23
+	drs NumberDeclinedFScript, $24
+	drs PhoneFullFScript, $25
+	drs RematchFScript, $26
 	drs GymStatue1Script, $27
 	drs GymStatue2Script, $28
 	drs ReceiveItemScript, $29

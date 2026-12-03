@@ -22,9 +22,6 @@ GameFreakGameDesignerScript:
 .CompletedPokedex:
 	promptbutton
 	writetext GameFreakGameDesignerCompletedPokedexText
-	playsound SFX_DEX_FANFARE_230_PLUS
-	waitsfx
-	writetext GameFreakGameDesignerPauseForDiplomaText
 	promptbutton
 	special Diploma
 	writetext GameFreakGameDesignerAfterDiplomaText
@@ -87,44 +84,41 @@ GameFreakGameDesignerText:
 	para "ぼく<WA>ゲーム　デザイナー"
 
 	para "#ずかん　ぜんぶ　あつめるの"
-	line "たいへん　だけど　がんば<TTE>！"
+	line "たいへん　だけど　がんばって！"
 	done
 
 GameFreakGameDesignerCompletedPokedexText:
 	text "わあ　すごい！"
 	line "とうとう　#ずかん"
-	cont "ぜんぶ<NO>ページ<WO>かきこんだね！"
+	cont "ぜんぶ<NO>ページを　かきこんだね！"
 
 	para "おめでとう！"
-	done
-
-GameFreakGameDesignerPauseForDiplomaText:
-	text "<⋯>　<⋯>"
+	line "<⋯>　<⋯>"
 	done
 
 GameFreakGameDesignerAfterDiplomaText:
 	text "グラフィッカーが"
 	line "ひょうしょうじょうを"
 	cont "プリントして　くれるよ！"
-	cont "みんな<NI>みせて　あげて！"
+	cont "みんなに　みせて　あげて！"
 	done
 
 GameFreakGraphicArtistText:
 	text "おれ　グラフィッカー！"
-	line "おまえ<WO>かいた<NO>おれさ！"
+	line "おまえを　かいた<NO>おれさ！"
 	done
 
 GameFreakGraphicArtistPrintDiplomaText:
 	text "おれ　グラフィッカー！"
 
 	para "おっ　ずかん　かんせい　したんだ！"
-	line "きねん<NI>ひょうしょうじょうを"
+	line "きねんに　ひょうしょうじょうを"
 	cont "プリント　して　あげようか？"
 	done
 
 GameFreakGraphicArtistRefusedText:
 	text "プリント　したく　なったら"
-	line "こえ<WO>かけてね！"
+	line "こえを　かけてね！"
 	done
 
 GameFreakGraphicArtistErrorText:
@@ -182,7 +176,7 @@ CeladonMansion3F_MapEvents:
 	bg_event  1,  3, BGEVENT_UP, CeladonMansion3FReferenceMaterial
 
 	def_object_events
-	object_event  3,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GameFreakGameDesignerScript, -1
-	object_event  3,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GameFreakGraphicArtistScript, -1
-	object_event  0,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GameFreakProgrammerScript, -1
-	object_event  0,  4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GameFreakCharacterDesignerScript, -1
+	object_event  3,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GameFreakGameDesignerScript, -1
+	object_event  3,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GameFreakGraphicArtistScript, -1
+	object_event  0,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GameFreakProgrammerScript, -1
+	object_event  0,  4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GameFreakCharacterDesignerScript, -1

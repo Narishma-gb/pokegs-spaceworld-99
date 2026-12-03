@@ -102,7 +102,7 @@ FastShipCabinsNorthwestCabinTrashcan:
 	jumpstd TrashCanScript
 
 FirebreatherLyleSeenText:
-	text "カントーへ　い<TTE>"
+	text "カントーへ　いって"
 	line "ほのお<NO>パフォーマンスを"
 	cont "ひろう　するのだ！"
 	done
@@ -121,7 +121,7 @@ FirebreatherLyleAfterBattleText:
 	done
 
 BugCatcherKenSeenText:
-	text "おばあちゃんち<NI>い<TTE>"
+	text "おばあちゃんちに　いって"
 	line "むしとり　するんだ！"
 	done
 
@@ -136,26 +136,25 @@ BugCatcherKenAfterBattleText:
 	done
 
 BeautyCassieSeenText:
-	text "#しょうぶで"
-	line "かなしみ<WO>まぎらわすのよ"
-	cont "つきあ<TTE>もらうわ！"
+	text "ぼうや！　#しょうぶで"
+	line "かなしみを　まぎらわせましょ！"
 	done
 
 BeautyCassieBeatenText:
-	text "<WATASHI><NO>こころ<GA>ないてる<⋯>"
+	text "<WATASHI><NO>こころ<GA>ないてるわ<⋯>"
 	done
 
 BeautyCassieAfterBattleText:
-	text "しつれん<NO>かなしみ<WO>いやすには"
-	line "ふなたび<GA>いちばん　だけど<⋯>"
+	text "しつれん<NO>かなしみを　いやすには"
+	line "ふなたび<GA>いちばんだけど"
 
 	para "こうそくせんじゃ　はやすぎて"
-	line "じょうちょ　<GA>ないわね"
+	line "じょうちょ　<GA>ないわね<⋯>"
 	done
 
 GuitaristClydeSeenText:
 	text "コガネ<NO>ラジオきょくへ"
-	line "うた<WO>うりこみ<NI>いくのだ！"
+	line "うたを　うりこみに　いくのだ！"
 	done
 
 GuitaristClydeBeatenText:
@@ -174,17 +173,27 @@ FastShipBedText1:
 	done
 
 FastShipBedText2:
-	text "すっかり　げんき<NI>なっ<TA!>"
+	text "すっかり　げんきに　なった！"
 	done
 
 FastShipArrivedOlivineText:
-	text "こうそくせん　アクアごうは"
-	line "アサギこう<NI>とうちゃくしまし<TA!>"
+	text "こうそくせん　コウジごうは"
+	line "アサギこうに　とうちゃくしました！"
 	done
 
 FastShipArrivedVermilionText:
-	text "こうそくせん　アクアごうは"
-	line "クチバこう<NI>とうちゃくしまし<TA!>"
+	text "こうそくせん　コウジごうは"
+	line "クチバこうに　とうちゃくしました！"
+	done
+
+FastShipWhatIsThisText: ; unreferenced
+	text "おや<⋯>"
+	line "これは<⋯>？"
+	done
+
+FastShipReceivedTicleStickText: ; unreferenced
+	text "<PLAYER>は"
+	line "こちょこちょぼうを　てにいれた！"
 	done
 
 FastShipCabins_SW_SSW_NW_MapEvents:

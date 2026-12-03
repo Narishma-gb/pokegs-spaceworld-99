@@ -9,7 +9,6 @@ VermilionPort_MapScripts:
 	scene_script VermilionPortLeaveShipScene, SCENE_VERMILIONPORT_LEAVE_SHIP
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, VermilionPortFlypointCallback
 
 VermilionPortNoopScene:
 	end
@@ -18,10 +17,6 @@ VermilionPortLeaveShipScene:
 	sdefer VermilionPortLeaveShipScript
 	end
 
-VermilionPortFlypointCallback:
-	setflag ENGINE_FLYPOINT_VERMILION
-	endcallback
-
 VermilionPortLeaveShipScript:
 	applymovement PLAYER, VermilionPortLeaveFastShipMovement
 	appear VERMILIONPORT_SAILOR1
@@ -29,10 +24,10 @@ VermilionPortLeaveShipScript:
 	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
 	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
 	setevent EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
+	clearevent EVENT_FAST_SHIP_EXPLAINED_MISSING_GIRL
 	clearevent EVENT_OLIVINE_PORT_PASSAGE_POKEFAN_M
 	setevent EVENT_FAST_SHIP_FIRST_TIME
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	blackoutmod VERMILION_CITY
 	end
 
 VermilionPortSailorAtGangwayScript:
@@ -59,7 +54,7 @@ VermilionPortSailorAtGangwayScript:
 	clearevent EVENT_BEAT_BUG_CATCHER_KEN
 	clearevent EVENT_BEAT_GUITARIST_CLYDE
 	clearevent EVENT_BEAT_POKEFANM_JEREMY
-	clearevent EVENT_BEAT_POKEFANF_GEORGIA
+	clearevent EVENT_BEAT_POKEFANF_CHIEKO
 	clearevent EVENT_BEAT_SAILOR_KENNETH
 	clearevent EVENT_BEAT_TEACHER_SHIRLEY
 	clearevent EVENT_BEAT_SCHOOLBOY_NATE
@@ -90,9 +85,6 @@ VermilionPortWalkUpToShipScript:
 	ifequal THURSDAY, .NextShipSunday
 	ifequal FRIDAY, .NextShipSunday
 	ifequal SATURDAY, .NextShipSunday
-	writetext VermilionPortAskBoardingText
-	yesorno
-	iffalse VermilionPortNotRidingMoveAwayScript
 	writetext VermilionPortAskTicketText
 	promptbutton
 	checkitem S_S_TICKET
@@ -128,19 +120,6 @@ VermilionPortWalkUpToShipScript:
 .skip:
 	end
 
-VermilionPortNotRidingScript:
-	writetext VermilionPortComeAgainText
-	waitbutton
-	closetext
-	end
-
-VermilionPortNotRidingMoveAwayScript:
-	writetext VermilionPortComeAgainText
-	waitbutton
-	closetext
-	applymovement PLAYER, VermilionPortCannotEnterFastShipMovement
-	end
-
 VermilionPortSailorScript:
 	faceplayer
 	opentext
@@ -152,9 +131,6 @@ VermilionPortSailorScript:
 	ifequal THURSDAY, .NextShipSunday
 	ifequal FRIDAY, .NextShipSunday
 	ifequal SATURDAY, .NextShipSunday
-	writetext VermilionPortAskBoardingText
-	yesorno
-	iffalse VermilionPortNotRidingScript
 	writetext VermilionPortAskTicketText
 	promptbutton
 	checkitem S_S_TICKET
@@ -191,9 +167,6 @@ VermilionPortSuperNerdScript:
 	waitbutton
 	closetext
 	end
-
-VermilionPortHiddenIron:
-	hiddenitem IRON, EVENT_VERMILION_PORT_HIDDEN_IRON
 
 VermilionPortEnterFastShipMovement:
 	step DOWN
@@ -235,31 +208,22 @@ VermilionPortCantBoardText:
 	text "ふねに<WA>のれません！"
 	done
 
-VermilionPortAskBoardingText:
-	text "ようこそ！"
-	line "こうそくせん　アクアごうへ！"
-	cont "じょうせん　しますか？"
-	done
-
 VermilionPortAskTicketText:
-	text "それでは　チケットを　はいけんします"
-	done
-
-VermilionPortComeAgainText:
-	text "また<NO>ごりようを"
-	line "よろしく　おねがいします"
+	text "ようこそ！"
+	line "こうそくせん　コウジごうへ！"
+	cont "おきゃくさん　チケットは？"
 	done
 
 VermilionPortSSTicketText:
 	text "<PLAYER><WA>せんいんに"
-	line "ふねのチケット<WO>みせ<TA!>"
+	line "ふねのチケットを　みせた！"
 
 	para "はい！　けっこう　です！"
 	done
 
 VermilionPortNoTicketText:
 	text "<PLAYER><WA>せんいんに"
-	line "チケット<WO>みせようとした<⋯>"
+	line "チケットを　みせようとした<⋯>"
 	cont "チケットが<⋯>　ない<⋯>！"
 
 	para "<⋯>もうしわけ　ありません！"
@@ -295,7 +259,6 @@ VermilionPort_MapEvents:
 	coord_event  7, 11, SCENE_VERMILIONPORT_ASK_ENTER_SHIP, VermilionPortWalkUpToShipScript
 
 	def_bg_events
-	bg_event 16, 13, BGEVENT_ITEM, VermilionPortHiddenIron
 
 	def_object_events
 	object_event  7, 17, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPortSailorAtGangwayScript, EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY

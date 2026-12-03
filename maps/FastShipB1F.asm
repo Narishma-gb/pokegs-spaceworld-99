@@ -51,8 +51,6 @@ FastShipB1FAlreadyBlocked:
 FastShipB1FSailorScript:
 	faceplayer
 	opentext
-	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iftrue .FirstTime
 	checkevent EVENT_FAST_SHIP_LAZY_SAILOR
 	iftrue .LazySailor
 	checkevent EVENT_FAST_SHIP_INFORMED_ABOUT_LAZY_SAILOR
@@ -81,12 +79,6 @@ FastShipB1FSailorScript:
 .NotFoundGirl:
 	promptbutton
 	writetext FastShipB1FOnDutySailorSawLittleGirlText
-	waitbutton
-	closetext
-	end
-
-.FirstTime:
-	writetext FastShipB1FOnDutySailorDirectionsText
 	waitbutton
 	closetext
 	end
@@ -168,13 +160,13 @@ TrainerSailorKenneth:
 	closetext
 	end
 
-TrainerTeacherShirley:
-	trainer TEACHER, SHIRLEY, EVENT_BEAT_TEACHER_SHIRLEY, TeacherShirleySeenText, TeacherShirleyBeatenText, 0, .Script
+TrainerTeacherfShirley:
+	trainer TEACHERF, SHIRLEY, EVENT_BEAT_TEACHER_SHIRLEY, TeacherfShirleySeenText, TeacherfShirleyBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext TeacherShirleyAfterBattleText
+	writetext TeacherfShirleyAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -220,24 +212,24 @@ FastShipB1FSailorBlocksLeftMovement:
 
 FastShipB1FOnDutySailorText:
 	text "ねえ　ねえ　きみ　きみ"
-	line "ともだち<WO>さがしてくれないか？"
+	line "ともだちを　さがしてくれないか？"
 
-	para "しごと　さぼ<TTE>　どこにいったんだか"
+	para "しごと　さぼって　どこにいったんだか"
 	line "まったく　もう<⋯>！"
 
 	para "ぼくも　さがしにいきたいんだけど"
-	line "しごと<WO>しなきゃ　ダメだし<⋯>"
+	line "しごとを　しなきゃ　ダメだし<⋯>"
 	done
 
 FastShipB1FOnDutySailorRefusedText:
 	text "こまったなあ<⋯>"
-	line "せんちょう<NI>おおめだま　だよ"
+	line "せんちょうに　おおめだま　だよ"
 	done
 
 FastShipB1FOnDutySailorThanksText:
 	text "ありがとう！"
-	line "しごと<WO>さぼらないように"
-	cont "しっかり　クギ<WO>さしておいたよ！"
+	line "しごとを　さぼらないように"
+	cont "しっかり　クギを　さしておいたよ！"
 	done
 
 FastShipB1FOnDutySailorSawLittleGirlText:
@@ -247,20 +239,13 @@ FastShipB1FOnDutySailorSawLittleGirlText:
 	line "ここをとおった　きもするなぁ"
 	done
 
-FastShipB1FOnDutySailorDirectionsText:
-	text "このさき<WA>しょくどう　だよ"
-
-	para "おく<NO>かいだん<WA>せんちょうしつに"
-	line "つづいて　いるよ"
-	done
-
 SailorJeffSeenText:
 	text "しごと<NO>あいま<NO>きゅうけいは"
 	line "#しょうぶ<GA>いちばん！"
 	done
 
 SailorJeffBeatenText:
-	text "か<TTE>も　まけても"
+	text "かっても　まけても"
 	line "きゅうけい　しゅうりょうーっ！"
 	done
 
@@ -282,12 +267,12 @@ PicnickerDebraAfterBattleText:
 	text "ヤマブキ<⋯>"
 	line "タマムシ<⋯>"
 	cont "カントーにも　おおきな　まちが"
-	cont "たくさん　ある<TTE>　はなしよ！"
+	cont "たくさん　あるって　はなしよ！"
 	done
 
 JugglerFritzSeenText:
 	text "うっぷ！"
-	line "ふなよい　しちゃいまし<TA!>"
+	line "ふなよい　しちゃいました！"
 	done
 
 JugglerFritzBeatenText:
@@ -296,7 +281,7 @@ JugglerFritzBeatenText:
 
 JugglerFritzAfterBattleText:
 	text "ふね<WA>ダメだ<⋯>"
-	line "こんど<WA>リニア<NI>のろう<⋯>"
+	line "こんど<WA>リニアに　のろう<⋯>"
 	done
 
 SailorGarrettSeenText:
@@ -306,17 +291,17 @@ SailorGarrettSeenText:
 
 SailorGarrettBeatenText:
 	text "ホームグラウンドで"
-	line "まけてしまっ<TA!>"
+	line "まけてしまった！"
 	done
 
 SailorGarrettAfterBattleText:
-	text "クチバから　アサギ<NI>いくときは"
+	text "クチバから　アサギに　いくときは"
 	line "おきゃくさん<NO>かおぶれが"
-	cont "かわ<TTE>るんだよ！"
+	cont "かわってるんだよ！"
 	done
 
 FisherJonahSeenText:
-	text "ふね<NI>の<TTE>も　つり<WA>できず"
+	text "ふねに　のっても　つり<WA>できず"
 	line "たいくつだ　しょうぶしろ！"
 	done
 
@@ -326,14 +311,14 @@ FisherJonahBeatenText:
 	done
 
 FisherJonahAfterBattleText:
-	text "クチバ<NO>さんばしで"
-	line "つり<WO>たのしもうと　おも<TTE>ね！"
+	text "アサギ<NO>さんばしで"
+	line "つりを　たのしもうと　おもってね！"
 	done
 
 BlackbeltWaiSeenText:
 	text "うおーすっ！"
-	line "ふね<NO>ゆれ<NI>たえることで"
-	cont "あしこし<WO>きたえるっす！"
+	line "ふね<NO>ゆれに　たえることで"
+	cont "あしこしを　きたえるっす！"
 	done
 
 BlackbeltWaiBeatenText:
@@ -343,10 +328,8 @@ BlackbeltWaiBeatenText:
 
 BlackbeltWaiAfterBattleText:
 	text "ジョウトで　しゅぎょうする"
-	line "カラテだいおう<NI>あえなかったっす"
-
-	para "どこか<NO>どうくつで"
-	line "しゅぎょう　してる　はずなのに<⋯>"
+	line "カラテだいおうに　あいに　いくのは"
+	cont "めちゃくちゃ　たいへんっす！"
 	done
 
 SailorKennethSeenText:
@@ -367,23 +350,23 @@ SailorKennethAfterBattleText:
 	para "どうりで　つよい　わけだ！"
 	done
 
-TeacherShirleySeenText:
+TeacherfShirleySeenText:
 	text "<WATASHI><NO>せいと　たちに"
-	line "て<WO>ださないでっ！"
+	line "てを　ださないでっ！"
 	done
 
-TeacherShirleyBeatenText:
+TeacherfShirleyBeatenText:
 	text "きゃあっ！"
 	done
 
-TeacherShirleyAfterBattleText:
+TeacherfShirleyAfterBattleText:
 	text "キキョウ　シティの"
-	line "いせき　けんがく<NI>いくのよ"
+	line "いせき　けんがくに　いくのよ"
 	done
 
 SchoolboyNateSeenText:
 	text "ねえ"
-	line "アルフのいせき　<TTE>　し<TTE>る？"
+	line "アルフのいせき　って　しってる？"
 	done
 
 SchoolboyNateBeatenText:
@@ -391,13 +374,13 @@ SchoolboyNateBeatenText:
 	done
 
 SchoolboyNateAfterBattleText:
-	text "いせき<NO>なかで　ラジオ<WO>きくと"
+	text "いせき<NO>なかで　ラジオを　きくと"
 	line "ふしぎな　おと<GA>きこえる　らしいよ"
 	done
 
 SchoolboyRickySeenText:
 	text "アルフ<NO>いせきに"
-	line "ふしぎな　せきばん<GA>あるんだ<TTE>！"
+	line "ふしぎな　せきばん<GA>あるんだって！"
 	done
 
 SchoolboyRickyBeatenText:
@@ -433,6 +416,6 @@ FastShipB1F_MapEvents:
 	object_event 25,  8, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherJonah, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
 	object_event 15, 11, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltWai, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
 	object_event 23,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSailorKenneth, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
-	object_event  9, 11, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherShirley, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event  9, 11, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherfShirley, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 	object_event 14,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSchoolboyNate, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 	object_event 14, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSchoolboyRicky, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND

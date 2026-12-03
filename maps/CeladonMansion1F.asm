@@ -43,12 +43,13 @@ CeladonMansion1FBookshelf:
 	jumpstd PictureBookshelfScript
 
 CeladonMansionManagerText:
-	text "#<NI>かこまれてると"
-	line "ひとり　ぐらしも　<⋯>"
-	cont "さびしく　ないよ　<⋯>"
+	text "#に　かこまれてると"
+	line "ひとり　ぐらしも　フガ　<⋯>"
+	cont "さびしく　ないよ　<⋯>フガ　フガ"
 
-	para "うち<NO>ニャース<WA><⋯>"
-	line "たま<NI>おかね　ひろ<TTE>　くるの"
+	para "うち<NO>ニャース<WA>フガ　<⋯>"
+	line "たまに　おかね　ひろって　くるの"
+	cont "フガ　フガ　<⋯>"
 	done
 
 CeladonMansion1FMeowthText:
@@ -89,4 +90,4 @@ CeladonMansion1F_MapEvents:
 	object_event  1,  5, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansionManager, -1
 	object_event  2,  6, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion1FMeowth, -1
 	object_event  3,  4, SPRITE_CLEFAIRY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion1FClefairy, -1
-	object_event  4,  4, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonMansion1FNidoranF, -1
+	object_event  4,  4, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonMansion1FNidoranF, -1

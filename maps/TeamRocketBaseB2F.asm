@@ -61,10 +61,7 @@ RocketBaseBossFScript:
 	writetext RocketBaseExecutiveFHoldItText
 	waitbutton
 	closetext
-	turnobject PLAYER, DOWN
-	showemote EMOTE_SHOCK, PLAYER, 15
 	applymovement PLAYER, RocketBasePlayerApproachesBossFMovement
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	applymovement TEAMROCKETBASEB2F_ROCKET_GIRL, RocketBaseBossFApproachesPlayerMovement
 	turnobject PLAYER, UP
 	applymovement TEAMROCKETBASEB2F_ROCKET1, RocketBaseGruntApproachesPlayerMovement
@@ -95,14 +92,13 @@ RocketBaseBossFScript:
 	applymovement TEAMROCKETBASEB2F_ROCKET_GIRL, RocketBaseBossFBattlesPlayerMovement
 	winlosstext RocketBaseBossWinText, 0
 	setlasttalked TEAMROCKETBASEB2F_ROCKET_GIRL
-	loadtrainer EXECUTIVEF, EXECUTIVEF_2
+	loadtrainer GRUNTF, GRUNTF_8
 	startbattle
 	disappear TEAMROCKETBASEB2F_DRAGON
 	setevent EVENT_TEAM_ROCKET_BASE_B2F_EXECUTIVE
 	setevent EVENT_TEAM_ROCKET_BASE_B2F_GRUNT_WITH_EXECUTIVE
 	setevent EVENT_TEAM_ROCKET_BASE_B2F_LANCE
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROCKET_EXECUTIVEF_2
 	opentext
 	writetext RocketBaseBossRetreatText
 	waitbutton
@@ -232,7 +228,6 @@ RocketElectrode1:
 	checkevent EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_3
 	iffalse TeamRocketBaseB2FReloadMap
 	reloadmapafterbattle
-	special PlayMapMusic
 	applymovement PLAYER, RocketBasePlayerLeavesElectrodesMovement1
 	sjump RocketBaseElectrodeScript
 
@@ -250,7 +245,6 @@ RocketElectrode2:
 	checkevent EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_3
 	iffalse TeamRocketBaseB2FReloadMap
 	reloadmapafterbattle
-	special PlayMapMusic
 	applymovement PLAYER, RocketBasePlayerLeavesElectrodesMovement2
 	sjump RocketBaseElectrodeScript
 
@@ -268,7 +262,6 @@ RocketElectrode3:
 	checkevent EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_3
 	iffalse TeamRocketBaseB2FReloadMap
 	reloadmapafterbattle
-	special PlayMapMusic
 	applymovement PLAYER, RocketBasePlayerLeavesElectrodesMovement3
 	sjump RocketBaseElectrodeScript
 
@@ -298,7 +291,6 @@ RocketBaseElectrodeScript:
 	applymovement TEAMROCKETBASEB2F_LANCE, RocketBaseLanceLeavesBaseMovement
 	disappear TEAMROCKETBASEB2F_LANCE
 	setevent EVENT_CLEARED_ROCKET_HIDEOUT
-	clearflag ENGINE_ROCKET_SIGNAL_ON_CH20
 	setevent EVENT_ROUTE_43_GATE_ROCKETS
 	setevent EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM
 	setscene SCENE_TEAMROCKETBASEB2F_NOOP
@@ -561,7 +553,7 @@ RocketBaseExecutiveFHoldItText:
 	done
 
 RocketBaseBossFThrashText:
-	text "ぼうや<NI>なめられてちゃ"
+	text "ぼうやに　なめられてちゃ"
 	line "<ROCKET>の"
 	cont "プライド<GA>きずつくのよ"
 
@@ -580,21 +572,21 @@ RocketBaseLanceShareFunText:
 
 RocketBaseBossDontMeddleText:
 	text "なかま<GA>いたのね"
-	line "き<NI>いらないわね"
+	line "きに　いらないわね"
 
-	para "サカキさま<NO>るす<WO>あずかる"
+	para "サカキさま<NO>るすを　あずかる"
 	line "わたくし<GA>おしえて　あげるわ"
 
-	para "<ROCKET><NI>はむかうと"
-	line "どうなるか　<TTE>　ことを！"
+	para "<ROCKET>に　はむかうと"
+	line "どうなるか　って　ことを！"
 	done
 
 RocketBaseBossWinText:
 	text "あら　つよいのね"
 
 	para "ざんねんね"
-	line "あなたなら　<ROCKET><NI>くれば"
-	cont "かんぶ<NI>だ<TTE>　なれるかもよ"
+	line "あなたなら　<ROCKET>に　くれば"
+	cont "かんぶに　だって　なれるかもよ"
 	done
 
 RocketBaseBossRetreatText:
@@ -603,7 +595,7 @@ RocketBaseBossRetreatText:
 	para "まあ　いいわ"
 	line "でんぱ<NO>じっけんも"
 	cont "うまく　いったようだし"
-	cont "こんな　アジト　どうな<TTE>もいいわ"
+	cont "こんな　アジト　どうなってもいいわ"
 
 	para "わたくしたちの"
 	line "ねらい<WA>もっと　おおきいの"
@@ -611,7 +603,7 @@ RocketBaseBossRetreatText:
 	para "<ROCKET><NO>おそろしさ"
 	line "いずれ　わからせて　あげるわよ"
 
-	para "そのとき<WO>たのしみにね<⋯>"
+	para "そのときを　たのしみにね<⋯>"
 	line "フフフ"
 	done
 
@@ -621,16 +613,16 @@ RocketBaseLancePostBattleText:
 	cont "すべて　たおしただろ"
 
 	para "とちゅうで　たたかった"
-	line "しょうねん<GA>き<NI>なるが<⋯>"
+	line "しょうねん<GA>きに　なるが<⋯>"
 	done
 
 RocketBaseLancePowerOffText:
 	text "わるかったね　<PLAYER>くん"
-	line "きみ<GA>がんば<TTE>いるの<WO>みて"
-	cont "ちょっと　でばん<WO>ま<TTE>みたのさ"
+	line "きみ<GA>がんばっているのを　みて"
+	cont "ちょっと　でばんを　まってみたのさ"
 
 	para "さて　あとは"
-	line "おかしな　でんぱ<WO>とめるだけか<⋯>"
+	line "おかしな　でんぱを　とめるだけか<⋯>"
 	done
 
 RockerBaseLanceElectrodeFaintText:
@@ -638,13 +630,13 @@ RockerBaseLanceElectrodeFaintText:
 	line "スイッチ<WA>みあたらないな"
 
 	para "しかたない"
-	line "マルマイン<WO>きぜつ　させよう"
+	line "マルマインを　きぜつ　させよう"
 
 	para "そうすれば　おかしな"
 	line "でんぱも　でなくなるだろう"
 
 	para "#<GA>わるいわけ　じゃないから"
-	line "ちょっと　き<NI>なるけどね"
+	line "ちょっと　きに　なるけどね"
 
 	para "<PLAYER>くん"
 	line "はんぶん　ずつと　いこう"
@@ -659,14 +651,14 @@ RocketBaseLanceElectrodeDoneText:
 	line "おかしな　でんぱも　とまった"
 
 	para "これで　みずうみも"
-	line "もと<NO>すがた<NI>もどっただろう"
+	line "もと<NO>すがたに　もどっただろう"
 	cont "きみ<NO>おかげさ"
 
-	para "#<NI>かわ<TTE>"
-	line "れい<WO>いうよ！"
+	para "#に　かわって"
+	line "れいを　いうよ！"
 
 	para "そうだ！"
-	line "これ<WO>も<TTE>いきなよ！"
+	line "これを　もっていきなよ！"
 
 	para "さっき　みつけたんだが"
 	line "おれに<WA>ひつよう　ないからさ"
@@ -674,18 +666,18 @@ RocketBaseLanceElectrodeDoneText:
 
 RocketBaseReceivedHM06Text: ; unreferenced
 	text "<PLAYER><WA>ワタルから"
-	line "ひでんマシン０６<WO>もらっ<TA!>"
+	line "ひでんマシン０６を　もらった！"
 	done
 
 RocketBaseLanceWhirlpoolText:
 	text "そいつ<WA>うずしお！"
 
-	para "#<NI>おしえれば"
+	para "#に　おしえれば"
 	line "あれた　みず<NO>うえも　すすめる！"
 
 	para "ただし　チョウジの"
-	line "ジムバッジ<WO>も<TTE>いないと"
-	cont "つかえないから　き<WO>つけなよ"
+	line "ジムバッジを　もっていないと"
+	cont "つかえないから　きを　つけなよ"
 	done
 
 RocketBaseLanceMonMasterText:
@@ -710,7 +702,7 @@ LanceHealsText1:
 
 	para "きみ<NO>#"
 	line "だいぶ　きずついてるな"
-	cont "おれ<NO>くすり<WO>わけてやるよ"
+	cont "おれ<NO>くすりを　わけてやるよ"
 	done
 
 LanceHealsText2:
@@ -722,7 +714,7 @@ GruntM17SeenText:
 	text "とびら<GA>ひらかない？"
 
 	para "そりゃ　そうだ"
-	line "<ROCKET>　だけ<GA>し<TTE>いる"
+	line "<ROCKET>　だけ<GA>しっている"
 	cont "パスワード<GA>ひつよう　だからな"
 	done
 
@@ -732,7 +724,7 @@ GruntM17BeatenText:
 
 GruntM17AfterBattleText:
 	text "おれ　したっぱ　なんでね"
-	line "パスワード<WA>おしえてもら<TTE>ねえよ"
+	line "パスワード<WA>おしえてもらってねえよ"
 	cont "ざんねん　だったな"
 	done
 
@@ -751,7 +743,7 @@ GruntM18AfterBattleText:
 	line "#　ぬすんでる　ときも"
 	cont "めつき<GA>するどくて"
 	cont "あかくて　ながい　かみ<NO>こどもに"
-	cont "コテンパン<NI>されたしよお<⋯>"
+	cont "コテンパンに　されたしよお<⋯>"
 	done
 
 GruntM19SeenText:
@@ -764,26 +756,26 @@ GruntM19BeatenText:
 
 GruntM19AfterBattleText:
 	text "そこ<NO>とびら<NO>パスワードを"
-	line "し<TTE>いるの<WA>ボス　だけさ"
+	line "しっているの<WA>ボス　だけさ"
 
 	para "ボス<NO>いばしょ？"
 	line "さあね　じぶんで　さがしなよ"
 	done
 
 RocketBaseDoorNoPasswordText:
-	text "とびら<GA>しま<TTE>いる<⋯>"
+	text "とびら<GA>しまっている<⋯>"
 
 	para "あけるには"
 	line "パスワード<GA>１つ　ひつようだ"
 	done
 
 RocketBaseDoorKnowPasswordText:
-	text "とびら<GA>しま<TTE>いる<⋯>"
+	text "とびら<GA>しまっている<⋯>"
 
 	para "<PLAYER>は"
-	line "パスワード<WO>にゅうりょくした"
+	line "パスワードを　にゅうりょくした"
 
-	para "とびら<GA>ひらい<TA!>"
+	para "とびら<GA>ひらいた！"
 	done
 
 RocketBaseB2FTransmitterText:
@@ -840,11 +832,11 @@ TeamRocketBaseB2F_MapEvents:
 	bg_event 17,  6, BGEVENT_READ, TeamRocketBaseB2FTransmitterScript
 	bg_event 17,  7, BGEVENT_READ, TeamRocketBaseB2FTransmitterScript
 	bg_event 17,  8, BGEVENT_READ, TeamRocketBaseB2FTransmitterScript
-	bg_event 26,  7, BGEVENT_ITEM, TeamRocketBaseB2FHiddenFullHeal
+	bg_event  7, 16, BGEVENT_ITEM, TeamRocketBaseB2FHiddenFullHeal
 
 	def_object_events
 	object_event 20, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_GRUNT_WITH_EXECUTIVE
-	object_event 20, 16, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_EXECUTIVE
+	object_event 20, 16, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_EXECUTIVE
 	object_event  5, 13, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_LANCE
 	object_event  9, 13, SPRITE_DRAGON, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_DRAGONITE
 	object_event  7,  5, SPRITE_VOLTORB, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketElectrode1, EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_1
@@ -855,5 +847,5 @@ TeamRocketBaseB2F_MapEvents:
 	object_event 22,  9, SPRITE_VOLTORB, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_3
 	object_event 25, 13, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM17, EVENT_TEAM_ROCKET_BASE_POPULATION
 	object_event  2,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM18, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 21, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM19, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 21, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM19, EVENT_TEAM_ROCKET_BASE_POPULATION
 	object_event  3, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FTMThief, EVENT_TEAM_ROCKET_BASE_B2F_TM_THIEF

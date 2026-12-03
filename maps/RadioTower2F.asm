@@ -108,7 +108,7 @@ RadioTower2FBookshelf:
 
 RadioTower2FSuperNerdText:
 	text "どこでも　ラジオ<WA>きけるからね！"
-	line "どこでも　ラジオ<WO>きいてくれよ！"
+	line "どこでも　ラジオを　きいてくれよ！"
 	done
 
 RadioTower2FTeacherText:
@@ -117,7 +117,7 @@ RadioTower2FTeacherText:
 	done
 
 RadioTower2FTeacherText_Rockets:
-	text "ラジオきょく<WO>せんりょう　して"
+	text "ラジオきょくを　せんりょう　して"
 	line "どうする　つもり　なのかしら<⋯>？"
 	done
 
@@ -135,13 +135,13 @@ RadioTower2FBlackBelt1Text:
 
 RadioTower2FBlackBelt2Text:
 	text "どこでも　けんがく　じゆう　だよ"
-	line "むかし<NO>よう<NI>やさしい"
-	cont "きょくちょう<NI>もどったんだよ！"
+	line "むかし<NO>ように　やさしい"
+	cont "きょくちょうに　もどったんだよ！"
 	done
 
 GruntM4SeenText:
 	text "３ねんまえ　<ROCKET>は"
-	line "かいさん<NI>おいこまれた<⋯>"
+	line "かいさんに　おいこまれた<⋯>"
 
 	para "だ<GA>われわれは"
 	line "ここで　ふっかつ　するのだ！"
@@ -170,14 +170,14 @@ GruntM5BeatenText:
 	done
 
 GruntM5AfterBattleText:
-	text "べつ<NI>おれたちは"
+	text "べつに　おれたちは"
 	line "わるいこと　してるわけ　じゃない！"
-	cont "ただ　すきなこと<WO>してるだけさ"
+	cont "ただ　すきなことを　してるだけさ"
 	done
 
 GruntM6SeenText:
 	text "おいおい！"
-	line "おれたち<NO>じゃま<WO>するんじゃねえ"
+	line "おれたち<NO>じゃまを　するんじゃねえ"
 	done
 
 GruntM6BeatenText:
@@ -185,14 +185,14 @@ GruntM6BeatenText:
 	done
 
 GruntM6AfterBattleText:
-	text "かんぶたち<WA>ここ<WO>のっとり"
-	line "でかいこと<WO>する　つもりらしい"
-	cont "さーて　なに<WO>するのかな？"
+	text "かんぶたち<WA>ここを　のっとり"
+	line "でかいことを　する　つもりらしい"
+	cont "さーて　なにを　するのかな？"
 	done
 
 GruntF2SeenText:
 	text "ほほほ！"
-	line "かんたん<NI>せんりょう　できて"
+	line "かんたんに　せんりょう　できて"
 	cont "たいくつ　だったの！"
 
 	para "あなた　たのしませて　くれる？"
@@ -240,12 +240,12 @@ RadioTower2F_MapEvents:
 	bg_event 13,  0, BGEVENT_READ, RadioTower2FPokemonRadioSign
 
 	def_object_events
-	object_event  5,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower2FSuperNerdScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 13,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower2FTeacherScript, -1
+	object_event  5,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower2FSuperNerdScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 13,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower2FTeacherScript, -1
 	object_event  1,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM4, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  8,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM5, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  4,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM6, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 10,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGruntF2, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 10,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntF2, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  0,  1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower2FBlackBelt1Script, EVENT_RADIO_TOWER_BLACKBELT_BLOCKS_STAIRS
 	object_event  1,  1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower2FBlackBelt2Script, EVENT_RADIO_TOWER_CIVILIANS_AFTER
 	object_event 12,  1, SPRITE_JIGGLYPUFF, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTowerJigglypuff, -1

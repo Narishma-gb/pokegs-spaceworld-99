@@ -21,7 +21,7 @@ MountMoonGiftShopLassScript:
 
 MountMoonGiftShopLassText:
 	text "おひさま<GA>しずむと"
-	line "ピッピ<GA>あそび<NI>くる　そうよ！"
+	line "ピッピ<GA>あそびに　くる　そうよ！"
 	done
 
 MountMoonGiftShop_MapEvents:

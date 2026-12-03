@@ -29,11 +29,13 @@ FastShip1FEnterShipScript:
 	pause 30
 	playsound SFX_BOAT
 	earthquake 30
-	blackoutmod FAST_SHIP_CABINS_SW_SSW_NW
 	clearevent EVENT_FAST_SHIP_HAS_ARRIVED
 	checkevent EVENT_FAST_SHIP_FIRST_TIME
 	iftrue .SkipGrandpa
+	checkevent EVENT_FAST_SHIP_EXPLAINED_MISSING_GIRL
+	iftrue .SkipGrandpa
 	setscene SCENE_FASTSHIP1F_MEET_GRANDPA
+	setevent EVENT_FAST_SHIP_EXPLAINED_MISSING_GIRL
 	end
 
 .SkipGrandpa:
@@ -123,14 +125,12 @@ WorriedGrandpaSceneRight:
 WorriedGrandpaSceneLeft:
 	appear FASTSHIP1F_GENTLEMAN
 	applymovement FASTSHIP1F_GENTLEMAN, FastShip1F_GrandpaRunsInMovement
-	playsound SFX_TACKLE
 	applymovement PLAYER, FastShip1F_PlayerHitByGrandpaMovement
 	applymovement FASTSHIP1F_GENTLEMAN, FastShip1F_GrandpaApproachesPlayerMovement
 	opentext
 	writetext FastShip1FGrandpaText
 	waitbutton
 	closetext
-	turnobject PLAYER, RIGHT
 	applymovement FASTSHIP1F_GENTLEMAN, FastShip1F_GrandpaRunsOutMovement
 	disappear FASTSHIP1F_GENTLEMAN
 	setscene SCENE_FASTSHIP1F_NOOP
@@ -206,18 +206,18 @@ FastShip1F_PlayerLeavesShipRightMovement:
 	step_end
 
 FastShip1FSailor1Text_ToVermilion:
-	text "こうそくせん　アクアごうは"
-	line "クチバシティ<NI>むかいます"
+	text "こうそくせん　コウジごうは"
+	line "クチバシティに　むかいます"
 
-	para "クチバ<NO>みなと<NI>つきましたら"
+	para "クチバ<NO>みなとに　つきましたら"
 	line "ほうそうで　おしらせします"
 	done
 
 FastShip1FSailor1Text_ToOlivine:
-	text "こうそくせん　アクアごうは"
-	line "アサギシティ<NI>むかいます"
+	text "こうそくせん　コウジごうは"
+	line "アサギシティに　むかいます"
 
-	para "アサギ<NO>みなと<NI>つきましたら"
+	para "アサギ<NO>みなとに　つきましたら"
 	line "ほうそうで　おしらせします"
 	done
 
@@ -226,21 +226,21 @@ FastShip1FSailor2Text_FirstTime:
 
 	para "#たち<GA>きずついたら"
 	line "ベッドで　やすむと　いいよ"
-	cont "みんな　げんき<NI>なるからね"
+	cont "みんな　げんきに　なるからね"
 	done
 
 FastShip1FSailor2Text:
 	text "きみ<NO>へや<WA>ここだよ"
 
 	para "ベッドで　やすめば"
-	line "#も　げんき<NI>なるからね"
+	line "#も　げんきに　なるからね"
 
 	para "ねている　あいだに"
-	line "みなと<NI>とうちゃく　するよ"
+	line "みなとに　とうちゃく　するよ"
 	done
 
 FastShip1FSailor3Text:
-	text "ふね<NI>の<TTE>る　きゃくは"
+	text "ふねに　のってる　きゃくは"
 	line "みんな　<TRAINER>　なんだ"
 
 	para "へやで　たいせん　あいてを"
@@ -251,20 +251,20 @@ FastShip1FGrandpaText:
 	text "ごめんよ　ぼうや！"
 	line "おじさん　あわててたから<⋯>！"
 
-	para "まごむすめ<GA>いなくな<TTE>ね"
+	para "まごむすめ<GA>いなくなってね"
 	line "さがしているんだよ！"
-	cont "ちいさい　おんなのこ　なんだが"
+	cont "ちいさい　おんなのこ　だよ！"
 	cont "みかけたら　おしえてくれ！"
 	done
 
 FastShip1FSailor1Text_InOlivine:
-	text "こうそくせん　アクアごうは"
-	line "アサギこう<NI>とうちゃくしまし<TA!>"
+	text "こうそくせん　コウジごうは"
+	line "アサギこうに　とうちゃくしました！"
 	done
 
 FastShip1FSailor1Text_InVermilion:
-	text "こうそくせん　アクアごうは"
-	line "クチバこう<NI>とうちゃくしまし<TA!>"
+	text "こうそくせん　コウジごうは"
+	line "クチバこうに　とうちゃくしました！"
 	done
 
 FastShip1F_MapEvents:

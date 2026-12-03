@@ -172,7 +172,7 @@ MahoganyMart1FBlackBeltText:
 	line "じっけん<WA>だいせいこう！"
 
 	para "コイキングじゃ　うれないが"
-	line "ギャラドスなら　うりもの<NI>なるぜ"
+	line "ギャラドスなら　うりものに　なるぜ"
 	done
 
 MahoganyMart1FBlackBeltText_LanceEntered:
@@ -199,8 +199,8 @@ MahoganyMart1FLanceStairsText:
 
 MahoganyMart1FLanceSplitUpText:
 	text "ワタル『<PLAYER>くん！"
-	line "てわけして　なか<WO>さぐろう！"
-	cont "おれから　さき<NI>いくよ！"
+	line "てわけして　なかを　さぐろう！"
+	cont "おれから　さきに　いくよ！"
 	done
 
 MahoganyMart1F_MapEvents:

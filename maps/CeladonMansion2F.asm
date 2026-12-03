@@ -14,22 +14,22 @@ CeladonMansion2FBookshelf:
 
 CeladonMansion2FComputerText:
 	text "<PLAYER>は"
-	line "<PC><NO>スイッチ<WO>いれ<TA!>"
+	line "<PC><NO>スイッチを　いれた！"
 
 	para "<⋯>　<⋯>　<⋯>"
 
-	para "でんし　メール<WO>かいてる"
+	para "でんし　メールを　かいてる"
 	line "とちゅう　みたいだ！"
 
 	para "<⋯>　<⋯>　<⋯>"
 
-	para "ひさしぶり<NI>カントーへ"
+	para "ひさしぶりに　カントーへ"
 	line "きて　ください！"
 
 	para "ずいぶん　さまがわり　したので"
 	line "おどろくと　おもいますよ！"
 
-	para "ジョウトで<WA>すがた<WO>みせない"
+	para "ジョウトで<WA>すがたを　みせない"
 	line "#も　たくさん　います"
 
 	para "<⋯>　プロデューサー　へ"

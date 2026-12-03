@@ -285,8 +285,8 @@ IlexForestHeadbuttGuyScript:
 	closetext
 	end
 
-IlexForestRevive:
-	itemball REVIVE
+IlexForestRepel:
+	itemball REPEL
 
 IlexForestHiddenEther:
 	hiddenitem ETHER, EVENT_ILEX_FOREST_HIDDEN_ETHER
@@ -302,9 +302,6 @@ IlexForestBoulder: ; unreferenced
 
 IlexForestSignpost:
 	jumptext IlexForestSignpostText
-
-IlexForestShrineScript:
-	jumptext Text_IlexForestShrine
 
 MovementData_Farfetchd_Pos1_Pos2:
 	big_step UP
@@ -536,11 +533,11 @@ MovementData_Farfetched_Pos9_Pos8_Down:
 
 IlexForestApprenticeIntroText:
 	text "どうしよう！"
-	line "おやかた<NI>おこられる！"
+	line "おやかたに　おこられる！"
 
 	para "スミ<NO>ざいりょうになる"
-	line "き<WO>きる　カモネギが"
-	cont "ゆくえふめい<NI>なっちゃっ<TA!>"
+	line "きを　きる　カモネギが"
+	cont "ゆくえふめいに　なっちゃった！"
 
 	para "くらくて　ひろい　ウバメのもりに"
 	line "ひとりじゃ　こわくて　すすめないよ"
@@ -549,7 +546,7 @@ IlexForestApprenticeIntroText:
 IlexForestApprenticeAfterText:
 	text "きみ　ありがとな！"
 
-	para "おれ　バッジ　も<TTE>ないから"
+	para "おれ　バッジ　もってないから"
 	line "おやかた<NO>#"
 	cont "おれ<NO>いうこと　きかないんだよ"
 	done
@@ -566,22 +563,22 @@ Text_CharcoalMasterIntro:
 	text "おお！　カモネギ！"
 	line "ぼうず<GA>みつけてくれたか！"
 
-	para "き<WO>きる　こいつ<GA>いないと"
+	para "きを　きる　こいつ<GA>いないと"
 	line "オレたち　スミ<GA>つくれねえ！"
 
 	para "ありがとうよ！"
-	line "れい<WO>しないと　いけねえな<⋯>"
+	line "れいを　しないと　いけねえな<⋯>"
 
-	para "そうだ！　こいつ<WO>も<TTE>きな！"
+	para "そうだ！　こいつを　もってきな！"
 	done
 
 Text_CharcoalMasterOutro:
 	text "そいつ<WA>ひでん　いあいぎり！！"
-	line "#<NI>おぼえさせて"
-	cont "ほそい　き<WO>きるんだ！"
+	line "#に　おぼえさせて"
+	cont "ほそい　きを　きるんだ！"
 
 	para "もっとも　ヒワダ<NO>ジムバッジを"
-	line "も<TTE>ないと　つかえないけどな"
+	line "もってないと　つかえないけどな"
 	done
 
 Text_CharcoalMasterTalkAfter:
@@ -590,16 +587,16 @@ Text_CharcoalMasterTalkAfter:
 	done
 
 Text_HeadbuttIntro:
-	text "なにしてるか<TTE>？"
+	text "なにしてるかって？"
 
-	para "ずつきで　き<WO>ゆらしてんだよ"
+	para "ずつきで　きを　ゆらしてんだよ"
 	line "おもしろいから"
-	cont "おまえさんも　や<TTE>みるぜよ！"
+	cont "おまえさんも　やってみるぜよ！"
 	done
 
 Text_HeadbuttOutro:
-	text "き<WO>ずつきで　ゆらすとだな"
-	line "たまー<NI>ねている"
+	text "きを　ずつきで　ゆらすとだな"
+	line "たまーに　ねている"
 	cont "#<GA>おちてくるぜよ"
 	done
 
@@ -609,12 +606,7 @@ IlexForestSignpostText:
 	cont "そらも　みえないほどです"
 
 	para "うすぐらいので　あしもとの"
-	line "おとしもの<NI>ちゅうい　してください"
-	done
-
-Text_IlexForestShrine:
-	text "ウバメのもり<NO>ほこら<⋯>"
-	line "もりのかみさま<WO>まつ<TTE>ある"
+	line "おとしものに　ちゅうい　してください"
 	done
 
 IlexForest_MapEvents:
@@ -632,20 +624,19 @@ IlexForest_MapEvents:
 	bg_event 27,  1, BGEVENT_ITEM, IlexForestHiddenEther
 	bg_event 17,  7, BGEVENT_ITEM, IlexForestHiddenSuperPotion
 	bg_event  9, 17, BGEVENT_ITEM, IlexForestHiddenFullHeal
-	bg_event  8, 22, BGEVENT_READ, IlexForestShrineScript
 
 	def_object_events
-	object_event 14, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition1, EVENT_ILEX_FOREST_FARFETCHD_1
-	object_event 15, 25, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition2, EVENT_ILEX_FOREST_FARFETCHD_2
-	object_event 20, 24, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition3, EVENT_ILEX_FOREST_FARFETCHD_3
-	object_event 29, 22, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition4, EVENT_ILEX_FOREST_FARFETCHD_4
-	object_event 28, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition5, EVENT_ILEX_FOREST_FARFETCHD_5
-	object_event 24, 35, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition6, EVENT_ILEX_FOREST_FARFETCHD_6
-	object_event 22, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition7, EVENT_ILEX_FOREST_FARFETCHD_7
-	object_event 15, 29, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition8, EVENT_ILEX_FOREST_FARFETCHD_8
-	object_event 10, 35, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition9, EVENT_ILEX_FOREST_FARFETCHD_9
-	object_event 6, 28, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition10, EVENT_ILEX_FOREST_FARFETCHD_10
-	object_event  7, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalApprenticeScript, EVENT_ILEX_FOREST_APPRENTICE
+	object_event 14, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition1, EVENT_ILEX_FOREST_FARFETCHD_1
+	object_event 15, 25, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition2, EVENT_ILEX_FOREST_FARFETCHD_2
+	object_event 20, 24, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition3, EVENT_ILEX_FOREST_FARFETCHD_3
+	object_event 29, 22, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition4, EVENT_ILEX_FOREST_FARFETCHD_4
+	object_event 28, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition5, EVENT_ILEX_FOREST_FARFETCHD_5
+	object_event 24, 35, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition6, EVENT_ILEX_FOREST_FARFETCHD_6
+	object_event 22, 31, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition7, EVENT_ILEX_FOREST_FARFETCHD_7
+	object_event 15, 29, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition8, EVENT_ILEX_FOREST_FARFETCHD_8
+	object_event 10, 35, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition9, EVENT_ILEX_FOREST_FARFETCHD_9
+	object_event  6, 28, SPRITE_BIRD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FarfetchdPosition10, EVENT_ILEX_FOREST_FARFETCHD_10
+	object_event  7, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalApprenticeScript, EVENT_ILEX_FOREST_APPRENTICE
 	object_event  5, 28, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalMasterScript, EVENT_ILEX_FOREST_CHARCOAL_MASTER
 	object_event 15, 14, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestHeadbuttGuyScript, -1
-	object_event 20, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestRevive, EVENT_ILEX_FOREST_REVIVE
+	object_event 20, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, IlexForestRepel, EVENT_ILEX_FOREST_REPEL

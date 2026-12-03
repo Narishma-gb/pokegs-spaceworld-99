@@ -103,27 +103,24 @@ NationalParkBugContestRelaxationSquareSign:
 NationalParkBugContestBattleNoticeSign:
 	jumptext NationalParkBugContestBattleNoticeText
 
-NationalParkBugContestTrainerTipsSign:
-	jumptext NationalParkBugContestTrainerTipsText
-
-NationalParkBugContestParlyzHeal:
-	itemball PARLYZ_HEAL
+NationalParkBugContestElixer:
+	itemball ELIXER
 
 NationalParkBugContestTMDig:
 	itemball TM_DIG
 
-NationalParkBugContestHiddenFullHeal:
-	hiddenitem FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL
+NationalParkBugContestHiddenGuardSpec:
+	hiddenitem GUARD_SPEC, EVENT_NATIONAL_PARK_HIDDEN_GUARD_SPEC
 
 BugCatchingContestant1AText:
-	text "ミキヤス『ゆうしょう<WA>このボク！"
+	text "ヤスオ『ゆうしょう<WA>このボク！"
 	line "じゃま　するなよな！"
 	done
 
 BugCatchingContestant2AText:
-	text "ヨウジ『オレ<NO>パラセクト"
-	line "キノコのほうし　つか<TTE>"
-	cont "でてきた　#<WO>ねむらせるぜ"
+	text "コウサク『オレ<NO>パラセクト"
+	line "キノコのほうし　つかって"
+	cont "でてきた　#を　ねむらせるぜ"
 	done
 
 BugCatchingContestant3AText:
@@ -132,19 +129,19 @@ BugCatchingContestant3AText:
 	done
 
 BugCatchingContestant4AText:
-	text "アキヒト『ゆうしょう<WA>いいから"
+	text "マサオ『ゆうしょう<WA>いいから"
 	line "めずらしい　#　さがしとるよ"
 	done
 
 BugCatchingContestant5AText:
-	text "サダオ『<⋯>　しー"
+	text "タカシ『<⋯>　しー"
 	line "ストライク<GA>にげるだろ　あとでな"
 	done
 
 BugCatchingContestant6AText:
 	text "ユウイチ『むし#を"
 	line "つかまえるときも　よわらせてから"
-	cont "ボール<WO>なげるの<GA>だいじだね"
+	cont "ボールを　なげるの<GA>だいじだね"
 	done
 
 BugCatchingContestant7AText:
@@ -152,8 +149,10 @@ BugCatchingContestant7AText:
 	line "むし#　あつめる<NO>おかしい？"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 BugCatchingContestant8AText:
-	text "トモミチ『うまれてから　ずっと"
+	text "カズト『うまれてから　ずっと"
 	line "むし#だけ　つかまえてる！"
 	cont "そんな　ぼく<GA>まけるわけないだろ！"
 	done
@@ -164,7 +163,7 @@ BugCatchingContestant9AText:
 	done
 
 BugCatchingContestant10AText:
-	text "トモユキ『むし#<NO>こと"
+	text "ケンタ『むし#<NO>こと"
 	line "たくさん　べんきょう　したからね"
 	cont "かならず　ゆうしょう　するよ！"
 	done
@@ -175,21 +174,13 @@ NationalParkBugContestRelaxationSquareText:
 	done
 
 NationalParkBugContestBattleNoticeText:
-	text "チラシ<GA>は<TTE>　ある！"
+	text "チラシ<GA>はって　ある！"
 
 	para "#　しょうぶは"
 	line "くさむら　だけで　おねがいします"
 
 	para "<⋯>しぜん　こうえん"
 	line "かんり　じむしょ　より<⋯>"
-	done
-
-NationalParkBugContestTrainerTipsText:
-	text "おとくな　けいじばん！"
-
-	para "メールのがめんで"
-	line "スタートボタン<WO>プッシュ！"
-	cont "メール<WO>プリントできます！"
 	done
 
 NationalParkBugContest_MapEvents:
@@ -206,8 +197,7 @@ NationalParkBugContest_MapEvents:
 	def_bg_events
 	bg_event 14, 44, BGEVENT_READ, NationalParkBugContestRelaxationSquareSign
 	bg_event 27, 31, BGEVENT_READ, NationalParkBugContestBattleNoticeSign
-	bg_event  6, 47, BGEVENT_ITEM, NationalParkBugContestHiddenFullHeal
-	bg_event 12,  4, BGEVENT_READ, NationalParkBugContestTrainerTipsSign
+	bg_event  6, 47, BGEVENT_ITEM, NationalParkBugContestHiddenGuardSpec
 
 	def_object_events
 	object_event 19, 29, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant1AScript, EVENT_BUG_CATCHING_CONTESTANT_1A
@@ -220,5 +210,5 @@ NationalParkBugContest_MapEvents:
 	object_event 11, 27, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant8AScript, EVENT_BUG_CATCHING_CONTESTANT_8A
 	object_event 16,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant9AScript, EVENT_BUG_CATCHING_CONTESTANT_9A
 	object_event 17, 34, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant10AScript, EVENT_BUG_CATCHING_CONTESTANT_10A
-	object_event 35, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkBugContestParlyzHeal, EVENT_NATIONAL_PARK_PARLYZ_HEAL
+	object_event 35, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkBugContestElixer, EVENT_NATIONAL_PARK_ELIXER
 	object_event  1, 43, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkBugContestTMDig, EVENT_NATIONAL_PARK_TM_DIG

@@ -78,19 +78,10 @@ TrainerBurglarCorey:
 	closetext
 	end
 
-FastShipLazySailorScript:
-	playmusic MUSIC_HIKER_ENCOUNTER
-	faceplayer
-	opentext
-	writetext SailorStanlySeenText
-	waitbutton
-	closetext
-	winlosstext SailorStanlyBeatenText, 0
-	loadtrainer SAILOR, STANLY
-	startbattle
-	reloadmap
-	special HealParty
-	setevent EVENT_BEAT_SAILOR_STANLY
+TrainerSailorStanly:
+	trainer SAILOR, STANLY, EVENT_BEAT_SAILOR_STANLY, SailorStanlySeenText, SailorStanlyBeatenText, 0, .Script
+
+.Script:
 	opentext
 	writetext SailorStanlyAfterBattleText
 	waitbutton
@@ -132,8 +123,8 @@ FastShipLazySailorLeavesMovement2:
 	step_end
 
 CooltrainermSeanSeenText:
-	text "カントーへ　い<TTE>"
-	line "うでだめし　<WO>するんだよ！"
+	text "カントーへ　いって"
+	line "うでだめし　を　するんだよ！"
 	done
 
 CooltrainermSeanBeatenText:
@@ -148,7 +139,7 @@ CooltrainermSeanAfterBattleText:
 
 CooltrainerfCarolSeenText:
 	text "あたしも　チャンピオンを"
-	line "めざして　がんば<TTE>るの！"
+	line "めざして　がんばってるの！"
 	done
 
 CooltrainerfCarolBeatenText:
@@ -158,12 +149,12 @@ CooltrainerfCarolBeatenText:
 
 CooltrainerfCarolAfterBattleText:
 	text "いつか　きっと"
-	line "あなた<NI>か<TTE>　みせるわ！"
+	line "あなたに　かって　みせるわ！"
 	done
 
 PokemaniacEthanSeenText:
 	text "カントー<NO>にんき　ディージェイ"
-	line "リリスちゃん<WO>し<TTE>る？"
+	line "リリスちゃんを　しってる？"
 	done
 
 PokemaniacEthanBeatenText:
@@ -173,7 +164,7 @@ PokemaniacEthanBeatenText:
 PokemaniacEthanAfterBattleText:
 	text "リリスちゃんも　いいけど"
 	line "クルミちゃん　サイコー！"
-	cont "ジョウトのラジオ<WO>ききたい！"
+	cont "ジョウトのラジオを　ききたい！"
 	done
 
 HikerNolandSeenText:
@@ -186,14 +177,14 @@ HikerNolandBeatenText:
 	done
 
 HikerNolandAfterBattleText:
-	text "<WATASHI><WO>まんぞく　させるような"
+	text "<WATASHI>を　まんぞく　させるような"
 	line "けわしい　やまが"
 	cont "カントーにも　あるんだろうか？"
 	done
 
 SailorStanlySeenText:
 	text "いかにも　オレ<WA>ふなのりだ！"
-	line "しかし　サボ<TTE>いた　わけじゃない！"
+	line "しかし　サボっていた　わけじゃない！"
 	cont "だれも　いない　へやだったから"
 	cont "ちょっと　ひるね　してただけだ<⋯>！"
 
@@ -202,18 +193,21 @@ SailorStanlySeenText:
 	done
 
 SailorStanlyBeatenText:
-	text "すまん！"
-	line "オレ<GA>わるかっ<TA!>"
+	text "ごめんなさい"
+	line "オレ<GA>まちがってましたー！"
 	done
 
 SailorStanlyAfterBattleText:
 	text "ふなのり<WA>ちからしごと"
-	line "ほんと<NI>つかれるんだよ<⋯>"
+	line "ほんとに　つかれるんだよ<⋯>"
+
+	para "って　こどもに　いいわけしても"
+	line "しかた　ないか<⋯>"
 	done
 
 GentlemanEdwardSeenText:
 	text "うーむ　こまった"
-	line "だいじなもの<WO>なくして　しまった"
+	line "だいじなものを　なくして　しまった"
 	done
 
 GentlemanEdwardBeatenText:
@@ -242,7 +236,7 @@ BurglarCoreyAfterBattleText:
 	text "キレイな　コインを"
 	line "へやで　ひろっちゃったよ"
 
-	para "まえ<NI>このへや<WO>つか<TTE>た"
+	para "まえに　このへやを　つかってた"
 	line "きゃく<GA>おとしたのかな<⋯>？"
 	done
 
@@ -266,6 +260,6 @@ FastShipCabins_NNW_NNE_NE_MapEvents:
 	object_event  1,  5, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfCarol, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
 	object_event  1,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacEthan, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 	object_event  4, 17, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerNoland, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
-	object_event  4, 26, SPRITE_SAILOR, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FastShipLazySailorScript, EVENT_FAST_SHIP_CABINS_NNW_NNE_NE_SAILOR
+	object_event  4, 26, SPRITE_SAILOR, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerSailorStanly, EVENT_FAST_SHIP_CABINS_NNW_NNE_NE_SAILOR
 	object_event  7, 30, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerGentlemanEdward, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
 	object_event  2, 30, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerBurglarCorey, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND

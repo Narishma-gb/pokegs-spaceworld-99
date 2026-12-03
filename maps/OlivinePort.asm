@@ -26,7 +26,6 @@ OlivinePortLeaveShipScript:
 	appear OLIVINEPORT_SAILOR1
 	setscene SCENE_OLIVINEPORT_ASK_ENTER_SHIP
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	blackoutmod OLIVINE_CITY
 	end
 
 OlivinePortSailorAtGangwayScript:
@@ -89,9 +88,6 @@ OlivinePortWalkUpToShipScript:
 	ifequal WEDNESDAY, .NextShipFriday
 	ifequal THURSDAY, .NextShipFriday
 .FirstTime:
-	writetext OlivinePortAskBoardText
-	yesorno
-	iffalse OlivinePortNotRidingMoveAwayScript
 	writetext OlivinePortAskTicketText
 	promptbutton
 	checkitem S_S_TICKET
@@ -127,19 +123,6 @@ OlivinePortWalkUpToShipScript:
 .skip:
 	end
 
-OlivinePortNotRidingScript:
-	writetext OlivinePortComeAgainText
-	waitbutton
-	closetext
-	end
-
-OlivinePortNotRidingMoveAwayScript:
-	writetext OlivinePortComeAgainText
-	waitbutton
-	closetext
-	applymovement PLAYER, OlivinePortCannotEnterFastShipMovement
-	end
-
 OlivinePortSailorAfterHOFScript:
 	faceplayer
 	opentext
@@ -154,9 +137,6 @@ OlivinePortSailorAfterHOFScript:
 	ifequal WEDNESDAY, .NextShipFriday
 	ifequal THURSDAY, .NextShipFriday
 .FirstTime:
-	writetext OlivinePortAskBoardText
-	yesorno
-	iffalse OlivinePortNotRidingScript
 	writetext OlivinePortAskTicketText
 	promptbutton
 	checkitem S_S_TICKET
@@ -231,9 +211,6 @@ OlivinePortCooltrainerFScript:
 	turnobject OLIVINEPORT_COOLTRAINER_F, DOWN
 	end
 
-OlivinePortHiddenProtein:
-	hiddenitem PROTEIN, EVENT_OLIVINE_PORT_HIDDEN_PROTEIN
-
 OlivinePortEnterFastShipMovement:
 	step DOWN
 	step_end
@@ -292,31 +269,22 @@ OlivinePortCantBoardText:
 	text "ふねに<WA>のれません！"
 	done
 
-OlivinePortAskBoardText:
-	text "ようこそ！"
-	line "こうそくせん　アクアごうへ！"
-	cont "じょうせん　しますか？"
-	done
-
 OlivinePortAskTicketText:
-	text "それでは　チケットを　はいけんします"
-	done
-
-OlivinePortComeAgainText:
-	text "また<NO>ごりようを"
-	line "よろしく　おねがいします"
+	text "ようこそ！"
+	line "こうそくせん　コウジごうへ！"
+	cont "おきゃくさん　チケットは？"
 	done
 
 OlivinePortFlashTicketText:
 	text "<PLAYER><WA>せんいんに"
-	line "ふねのチケット<WO>みせ<TA!>"
+	line "ふねのチケットを　みせた！"
 
 	para "はい！　けっこう　です！"
 	done
 
 OlivinePortNoTicketText:
 	text "<PLAYER><WA>せんいんに"
-	line "チケット<WO>みせようとした<⋯>"
+	line "チケットを　みせようとした<⋯>"
 	cont "チケットが<⋯>　ない<⋯>！"
 
 	para "<⋯>もうしわけ　ありません！"
@@ -337,21 +305,21 @@ OlivinePortFridayShipText:
 
 OlivinePortFishingGuru1Text:
 	text "ほかで<WA>なかなか　つれない"
-	line "シェルダー<GA>よく　つれるんだ！"
+	line "キングラー<GA>よく　つれるんだ！"
 	done
 
 OlivinePortFishingGuru2Text:
 	text "キミ　つりざおを"
-	line "なんぼん　も<TTE>る？"
+	line "なんぼん　もってる？"
 
-	para "つりざお<NO>しゅるいによ<TTE>"
+	para "つりざお<NO>しゅるいによって"
 	line "つりやすい　#<GA>かわるんだ！"
 	done
 
 OlivinePortYoungsterText:
-	text "こうそくせん　アクアごうは"
+	text "こうそくせん　コウジごうは"
 	line "ジェットのちからで　すこし　ういて"
-	cont "うみのうえ<WO>はしるんだぜ！"
+	cont "うみのうえを　はしるんだぜ！"
 	done
 
 OlivinePortCooltrainerFText:
@@ -361,7 +329,7 @@ OlivinePortCooltrainerFText:
 	done
 
 OlivinePortSailorBeforeHOFText:
-	text "うみ<NI>おっこちたら"
+	text "うみに　おっこちたら"
 	line "あぶない　からね"
 	cont "このさき<WA>いっちゃ　ダメだよ"
 	done
@@ -377,7 +345,6 @@ OlivinePort_MapEvents:
 	coord_event  7, 15, SCENE_OLIVINEPORT_ASK_ENTER_SHIP, OlivinePortWalkUpToShipScript
 
 	def_bg_events
-	bg_event  1, 22, BGEVENT_ITEM, OlivinePortHiddenProtein
 
 	def_object_events
 	object_event  7, 23, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivinePortSailorAtGangwayScript, EVENT_OLIVINE_PORT_SAILOR_AT_GANGWAY

@@ -100,3 +100,8 @@ SECTION "Bank 1c Overdump", ROMX[$7fff], BANK[28]
 SECTION "Bank 25 Overdump", ROMX[$7daa], BANK[37]
 
 INCLUDE "overdump/bank_25.asm"
+
+
+SECTION "Bank 27 Overdump", ROMX[$7ff6], BANK[39]
+
+INCLUDE "overdump/bank_27.asm"

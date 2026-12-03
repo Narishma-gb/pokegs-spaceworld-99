@@ -66,7 +66,7 @@ CeladonGameCornerFisherScript:
 	writetext CeladonGameCornerFisherText2
 	waitbutton
 	closetext
-	turnobject LAST_TALKED, LEFT
+	turnobject CELADONGAMECORNER_TEACHER, LEFT
 	end
 
 .GiveCoins:
@@ -80,14 +80,14 @@ CeladonGameCornerFisherScript:
 	writetext CeladonGameCornerFisherNoCoinCaseText
 	waitbutton
 	closetext
-	turnobject LAST_TALKED, LEFT
+	turnobject CELADONGAMECORNER_TEACHER, LEFT
 	end
 
 .FullCoinCase:
 	writetext CeladonGameCornerFisherFullCoinCaseText
 	waitbutton
 	closetext
-	turnobject LAST_TALKED, LEFT
+	turnobject CELADONGAMECORNER_TEACHER, LEFT
 	end
 
 CeladonGymGuideScript:
@@ -99,7 +99,7 @@ CeladonGameCornerGrampsScript:
 	writetext CeladonGameCornerGrampsText
 	waitbutton
 	closetext
-	turnobject CELADONGAMECORNER_GRAMPS, LEFT
+	turnobject CELADONGAMECORNER_GYM_GUIDE, LEFT
 	end
 
 CeladonGameCornerPoster1Script:
@@ -108,18 +108,8 @@ CeladonGameCornerPoster1Script:
 CeladonGameCornerPoster2Script:
 	jumptext CeladonGameCornerPoster2Text
 
-CeladonGameCornerLuckySlotMachineScript:
-	random 6
-	ifequal 0, CeladonGameCornerSlotMachineScript
-	reanchormap
-	setval FALSE
-	special SlotMachine
-	closetext
-	end
-
 CeladonGameCornerSlotMachineScript:
 	reanchormap
-	setval TRUE
 	special SlotMachine
 	closetext
 	end
@@ -151,7 +141,7 @@ CeladonGameCornerReceptionistText:
 
 	para "ゲームで　ためた　コインは"
 	line "となり<NO>こうかんじょで"
-	cont "すきな　けいひん<NI>してくださいね！"
+	cont "すきな　けいひんに　してくださいね！"
 	done
 
 CeladonGameCornerPokefanMText:
@@ -191,13 +181,13 @@ CeladonGameCornerFisherText1:
 CeladonGameCornerFisherText2:
 	text "がっはっは！"
 
-	para "ひと<NI>しんせつ<WO>すると"
+	para "ひとに　しんせつを　すると"
 	line "きもち<GA>いい　のーっ！"
 	done
 
 CeladonGameCornerFisherNoCoinCaseText:
 	text "おっと　ぼうず！"
-	line "コインケース<WO>も<TTE>ないな"
+	line "コインケースを　もってないな"
 	cont "それじゃ　コイン<WA>ゆずれんなあ"
 	done
 
@@ -213,7 +203,7 @@ CeladonGymGuideText:
 	cont "スロットで　あそぶのかい？"
 
 	para "オレも　けいひん<NO>#を"
-	line "ねら<TTE>るんだけどよー<⋯>"
+	line "ねらってるんだけどよー<⋯>"
 	cont "なかなか　コイン<GA>たまらなくて"
 	done
 
@@ -228,19 +218,17 @@ CeladonGameCornerPoster1Text:
 
 	para "ポスター<NO>うらに<⋯>"
 
-	para "なにも　なかっ<TA!>"
+	para "なにも　なかった！"
 	done
 
 CeladonGameCornerPoster2Text:
-	text "あ！"
-
-	para "ポスター<NO>うらに<⋯>"
-
-	para "なにも　なかっ<TA!>"
+	text "きれいな　おねえさんの"
+	line "ポスターだ！"
 	done
 
 CeladonGameCornerLighterText:
-	text "ライター<GA>おいてある！"
+	text "タバコと　ライター<GA>おいてある"
+	line "はいざら<GA>すいがらで　いっぱい"
 	done
 
 CeladonGameCornerSodaCanText:
@@ -267,44 +255,43 @@ CeladonGameCorner_MapEvents:
 	bg_event  1, 11, BGEVENT_LEFT, CeladonGameCornerCardFlipScript
 	bg_event  6,  6, BGEVENT_READ, CeladonGameCornerCardFlipScript
 	bg_event  6,  7, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  6,  8, BGEVENT_READ, CeladonGameCornerCardFlipScript
+	bg_event  6,  8, BGEVENT_READ, CeladonGameCornerSlotMachineScript
 	bg_event  6,  9, BGEVENT_READ, CeladonGameCornerSodaCanScript
 	bg_event  6, 10, BGEVENT_READ, CeladonGameCornerCardFlipScript
 	bg_event  6, 11, BGEVENT_RIGHT, CeladonGameCornerCardFlipScript
-	bg_event  7,  6, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event  7,  7, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event  7,  8, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event  7,  9, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
+	bg_event  7,  6, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  7,  7, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  7,  8, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  7,  9, BGEVENT_READ, CeladonGameCornerSlotMachineScript
 	bg_event  7, 10, BGEVENT_READ, CeladonGameCornerSlotMachineScript
-	bg_event  7, 11, BGEVENT_LEFT, CeladonGameCornerLuckySlotMachineScript
-	bg_event 12,  6, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 12,  7, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 12,  8, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 12,  9, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 12, 10, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 12, 11, BGEVENT_RIGHT, CeladonGameCornerLuckySlotMachineScript
-	bg_event 13,  6, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 13,  7, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 13,  8, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 13,  9, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 13, 10, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 13, 11, BGEVENT_LEFT, CeladonGameCornerLuckySlotMachineScript
-	bg_event 18,  6, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 18,  7, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
+	bg_event  7, 11, BGEVENT_LEFT, CeladonGameCornerSlotMachineScript
+	bg_event 12,  6, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 12,  7, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 12,  8, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 12,  9, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 12, 10, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 12, 11, BGEVENT_RIGHT, CeladonGameCornerCardFlipScript
+	bg_event 13,  6, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 13,  7, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 13,  8, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 13,  9, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 13, 10, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 13, 11, BGEVENT_LEFT, CeladonGameCornerSlotMachineScript
+	bg_event 18,  6, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 18,  7, BGEVENT_READ, CeladonGameCornerSlotMachineScript
 	bg_event 18,  8, BGEVENT_READ, CeladonGameCornerLighterScript
-	bg_event 18,  9, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 18, 10, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
-	bg_event 18, 11, BGEVENT_RIGHT, CeladonGameCornerLuckySlotMachineScript
+	bg_event 18,  9, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 18, 10, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event 18, 11, BGEVENT_RIGHT, CeladonGameCornerSlotMachineScript
 	bg_event 15,  0, BGEVENT_READ, CeladonGameCornerPoster1Script
 	bg_event  9,  0, BGEVENT_READ, CeladonGameCornerPoster2Script
 
 	def_object_events
-	object_event  5,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerClerkScript, -1
-	object_event  3,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerReceptionistScript, -1
-	object_event 14, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerPokefanMScript, -1
-	object_event 17,  7, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerTeacherScript, -1
-	object_event 11,  7, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFishingGuruScript, -1
-	object_event  8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
-	object_event  8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, NITE, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
-	object_event 11,  3, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGymGuideScript, -1
-	object_event  2,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerGrampsScript, -1
+	object_event  5,  2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerClerkScript, -1
+	object_event  3,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerReceptionistScript, -1
+	object_event 14, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerPokefanMScript, -1
+	object_event 17,  7, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerTeacherScript, -1
+	object_event 11,  7, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFishingGuruScript, -1
+	object_event  8, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerFisherScript, -1
+	object_event 11,  3, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymGuideScript, -1
+	object_event  2,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGameCornerGrampsScript, -1

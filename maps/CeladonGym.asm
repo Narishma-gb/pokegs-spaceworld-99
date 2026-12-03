@@ -114,7 +114,7 @@ ErikaBeforeBattleText:
 	text "エリカ『はあーい<⋯>"
 	line "よい　おてんき　ですね"
 	cont "<⋯>　つい　ウトウト"
-	cont "ねむ<TTE>　しまい　そうだわ<⋯>"
+	cont "ねむって　しまい　そうだわ<⋯>"
 
 	para "わたくし　タマムシ　ジムの"
 	line "エリカと　もうします"
@@ -141,21 +141,15 @@ ErikaBeatenText:
 
 PlayerReceivedRainbowBadgeText:
 	text "<PLAYER>は"
-	line "レインボーバッジ<WO>もらっ<TA!>"
+	line "レインボーバッジを　もらった！"
 	done
 
 ErikaExplainTMText:
 	text "エリカ『すばらしい　しあい　でしたわ"
 	line "わたくし　かんどう　いたしました"
-	cont "こ<NO><TM><WO>さしあげますわ"
-
-	para "ギガドレイン　とい<TTE>"
-	line "あたえた　ダメージ<NO>はんぶんが"
-	cont "#<NO>えいよう<NI>なる"
-	cont "すばらしい　わざ　です"
 
 	para "よろしかったら"
-	line "おつかい<NI>な<TTE>"
+	line "これを　おつかいに　なって"
 	done
 
 ErikaAfterBattleText:
@@ -163,13 +157,12 @@ ErikaAfterBattleText:
 	line "くやしい　も<NO>ですね<⋯>"
 
 	para "しかし　つよい　かた<GA>いらっしゃる"
-	line "こと<WA>はげみにも　なりますわ"
+	line "こと<WA>はげみにも　なります"
 	done
 
 LassMichelleSeenText:
-	text "<KOKO_WA>ねー！"
-	line "おんなのこ　しか"
-	cont "はいっちゃ　いけないの！"
+	text "<KOKO_WA>ねー！　おんなのこ　しか"
+	line "はいっちゃ　いけないの！"
 	done
 
 LassMichelleBeatenText:
@@ -177,8 +170,8 @@ LassMichelleBeatenText:
 	done
 
 LassMichelleAfterBattleText:
-	text "べつ<NI>おとこのこが"
-	line "きらい<TTE>　わけ　じゃないの"
+	text "べつに　おとこのこが"
+	line "きらいって　わけ　じゃないの"
 
 	para "おんなのこ　どうし　でしか"
 	line "できない　はなしも　あるでしょ"
@@ -186,7 +179,7 @@ LassMichelleAfterBattleText:
 
 PicnickerTanyaSeenText:
 	text "えーっ　#しょうぶ　なの？"
-	line "どきどき　するけど　や<TTE>みようかな"
+	line "どきどき　するけど　やってみようかな"
 	done
 
 PicnickerTanyaBeatenText:
@@ -194,13 +187,13 @@ PicnickerTanyaBeatenText:
 	done
 
 PicnickerTanyaAfterBattleText:
-	text "えーっ　そんな<NI>バッジも<TTE>るの"
+	text "えーっ　そんなに　バッジもってるの"
 	line "だったら　かてないよお"
 	done
 
 BeautyJuliaSeenText:
 	text "あら？　おはなと　<WATASHI>"
-	line "どっち<NI>みとれたの？"
+	line "どっちに　みとれたの？"
 	done
 
 BeautyJuliaBeatenText:
@@ -209,11 +202,11 @@ BeautyJuliaBeatenText:
 
 BeautyJuliaAfterBattleText:
 	text "どうしたら　エリカさん　みたいに"
-	line "おしとやか<NI>なれるのかしら？"
+	line "おしとやかに　なれるのかしら？"
 	done
 
 TwinsJoAndZoe1SeenText:
-	text "エリカおねえちゃん<NI>おそわった"
+	text "エリカおねえちゃんに　おそわった"
 	line "#のわざ　みせる　でしゅ！"
 	done
 
@@ -254,7 +247,7 @@ CeladonGym_MapEvents:
 	bg_event  6, 15, BGEVENT_READ, CeladonGymStatue
 
 	def_object_events
-	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
+	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
 	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerLassMichelle, -1
 	object_event  2,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerPicnickerTanya, -1
 	object_event  3,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBeautyJulia, -1

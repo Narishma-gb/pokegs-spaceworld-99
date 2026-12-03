@@ -2,9 +2,7 @@
 	const TEAMROCKETBASEB1F_ROCKET1
 	const TEAMROCKETBASEB1F_ROCKET2
 	const TEAMROCKETBASEB1F_SCIENTIST
-	const TEAMROCKETBASEB1F_POKE_BALL1
-	const TEAMROCKETBASEB1F_POKE_BALL2
-	const TEAMROCKETBASEB1F_POKE_BALL3
+	const TEAMROCKETBASEB1F_POKE_BALL
 
 TeamRocketBaseB1F_MapScripts:
 	def_scene_scripts
@@ -26,8 +24,6 @@ SecurityCamera1a:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 19, 2
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -35,8 +31,6 @@ SecurityCamera1a:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 19, 2
 	appear TEAMROCKETBASEB1F_ROCKET1
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement1
@@ -51,8 +45,6 @@ SecurityCamera1b:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 19, 3
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -60,8 +52,6 @@ SecurityCamera1b:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 19, 3
 	appear TEAMROCKETBASEB1F_ROCKET1
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement1
@@ -76,8 +66,6 @@ SecurityCamera2a:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 4, 7
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -85,8 +73,6 @@ SecurityCamera2a:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 12, 5
 	appear TEAMROCKETBASEB1F_ROCKET1
@@ -102,8 +88,6 @@ SecurityCamera2b:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 4, 8
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -111,8 +95,6 @@ SecurityCamera2b:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 12, 5
 	appear TEAMROCKETBASEB1F_ROCKET1
@@ -128,8 +110,6 @@ SecurityCamera3a:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 19, 6
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -137,8 +117,6 @@ SecurityCamera3a:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 25, 11
 	appear TEAMROCKETBASEB1F_ROCKET1
@@ -154,8 +132,6 @@ SecurityCamera3b:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 19, 7
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -163,8 +139,6 @@ SecurityCamera3b:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 25, 12
 	appear TEAMROCKETBASEB1F_ROCKET1
@@ -180,8 +154,6 @@ SecurityCamera4:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 17, 16
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -189,8 +161,6 @@ SecurityCamera4:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 25, 11
 	appear TEAMROCKETBASEB1F_ROCKET1
@@ -206,8 +176,6 @@ SecurityCamera5:
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
 	iftrue NoSecurityCamera
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 3, 16
 	appear TEAMROCKETBASEB1F_ROCKET1
 	turnobject PLAYER, LEFT
@@ -215,8 +183,6 @@ SecurityCamera5:
 	scall TrainerCameraGrunt1
 	ifequal TRUE, NoSecurityCamera
 	scall PlaySecurityCameraSounds
-	showemote EMOTE_SHOCK, PLAYER, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject PLAYER, RIGHT
 	moveobject TEAMROCKETBASEB1F_ROCKET1, 14, 16
 	appear TEAMROCKETBASEB1F_ROCKET1
@@ -272,186 +238,295 @@ PlaySecurityCameraSounds:
 ExplodingTrap1:
 	checkevent EVENT_EXPLODING_TRAP_1
 	iftrue NoExplodingTrap
-	scall KoffingExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_1
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap1
 
 ExplodingTrap2:
 	checkevent EVENT_EXPLODING_TRAP_2
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_2
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap2
+
 ExplodingTrap3:
 	checkevent EVENT_EXPLODING_TRAP_3
 	iftrue NoExplodingTrap
-	scall GeodudeExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_3
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap3
 
 ExplodingTrap4:
 	checkevent EVENT_EXPLODING_TRAP_4
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_4
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap4
+
 ExplodingTrap5:
 	checkevent EVENT_EXPLODING_TRAP_5
 	iftrue NoExplodingTrap
-	scall GeodudeExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_5
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap5
+
 ExplodingTrap6:
 	checkevent EVENT_EXPLODING_TRAP_6
 	iftrue NoExplodingTrap
-	scall KoffingExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_6
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap6
 
 ExplodingTrap7:
 	checkevent EVENT_EXPLODING_TRAP_7
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_7
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap7
+
 ExplodingTrap8:
 	checkevent EVENT_EXPLODING_TRAP_8
 	iftrue NoExplodingTrap
-	scall KoffingExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_8
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap8
+
 ExplodingTrap9:
 	checkevent EVENT_EXPLODING_TRAP_9
 	iftrue NoExplodingTrap
-	scall KoffingExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_9
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap9
 
 ExplodingTrap10:
 	checkevent EVENT_EXPLODING_TRAP_10
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_10
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap10
 
 ExplodingTrap11:
 	checkevent EVENT_EXPLODING_TRAP_11
 	iftrue NoExplodingTrap
 	scall GeodudeExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_11
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap11
+
 ExplodingTrap12:
 	checkevent EVENT_EXPLODING_TRAP_12
 	iftrue NoExplodingTrap
-	scall GeodudeExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_12
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap12
+
 ExplodingTrap13:
 	checkevent EVENT_EXPLODING_TRAP_13
 	iftrue NoExplodingTrap
-	scall GeodudeExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_13
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap13
+
 ExplodingTrap14:
 	checkevent EVENT_EXPLODING_TRAP_14
 	iftrue NoExplodingTrap
-	scall KoffingExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_14
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap14
 
 ExplodingTrap15:
 	checkevent EVENT_EXPLODING_TRAP_15
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_15
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap15
 
 ExplodingTrap16:
 	checkevent EVENT_EXPLODING_TRAP_16
 	iftrue NoExplodingTrap
 	scall KoffingExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_16
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap16
 
 ExplodingTrap17:
 	checkevent EVENT_EXPLODING_TRAP_17
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_17
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap17
+
 ExplodingTrap18:
 	checkevent EVENT_EXPLODING_TRAP_18
 	iftrue NoExplodingTrap
-	scall GeodudeExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_18
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap18
+
 ExplodingTrap19:
 	checkevent EVENT_EXPLODING_TRAP_19
 	iftrue NoExplodingTrap
-	scall GeodudeExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_19
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap19
 
 ExplodingTrap20:
 	checkevent EVENT_EXPLODING_TRAP_20
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_20
 	end
 
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap20
+
 ExplodingTrap21:
 	checkevent EVENT_EXPLODING_TRAP_21
 	iftrue NoExplodingTrap
-	scall KoffingExplodingTrap
+	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_21
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap21
 
 ExplodingTrap22:
 	checkevent EVENT_EXPLODING_TRAP_22
 	iftrue NoExplodingTrap
 	scall VoltorbExplodingTrap
+	ifequal DRAW, .loop
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_22
 	end
+
+.loop:
+	reloadmapafterbattle
+	sjump ExplodingTrap22
 
 VoltorbExplodingTrap:
 	special FadeOutToWhite
 	cry VOLTORB
 	special FadeInFromWhite
 	setlasttalked -1
-	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
-	loadwildmon VOLTORB, 23
+	loadwildmon VOLTORB, 21
 	startbattle
 	end
 
@@ -460,7 +535,6 @@ GeodudeExplodingTrap:
 	cry GEODUDE
 	special FadeInFromWhite
 	setlasttalked -1
-	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon GEODUDE, 21
 	startbattle
 	end
@@ -470,7 +544,6 @@ KoffingExplodingTrap:
 	cry KOFFING
 	special FadeInFromWhite
 	setlasttalked -1
-	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon KOFFING, 21
 	startbattle
 	end
@@ -478,13 +551,13 @@ KoffingExplodingTrap:
 NoExplodingTrap:
 	end
 
-TrainerScientistJed:
-	trainer SCIENTIST, JED, EVENT_BEAT_SCIENTIST_JED, ScientistJedSeenText, ScientistJedBeatenText, 0, .Script
+TrainerSupernerdGregg:
+	trainer SUPER_NERD, GREGG, EVENT_BEAT_SUPER_NERD_GREGG, SupernerdGreggSeenText, SupernerdGreggBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext ScientistJedAfterBattleText
+	writetext SupernerdGreggAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -528,17 +601,11 @@ TeamRocketBaseB1FSecretSwitch:
 	closetext
 	end
 
-TeamRocketBaseB1FHyperPotion:
-	itemball HYPER_POTION
+TeamRocketBaseB1FMaxEther:
+	itemball MAX_ETHER
 
-TeamRocketBaseB1FNugget:
-	itemball NUGGET
-
-TeamRocketBaseB1FXAccuracy:
-	itemball X_ACCURACY
-
-TeamRocketBaseB1FHiddenRevive:
-	hiddenitem REVIVE, EVENT_TEAM_ROCKET_BASE_B1F_HIDDEN_REVIVE
+TeamRocketBaseB1FHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_TEAM_ROCKET_BASE_B1F_HIDDEN_ESCAPE_ROPE
 
 SecurityCameraMovement1:
 	big_step RIGHT
@@ -633,6 +700,8 @@ CameraGrunt1SeenText:
 	line "しんにゅうしゃ　はっけん！"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 CameraGrunt1BeatenText:
 	text "くそう"
 	line "かえりうち　か<⋯>"
@@ -644,35 +713,35 @@ CameraGrunt2SeenText:
 	done
 
 CameraGrunt2BeatenText:
-	text "#<NO>ぞう<GA>みは<TTE>いる"
+	text "#<NO>ぞう<GA>みはっている"
 
-	para "ひみつ<NO>スイッチ<WO>きらないかぎり"
-	line "おまえ<NO>まえ<NI>でてきてやる！"
+	para "ひみつ<NO>スイッチを　きらないかぎり"
+	line "おまえ<NO>まえに　でてきてやる！"
 	done
 
-ScientistJedSeenText:
+SupernerdGreggSeenText:
 	text "<KOKO_WA>もともと　にんじゃやしき"
 
 	para "いろんな　しかけで"
-	line "しんにゅうしゃ<NO>じゃま<WO>する！"
+	line "しんにゅうしゃ<NO>じゃまを　する！"
 	done
 
-ScientistJedBeatenText:
+SupernerdGreggBeatenText:
 	text "なるほどね<⋯>"
 	done
 
-ScientistJedAfterBattleText:
+SupernerdGreggAfterBattleText:
 	text "<⋯>　わかった"
 	line "アジト<NO>ひみつ　おしえてやろう"
 
-	para "このさき<NI>あるの<WA>ワープパネル！"
-	line "うっかり　の<TTE>しまうと"
+	para "このさきに　あるの<WA>ワープパネル！"
+	line "うっかり　のってしまうと"
 	cont "いりぐちまで　もどされるぞ！"
 	done
 
 GruntM16SeenText:
 	text "おっと　それいじょう　すすめるのか？"
-	line "ばくだん<GA>しかけて　あるから"
+	line "じらい<GA>しかけて　あるから"
 	cont "ふむと　ドカンと　いくぜ！"
 	done
 
@@ -681,18 +750,18 @@ GruntM16BeatenText:
 	done
 
 GruntM16AfterBattleText:
-	text "おれだ<TTE>　どこが"
-	line "ばくはつ　するのか　おぼえてねえ"
+	text "おれだって　どこに"
+	line "じらい<GA>あるのか　おぼえてねえ"
 	cont "どきょう　だして　すすむしか　ねえよ"
 	done
 
 TeamRocketBaseB1FSecurityCameraText:
 	text "ペルシアン<NO>#ぞう<⋯>"
-	line "なんだか　め<GA>ひか<TTE>いるようだ"
+	line "なんだか　め<GA>ひかっているようだ"
 	done
 
 TeamRocketBaseB1FSecretSwitchText:
-	text "ひみつ<NO>スイッチ<WO>はっけん！"
+	text "ひみつ<NO>スイッチを　はっけん！"
 	line "おしてみよう！　<⋯>ポチッとな！"
 	done
 
@@ -754,12 +823,10 @@ TeamRocketBaseB1F_MapEvents:
 	bg_event 24,  5, BGEVENT_UP, TeamRocketBaseB1FSecurityCamera
 	bg_event 20, 11, BGEVENT_READ, TeamRocketBaseB1FBookshelf
 	bg_event 21, 11, BGEVENT_READ, TeamRocketBaseB1FBookshelf
-	bg_event  3, 11, BGEVENT_ITEM, TeamRocketBaseB1FHiddenRevive
+	bg_event 22,  9, BGEVENT_ITEM, TeamRocketBaseB1FHiddenEscapeRope
 
 	def_object_events
 	object_event  0,  0, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_SECURITY_GRUNTS
 	object_event  2,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM16, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 18, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerScientistJed, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 27,  6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB1FHyperPotion, EVENT_TEAM_ROCKET_BASE_B1F_HYPER_POTION
-	object_event 14, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB1FNugget, EVENT_TEAM_ROCKET_BASE_B1F_NUGGET
-	object_event 21, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB1FXAccuracy, EVENT_TEAM_ROCKET_BASE_B1F_X_ACCURACY
+	object_event 18, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerSupernerdGregg, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 27,  6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB1FMaxEther, EVENT_TEAM_ROCKET_BASE_B1F_MAX_ETHER

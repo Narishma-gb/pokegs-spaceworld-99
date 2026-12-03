@@ -40,7 +40,7 @@ Route17Route18GateOfficerText:
 
 Route17Route18GateCannotPassText:
 	text "あー　キミ　キミ！"
-	line "じてんしゃ　も<TTE>ないの？"
+	line "じてんしゃ　もってないの？"
 
 	para "ここから　さきは"
 	line "サイクリング　ロード！"
@@ -63,4 +63,4 @@ Route17Route18Gate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route17Route18GateOfficerScript, -1
+	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route17Route18GateOfficerScript, -1

@@ -121,10 +121,10 @@ ROMX $25
 	"Events"
 ROMX $26
 	"Map Scripts 3"
-; ROMX $27
-; 	"Map Scripts 4"
-; ROMX $28
-; 	"Map Scripts 5"
+ROMX $27
+	"Map Scripts 4"
+ROMX $28
+	"Map Scripts 5"
 ; ROMX $29
 ; 	"Map Scripts 6"
 ; ROMX $2a

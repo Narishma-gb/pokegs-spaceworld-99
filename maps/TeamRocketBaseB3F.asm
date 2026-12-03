@@ -8,10 +8,7 @@
 	const TEAMROCKETBASEB3F_SCIENTIST2
 	const TEAMROCKETBASEB3F_ROCKET3
 	const TEAMROCKETBASEB3F_RIVAL
-	const TEAMROCKETBASEB3F_POKE_BALL1
-	const TEAMROCKETBASEB3F_POKE_BALL2
-	const TEAMROCKETBASEB3F_POKE_BALL3
-	const TEAMROCKETBASEB3F_POKE_BALL4
+	const TEAMROCKETBASEB3F_POKE_BALL
 
 TeamRocketBaseB3F_MapScripts:
 	def_scene_scripts
@@ -91,22 +88,19 @@ RocketBaseBossRight:
 	applymovement PLAYER, RocketBasePlayerApproachesBossRightMovement
 RocketBaseBoss:
 	pause 30
-	showemote EMOTE_SHOCK, TEAMROCKETBASEB3F_ROCKET1, 15
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	turnobject TEAMROCKETBASEB3F_ROCKET1, DOWN
 	opentext
-	writetext ExecutiveM4BeforeText
+	writetext GruntM27BeforeText
 	waitbutton
 	closetext
 	applymovement TEAMROCKETBASEB3F_ROCKET1, RocketBaseBossApproachesPlayerMovement
-	winlosstext ExecutiveM4BeatenText, 0
+	winlosstext GruntM27BeatenText, 0
 	setlasttalked TEAMROCKETBASEB3F_ROCKET1
-	loadtrainer EXECUTIVEM, EXECUTIVEM_4
+	loadtrainer GRUNTM, GRUNTM_27
 	startbattle
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROCKET_EXECUTIVEM_4
 	opentext
-	writetext ExecutiveM4AfterText
+	writetext GruntM27AfterText
 	waitbutton
 	closetext
 	applymovement TEAMROCKETBASEB3F_ROCKET1, RocketBaseBossHitsTableMovement
@@ -125,12 +119,12 @@ RocketBaseMurkrow:
 	end
 
 SlowpokeTailGrunt:
-	trainer GRUNTF, GRUNTF_5, EVENT_BEAT_ROCKET_GRUNTF_5, GruntF5SeenText, GruntF5BeatenText, 0, GruntF5Script
+	trainer GRUNTF, GRUNTF_9, EVENT_BEAT_ROCKET_GRUNTF_9, GruntF9SeenText, GruntF9BeatenText, 0, GruntF9Script
 
-GruntF5Script:
+GruntF9Script:
 	endifjustbattled
 	opentext
-	writetext GruntF5AfterBattleText
+	writetext GruntF9AfterBattleText
 	waitbutton
 	closetext
 	setevent EVENT_LEARNED_SLOWPOKETAIL
@@ -148,24 +142,24 @@ GruntM28Script:
 	setevent EVENT_LEARNED_RATICATE_TAIL
 	end
 
-TrainerScientistRoss:
-	trainer SCIENTIST, ROSS, EVENT_BEAT_SCIENTIST_ROSS, ScientistRossSeenText, ScientistRossBeatenText, 0, .Script
+TrainerSupernerdJay:
+	trainer SUPER_NERD, JAY, EVENT_BEAT_SUPER_NERD_JAY, SupernerdJaySeenText, SupernerdJayBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext ScientistRossAfterBattleText
+	writetext SupernerdJayAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerScientistMitch:
-	trainer SCIENTIST, MITCH, EVENT_BEAT_SCIENTIST_MITCH, ScientistMitchSeenText, ScientistMitchBeatenText, 0, .Script
+TrainerSupernerdDave:
+	trainer SUPER_NERD, DAVE, EVENT_BEAY_SUPER_NERD_DAVE, SupernerdDaveSeenText, SupernerdDaveBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext ScientistMitchAfterBattleText
+	writetext SupernerdDaveAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -201,17 +195,11 @@ TeamRocketBaseB3FLockedDoor:
 TeamRocketBaseB3FOathScript:
 	jumpstd TeamRocketOathScript
 
-TeamRocketBaseB3FFullHeal:
-	itemball FULL_HEAL
+TeamRocketBaseB3FRevive:
+	itemball REVIVE
 
-TeamRocketBaseB3FDireHit:
-	itemball DIRE_HIT
-
-TeamRocketBaseB3FProtein:
-	itemball PROTEIN
-
-TeamRocketBaseB3FIceHeal:
-	itemball ICE_HEAL
+TeamRocketBaseB3FHiddenHyperPotion:
+	hiddenitem HYPER_POTION, EVENT_TEAM_ROCKET_BASE_B3F_HIDDEN_HYPER_POTION
 
 RocketBaseLanceApproachesPlayerMovement:
 	step RIGHT
@@ -313,7 +301,7 @@ RocketBaseRivalShovesPlayerMovement:
 	step_end
 
 LanceGetPasswordText:
-	text "ワタル『ボス<NO>へや<NI>はいるには"
+	text "ワタル『ボス<NO>へやに　はいるには"
 	line "とびら<NO>パスワードが"
 	cont "２つ　ひつよう　らしいな"
 
@@ -322,9 +310,9 @@ LanceGetPasswordText:
 	cont "しらされてるらしい"
 
 	para "そこ<NO><ROCKET>いんが"
-	line "ていねい<NI>おしえてくれたよ"
+	line "ていねいに　おしえてくれたよ"
 
-	para "<PLAYER>くん！　がんば<TTE>"
+	para "<PLAYER>くん！　がんばって"
 	line "ききだすと　しよう！"
 	done
 
@@ -336,8 +324,8 @@ TeamRocketBaseB3FRocketText:
 RocketBaseRivalText:
 	text "<⋯>　<⋯>　<⋯>"
 
-	para "<ROCKET><WO>つぶすのは"
-	line "オレだ　<TTE>　いっただろ"
+	para "<ROCKET>を　つぶすのは"
+	line "オレだ　って　いっただろ"
 
 	para "<⋯>　それよりも"
 	line "あ<NO>マント<NO>ドラゴンつかい"
@@ -348,10 +336,10 @@ RocketBaseRivalText:
 
 	para "まけたの<WA>どうでも　いい"
 	line "もっと　もっと"
-	cont "つよい　#　て<NI>いれれば"
-	cont "あいつ<NI>だ<TTE>　かてる"
+	cont "つよい　#　てに　いれれば"
+	cont "あいつに　だって　かてる"
 
-	para "それよりも　き<NI>いらないのは"
+	para "それよりも　きに　いらないのは"
 	line "あ<NO>セリフ<⋯>"
 
 	para "きみ<WA>#への"
@@ -364,24 +352,27 @@ RocketBaseRivalText:
 	line "あいて　なんか　してられるかよ！"
 	done
 
-ExecutiveM4BeforeText:
+GruntM27BeforeText:
 	text "なんだ　おまえは？"
 	line "<KOKO_WA>おれら<NO>ボス"
 	cont "サカキさま<NO>へや"
 
 	para "サカキさま<WA>３ねんまえ"
-	line "かいさんせんげん<WO>したまま"
+	line "かいさんせんげんを　したまま"
 	cont "いまも　しゅぎょうちゅう<⋯>"
 
 	para "だ<GA>いつ<NO>ひか"
-	line "おもどり<NI>なられるの<WO>しんじて"
-	cont "こうして　るす<WO>まも<TTE>るのだ"
+	line "おもどりに　なられるのを　しんじて"
+	cont "こうして　るすを　まもってるのだ"
 
-	para "どんな　やつ<NI>だ<TTE>"
-	line "ここ<WO>あらされて　たまるか！"
+	para "どんな　やつに　だって"
+	line "ここを　あらされて　たまるか！"
+
+	para "したっぱ　としての"
+	line "いじを　みせてやるぜ！"
 	done
 
-ExecutiveM4BeatenText:
+GruntM27BeatenText:
 	text "ぐうう<⋯>"
 	line "まったく　は<GA>たたない"
 
@@ -389,10 +380,10 @@ ExecutiveM4BeatenText:
 	line "おゆるし　ください<⋯>"
 	done
 
-ExecutiveM4AfterText:
+GruntM27AfterText:
 	text "いかん"
 	line "まけて　おちこんでる　ばあいじゃない"
-	cont "なかま<NI>しらせなくては<⋯>"
+	cont "かんぶに　しらせなくては<⋯>"
 	done
 
 RocketBaseMurkrowText:
@@ -401,20 +392,20 @@ RocketBaseMurkrowText:
 	para "サカキさま　ばんざい"
 	done
 
-GruntF5SeenText:
-	text "パスワード<WO>し<TTE>いるのか<TTE>？"
-	line "そうね　し<TTE>るかもよ"
+GruntF9SeenText:
+	text "パスワードを　しっているのかって？"
+	line "そうね　しってるかもよ"
 
 	para "でもね　よわい　やつには"
 	line "おしえてなんか　あげないわよ！"
 	done
 
-GruntF5BeatenText:
+GruntF9BeatenText:
 	text "わかったわよ"
 	line "おしえれば　いいんでしょ"
 	done
 
-GruntF5AfterBattleText:
+GruntF9AfterBattleText:
 	text "ボス<NO>とびら<NO>パスワードは<⋯>"
 
 	para "ヤドンのシッポ"
@@ -426,11 +417,11 @@ GruntF5AfterBattleText:
 GruntM28SeenText:
 	text "ひゃひゃひゃ！"
 
-	para "おれさま<WO>たおそう　<TTE>のか？"
+	para "おれさまを　たおそう　ってのか？"
 	line "いい　どきょう　だな"
 
-	para "きにいっ<TA!>"
-	line "おれ<NI>かったら"
+	para "きにいった！"
+	line "おれに　かったら"
 	cont "ボス<NO>とびら<NO>パスワード"
 	cont "おしえてやるぜ！"
 	done
@@ -448,58 +439,60 @@ GruntM28AfterBattleText:
 	cont "たしか　ラッタのシッポ　だぜ"
 	done
 
-ScientistRossSeenText:
+SupernerdJaySeenText:
 	text "むかし<WA>シルフで"
 	line "いま<WA><ROCKET>で"
-	cont "こうして　じっけん<WO>している"
+	cont "こうして　じっけんを　している"
 
 	para "じゃま　する　こども<WA>おしおきだね"
 	done
 
-ScientistRossBeatenText:
+SupernerdJayBeatenText:
 	text "いけない<⋯>"
 	line "さくせん　ミス　だな"
 	done
 
-ScientistRossAfterBattleText:
-	text "#<WO>くるわせる　でんぱ<⋯>"
+SupernerdJayAfterBattleText:
+	text "#を　くるわせる　でんぱ<⋯>"
 
 	para "じっけん<WA>せいこう"
 	line "<WATASHI>も　しゅっせ　まちがいなし"
 	cont "まけたくらい　どうでも　いいか"
 	done
 
-ScientistMitchSeenText:
+SupernerdDaveSeenText:
 	text "じっけんで　#<GA>くるしんでも"
 	line "<WATASHI>に<WA>かんけい　ない"
 	done
 
-ScientistMitchBeatenText:
+SupernerdDaveBeatenText:
 	text "かんがえるの<WA>とくい　だが"
 	line "たたかうの<WA>にがて　だ"
 	done
 
-ScientistMitchAfterBattleText:
-	text "おかしな　でんぱ<WO>パワーアップして"
-	line "ぜんこく<NI>ながせば<⋯>"
+SupernerdDaveAfterBattleText:
+	text "おかしな　でんぱを　パワーアップして"
+	line "ぜんこくに　ながせば<⋯>"
 
 	para "そうぞう　しただけで　わくわくする"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 TeamRocketBaseB3FLockedDoorNeedsPasswordText:
-	text "とびら<GA>しま<TTE>いる<⋯>"
+	text "とびら<GA>しまっている<⋯>"
 
 	para "あけるに<WA>"
 	line "パスワード<GA>２つ　ひつようだ"
 	done
 
 TeamRocketBaseB3FLockedDoorOpenSesameText:
-	text "とびら<GA>しま<TTE>いる<⋯>"
+	text "とびら<GA>しまっている<⋯>"
 
 	para "<PLAYER><WA>２つの"
-	line "パスワード<WO>にゅうりょくした"
+	line "パスワードを　にゅうりょくした"
 
-	para "とびら<GA>ひらい<TA!>"
+	para "とびら<GA>ひらいた！"
 	done
 
 TeamRocketBaseB3F_MapEvents:
@@ -527,18 +520,16 @@ TeamRocketBaseB3F_MapEvents:
 	bg_event  5, 13, BGEVENT_READ, TeamRocketBaseB3FOathScript
 	bg_event  6, 13, BGEVENT_READ, TeamRocketBaseB3FOathScript
 	bg_event  7, 13, BGEVENT_READ, TeamRocketBaseB3FOathScript
+	bg_event 14,  1, BGEVENT_ITEM, TeamRocketBaseB3FHiddenHyperPotion
 
 	def_object_events
 	object_event 25, 14, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LanceGetPasswordScript, EVENT_TEAM_ROCKET_BASE_B3F_LANCE_PASSWORDS
 	object_event  8,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B3F_EXECUTIVE
-	object_event  7,  2, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RocketBaseMurkrow, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 21,  7, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, SlowpokeTailGrunt, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event  5, 15, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, RaticateTailGrunt, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 25, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerScientistRoss, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 14, 15, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerScientistMitch, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event  7,  2, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketBaseMurkrow, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 22,  8, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, SlowpokeTailGrunt, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event  5, 15, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, RaticateTailGrunt, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 23,  8, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerSupernerdJay, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 14, 15, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerSupernerdDave, EVENT_TEAM_ROCKET_BASE_POPULATION
 	object_event 24, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TeamRocketBaseB3FRocketScript, EVENT_TEAM_ROCKET_BASE_POPULATION
 	object_event  4,  5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_TEAM_ROCKET_BASE
-	object_event  1, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB3FFullHeal, EVENT_TEAM_ROCKET_BASE_B3F_FULL_HEAL
-	object_event  3, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB3FDireHit, EVENT_TEAM_ROCKET_BASE_B3F_DIRE_HIT
-	object_event 28,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB3FProtein, EVENT_TEAM_ROCKET_BASE_B3F_PROTEIN
-	object_event 17,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB3FIceHeal, EVENT_TEAM_ROCKET_BASE_B3F_ICE_HEAL
+	object_event  1, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB3FRevive, EVENT_TEAM_ROCKET_BASE_B3F_REVIVE

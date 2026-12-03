@@ -617,3 +617,8 @@ SECTION "Bank 26 Overdump", ROMX[$7feb], BANK[38]
 
 ; partial overdump of VictoryRoadGate_MapEvents
 	db HIGH(EVENT_FOUGHT_SNORLAX)
+
+
+SECTION "Bank 27 Overdump", ROMX[$7ff6], BANK[39]
+
+INCLUDE "overdump/bank_27.asm"

@@ -205,14 +205,14 @@ TrainerPokefanfBeverly1:
 	end
 
 .LoadFight1:
-	loadtrainer POKEFANF, BEVERLY2
+	loadtrainer POKEFANF, MISAKO
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BEVERLY_READY_FOR_REMATCH
 	end
 
 .LoadFight2:
-	loadtrainer POKEFANF, BEVERLY3
+	loadtrainer POKEFANF, BEVERLY2
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_BEVERLY_READY_FOR_REMATCH
@@ -263,29 +263,26 @@ NationalParkRelaxationSquareSign:
 NationalParkBattleNoticeSign:
 	jumptext NationalParkBattleNoticeText
 
-NationalParkTrainerTipsSign:
-	jumptext NationalParkTrainerTipsText
-
-NationalParkParlyzHeal:
-	itemball PARLYZ_HEAL
+NationalParkElixer:
+	itemball ELIXER
 
 NationalParkTMDig:
 	itemball TM_DIG
 
-NationalParkHiddenFullHeal:
-	hiddenitem FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL
+NationalParkHiddenGuardSpec:
+	hiddenitem GUARD_SPEC, EVENT_NATIONAL_PARK_HIDDEN_GUARD_SPEC
 
 NationalParkLassText:
 	text "みて　みて！"
 	line "<WATASHI><NO>バッグ！"
 
 	para "だいすきな　#<NO>ずかんを"
-	line "プリントして　は<TTE>るの！"
+	line "プリントして　はってるの！"
 	done
 
 NationalParkPokefanFText:
 	text "こ<NO>ちいさな　かみはね"
-	line "むすめ<NI>もらった　メールなの"
+	line "むすめに　もらった　メールなの"
 	cont "うれしいわ"
 	done
 
@@ -297,15 +294,15 @@ NationalParkTeacher1Text:
 
 	para "あなた　#　<TRAINER>ね"
 
-	para "いっしょうけんめい　がんば<TTE>る"
-	line "みたいだから　これ<WO>あげるわ！"
+	para "いっしょうけんめい　がんばってる"
+	line "みたいだから　これを　あげるわ！"
 	done
 
 NationalParkTeacher1Text_GotQuickClaw:
 	text "そ<NO>せんせいのツメ　は"
-	line "#<NI>もたせると"
-	cont "たま<NI>せんせい　<KOUGEKI>　を"
-	cont "するよう<NI>なるのよ！"
+	line "#に　もたせると"
+	cont "たまに　せんせい　こうげき　を"
+	cont "するように　なるのよ！"
 	done
 
 NationalParkYoungster1Text:
@@ -319,11 +316,13 @@ NationalParkYoungster2Text:
 	done
 
 NationalParkTeacher2Text:
-	text "いつも　こうえん<WO>さんぽ　してるの"
-	line "くさ<NO>なかに<WA>はいらないけどね"
+	text "むしとり　たいかい<NO>ない　ひ　は"
+	line "いつも　こうえんを　さんぽ　するのよ"
 
-	para "だ<TTE>　#　<TRAINER>が"
-	line "しょうぶ<WO>しかけて　くる　からよ！"
+	para "くさ<NO>なかに<WA>はいらないけどね"
+
+	para "だって　#　<TRAINER>が"
+	line "しょうぶを　しかけて　くる　からよ！"
 	done
 
 NationalParkPersianText:
@@ -370,13 +369,13 @@ PokefanfBeverly1BeatenText:
 	done
 
 PokefanBeverlyCuteMonText:
-	text "おともだち　マリル　も<TTE>るの"
+	text "おともだち　マリル　もってるの"
 	line "マリル　かわいいわよね！"
 	cont "いいわね　マリル　あたしも　ほしいわ"
 	done
 
 PokefanmWilliamSeenText:
-	text "ひたすら<NI>#<WO>かわいがる！"
+	text "ひたすらに　#を　かわいがる！"
 	line "きらわれても　かわいがる！"
 	cont "それ<GA>だいすきクラブ<NO>きまり！"
 	done
@@ -404,9 +403,9 @@ LassKriseBeatenText:
 
 LassKriseAfterBattleText:
 	text "じっと　みてるから"
-	line "き<GA>あるのかと　おもっちゃっ<TA!>"
+	line "き<GA>あるのかと　おもっちゃった！"
 
-	para "だ<TTE>　あたし　かわいいもん！"
+	para "だって　あたし　かわいいもん！"
 	done
 
 NationalParkRelaxationSquareText:
@@ -415,21 +414,13 @@ NationalParkRelaxationSquareText:
 	done
 
 NationalParkBattleNoticeText:
-	text "チラシ<GA>は<TTE>　ある！"
+	text "チラシ<GA>はって　ある！"
 
 	para "#　しょうぶは"
 	line "くさむら　だけで　おねがいします"
 
 	para "<⋯>しぜん　こうえん"
 	line "かんり　じむしょ　より<⋯>"
-	done
-
-NationalParkTrainerTipsText:
-	text "おとくな　けいじばん！"
-
-	para "メールのがめんで"
-	line "スタートボタン<WO>プッシュ！"
-	cont "メール<WO>プリントできます！"
 	done
 
 NationalPark_MapEvents:
@@ -446,21 +437,20 @@ NationalPark_MapEvents:
 	def_bg_events
 	bg_event 14, 44, BGEVENT_READ, NationalParkRelaxationSquareSign
 	bg_event 27, 31, BGEVENT_READ, NationalParkBattleNoticeSign
-	bg_event  6, 47, BGEVENT_ITEM, NationalParkHiddenFullHeal
-	bg_event 12,  4, BGEVENT_READ, NationalParkTrainerTipsSign
+	bg_event  6, 47, BGEVENT_ITEM, NationalParkHiddenGuardSpec
 
 	def_object_events
-	object_event 15, 24, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkLassScript, -1
-	object_event 14,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkPokefanFScript, -1
+	object_event 28, 18, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkLassScript, -1
+	object_event 15, 22, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkPokefanFScript, -1
 	object_event 27, 40, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher1Script, -1
 	object_event 11, 41, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkYoungster1Script, -1
 	object_event 10, 41, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NationalParkYoungster2Script, -1
 	object_event 17, 41, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher2Script, -1
 	object_event 26, 40, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkPersian, -1
-	object_event 27, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJack1, -1
-	object_event 18, 29, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanfBeverly1, -1
-	object_event 16,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanmWilliam, -1
+	object_event 28, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJack1, -1
+	object_event 18, 29, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanfBeverly1, -1
+	object_event 16,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmWilliam, -1
 	object_event  8, 14, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerLassKrise, -1
-	object_event 35, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkParlyzHeal, EVENT_NATIONAL_PARK_PARLYZ_HEAL
+	object_event 35, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkElixer, EVENT_NATIONAL_PARK_ELIXER
 	object_event 26,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkGameboyKidScript, -1
 	object_event  1, 43, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, NationalParkTMDig, EVENT_NATIONAL_PARK_TM_DIG

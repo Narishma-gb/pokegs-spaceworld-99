@@ -63,13 +63,11 @@ SSAquaGranddaughterBefore:
 	writetext SSAquaGranddaughterWasPlayingMText
 	waitbutton
 	closetext
-	turnobject FASTSHIPCABINS_SE_SSE_CAPTAINSCABIN_TWIN2, DOWN
 	applymovement FASTSHIPCABINS_SE_SSE_CAPTAINSCABIN_GENTLEMAN, SSAquaGrandpaApproachesPlayerMovement
 	opentext
 	writetext SSAquaEntertainedGranddaughterText
 	promptbutton
 	setevent EVENT_VERMILION_PORT_SAILOR_AT_GANGWAY
-	setmapscene FAST_SHIP_1F, SCENE_FASTSHIP1F_NOOP
 	sjump SSAquaMetalCoatAndDocking
 
 SSAquaGrandpa:
@@ -82,7 +80,6 @@ SSAquaGrandpa:
 	writetext SSAquaCantFindGranddaughterText
 	waitbutton
 	closetext
-	setmapscene FAST_SHIP_1F, SCENE_FASTSHIP1F_NOOP
 	end
 
 SSAquaMetalCoatAndDocking:
@@ -183,13 +180,13 @@ TrainerPokefanmJeremy:
 	closetext
 	end
 
-TrainerPokefanfGeorgia:
-	trainer POKEFANF, GEORGIA, EVENT_BEAT_POKEFANF_GEORGIA, PokefanfGeorgiaSeenText, PokefanfGeorgiaBeatenText, 0, .Script
+TrainerPokefanfChieko:
+	trainer POKEFANF, CHIEKO, EVENT_BEAT_POKEFANF_CHIEKO, PokefanfChiekoSeenText, PokefanfChiekoBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext PokefanfGeorgiaAfterBattleText
+	writetext PokefanfChiekoAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -232,26 +229,26 @@ SSAquaCaptainExhaustingText:
 	text "いやー　たすかったよ！"
 
 	para "あ<NO>おんなのこの"
-	line "あそびあいて<WO>するの<NI>つかれて"
-	cont "こま<TTE>いた　ところなんだ"
+	line "あそびあいてを　するのに　つかれて"
+	cont "こまっていた　ところなんだ"
 	done
 
 SSAquaCaptainHowDoYouLikeText:
-	text "わ<GA>アクアごうの"
+	text "わ<GA>コウジごうの"
 	line "のりごこち<WA>どうだい！？"
-	cont "うみのうえ<WO>すべるように"
+	cont "うみのうえを　すべるように"
 
-	para "はし<TTE>いくだろう！"
+	para "はしっていくだろう！"
 	done
 
 SSAquaCantFindGranddaughterText:
 	text "やあ　ぼうや<⋯>"
 	line "まご<GA>みつからないんだよ<⋯>"
 
-	para "ふね<NO>どこか<NI>いるなら"
-	line "そんな<NI>しんぱいじゃ　ないが"
+	para "ふね<NO>どこかに　いるなら"
+	line "そんなに　しんぱいじゃ　ないが"
 	cont "げんき<NO>いい　おんなのこ　だから"
-	cont "だれか<NI>めいわく<WO>かけているかも"
+	cont "だれかに　めいわくを　かけているかも"
 	cont "そう　おもうと　しんぱいだ<⋯>"
 	done
 
@@ -259,17 +256,17 @@ SSAquaEntertainedGranddaughterText:
 	text "ええと　<PLAYER>くん　だったかね"
 	line "まごと　あそんで　くれた　そうだね"
 	cont "ありがとう！"
-	cont "<WATASHI>からも　おれい<WO>いわせてくれ"
+	cont "<WATASHI>からも　おれいを　いわせてくれ"
 	done
 
 SSAquaGrandpaHaveThisText:
 	text "そうだ！　もしよかったら"
-	line "これ<WO>もら<TTE>　くれないか！"
+	line "これを　もらって　くれないか！"
 	done
 
 SSAquaGrandpaTravellingText:
 	text "<WATASHI>たち<WA>せかいじゅうを"
-	line "たびして　まわ<TTE>いるんだよ"
+	line "たびして　まわっているんだよ"
 	done
 
 SSAquaGranddaughterCaptainPlayWithMeText:
@@ -298,7 +295,7 @@ SSAquaGranddaughterWasPlayingMText:
 
 SSAquaGranddaughterHadFunText:
 	text "みんなと　あそべて"
-	line "すっごく　たのしかっ<TA!>"
+	line "すっごく　たのしかった！"
 	done
 
 PokefanmColinSeenText:
@@ -315,26 +312,26 @@ PokefanmColinAfterBattleText:
 	done
 
 TwinsMegandpeg1SeenText:
-	text "ちびっこ　だと　おも<TTE>るですか？"
+	text "ちびっこ　だと　おもってるですか？"
 	line "そんなこと　ないんだからあ"
 	done
 
 TwinsMegandpeg1BeatenText:
-	text "あら　まけちゃっ<TA!>"
+	text "あら　まけちゃった！"
 	done
 
 TwinsMegandpeg1AfterBattleText:
-	text "ちびっこ　<TTE>　よびかた"
+	text "ちびっこ　って　よびかた"
 	line "こどもにたいして　しつれい　だもん！"
 	done
 
 TwinsMegandpeg2SeenText:
 	text "あたしたち　ちびっこ　じゃないですう"
-	line "そんな<NO>レディ<NI>しつれい　ですう"
+	line "そんな<NO>レディに　しつれい　ですう"
 	done
 
 TwinsMegandpeg2BeatenText:
-	text "あら　まけちゃっ<TA!>"
+	text "あら　まけちゃった！"
 	done
 
 TwinsMegandpeg2AfterBattleText:
@@ -344,7 +341,7 @@ TwinsMegandpeg2AfterBattleText:
 
 PsychicRodneySeenText:
 	text "むむ！　ボク<NO>ずのうが"
-	line "でんぱ<WO>キャッチし<TA!>"
+	line "でんぱを　キャッチした！"
 	done
 
 PsychicRodneyBeatenText:
@@ -357,37 +354,37 @@ PsychicRodneyAfterBattleText:
 	done
 
 PokefanmJeremySeenText:
-	text "どう？　わがはい<NO>#"
-	line "と<TTE>も　キレイ　だろう？"
+	text "ステキ　でしょ？"
+	line "ボク<NO>#たち！"
 	done
 
 PokefanmJeremyBeatenText:
 	text "ああ<⋯>！"
-	line "せっかく　キレイ<NI>したのに！"
+	line "せっかく　キレイに　したのに！"
 	done
 
 PokefanmJeremyAfterBattleText:
 	text "#　びようしつで"
-	line "また　キレイ<NI>してもらおう！"
+	line "また　キレイに　してもらおう！"
 	done
 
-PokefanfGeorgiaSeenText:
+PokefanfChiekoSeenText:
 	text "ひゃっかてんで　おかいもの！"
 	line "それからね<⋯>"
 	done
 
-PokefanfGeorgiaBeatenText:
+PokefanfChiekoBeatenText:
 	text "なんだったかしら<⋯>？"
 	done
 
-PokefanfGeorgiaAfterBattleText:
-	text "そうそう　そだてやさん<NI>あずけた"
-	line "#　ひきとり<NI>いかなくちゃ！"
+PokefanfChiekoAfterBattleText:
+	text "そうそう　タマゴを"
+	line "うけとりに　いくところよ！"
 	done
 
 SupernerdShawnSeenText:
 	text "キミ　モンスターボールを"
-	line "なんしゅるい　も<TTE>る？"
+	line "なんしゅるい　もってる？"
 	done
 
 SupernerdShawnBeatenText:
@@ -396,13 +393,13 @@ SupernerdShawnBeatenText:
 	done
 
 SupernerdShawnAfterBattleText:
-	text "ボール<WA>じょうきょうによ<TTE>"
+	text "ボール<WA>じょうきょうによって"
 	line "つかいわけた　ほう<GA>いいですよ"
 	done
 
 SSAquaHasArrivedVermilionText:
-	text "こうそくせん　アクアごうは"
-	line "クチバこう<NI>とうちゃくしまし<TA!>"
+	text "こうそくせん　コウジごうは"
+	line "クチバこうに　とうちゃくしました！"
 	done
 
 FastShipCabins_SE_SSE_CaptainsCabin_MapEvents:
@@ -431,5 +428,5 @@ FastShipCabins_SE_SSE_CaptainsCabin_MapEvents:
 	object_event  3,  4, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsMegandpeg2, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
 	object_event  5,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerPsychicRodney, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
 	object_event  2,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokefanmJeremy, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
-	object_event  5,  5, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerPokefanfGeorgia, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event  5,  5, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerPokefanfChieko, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 	object_event  1, 15, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSupernerdShawn, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
