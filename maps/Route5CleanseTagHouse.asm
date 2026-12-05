@@ -33,20 +33,20 @@ HouseForSaleBookshelf:
 Route5CleanseTagHouseGrannyText1:
 	text "きえーーーいっ！"
 
-	para "おぬし<NI>ふきつな　カゲが"
+	para "おぬしに　ふきつな　カゲが"
 	line "とりついて　おるうっ！"
-	cont "これ<WO>も<TTE>いく<GA>よい！"
+	cont "これを　もっていく<GA>よい！"
 	done
 
 Route5CleanseTagHouseGrannyText2:
-	text "あぶないところ　じゃっ<TA!>"
+	text "あぶないところ　じゃった！"
 	line "これで　あんしんじゃ！"
 	done
 
 Route5CleanseTagHouseTeacherText:
 	text "うち<NO>おばあちゃん"
-	line "おはらい<NI>こ<TTE>るのよ"
-	cont "ごめんね　おどろかせちゃ<TTE>"
+	line "おはらいに　こってるのよ"
+	cont "ごめんね　おどろかせちゃって"
 	done
 
 Route5CleanseTagHouse_MapEvents:
@@ -63,5 +63,5 @@ Route5CleanseTagHouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, HouseForSaleBookshelf
 
 	def_object_events
-	object_event  2,  5, SPRITE_GRANNY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route5CleanseTagHouseGrannyScript, -1
-	object_event  5,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route5CleanseTagHouseTeacherScript, -1
+	object_event  2,  5, SPRITE_GRANNY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route5CleanseTagHouseGrannyScript, -1
+	object_event  5,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route5CleanseTagHouseTeacherScript, -1

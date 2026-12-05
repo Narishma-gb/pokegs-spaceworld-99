@@ -33,13 +33,13 @@ MrPsychicText1:
 
 	para "<⋯>　<⋯>　<⋯>"
 
-	para "<⋯>　<⋯>　わかっ<TA!>"
+	para "<⋯>　<⋯>　わかった！"
 
 	para "これ<GA>ほしい　のか！"
 	done
 
 MrPsychicText2:
-	text "<⋯>　わか<TTE>るな？"
+	text "<⋯>　わかってるな？"
 	line "<TM>２９<WA>サイコキネシス"
 
 	para "<⋯>　うまく　いけば"
@@ -61,4 +61,4 @@ MrPsychicsHouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, MrPsychicsHouseBookshelf
 
 	def_object_events
-	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MrPsychic, -1
+	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrPsychic, -1

@@ -152,9 +152,9 @@ BugsyText_INeverLose:
 	line "むし#<NO>ことなら"
 	cont "だれにも　まけないよ！"
 
-	para "なんた<TTE>　しょうらいは"
+	para "なんたって　しょうらいは"
 	line "むし#　けんきゅうで"
-	cont "えらい　はかせ<NI>なるんだから！"
+	cont "えらい　はかせに　なるんだから！"
 
 	para "というわけで　ぼくの"
 	line "けんきゅう<NO>せいか　みせてあげるよ"
@@ -162,45 +162,45 @@ BugsyText_INeverLose:
 
 BugsyText_ResearchIncomplete:
 	text "うわ　すごい！"
-	line "きみ　#<NI>くわしいんだね！"
+	line "きみ　#に　くわしいんだね！"
 
 	para "あーあ"
 	line "ぼく<NO>けんきゅうも　まだまだだ！"
 
 	para "うん！　わかったよ"
-	line "こ<NO>バッジ<WO>も<TTE>い<TTE>よ！"
+	line "こ<NO>バッジを　もっていってよ！"
 	done
 
 Text_ReceivedHiveBadge:
 	text "<PLAYER><WA>ツクシから"
-	line "インセクトバッジ<WO>もらっ<TA!>"
+	line "インセクトバッジを　もらった！"
 	done
 
 BugsyText_HiveBadgeSpeech:
 	text "インセクトバッジの"
-	line "こうか<WA>し<TTE>る？"
+	line "こうか<WA>しってる？"
 
 	para "インセクトバッジをね　つけてると"
 	line "ひとから　もらった　#でも"
 	cont "レベル　３０まで<NO>#が"
-	cont "すなお<NI>なるよ！"
+	cont "すなおに　なるよ！"
 
-	para "あとね　いあいぎり<WO>おぼえた"
-	line "#<WA>たたか<TTE>いないときでも"
-	cont "そ<NO>わざ<WO>つかえるんだよ！"
+	para "あとね　いあいぎりを　おぼえた"
+	line "#<WA>たたかっていないときでも"
+	cont "そ<NO>わざを　つかえるんだよ！"
 
-	para "それと　これ<WO>も<TTE>い<TTE>！"
+	para "それと　これを　もっていって！"
 	done
 
 BugsyText_FuryCutterSpeech:
 	text "<TM>４９<NO>なかみは"
 	line "れんぞくぎり　だよ！"
 
-	para "<KOUGEKI><GA>はずれない　かぎり"
+	para "こうげき<GA>はずれない　かぎり"
 	line "いりょく<GA>どんどん　あがる！"
 
 	para "たたかい<GA>ながく　なるほど"
-	line "ゆうり<NI>なるんだ！"
+	line "ゆうりに　なるんだ！"
 
 	para "どう　すごい　でしょ！？"
 	line "ぼく<NO>はっけん　なんだよ"
@@ -212,13 +212,13 @@ BugsyText_BugMonsAreDeep:
 	cont "いっぱい　あるんだよ"
 
 	para "きみも　すきな　#"
-	line "て<TTE>いてき<NI>しらべたら　どう？"
+	line "てっていてきに　しらべたら　どう？"
 	done
 
 BugCatcherBennySeenText:
 	text "むし#<WA>しんか<GA>はやい！"
 	line "わかる？　それだけ"
-	cont "はやく　つよくなる<TTE>　ことだよ！"
+	cont "はやく　つよくなるって　ことだよ！"
 	done
 
 BugCatcherBennyBeatenText:
@@ -237,22 +237,22 @@ BugCatcherAlSeenText:
 	done
 
 BugCatcherAlBeatenText:
-	text "きみ<NO>つよさ<WO>おしえられたぜ！"
+	text "きみ<NO>つよさを　おしえられたぜ！"
 	done
 
 BugCatcherAlAfterBattleText:
-	text "こんな<NI>かっこいいのに"
-	line "むし#　きらい<TTE>　いう"
+	text "こんなに　かっこいいのに"
+	line "むし#　きらいって　いう"
 	cont "おんなのこ　けっこう　いるんだよ"
 	cont "どうしてだか　わかんないや"
 	done
 
 BugCatcherJoshSeenText:
-	text "ヤドン<WO>たすけたんだ<TTE>？"
+	text "ヤドンを　たすけたんだって？"
 	line "なかなか　やるな"
 
 	para "でも　おれ<NO>#も"
-	line "そだ<TTE>るから　かなり　つよいぜ！"
+	line "そだってるから　かなり　つよいぜ！"
 	done
 
 BugCatcherJoshBeatenText:
@@ -266,7 +266,7 @@ BugCatcherJoshAfterBattleText:
 
 TwinsAmyandmay1SeenText:
 	text "クミ『おにいちゃん"
-	line "リーダー<NI>ちょうせん　ですかー？"
+	line "リーダーに　ちょうせん　ですかー？"
 	cont "そんな<NO>むりむり　ですー"
 	done
 
@@ -280,7 +280,7 @@ TwinsAmyandmay1AfterBattleText:
 
 TwinsAmyandmay2SeenText:
 	text "ルミ『おにいちゃん"
-	line "リーダー<NI>ちょうせん　ですかー？"
+	line "リーダーに　ちょうせん　ですかー？"
 	cont "じゃあ　さっそく　たたかうですー"
 	done
 
@@ -299,7 +299,7 @@ AzaleaGymGuideText:
 
 	para "ツクシ<WA>まだ　おさないけれど"
 	line "むし#<NO>ちしき　なら"
-	cont "おとなにだ<TTE>　まけてない！"
+	cont "おとなにだって　まけてない！"
 
 	para "アドバイス<GA>ないと　つらいだろ？"
 	line "よーし　まかせとけ！"

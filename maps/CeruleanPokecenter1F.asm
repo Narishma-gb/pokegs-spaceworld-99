@@ -18,7 +18,7 @@ CeruleanPokecenter1FGymGuideScript:
 	jumptextfaceplayer CeruleanPokecenter1FGymGuideText
 
 CeruleanPokecenter1FSuperNerdText:
-	text "ひがし<NI>のびている"
+	text "ひがしに　のびている"
 	line "９<ROUTE><NO>さきに"
 	cont "はつでんしょ<GA>あるんだ"
 	done
@@ -26,10 +26,7 @@ CeruleanPokecenter1FSuperNerdText:
 CeruleanPokecenter1FGymGuideText:
 	text "リニア<WA>じそく　５５０キロ！"
 	line "カントーと　ジョウトを"
-	cont "あっ　というま<NI>おうふくさ！"
-
-	para "これで　ジョウトにも"
-	line "いきやすく　なったね！"
+	cont "あっというまに　おうふくさ！"
 	done
 
 CeruleanPokecenter1F_MapEvents:
@@ -47,4 +44,4 @@ CeruleanPokecenter1F_MapEvents:
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanPokecenter1FNurseScript, -1
 	object_event  8,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanPokecenter1FSuperNerdScript, -1
-	object_event  1,  5, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanPokecenter1FGymGuideScript, -1
+	object_event  1,  5, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanPokecenter1FGymGuideScript, -1

@@ -35,27 +35,22 @@ Kurt1:
 	writetext KurtsHouseKurtMakingBallsMustWaitText
 	waitbutton
 	closetext
-	special FadeOutMusic
 	setevent EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
 	readvar VAR_FACING
 	ifequal UP, .RunAround
 	turnobject PLAYER, DOWN
-	playsound SFX_FLY
 	applymovement KURTSHOUSE_KURT1, KurtsHouseKurtExitHouseMovement
 	playsound SFX_EXIT_BUILDING
 	disappear KURTSHOUSE_KURT1
 	waitsfx
-	special RestartMapMusic
 	end
 
 .RunAround:
 	turnobject PLAYER, DOWN
-	playsound SFX_FLY
 	applymovement KURTSHOUSE_KURT1, KurtsHouseKurtGoAroundPlayerThenExitHouseMovement
 	playsound SFX_EXIT_BUILDING
 	disappear KURTSHOUSE_KURT1
 	waitsfx
-	special RestartMapMusic
 	end
 
 .ClearedSlowpokeWell:
@@ -244,12 +239,8 @@ Kurt1:
 KurtsGranddaughter:
 	faceplayer
 	opentext
-	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iftrue .Dad
 	checkevent EVENT_CLEARED_SLOWPOKE_WELL
 	iftrue .SlowpokeBack
-	checkevent EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
-	iftrue .Lonely
 	writetext KurtsGranddaughterSlowpokeGoneText
 	waitbutton
 	closetext
@@ -257,18 +248,6 @@ KurtsGranddaughter:
 
 .SlowpokeBack:
 	writetext KurtsGranddaughterSlowpokeBackText
-	waitbutton
-	closetext
-	end
-
-.Lonely:
-	writetext KurtsGranddaughterLonelyText
-	waitbutton
-	closetext
-	end
-
-.Dad:
-	writetext KurtsGranddaughterDadText
 	waitbutton
 	closetext
 	end
@@ -284,9 +263,6 @@ KurtsHouseSlowpoke:
 
 KurtsHouseOakPhoto:
 	jumptext KurtsHouseOakPhotoText
-
-KurtsHouseCelebiStatue:
-	jumptext KurtsHouseCelebiStatueText
 
 KurtsHouseBookshelf:
 	jumpstd DifficultBookshelfScript
@@ -315,15 +291,15 @@ KurtsHouseKurtMakingBallsMustWaitText:
 	text "おう　おまえ<WA>だれや？"
 
 	para "そうか　<PLAYER>　いうんか"
-	line "ボール<WO>つく<TTE>ほしいんか？"
+	line "ボールを　つくってほしいんか？"
 	cont "わるい<GA>それどころ　ちゃうんや"
 
-	para "<ROCKET>　し<TTE>るか？"
+	para "<ROCKET>　しってるか？"
 	line "いや　しらなくてもええ"
-	cont "はなし<WO>すすめるぞ"
+	cont "はなしを　すすめるぞ"
 
 	para "<ROCKET>　いうのは"
-	line "#<WO>むりやり　わるさにつかう"
+	line "#を　むりやり　わるさにつかう"
 	cont "ろくでもない　れんちゅうや"
 
 	para "３ねんまえに"
@@ -331,12 +307,12 @@ KurtsHouseKurtMakingBallsMustWaitText:
 
 	para "とにかく　そいつらが"
 	line "いどで　ヤドン<NO>シッポを"
-	cont "き<TTE><WA>うりさばいとるんや"
+	cont "きって<WA>うりさばいとるんや"
 
-	para "だから　わし<GA>い<TTE>"
+	para "だから　わし<GA>いって"
 	line "ちと　こらしめたるんや！"
 
-	para "よーし！　ま<TTE>ろ　ヤドン！"
+	para "よーし！　まってろ　ヤドン！"
 	line "おとこガンテツ<GA>たすけたるぞ！"
 	done
 
@@ -345,20 +321,20 @@ KurtsHouseKurtHonoredToMakeBallsText:
 	line "いどで<NO>おまえさん<NO>はたらき"
 	cont "そりゃもう　みごと<NO>ひとこと！"
 
-	para "わし<WA>おまえさん<GA>きにいっ<TA!>"
+	para "わし<WA>おまえさん<GA>きにいった！"
 	line "おまえみたいな　<TRAINER>にやったら"
-	cont "ボール<WO>つく<TTE>やりたいわい"
+	cont "ボールを　つくってやりたいわい"
 
-	para "いま　てもと<NI>あるのは"
-	line "これだけや<GA>とりあえず　も<TTE>け！"
+	para "いま　てもとに　あるのは"
+	line "これだけや<GA>とりあえず　もってけ！"
 	done
 
 KurtsHouseKurtBallsFromApricornsText:
-	text "ガンテツ『わし<WA>ぼんぐり　つか<TTE>"
-	line "とくせい<NO>ボール<WO>つくっとる"
+	text "ガンテツ『わし<WA>ぼんぐり　つかって"
+	line "とくせい<NO>ボールを　つくっとる"
 
-	para "そこいら<NO>ぼんぐり<NO>き<WO>しらべ"
-	line "み<WO>あつめてくると　ええぞ"
+	para "そこいら<NO>ぼんぐり<NO>きを　しらべ"
+	line "みを　あつめてくると　ええぞ"
 	cont "そしたら　わし<GA>ボールつくったる"
 	done
 
@@ -370,9 +346,9 @@ KurtsHouseKurtAskYouHaveAnApricornText:
 	done
 
 KurtsHouseKurtItWillTakeADayText:
-	text "ガンテツ『ボール<NI>するまで"
+	text "ガンテツ『ボールに　するまで"
 	line "１にちほど　かかるからの"
-	cont "また　とり<NI>くる<GA>ええぞ"
+	cont "また　とりに　くる<GA>ええぞ"
 	done
 
 KurtsHouseKurtThatsALetdownText:
@@ -382,13 +358,13 @@ KurtsHouseKurtThatsALetdownText:
 
 KurtsHouseKurtDontBotherMeText:
 	text "ガンテツ『いま　つくっとるわい"
-	line "じゃま<WO>するでないわっ！"
+	line "じゃまを　するでないわっ！"
 	done
 
 KurtsHouseKurtJustFinishedYourBallText:
 	text "ガンテツ『おお　<PLAYER>か"
 	line "いまな　ボール<GA>できたばかりや"
-	cont "も<TTE>いく<GA>ええぞ！"
+	cont "もっていく<GA>ええぞ！"
 	done
 
 KurtsHouseKurtTurnedOutGreatText:
@@ -401,27 +377,13 @@ KurtsHouseKurtTurnedOutGreatText:
 KurtsGranddaughterSlowpokeGoneText:
 	text "ヤドン　いなくなっちゃった<⋯>"
 	line "どうしよう<⋯>"
-	cont "わるい　ひと<NI>つれさられたの？"
-	done
-
-KurtsGranddaughterLonelyText:
-	text "おじいちゃん　どこ　いったの<⋯>？"
-	line "あたし　さみしいよう<⋯>"
+	cont "わるい　ひとに　つれさられたの？"
 	done
 
 KurtsGranddaughterSlowpokeBackText:
-	text "おとうさん<NI>もらった"
-	line "あたし<NO>ヤドン　かえ<TTE>き<TA!>"
+	text "おとうさんに　もらった"
+	line "あたし<NO>ヤドン　かえってきた！"
 	cont "シッポも　また　はえてくるの！"
-	done
-
-KurtsGranddaughterDadText:
-	text "おとうさん　シルフ<TTE>　かいしゃで"
-	line "あたらしい　モンスターボールの"
-	cont "けんきゅう　してるの"
-
-	para "そのあいだ　あたしは"
-	line "おじいちゃんと　ヤドンと　おるすばん"
 	done
 
 KurtsHouseSlowpokeText:
@@ -430,10 +392,6 @@ KurtsHouseSlowpokeText:
 
 KurtsHouseOakPhotoText:
 	text "<⋯>　わかいころ<NO>オーキドはかせ？"
-	done
-
-KurtsHouseCelebiStatueText:
-	text "もりのかみさま<WO>まつ<TTE>ある"
 	done
 
 KurtsHouse_MapEvents:
@@ -452,7 +410,6 @@ KurtsHouse_MapEvents:
 	bg_event  5,  1, BGEVENT_READ, KurtsHouseBookshelf
 	bg_event  2,  1, BGEVENT_READ, KurtsHouseBookshelf
 	bg_event  3,  1, BGEVENT_READ, KurtsHouseBookshelf
-	bg_event  4,  1, BGEVENT_READ, KurtsHouseCelebiStatue
 
 	def_object_events
 	object_event  3,  2, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Kurt1, EVENT_KURTS_HOUSE_KURT_1

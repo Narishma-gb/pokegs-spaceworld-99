@@ -79,10 +79,36 @@ SaffronMagnetTrainStationGymGuideScript:
 	end
 
 SaffronMagnetTrainStationTeacherScript:
-	jumptextfaceplayer SaffronMagnetTrainStationTeacherText
+	faceplayer
+	opentext
+	checkevent EVENT_RETURNED_MACHINE_PART
+	iftrue .ReturnedMachinePart
+	writetext SaffronMagnetTrainStationTeacherText
+	waitbutton
+	closetext
+	end
+
+.ReturnedMachinePart:
+	writetext SaffronMagnetTrainStationTeacherText_ReturnedMachinePart
+	waitbutton
+	closetext
+	end
 
 SaffronMagnetTrainStationLassScript:
-	jumptextfaceplayer SaffronMagnetTrainStationLassText
+	faceplayer
+	opentext
+	checkevent EVENT_RETURNED_MACHINE_PART
+	iftrue .ReturnedMachinePart
+	writetext SaffronMagnetTrainStationLassText
+	waitbutton
+	closetext
+	end
+
+.ReturnedMachinePart:
+	writetext SaffronMagnetTrainStationLassText_ReturnedMachinePart
+	waitbutton
+	closetext
+	end
 
 SaffronMagnetTrainStationOfficerApproachTrainDoorMovement:
 	step UP
@@ -119,27 +145,26 @@ SaffronMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement:
 	step_end
 
 SaffronMagnetTrainStationOfficerTrainIsntOperatingText:
-	text "もうしわけ　ありません"
-	line "リニア　モーターカーは"
-	cont "げんざい　うんこうして　いません"
+	text "ただいま　さぎょうちゅう　です"
+	line "できるまで　おまちください"
 	done
 
 SaffronMagnetTrainStationOfficerAreYouComingOnBoardText:
 	text "コガネ　いき"
 	line "まもなく　しゅっぱつ　です"
-	cont "おのり<NI>なられますか？"
+	cont "おのりに　なられますか？"
 	done
 
 SaffronMagnetTrainStationOfficerRightThisWayText:
-	text "じょうしゃけん<WO>かくにん　します！"
+	text "じょうしゃけんを　かくにん　します！"
 
 	para "はい！"
-	line "こちら<NI>どうぞ！"
+	line "こちらに　どうぞ！"
 	done
 
 SaffronMagnetTrainStationOfficerYouDontHaveAPassText:
 	text "あっと　おきゃくさん"
-	line "じょうしゃけん<WO>おもちでないですね"
+	line "じょうしゃけんを　おもちでないですね"
 	done
 
 SaffronMagnetTrainStationOfficerHopeToSeeYouAgainText:
@@ -156,12 +181,15 @@ SaffronMagnetTrainStationOfficerArrivedInSaffronText:
 	done
 
 SaffronMagnetTrainStationGymGuideText:
-	text "リニア　モーターカーは"
+	text "リニア　モーター　カーは"
 	line "でんきと　じしゃく<NO>ちからで"
 	cont "はしる　ゆめ<NO>ちょうとっきゅう！"
 
-	para "でも　でんき<GA>なければ<⋯>"
+	para "でも　でんき<GA>なければ"
+	line "たんなる　てつ<NO>ハコ　だね<⋯>"
 	done
+
+	db "　<LINE>" ; unreferenced
 
 SaffronMagnetTrainStationGymGuideText_ReturnedMachinePart:
 	text "ふうー<⋯>"
@@ -170,20 +198,36 @@ SaffronMagnetTrainStationGymGuideText_ReturnedMachinePart:
 	line "なんおうふく　したのかな？"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 SaffronMagnetTrainStationTeacherText:
-	text "リニアのえき<GA>できる　まえ"
-	line "こ<NO>ばしょに<WA>モノマネむすめ<TTE>"
-	cont "おんなのこ<NO>いえ<GA>あったのよ"
+	text "リニア<NO>でんきを　つくる"
+	line "はつでんしょで"
+	cont "じこ<GA>あった　らしいの"
 	done
+
+	db "　<LINE>" ; unreferenced
+
+SaffronMagnetTrainStationTeacherText_ReturnedMachinePart:
+	text "はつでんしょ<NO>じこ"
+	line "たいしたこと　なくて　よかったわ"
+	done
+
+	db "　<LINE>" ; unreferenced
 
 SaffronMagnetTrainStationLassText:
-	text "おにいちゃん　ていきけん　も<TTE>る？"
-	line "あたし　も<TTE>るよー！"
-
-	para "ヤマブキ<NO>ひと<WA>みんな"
-	line "ていきけんで"
-	cont "リニア<NI>のるんだもーん！"
+	text "はとでんしゃ　って　なーに？"
+	line "どこに　あるの？　おかーさん"
 	done
+
+	db "　<LINE>" ; unreferenced
+
+SaffronMagnetTrainStationLassText_ReturnedMachinePart:
+	text "はとでんしょ<⋯>"
+	line "はつでんしょ　だー"
+	done
+
+	db "　<LINE>" ; unreferenced
 
 SaffronMagnetTrainStation_MapEvents:
 	db 0, 0 ; filler
@@ -202,5 +246,5 @@ SaffronMagnetTrainStation_MapEvents:
 	def_object_events
 	object_event  9,  9, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronMagnetTrainStationOfficerScript, -1
 	object_event 10, 14, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronMagnetTrainStationGymGuideScript, -1
-	object_event  6, 11, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronMagnetTrainStationTeacherScript, EVENT_SAFFRON_TRAIN_STATION_POPULATION
-	object_event  6, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronMagnetTrainStationLassScript, EVENT_SAFFRON_TRAIN_STATION_POPULATION
+	object_event  6, 11, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronMagnetTrainStationTeacherScript, -1
+	object_event  6, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronMagnetTrainStationLassScript, -1

@@ -21,17 +21,17 @@ CeruleanMart_CooltrainerF:
 	jumptextfaceplayer CeruleanMart_CooltrainerFText
 
 CeruleanMart_CooltrainerMText:
-	text "ハナダのみさき<NI>いく　とちゅうに"
+	text "ハナダのみさきに　いく　とちゅうに"
 	line "たくさん　<TRAINER><GA>いるんだ"
 
 	para "とおりかかった　<TRAINER>の"
-	line "じつりょく<WO>ためしているのさ"
+	line "じつりょくを　ためしているのさ"
 	done
 
 CeruleanMart_CooltrainerFText:
-	text "ハナダのみさき<NI>いる"
-	line "<TRAINER>たち<NI>かてる　ひと<TTE>"
-	cont "こ<NO>まちじゃ　ジムリーダーの"
+	text "ハナダのみさきに　いる"
+	line "<TRAINER>たちに　かてる　ひとって"
+	cont "こ<NO>まちじゃ　ジム　リーダーの"
 	cont "カスミちゃん　くらいね！"
 	done
 
@@ -48,5 +48,5 @@ CeruleanMart_MapEvents:
 
 	def_object_events
 	object_event  1,  3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanMart_Clerk, -1
-	object_event  1,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanMart_CooltrainerM, -1
-	object_event  7,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanMart_CooltrainerF, -1
+	object_event  1,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanMart_CooltrainerM, -1
+	object_event  7,  2, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanMart_CooltrainerF, -1

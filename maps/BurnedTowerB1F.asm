@@ -82,8 +82,8 @@ UnusedEnteiScript: ; unreferenced
 	disappear BURNEDTOWERB1F_ENTEI1
 	end
 
-BurnedTowerB1FHPUp:
-	itemball HP_UP
+BurnedTowerB1FMaxElixer:
+	itemball MAX_ELIXER
 
 BurnedTowerB1FTMEndure:
 	itemball TM_ENDURE
@@ -94,8 +94,8 @@ BurnedTowerB1FBoulder:
 BurnedTowerB1FHiddenUltraBall:
 	hiddenitem ULTRA_BALL, EVENT_BURNED_TOWER_B1F_HIDDEN_ULTRA_BALL
 
-BurnedTowerB1FHiddenBurnHeal:
-	hiddenitem BURN_HEAL, EVENT_BURNED_TOWER_B1F_HIDDEN_BURN_HEAL
+BurnedTowerB1FHiddenXAccuracy:
+	hiddenitem X_ACCURACY, EVENT_BURNED_TOWER_B1F_HIDDEN_X_ACCURACY
 
 BurnedTowerB1FHiddenNugget:
 	hiddenitem NUGGET, EVENT_BURNED_TOWER_B1F_HIDDEN_NUGGET
@@ -144,7 +144,7 @@ BurnedTowerB1F_MapEvents:
 
 	def_bg_events
 	bg_event  2, 13, BGEVENT_ITEM, BurnedTowerB1FHiddenUltraBall
-	bg_event 17, 14, BGEVENT_ITEM, BurnedTowerB1FHiddenBurnHeal
+	bg_event 17, 14, BGEVENT_ITEM, BurnedTowerB1FHiddenXAccuracy
 	bg_event  8,  3, BGEVENT_ITEM, BurnedTowerB1FHiddenNugget
 
 	def_object_events
@@ -155,5 +155,5 @@ BurnedTowerB1F_MapEvents:
 	object_event 10,  3, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
 	object_event  8,  4, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
 	object_event  7,  2, SPRITE_GROWLITHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
-	object_event  4,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTowerB1FHPUp, EVENT_BURNED_TOWER_B1F_HP_UP
+	object_event  4,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTowerB1FMaxElixer, EVENT_BURNED_TOWER_B1F_MAX_ELIXER
 	object_event 15,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTowerB1FTMEndure, EVENT_BURNED_TOWER_B1F_TM_ENDURE

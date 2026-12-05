@@ -1,7 +1,6 @@
 	object_const_def
 	const SPROUTTOWER2F_SAGE1
 	const SPROUTTOWER2F_SAGE2
-	const SPROUTTOWER2F_POKE_BALL
 
 SproutTower2F_MapScripts:
 	def_scene_scripts
@@ -33,9 +32,6 @@ TrainerSageEdmond:
 SproutTower2FStatue:
 	jumptext SproutTower2FStatueText
 
-SproutTower2FXDefend:
-	itemball X_DEFEND
-
 SageNicoSeenText:
 	text "われわれ<GA>おおあばれ　しても"
 	line "こ<NO>とう<WA>びくとも　しません！"
@@ -52,7 +48,7 @@ SageNicoAfterBattleText:
 	done
 
 SageEdmondSeenText:
-	text "かぜ<NI>ゆれている"
+	text "かぜに　ゆれている"
 	line "はっぱ<NO>ように<⋯>！"
 	done
 
@@ -62,7 +58,7 @@ SageEdmondBeatenText:
 
 SageEdmondAfterBattleText:
 	text "マダツボミ<NO>しなやかな　うごきを"
-	line "たたかい<NI>とりいれたのですが<⋯>"
+	line "たたかいに　とりいれたのですが<⋯>"
 	cont "しゅぎょう<GA>たりぬ　ようです"
 	done
 
@@ -86,6 +82,5 @@ SproutTower2F_MapEvents:
 	bg_event 12, 15, BGEVENT_READ, SproutTower2FStatue
 
 	def_object_events
-	object_event 14,  4, SPRITE_SAGE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageNico, -1
+	object_event 13,  3, SPRITE_SAGE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageNico, -1
 	object_event  3, 15, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSageEdmond, -1
-	object_event  3,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower2FXDefend, EVENT_SPROUT_TOWER_2F_X_DEFEND

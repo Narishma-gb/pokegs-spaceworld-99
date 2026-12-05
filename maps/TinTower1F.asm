@@ -1,34 +1,38 @@
 	object_const_def
-	const TINTOWER1F_SAGE
+	const TINTOWER1F_PHARMACIST
 
 TinTower1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-TinTowerSageScript:
-	jumptextfaceplayer TinTowerSageText
+TinTowerPharmacistScript:
+	jumptextfaceplayer TinTowerPharmacistText
 
-TinTowerSageText:
-	text "<WATASHI><WA>ここ<NI>まいおりるという"
-	line "でんせつ<NO>#の"
-	cont "ひみつ<WO>さぐ<TTE>いるのです"
+TinTowerPharmacistText:
+	text "どろぼう？　おれが？"
+	line "とんでもない！"
+
+	para "オレ<WA>ここに　まいおりる　という"
+	line "#<NO>なぞを　さぐってたの！"
 
 	para "にしがわ<NO>とう<GA>やけてから"
 	line "ここにいた　#は"
-	cont "ずっと　そら<WO>とんでいるそうです"
+	cont "ずっと　そらを　とんでいるらしい"
 
-	para "そこで　かんがえました"
-	line "とんでいる　#と"
-	cont "おなじ　モノ<WO>も<TTE>いれば"
-	cont "さそわれて　や<TTE>くる　はず！"
+	para "そこでだ<⋯>"
+	line "とんでいる　#と　おなじ"
+	cont "においがする　モノを　もっていれば"
 
-	para "そ<NO>おなじ　モノと<WA>おそらく<⋯>"
+	para "においに　さそわれて"
+	line "やってくるって　すんぽう　だ！"
 
-	para "にじいろのはね！"
+	para "そ<NO>においをだす　どうぐとは<⋯>"
 
-	para "だ<GA>そんなもの"
-	line "どこ<NI>あるんでしょう？"
+	para "にじいろのハネ！"
+
+	para "そうと　わかれば"
+	line "さっそく　さがしに　いくと　するか！"
 	done
 
 TinTower1F_MapEvents:
@@ -44,4 +48,4 @@ TinTower1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event 10,  2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TinTowerSageScript, EVENT_TEAM_ROCKET_DISBANDED
+	object_event 15, 13, SPRITE_PHARMACIST, SPRITEMOVEDATA_WANDER, 3, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TinTowerPharmacistScript, -1

@@ -25,15 +25,15 @@ AzaleaMartCooltrainerMText:
 	line "モンスターボールで　がまん　かなあ"
 
 	para "ほんと<WA>ガンテツさんに"
-	line "ボール<WO>つく<TTE>ほしいなあ"
+	line "ボールを　つくってほしいなあ"
 	done
 
 AzaleaMartBugCatcherText:
-	text "スーパーボール<WO>つかえば"
+	text "スーパーボールを　つかえば"
 	line "モンスターボール　よりも"
-	cont "#<WO>つかまえやすくなるよ"
+	cont "#を　つかまえやすくなるよ"
 
-	para "でも　ばあい<NI>よ<TTE>は"
+	para "でも　ばあいに　よっては"
 	line "ガンテツさん<NO>ボール<GA>１ばんだね"
 	done
 

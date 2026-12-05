@@ -24,20 +24,8 @@ CeruleanGymGruntRunsOutScript:
 	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntRunsDownMovement
 	playsound SFX_TACKLE
 	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntRunsIntoYouMovement
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	opentext
-	writetext CeruleanGymGruntIntroText
-	waitbutton
-	closetext
-	showemote EMOTE_SHOCK, CERULEANGYM_ROCKET, 15
-	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntBacksAwayMovement
-	opentext
-	writetext CeruleanGymGruntBigMistakeText
-	waitbutton
-	closetext
-	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntMovesCloseMovement
-	opentext
-	writetext CeruleanGymGruntByeText
+	writetext CeruleanGymGruntText
 	waitbutton
 	closetext
 	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntRunsOutMovement
@@ -50,10 +38,6 @@ CeruleanGymGruntRunsOutScript:
 	setmapscene ROUTE_25, SCENE_ROUTE25_MISTYS_DATE
 	setmapscene POWER_PLANT, SCENE_POWERPLANT_NOOP
 	waitsfx
-	special RestartMapMusic
-	pause 15
-	turnobject PLAYER, DOWN
-	pause 15
 	end
 
 CeruleanGymMistyScript:
@@ -168,11 +152,6 @@ CeruleanGymGruntRunsDownMovement:
 	big_step DOWN
 	step_end
 
-CeruleanGymGruntRunsOutMovement:
-	big_step RIGHT
-	big_step DOWN
-	step_end
-
 CeruleanGymGruntRunsIntoYouMovement:
 	fix_facing
 	set_sliding
@@ -185,34 +164,25 @@ CeruleanGymGruntRunsIntoYouMovement:
 	step DOWN
 	step_end
 
-CeruleanGymGruntMovesCloseMovement:
+CeruleanGymGruntRunsOutMovement:
+	big_step RIGHT
 	big_step DOWN
 	step_end
 
-CeruleanGymGruntBacksAwayMovement:
-	fix_facing
-	slow_step UP
-	remove_fixed_facing
-	step_end
-
-CeruleanGymGruntIntroText:
+CeruleanGymGruntText:
 	text "オー！　ソーリー！"
 	line "ユー　け<GA>ナッシング　ですかー？"
 	cont "<WATASHI>　ベリー　ビジーね！"
 	cont "ユーと　ゆっくり　トーキング"
 	cont "できませーん！"
-	cont "だれか<NI>みられたら"
+	cont "だれかに　みられたら"
 	cont "<WATASHI>　こまりまーす！"
-	done
 
-CeruleanGymGruntBigMistakeText:
-	text "<⋯>オー　ノー！"
-	line "すで<NI>ユー<NI>みられまし<TA!>"
+	para "<⋯>オー　ノー！"
+	line "すでに　ユーに　みられました！"
 	cont "ビッグ　マイ　ミステイク！"
-	done
 
-CeruleanGymGruntByeText:
-	text "ヘイ　ユー！"
+	para "ヘイ　ユー！"
 	line "このこと　フォーゲットするね！"
 	cont "ユー<WA>なにも　みない"
 	cont "きかない　しらないね！"
@@ -228,7 +198,7 @@ CeruleanGymNote1Text:
 
 CeruleanGymNote2Text:
 	text "カスミさん<GA>いないので"
-	line "あそび<NI>い<TTE>ます"
+	line "あそびに　いってます"
 	cont "<⋯>　ジム　<TRAINER>　いちどう"
 	done
 
@@ -236,9 +206,10 @@ MistyIntroText:
 	text "カスミ『きたわね！"
 	line "オジャマムシくん！"
 
-	para "ジョウト<NO>ジム　バッジを"
-	line "たくさん　も<TTE>る　みたいだけど"
-	cont "なめて　もらっちゃ　こまるわ！"
+	para "うち<NO>ジム<TRAINER>を"
+	line "たおした　うで<WA>みとめるわ！"
+
+	para "でも　あんしん　しない　ことね！"
 
 	para "<WATASHI><NO>みずタイプ<NO>#は"
 	line "つよいわよっ！"
@@ -248,7 +219,7 @@ MistyWinLossText:
 	text "カスミ『やるじゃない<⋯>"
 
 	para "あんた<NO>じつりょく"
-	line "すなお<NI>みとめるわ<⋯>"
+	line "すなおに　みとめるわ<⋯>"
 
 	para "はい　これ"
 	line "ブルーバッジよ！"
@@ -256,7 +227,7 @@ MistyWinLossText:
 
 ReceivedCascadeBadgeText:
 	text "<PLAYER><WA>カスミから"
-	line "ブルーバッジ<WO>もらっ<TA!>"
+	line "ブルーバッジを　もらった！"
 	done
 
 MistyFightDoneText:
@@ -264,12 +235,12 @@ MistyFightDoneText:
 	line "ジョウトに<WA>たくさん　いるの？"
 	cont "あんた　みたいに"
 
-	para "あたしも　いつか　たび<NI>でて"
+	para "あたしも　いつか　たびに　でて"
 	line "つよい　<TRAINER>と　たたかうわ！"
 	done
 
 SwimmerfDianaSeenText:
-	text "ゴメンねー　るす　しちゃ<TTE>！"
+	text "ゴメンねー　るす　しちゃって！"
 	line "さっそく　しょうぶ　しましょうか！"
 	done
 
@@ -284,16 +255,16 @@ SwimmerfDianaAfterBattleText:
 
 SwimmerfBrianaSeenText:
 	text "わたくし<NO>かれいな"
-	line "およぎ<WO>みても　びびらないでよ！"
+	line "およぎを　みても　びびらないでよ！"
 	done
 
 SwimmerfBrianaBeatenText:
-	text "ぜんぜん　びび<TTE>ない<⋯>"
+	text "ぜんぜん　びびってない<⋯>"
 	line "すごく　れいせい　だわ<⋯>！"
 	done
 
 SwimmerfBrianaAfterBattleText:
-	text "わたくし<WO>たおした　から<TTE>"
+	text "わたくしを　たおした　からって"
 	line "あんしんしない　ことね！"
 	cont "カスミ<WA>ほんと　つよいわよ！"
 	done
@@ -302,7 +273,7 @@ SwimmermParkerSeenText:
 	text "おわっぷ！"
 
 	para "まず<WA>おれ<GA>あいてだ！"
-	line "かか<TTE>　こい！"
+	line "かかって　こい！"
 	done
 
 SwimmermParkerBeatenText:
@@ -311,9 +282,9 @@ SwimmermParkerBeatenText:
 
 SwimmermParkerAfterBattleText:
 	text "カスミ<WA>ここ　すうねんで"
-	line "どんどん　つよく　な<TTE>るんだ！"
+	line "どんどん　つよく　なってるんだ！"
 	cont "ゆだん　しない　ことだな！"
-	cont "いたい　め　<NI>あうぜ！"
+	cont "いたい　め　に　あうぜ！"
 	done
 
 CeruleanGymGuideText:
@@ -321,12 +292,12 @@ CeruleanGymGuideText:
 	line "みらい<NO>チャンピオン！"
 
 	para "カスミたち<GA>いないもんだから"
-	line "オレっちも　あそび<NI>いっちゃっ<TA!>"
+	line "オレっちも　あそびに　いっちゃった！"
 	cont "わははははっ！"
 	done
 
 CeruleanGymGuideWinText:
-	text "さすが<NI>つよいな！"
+	text "さすがに　つよいな！"
 	line "いい　たたかい　だったぜ！"
 	done
 

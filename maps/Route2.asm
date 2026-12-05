@@ -6,7 +6,6 @@
 	const ROUTE2_POKE_BALL2
 	const ROUTE2_POKE_BALL3
 	const ROUTE2_POKE_BALL4
-	const ROUTE2_FRUIT_TREE
 
 Route2_MapScripts:
 	def_scene_scripts
@@ -52,32 +51,29 @@ Route2Sign:
 Route2DiglettsCaveSign:
 	jumptext Route2DiglettsCaveSignText
 
-Route2DireHit:
-	itemball DIRE_HIT
+Route2HPUp:
+	itemball HP_UP
 
-Route2MaxPotion:
-	itemball MAX_POTION
+Route2Protein:
+	itemball PROTEIN
 
 Route2Carbos:
 	itemball CARBOS
 
-Route2Elixer:
-	itemball ELIXER
+Route2Calcium:
+	itemball CALCIUM
 
-Route2FruitTree:
-	fruittree FRUITTREE_ROUTE_2
+Route2HiddenXAttack:
+	hiddenitem X_ATTACK, EVENT_ROUTE_2_HIDDEN_X_ATTACK
 
-Route2HiddenMaxEther:
-	hiddenitem MAX_ETHER, EVENT_ROUTE_2_HIDDEN_MAX_ETHER
-
-Route2HiddenFullHeal:
-	hiddenitem FULL_HEAL, EVENT_ROUTE_2_HIDDEN_FULL_HEAL
+Route2HiddenXDefend:
+	hiddenitem X_DEFEND, EVENT_ROUTE_2_HIDDEN_X_DEFEND
 
 Route2HiddenFullRestore:
 	hiddenitem FULL_RESTORE, EVENT_ROUTE_2_HIDDEN_FULL_RESTORE
 
-Route2HiddenRevive:
-	hiddenitem REVIVE, EVENT_ROUTE_2_HIDDEN_REVIVE
+Route2HiddenXSpeed:
+	hiddenitem X_SPEED, EVENT_ROUTE_2_HIDDEN_X_SPEED
 
 BugCatcherRobSeenText:
 	text "ボク<NO>むし#　つよいぜ！"
@@ -94,8 +90,8 @@ BugCatcherRobAfterBattleText:
 	done
 
 BugCatcherEdSeenText:
-	text "はんズボンで　くさむら<NI>はいると"
-	line "くさで　あし<WO>きったり　しない？"
+	text "はんズボンで　くさむらに　はいると"
+	line "くさで　あしを　きったり　しない？"
 	done
 
 BugCatcherEdBeatenText:
@@ -103,13 +99,13 @@ BugCatcherEdBeatenText:
 	done
 
 BugCatcherEdAfterBattleText:
-	text "おフロ<NI>はいると"
+	text "おフロに　はいると"
 	line "しみるんだよね　すごく！"
 	done
 
 BugCatcherDougSeenText:
-	text "おんなのこ　<TTE>　どうして"
-	line "むし#　きらい　かなあ？"
+	text "おんなのこ　って"
+	line "どうして　けむし　きらい　かなあ？"
 	done
 
 BugCatcherDougBeatenText:
@@ -117,14 +113,13 @@ BugCatcherDougBeatenText:
 	done
 
 BugCatcherDougAfterBattleText:
-	text "むし#<NO>おなかを"
-	line "つまんだ　ときの"
-	cont "ぷにぷ<NI>した　かんしょく！"
+	text "けむしを　ゆびで　つまんだ　ときの"
+	line "ぷにぷに　した　かんしょく！"
 	cont "アレ<GA>いいのにっ！"
 	done
 
 Route2SignText:
-	text "<KOKO_WA>２<ROUTE>"
+	text "<KOKO_WA>２ばんどうろ"
 	line "トキワシティ　<⋯>　ニビシティ"
 	done
 
@@ -147,17 +142,16 @@ Route2_MapEvents:
 	def_bg_events
 	bg_event  7, 51, BGEVENT_READ, Route2Sign
 	bg_event 11,  9, BGEVENT_READ, Route2DiglettsCaveSign
-	bg_event  7, 23, BGEVENT_ITEM, Route2HiddenMaxEther
-	bg_event  4, 14, BGEVENT_ITEM, Route2HiddenFullHeal
-	bg_event  4, 27, BGEVENT_ITEM, Route2HiddenFullRestore
-	bg_event 11, 30, BGEVENT_ITEM, Route2HiddenRevive
+	bg_event  6, 23, BGEVENT_ITEM, Route2HiddenXAttack
+	bg_event  4, 14, BGEVENT_ITEM, Route2HiddenXDefend
+	bg_event  0, 26, BGEVENT_ITEM, Route2HiddenFullRestore
+	bg_event 11, 29, BGEVENT_ITEM, Route2HiddenXSpeed
 
 	def_object_events
-	object_event 10, 45, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 5, TrainerBugCatcherRob, -1
-	object_event  5,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerBugCatcherEd, -1
-	object_event  4, 43, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 5, TrainerBugCatcherDoug, -1
-	object_event  0, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2DireHit, EVENT_ROUTE_2_DIRE_HIT
-	object_event  2, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2MaxPotion, EVENT_ROUTE_2_MAX_POTION
-	object_event 19,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2Carbos, EVENT_ROUTE_2_CARBOS
-	object_event 14, 50, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2Elixer, EVENT_ROUTE_2_ELIXER
-	object_event 10, 14, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route2FruitTree, -1
+	object_event  8, 35, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBugCatcherRob, -1
+	object_event  5,  4, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBugCatcherEd, -1
+	object_event  4, 43, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 1, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherDoug, -1
+	object_event  0, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2HPUp, EVENT_ROUTE_2_HP_UP
+	object_event  2, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2Protein, EVENT_ROUTE_2_PROTEIN
+	object_event 11, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2Carbos, EVENT_ROUTE_2_CARBOS
+	object_event 14, 50, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route2Calcium, EVENT_ROUTE_2_CALCIUM

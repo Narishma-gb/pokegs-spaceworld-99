@@ -37,7 +37,6 @@ PowerPlantGuardPhoneScript:
 	writetext PowerPlantOfficer1CouldIAskForYourCooperationText
 	waitbutton
 	closetext
-	turnobject PLAYER, DOWN
 	applymovement POWERPLANT_OFFICER1, PowerPlantOfficer1ReturnToPostMovement
 	setscene SCENE_POWERPLANT_NOOP
 	end
@@ -160,9 +159,7 @@ PowerPlantManager:
 	promptbutton
 	takeitem MACHINE_PART
 	setevent EVENT_RETURNED_MACHINE_PART
-	clearevent EVENT_SAFFRON_TRAIN_STATION_POPULATION
 	setevent EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
-	setevent EVENT_ROUTE_24_ROCKET
 	setevent EVENT_RESTORED_POWER_TO_KANTO
 	clearevent EVENT_GOLDENROD_TRAIN_STATION_GENTLEMAN
 .ReturnedMachinePart:
@@ -211,15 +208,15 @@ PowerPlantOfficer1AThiefBrokeInText:
 
 PowerPlantOfficer1CeruleanShadyCharacterText:
 	text "ハナダ　シティから"
-	line "れんらく<GA>ありまし<TA!>"
+	line "れんらく<GA>あったよ！"
 
 	para "あやしい　おとこ<GA>まちなかを"
-	line "ウロウロ　している　とのことです！"
+	line "ウロウロ　している　らしい！"
 	done
 
 PowerPlantOfficer1CouldIAskForYourCooperationText:
 	text "よかったら　きみも"
-	line "きょうりょく　してくれないか？"
+	line "きょうりょく　してくれないか"
 	done
 
 PowerPlantOfficer1HaveToBeefUpSecurityText:
@@ -229,40 +226,40 @@ PowerPlantOfficer1HaveToBeefUpSecurityText:
 
 PowerPlantGymGuide1SomeoneStoleAPartText:
 	text "はつでんき<NO>ぶひんが"
-	line "なにものか<NI>ぬすまれ<TA!>"
+	line "なにものかに　ぬすまれた！"
 
 	para "ぶひん<GA>ないと　しんがたの"
-	line "はつでんき<WO>うごかせないんだよ！"
+	line "はつでんきを　うごかせないんだよ！"
 	done
 
 PowerPlantGymGuide1GeneratorUpAndRunningText:
 	text "まいにち　たくさん<NO>でんきを"
-	line "つくれるよう<NI>なったよ！"
+	line "つくれるように　なったよ！"
 	done
 
 PowerPlantGymGuide2PowerPlantUpAndRunningText:
 	text "<KOKO_WA>かつて　むじんの"
 	line "はつでんしょ　だったんだ"
 
-	para "でも　リニア　モーターカーの"
-	line "でんりょく<WO>つくるために"
+	para "でも　リニア　モーター　カーの"
+	line "でんりょくを　つくるために"
 	cont "さいけん　されたのさ"
 	done
 
 PowerPlantGymGuide2GeneratorIsRunningAgainText:
-	text "ぶじ<NI>はつでんきが"
-	line "うごくよう<NI>なったよ！"
+	text "ぶじに　はつでんきが"
+	line "うごくように　なったよ！"
 	done
 
 PowerPlantOfficer2ManagerHasBeenSadAndFuriousText:
 	text "このさき<WA>はつでんしつ"
 	line "しょちょう<GA>いるけど"
-	cont "きかい<WO>こわされて"
+	cont "きかいを　こわされて"
 	cont "おこったり　かなしんだり<⋯>"
 	done
 
 PowerPlantOfficer2ManagerHasBeenCheerfulText:
-	text "きかい<GA>なお<TTE>"
+	text "きかい<GA>なおって"
 	line "しょちょうも　ゴキゲンだ！"
 	done
 
@@ -276,14 +273,14 @@ PowerPlantGymGuide4MagnetTrainConsumesElectricityText:
 
 PowerPlantGymGuide4WeCanGetMagnetTrainRunningText:
 	text "これで　やっと"
-	line "リニア<WO>うごかすこと<GA>できる！"
+	line "リニアを　うごかすこと<GA>できる！"
 	done
 
 PowerPlantManagerWhoWouldRuinMyGeneratorText:
 	text "しょちょう『ゆ　ゆ　ゆるせーん！"
 
 	para "<WATASHI><GA>ながい　じかん　かけた"
-	line "はつでんき<WO>こわすなんて！"
+	line "はつでんきを　こわすなんて！"
 
 	para "とっつかまえたら"
 	line "ひっさつ<NO>でんじほうで"
@@ -292,7 +289,7 @@ PowerPlantManagerWhoWouldRuinMyGeneratorText:
 
 PowerPlantManagerIWontForgiveCulpritText:
 	text "しょちょう『<WATASHI><WA>ゆるさんぞ！"
-	line "はんにん<GA>ないて　あやま<TTE>もな！"
+	line "はんにん<GA>ないて　あやまってもな！"
 	cont "ぐふっ　ぐふっ　ぐふふっ<⋯>！"
 	done
 
@@ -308,7 +305,7 @@ PowerPlantManagerTakeThisTMText:
 	text "キミ！！"
 	line "ありがとう！"
 	cont "かんしゃ<NO>しるしに"
-	cont "こ<NO><TM><WO>あげよう！"
+	cont "こ<NO><TM>を　あげよう！"
 	done
 
 PowerPlantManagerTM07IsZapCannonText:
@@ -322,7 +319,7 @@ PowerPlantManagerTM07IsZapCannonText:
 
 PowerPlantManagerMyBelovedGeneratorText:
 	text "しょちょう『<WATASHI><NO>はつでんき！"
-	line "どんどん　でんき<WO>つくるのだ！"
+	line "どんどん　でんきを　つくるのだ！"
 	done
 
 PowerPlant_MapEvents:
@@ -340,9 +337,9 @@ PowerPlant_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, PowerPlantBookshelf
 
 	def_object_events
-	object_event  4, 14, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PowerPlantOfficerScript, -1
-	object_event  2,  9, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide1Script, -1
-	object_event  6, 11, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide2Script, -1
-	object_event  9,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PowerPlantOfficer2Script, -1
-	object_event  7,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide4Script, -1
-	object_event 14, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PowerPlantManager, -1
+	object_event  4, 14, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantOfficerScript, -1
+	object_event  2,  9, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide1Script, -1
+	object_event  6, 11, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide2Script, -1
+	object_event  9,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantOfficer2Script, -1
+	object_event  7,  2, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantGymGuide4Script, -1
+	object_event 14, 10, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PowerPlantManager, -1

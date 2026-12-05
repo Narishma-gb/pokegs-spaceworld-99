@@ -29,7 +29,7 @@ SilphCoOfficerScript:
 
 SilphCoReceptionistText:
 	text "いらっしゃいませ！"
-	line "シルフ　カンパニー"
+	line "シルフ　コーポレーション"
 	cont "ほんしゃ　ビルで　ございます！"
 	done
 
@@ -38,14 +38,14 @@ SilphCoOfficerText:
 	line "しゃいん　しか　はいれないよ"
 
 	para "でも　とおい　ところから"
-	line "はるばる　や<TTE>きた　キミには"
-	cont "これ<WO>あげよう！"
+	line "はるばる　やってきた　キミには"
+	cont "これを　あげよう！"
 	done
 
 SilphCoOfficerText_GotUpGrade:
-	text "シルフ　カンパニーの"
+	text "シルフ　コーポレーションの"
 	line "しんせいひん　なんだ！"
-	cont "まだ　どこにも　う<TTE>ないよ！"
+	cont "まだ　どこにも　うってないよ！"
 	done
 
 SilphCo1F_MapEvents:
@@ -60,5 +60,5 @@ SilphCo1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SilphCoReceptionistScript, -1
-	object_event 13,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SilphCoOfficerScript, -1
+	object_event  4,  2, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCoReceptionistScript, -1
+	object_event 13,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCoOfficerScript, -1

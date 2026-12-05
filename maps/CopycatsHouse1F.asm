@@ -25,6 +25,7 @@ CopycatsHouse1FPokefanFScript:
 	writetext CopycatsHouse1FPokefanFText_ReturnedMachinePart
 	waitbutton
 	closetext
+	setevent EVENT_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM
 	end
 
 CopycatsHouse1FBlisseyScript:
@@ -36,26 +37,26 @@ CopycatsHouse1FBlisseyScript:
 	end
 
 CopycatsHouse1FPokefanMText:
-	text "<⋯>　こまった　こと<NI>むすめは"
+	text "<⋯>　こまった　ことに　むすめは"
 	line "ひと<NO>まね<GA>すきでな！"
 
-	para "しょっちゅう　ひと<WO>からかう　ので"
+	para "しょっちゅう　ひとを　からかう　ので"
 	line "きんじょ　じゃ"
 	cont "モノマネ　むすめと　よばれとる！"
 	done
 
 CopycatsHouse1FPokefanFText:
 	text "たく<NO>むすめは"
-	line "ほんと　わがまま<NI>そだ<TTE><⋯>"
+	line "ほんと　わがままに　そだって<⋯>"
 	cont "おともだちも　あまり　おりませんの"
 	done
 
 CopycatsHouse1FPokefanFText_ReturnedMachinePart:
-	text "３ねんまえ　おとこのこ<NI>もらった"
-	line "ピッピにんぎょう<WO>なくしてから"
+	text "むかし　ひとから　もらった"
+	line "ピッピにんぎょうを　なくしてから"
 
 	para "ますます　ものまねに"
-	line "みがき<GA>かか<TTE>　しま<TTE><⋯>"
+	line "みがき<GA>かかって　しまって<⋯>"
 	done
 
 CopycatsHouse1FBlisseyText:
@@ -76,5 +77,5 @@ CopycatsHouse1F_MapEvents:
 
 	def_object_events
 	object_event  2,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse1FPokefanMScript, -1
-	object_event  5,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CopycatsHouse1FPokefanFScript, -1
+	object_event  5,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse1FPokefanFScript, -1
 	object_event  6,  6, SPRITE_CLEFAIRY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse1FBlisseyScript, -1

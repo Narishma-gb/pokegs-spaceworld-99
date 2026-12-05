@@ -129,8 +129,8 @@ SproutTower3FPainting:
 SproutTower3FStatue:
 	jumptext SproutTower3FStatueText
 
-SproutTower3FPotion:
-	itemball POTION
+SproutTower3FFullHeal:
+	itemball FULL_HEAL
 
 SproutTower3FEscapeRope:
 	itemball ESCAPE_ROPE
@@ -153,13 +153,13 @@ SproutTower3FRivalLeavesElderMovement:
 
 SproutTowerElderLecturesRivalText:
 	text "ちょうろう『そなた<NO>じつりょく"
-	line "まさ<NI>ほんもの"
+	line "まさに　ほんもの"
 
 	para "やくそく　どおり"
-	line "こ<NO>ひでんマシン<WO>わたそう"
+	line "こ<NO>ひでんマシンを　わたそう"
 
 	para "だ<GA>もうちっと"
-	line "#<WO>いたわるべき　ですぞ"
+	line "#を　いたわるべき　ですぞ"
 
 	para "そなた<NO>たたかいかた　きびしすぎる"
 	line "#<WA>たたかいの"
@@ -170,15 +170,15 @@ SproutTowerRivalOnlyCareAboutStrongText:
 	text "<⋯>　<⋯>　<⋯>"
 
 	para "<⋯>　フン！"
-	line "ちょうろう　<TTE>　いうわりには"
+	line "ちょうろう　って　いうわりには"
 	cont "ぜんぜん　てごたえ　なかった"
 
 	para "<⋯>　とうぜん　だな"
-	line "#<NI>やさしくとか"
-	cont "あまいこと　い<TTE>る　やつには"
+	line "#に　やさしくとか"
+	cont "あまいこと　いってる　やつには"
 	cont "オレ<WA>まけない"
 
-	para "オレ<GA>だいじ<NI>するのは"
+	para "オレ<GA>だいじに　するのは"
 	line "つよくて　かてる　#　だけ"
 
 	para "それいがい<NO>#なんか"
@@ -187,15 +187,15 @@ SproutTowerRivalOnlyCareAboutStrongText:
 
 SproutTowerRivalUsedEscapeRopeText:
 	text "<RIVAL>は"
-	line "あなぬけのヒモ<WO>つかっ<TA!>"
+	line "あなぬけのヒモを　つかった！"
 	done
 
 SageLiSeenText:
-	text "よくぞ　ここまで　まいられ<TA!>"
+	text "よくぞ　ここまで　まいられた！"
 
 	para "こ<NO>マダツボミのとうは"
 	line "#と　ひとが"
-	cont "あかるい　みらい<WO>きずけるか"
+	cont "あかるい　みらいを　きずけるか"
 	cont "しゅぎょうで　たしかめる　ばしょ"
 
 	para "そして　さいご<NO>しれんは"
@@ -216,15 +216,15 @@ SageLiTakeThisFlashText:
 	cont "つかいこなせるだろう"
 
 	para "フラッシュ<NO>ひでんマシン"
-	line "も<TTE>　いきなさい！"
+	line "もって　いきなさい！"
 	done
 
 SageLiFlashExplanationText:
-	text "フラッシュ<WO>おぼえさせると"
-	line "どんな<NI>くらい　ところも"
+	text "フラッシュを　おぼえさせると"
+	line "どんなに　くらい　ところも"
 	cont "あかるく　できますぞ！"
 
-	para "ただし　たたか<TTE>いないとき"
+	para "ただし　たたかっていないとき"
 	line "つかうに<WA>キキョウ<NO>ジムで"
 	cont "もらえる　バッジ<GA>ひつようですぞ"
 	done
@@ -235,12 +235,12 @@ SageLiAfterBattleText:
 	done
 
 SageJinSeenText:
-	text "#<NO>みち<WO>きわめるべく"
+	text "#<NO>みちを　きわめるべく"
 	line "しゅぎょう　しておる！"
 	done
 
 SageJinBeatenText:
-	text "ぼうず<GA>ぼうず<NI>まけよった<⋯>"
+	text "ぼうず<GA>ぼうずに　まけよった<⋯>"
 	done
 
 SageJinAfterBattleText:
@@ -280,7 +280,7 @@ SageNealBeatenText:
 
 SageNealAfterBattleText:
 	text "あなた<NO>すすむ　みちが"
-	line "かがやき<NI>みちて　いますように"
+	line "かがやきに　みちて　いますように"
 	done
 
 SproutTower3FPaintingText:
@@ -314,7 +314,7 @@ SproutTower3F_MapEvents:
 	object_event  8, 13, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSageJin, -1
 	object_event  8,  8, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageTroy, -1
 	object_event 10,  2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SageLiScript, -1
-	object_event 11, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSageNeal, -1
-	object_event  6, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FPotion, EVENT_SPROUT_TOWER_3F_POTION
+	object_event 11, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSageNeal, -1
+	object_event  6, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FFullHeal, EVENT_SPROUT_TOWER_3F_FULL_HEAL
 	object_event 14,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower3FEscapeRope, EVENT_SPROUT_TOWER_3F_ESCAPE_ROPE
 	object_event 10,  4, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_SPROUT_TOWER

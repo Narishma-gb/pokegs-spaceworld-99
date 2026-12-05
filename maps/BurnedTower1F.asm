@@ -5,8 +5,6 @@
 	const BURNEDTOWER1F_ROCK2
 	const BURNEDTOWER1F_RIVAL
 	const BURNEDTOWER1F_FIREBREATHER_DICK_ASHES
-	const BURNEDTOWER1F_POKE_BALL1
-	const BURNEDTOWER1F_POKE_BALL2
 
 BurnedTower1F_MapScripts:
 	def_scene_scripts
@@ -137,14 +135,14 @@ TrainerFirebreatherNed:
 BurnedTower1FRock:
 	jumpstd SmashRockScript
 
-BurnedTower1FHiddenEther:
-	hiddenitem ETHER, EVENT_BURNED_TOWER_1F_HIDDEN_ETHER
+BurnedTower1FHiddenFullHeal:
+	hiddenitem FULL_HEAL, EVENT_BURNED_TOWER_1F_HIDDEN_FULL_HEAL
 
-BurnedTower1FBurnHeal:
-	itemball BURN_HEAL, 1
+BurnedTower1FHiddenHyperPotion:
+	hiddenitem HYPER_POTION, EVENT_BURNED_TOWER_1F_HIDDEN_HYPER_POTION
 
-BurnedTower1FXSpeed:
-	itemball X_SPEED, 1
+BurnedTower1FHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_BURNED_TOWER_1F_HIDDEN_ESCAPE_ROPE
 
 BurnedTowerMovement_RivalWalksToPlayer:
 	step DOWN
@@ -166,7 +164,7 @@ BurnedTowerRival_BeforeText:
 	para "<⋯>　なんだ　おまえ　か"
 
 	para "ちょっと<WA>つよくなりたくて"
-	line "ここ<NI>ねむると　いわれる"
+	line "ここに　ねむると　いわれる"
 	cont "でんせつ<NO>#　さがしにきた"
 	cont "そんな　かんじ　だな"
 
@@ -175,12 +173,12 @@ BurnedTowerRival_BeforeText:
 	para "でんせつ<NO>#は"
 	line "オレ<GA>つかまえる<⋯>"
 
-	para "なんた<TTE>　オレ<WA>さいきょうの"
-	line "<TRAINER><NI>なるからな"
+	para "なんたって　オレ<WA>さいきょうの"
+	line "<TRAINER>に　なるからな"
 	cont "でんせつ<NO>#<GA>にあうのさ"
 
 	para "<⋯>　それよりも　おまえ"
-	line "よわいくせ<NI>あちこち"
+	line "よわいくせに　あちこち"
 	cont "うろついて　めざわり　だぜ"
 	done
 
@@ -215,11 +213,11 @@ FirebreatherDickBeforeText:
 
 FirebreatherDickBeatenText:
 	text "もえつきた<⋯>"
-	line "まっしろ<NI>なっちまったよ<⋯>"
+	line "まっしろに　なっちまったよ<⋯>"
 	done
 
 FirebreatherDickAfterText:
-	text "れんしゅう<NI>むちゅうで"
+	text "れんしゅうに　むちゅうで"
 	line "あなから　おっこちまったよ　わはは"
 	done
 
@@ -234,12 +232,12 @@ FirebreatherNedBeatenText:
 
 FirebreatherNedAfterText:
 	text "むかし　ものすごい　はやさで"
-	line "あちこち<NO>みち<WO>はしりまわ<TTE>た"
+	line "あちこち<NO>みちを　はしりまわってた"
 	cont "#<GA>いたらしい"
 
-	para "かぜのよう<NI>はやい　らしいからな"
-	line "ぐうぜん　くさむらで　であ<TTE>も"
-	cont "すぐ<NI>にげてしまう　だろうな"
+	para "かぜのように　はやい　らしいからな"
+	line "ぐうぜん　くさむらで　であっても"
+	cont "すぐに　にげてしまう　だろうな"
 	done
 
 BurnedTower1F_MapEvents:
@@ -265,14 +263,14 @@ BurnedTower1F_MapEvents:
 	coord_event 8,  1, SCENE_BURNEDTOWER1F_FIREBREATHER_DICK, FirebreatherDickFight
 
 	def_bg_events
-	bg_event  8,  7, BGEVENT_ITEM, BurnedTower1FHiddenEther
+	bg_event 13, 11, BGEVENT_ITEM, BurnedTower1FHiddenFullHeal
+	bg_event 13,  1, BGEVENT_ITEM, BurnedTower1FHiddenHyperPotion
+	bg_event  8,  7, BGEVENT_ITEM, BurnedTower1FHiddenEscapeRope
 
 	def_object_events
-	object_event 8, 3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FirebreatherDickPostBattle, EVENT_BURNED_TOWER_FIREBREATHER_DICK_NORMAL
-	object_event 16, 8, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerFirebreatherNed, -1
-	object_event 4, 3, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BurnedTower1FRock, -1
+	object_event  8,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FirebreatherDickPostBattle, EVENT_BURNED_TOWER_FIREBREATHER_DICK_NORMAL
+	object_event 16,  8, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerFirebreatherNed, -1
+	object_event  4,  3, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BurnedTower1FRock, -1
 	object_event 16, 13, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BurnedTower1FRock, -1
-	object_event 9, 12, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
-	object_event 8, 2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, FirebreatherDickPostBattle, EVENT_BURNED_TOWER_FIREBREATHER_DICK_ASHES
-	object_event 15, 2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTower1FBurnHeal, EVENT_BURNED_TOWER_1F_X_SPEED
-	object_event 7, 5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BurnedTower1FXSpeed, EVENT_BURNED_TOWER_1F_BURN_HEAL
+	object_event  9, 12, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, ObjectEvent, EVENT_RIVAL_BURNED_TOWER
+	object_event  8,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, FirebreatherDickPostBattle, EVENT_BURNED_TOWER_FIREBREATHER_DICK_ASHES

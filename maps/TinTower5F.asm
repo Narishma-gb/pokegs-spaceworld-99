@@ -9,11 +9,11 @@ TinTower5F_MapScripts:
 TinTower5FRareCandy:
 	itemball RARE_CANDY
 
-TinTower5FHiddenFullRestore:
-	hiddenitem FULL_RESTORE, EVENT_TIN_TOWER_5F_HIDDEN_FULL_RESTORE
+TinTower5FHiddenSuperPotion:
+	hiddenitem SUPER_POTION, EVENT_TIN_TOWER_5F_HIDDEN_SUPER_POTION
 
-TinTower5FHiddenCarbos:
-	hiddenitem CARBOS, EVENT_TIN_TOWER_5F_HIDDEN_CARBOS
+TinTower5FHiddenUltraBall:
+	hiddenitem ULTRA_BALL, EVENT_TIN_TOWER_5F_HIDDEN_ULTRA_BALL
 
 TinTower5F_MapEvents:
 	db 0, 0 ; filler
@@ -27,8 +27,8 @@ TinTower5F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 16, 14, BGEVENT_ITEM, TinTower5FHiddenFullRestore
-	bg_event  3, 15, BGEVENT_ITEM, TinTower5FHiddenCarbos
+	bg_event 16, 14, BGEVENT_ITEM, TinTower5FHiddenSuperPotion
+	bg_event  3, 15, BGEVENT_ITEM, TinTower5FHiddenUltraBall
 
 	def_object_events
 	object_event  9,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower5FRareCandy, EVENT_TIN_TOWER_5F_RARE_CANDY

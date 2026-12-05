@@ -8,17 +8,17 @@ TinTower4F_MapScripts:
 
 	def_callbacks
 
+TinTower4FHyperPotion:
+	itemball HYPER_POTION
+
 TinTower4FUltraBall:
 	itemball ULTRA_BALL
-
-TinTower4FSuperPotion:
-	itemball SUPER_POTION
 
 TinTower4FEscapeRope:
 	itemball ESCAPE_ROPE
 
-TinTower4FHiddenMaxPotion:
-	hiddenitem MAX_POTION, EVENT_TIN_TOWER_4F_HIDDEN_MAX_POTION
+TinTower4FHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_TIN_TOWER_4F_HIDDEN_ESCAPE_ROPE
 
 TinTower4F_MapEvents:
 	db 0, 0 ; filler
@@ -32,9 +32,9 @@ TinTower4F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 11,  6, BGEVENT_ITEM, TinTower4FHiddenMaxPotion
+	bg_event 11,  6, BGEVENT_ITEM, TinTower4FHiddenEscapeRope
 
 	def_object_events
-	object_event 14, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower4FUltraBall, EVENT_TIN_TOWER_4F_ULTRA_BALL
-	object_event 17, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower4FSuperPotion, EVENT_TIN_TOWER_4F_SUPER_POTION
+	object_event 14, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower4FHyperPotion, EVENT_TIN_TOWER_4F_HYPER_POTION
+	object_event 17, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower4FUltraBall, EVENT_TIN_TOWER_4F_ULTRA_BALL
 	object_event  2, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower4FEscapeRope, EVENT_TIN_TOWER_4F_ESCAPE_ROPE

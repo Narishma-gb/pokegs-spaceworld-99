@@ -1,18 +1,15 @@
-	object_const_def
-	const ROUTE5UNDERGROUNDPATHENTRANCE_TEACHER
-
 Route5UndergroundPathEntrance_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-Route5UndergroundPathEntranceTeacherScript:
+Route5UndergroundPathEntranceTeacherScript: ; unreferenced
 	jumptextfaceplayer Route5UndergroundPathEntranceTeacherText
 
 Route5UndergroundPathEntranceTeacherText:
-	text "ジョウト　<TTE>　れきし<NO>ふるい"
-	line "まち<GA>おおいんです<TTE>"
-	cont "いちど　くらい　い<TTE>　みたいわ！"
+	text "ジョウト　って　れきし<NO>ふるい"
+	line "まち<GA>おおいんですって"
+	cont "いちど　くらい　いって　みたいわ！"
 	done
 
 Route5UndergroundPathEntrance_MapEvents:
@@ -28,4 +25,3 @@ Route5UndergroundPathEntrance_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route5UndergroundPathEntranceTeacherScript, -1

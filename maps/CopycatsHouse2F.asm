@@ -77,20 +77,8 @@ Copycat:
 	end
 
 .GotPass:
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
-	faceplayer
-	variablesprite SPRITE_COPYCAT, SPRITE_CHRIS
-	special LoadUsedSpritesGFX
 	opentext
 	writetext CopycatText_Male_3
-	waitbutton
-	closetext
-	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinAroundMovementData
-	faceplayer
-	variablesprite SPRITE_COPYCAT, SPRITE_LASS
-	special LoadUsedSpritesGFX
-	opentext
-	writetext CopycatText_ItsAScream
 	waitbutton
 .Cancel:
 	closetext
@@ -128,8 +116,8 @@ CopycatText_Male_1:
 	text "<PLAYER>『やあ！　こんにちは！"
 	line "きみ　#　すきかい？"
 
-	para "<PLAYER>『ぼく　じゃなく<TTE>"
-	line "きみ<NI>きいてるんだ　けど"
+	para "<PLAYER>『ぼく　じゃなくって"
+	line "きみに　きいてるんだ　けど"
 
 	para "<PLAYER>『<⋯>　えー　なんだよ！"
 	line "ヘンな　やつ　だなあ！"
@@ -137,53 +125,51 @@ CopycatText_Male_1:
 
 CopycatText_QuickMimicking:
 	text "モノマネむすめ『<⋯>　なに？"
-	line "ひと<NO>マネ　すんな<TTE>？"
+	line "ひと<NO>マネ　すんなって？"
 
-	para "だ<TTE>　あたし"
+	para "だって　あたし"
 	line "ものまね　しゅみ　なんだ　もん！"
 	done
 
 CopycatText_Male_2:
 	text "<PLAYER>『やあ！　こんにちは！"
-	line "ピッピにんぎょう<WO>なくして"
-	cont "こま<TTE>る　みたいだね！"
+	line "ピッピにんぎょうを　なくして"
+	cont "こまってる　みたいだね！"
 
-	para "<PLAYER>『みつけて　くれたら"
-	line "ていきけん<WO>もらえるの？"
+	para "<PLAYER>『３ねんまえに"
+	line "おともだちから　もらった"
+	cont "ピッピにんぎょう　なんだね！"
 
 	para "<PLAYER>『じゃあ　ぼくが"
 	line "さがして　あげよう！"
-
-	para "クチバ　シティ<NI>いったとき"
-	line "おとしたかも　しれないんだね！"
 	done
 
 CopycatText_Worried:
 	text "モノマネむすめ『<⋯>　なに？"
-	line "か<TTE><NI>きめるな<TTE>？"
+	line "かってに　きめるなって？"
 
-	para "だ<TTE>　こま<TTE>るんだもん<⋯>"
-	line "だれか<NI>ひろわれたのかな<⋯>？"
+	para "だって　こまってるんだもん<⋯>"
+	line "だれかに　ひろわれたのかな<⋯>？"
 	done
 
 CopycatText_GiveDoll:
-	text "モノマネむすめ『わあー！"
+	text "わあー！"
 	line "<WATASHI><NO>ピッピにんぎょう！"
 	cont "ほら　みぎあし<NO>つけね<NO>キズ！"
 	cont "これ<GA>しょうこ　なの！"
 	done
 
 CopycatText_GivePass:
-	text "やくそくどおり　はい　これ！"
-	line "リニア<NO>ていきけんよ！"
+	text "<⋯>　おれい　しなくちゃ"
+	line "これ　あげる！"
 	done
 
 CopycatText_ExplainPass:
-	text "モノマネむすめ『リニア<NI>のるとき"
-	line "つかう　ていきけん　なの！"
+	text "リニアに　のること<GA>できる"
+	line "ていきけん　なの！"
 
-	para "まえ<NI>すんでいた　いえが"
-	line "リニアのえき<NI>なるとき"
+	para "まえに　すんでいた　いえが"
+	line "リニアのえきに　なるとき"
 	cont "てつどうがいしゃ<NO>ひとが"
 	cont "くれた　も<NO>なのよ"
 	done
@@ -195,12 +181,10 @@ CopycatText_Male_3:
 	para "<PLAYER>『<⋯>　なーに？"
 
 	para "<PLAYER>『ぼく<NO>まね　して"
-	line "そんな<NI>たのしい　かい？"
-	done
+	line "そんなに　たのしい　かい？"
 
-CopycatText_ItsAScream:
-	text "モノマネむすめ『うん<⋯>！"
-	line "と<TTE>も　たのしいー！"
+	para "モノマネむすめ『うん<⋯>！"
+	line "とっても　たのしいー！"
 	done
 
 CopycatsDodrioText1:
@@ -231,8 +215,8 @@ CopycatsHouse2F_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, CopycatsHouse2FBookshelf
 
 	def_object_events
-	object_event  4,  3, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Copycat, -1
-	object_event  6,  4, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CopycatsDodrio, -1
-	object_event  6,  1, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, EVENT_COPYCATS_HOUSE_2F_DOLL
-	object_event  2,  1, SPRITE_MONSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1
-	object_event  7,  1, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1
+	object_event  4,  3, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Copycat, -1
+	object_event  6,  4, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsDodrio, -1
+	object_event  6,  1, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, EVENT_COPYCATS_HOUSE_2F_DOLL
+	object_event  2,  1, SPRITE_MONSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1
+	object_event  7,  1, SPRITE_BIRD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopycatsHouse2FDoll, -1

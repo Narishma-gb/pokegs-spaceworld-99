@@ -78,18 +78,15 @@ CharcoalKilnRadio:
 CharcoalKilnBossText1:
 	text "まちから　ヤドン<GA>いなくなった"
 
-	para "うーん　もりのかみさまが"
-	line "おいかり　なのか<⋯>？"
-
-	para "なんにしろ　よくねえ　しらせ　かもな"
-	line "こんなとき<WA>じっとしてる<NI>かぎる"
+	para "こりゃ　よくねえ　しらせ　かもな"
+	line "こんなとき<WA>じっとしてるに　かぎる"
 	done
 
 CharcoalKilnBossText2:
-	text "ヤドン<WA>もど<TTE>きたが<⋯>"
+	text "ヤドン<WA>もどってきたが<⋯>"
 
 	para "こんど<WA>みならい<NO>やつ"
-	line "ウバメのもりから　かえ<TTE>こねえ"
+	line "ウバメのもりから　かえってこねえ"
 	cont "いつまで　あそんでんだか<⋯>"
 
 	para "ったく！"
@@ -97,22 +94,25 @@ CharcoalKilnBossText2:
 	done
 
 CharcoalKilnBossText3:
-	text "<ROCKET><WO>おいはらい"
-	line "ウバメのもりも　おそれず<NI>はいる"
+	text "<ROCKET>を　おいはらい"
+	line "ウバメのもりも　おそれずに　はいる"
 
-	para "おまえさん<NO>どきょう　きにいっ<TA!>"
-	line "どうだ！　わしらと　いっしょに"
+	para "おまえさん<NO>どきょう　きにいった！"
+	line "どうだ　わしたちと　いっしょに"
 	cont "しゅぎょう　しないか？"
+	cont "１０ねんで　いちにんまえに　なれるぞ"
 	done
+
+	db "　<LINE>" ; unreferenced
 
 CharcoalKilnApprenticeText1:
 	text "どうして　ヤドン　いなくなったんだ"
-	line "どこか　あそび<NI>い<TTE>るのかな？"
+	line "どこか　あそびに　いってるのかな？"
 	done
 
 CharcoalKilnApprenticeText2:
 	text "そういや"
-	line "きみ<NI>おれい<WO>してなかったっけ"
+	line "きみに　おれいを　してなかったっけ"
 
 	para "これ　おれ<GA>やいた　スミ　なんだ"
 	line "ほのおタイプ<NO>#に"
@@ -120,7 +120,7 @@ CharcoalKilnApprenticeText2:
 	done
 
 CharcoalKilnApprenticeText3:
-	text "ヤドンも　もど<TTE>きたし"
+	text "ヤドンも　もどってきたし"
 	line "カモネギも　みつかった"
 	cont "きみ　かなり　かっこいいね！"
 	done

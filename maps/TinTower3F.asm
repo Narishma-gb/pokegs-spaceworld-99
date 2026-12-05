@@ -6,8 +6,11 @@ TinTower3F_MapScripts:
 
 	def_callbacks
 
-TinTower3FFullHeal:
-	itemball FULL_HEAL
+TinTower3FParlyzHeal:
+	itemball PARLYZ_HEAL
+
+TinTower3FHiddenFullHeal:
+	hiddenitem FULL_HEAL, EVENT_TIN_TOWER_3F_HIDDEN_FULL_HEAL
 
 TinTower3F_MapEvents:
 	db 0, 0 ; filler
@@ -19,6 +22,7 @@ TinTower3F_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  8,  6, BGEVENT_ITEM, TinTower3FHiddenFullHeal
 
 	def_object_events
-	object_event  3, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower3FFullHeal, EVENT_TIN_TOWER_3F_FULL_HEAL
+	object_event  3, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TinTower3FParlyzHeal, EVENT_TIN_TOWER_3F_PARLYZ_HEAL

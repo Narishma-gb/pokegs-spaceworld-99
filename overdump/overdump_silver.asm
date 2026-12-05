@@ -622,3 +622,9 @@ SECTION "Bank 26 Overdump", ROMX[$7feb], BANK[38]
 SECTION "Bank 27 Overdump", ROMX[$7ff6], BANK[39]
 
 INCLUDE "overdump/bank_27.asm"
+
+
+SECTION "Bank 29 Overdump", ROMX[$7ff8], BANK[41]
+
+; partial overdump of Route5CleanseTagHouse_MapEvents
+	db HIGH(-1)

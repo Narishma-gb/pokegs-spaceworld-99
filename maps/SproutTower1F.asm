@@ -34,8 +34,8 @@ TrainerSageChow:
 	closetext
 	end
 
-SproutTower1FParlyzHeal:
-	itemball PARLYZ_HEAL
+SproutTower1FPotion:
+	itemball POTION
 
 SproutTower1FStatue:
 	jumptext SproutTower1FStatueText
@@ -45,7 +45,7 @@ SageChowSeenText:
 	line "おまもり　しているのは"
 
 	para "#へ<NO>かんしゃ<NO>きもちを"
-	line "つね<NI>わすれぬよう<NI>するため！"
+	line "つねに　わすれぬように　するため！"
 	done
 
 SageChowBeatenText:
@@ -63,7 +63,7 @@ SageChowAfterBattleText:
 SproutTower1FSage1Text:
 	text "いちばん　うえまで"
 	line "のぼれた　ものだけが"
-	cont "ひでん<NO>わざ<WO>もらえるのです"
+	cont "ひでん<NO>わざを　もらえるのです"
 	done
 
 SproutTower1FSage2Text:
@@ -82,9 +82,9 @@ SproutTower1FGrannyText:
 	done
 
 SproutTower1FTeacherText:
-	text "はしら<GA>びみょう<NI>ゆれてるでしょ"
+	text "はしら<GA>びみょうに　ゆれてるでしょ"
 	line "うえで　おぼうさんたちが"
-	cont "しゅぎょう<WO>しているのね"
+	cont "しゅぎょうを　しているのね"
 	done
 
 SproutTower1FStatueText:
@@ -114,4 +114,4 @@ SproutTower1F_MapEvents:
 	object_event 11, 12, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SproutTower1FGrannyScript, -1
 	object_event  9,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SproutTower1FTeacherScript, -1
 	object_event  2,  1, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSageChow, -1
-	object_event 16,  7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower1FParlyzHeal, EVENT_SPROUT_TOWER_1F_PARLYZ_HEAL
+	object_event 16,  7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SproutTower1FPotion, EVENT_SPROUT_TOWER_1F_POTION

@@ -125,8 +125,8 @@ ROMX $27
 	"Map Scripts 4"
 ROMX $28
 	"Map Scripts 5"
-; ROMX $29
-; 	"Map Scripts 6"
+ROMX $29
+	"Map Scripts 6"
 ; ROMX $2a
 ; 	"Map Blocks 1"
 ; ROMX $2b

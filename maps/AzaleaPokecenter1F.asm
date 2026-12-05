@@ -36,23 +36,23 @@ AzaleaPokecenter1FGentlemanText:
 
 AzaleaPokecenter1FFishingGuruText:
 	text "マサキの<PC>　つかうと"
-	line "１つ<NO>ボックス<NI>３０ぴきまで"
+	line "１つ<NO>ボックスに　３０ぴきまで"
 	cont "#　あずけられるぞ！"
 	done
 
 AzaleaPokecenter1FPokefanFText:
-	text "あなた　ぼんぐり<TTE>　ごぞんじ？"
+	text "あなた　ぼんぐりって　ごぞんじ？"
 
-	para "ぼんぐり<NO>きのみ<WO>わ<TTE>"
-	line "なかみ<WO>とりだして"
-	cont "とくしゅな　そうち<WO>うめこむの"
+	para "ぼんぐり<NO>きのみを　わって"
+	line "なかみを　とりだして"
+	cont "とくしゅな　そうちを　うめこむの"
 
-	para "すると　#<WO>つかまえることが"
-	line "できるよう<NI>なるの！"
+	para "すると　#を　つかまえることが"
+	line "できるように　なるの！"
 
 	para "モンスターボール<GA>うられるまで"
-	line "みんな　ぼんぐり　つか<TTE>"
-	cont "#<WO>つかまえてたのよ"
+	line "みんな　ぼんぐり　つかって"
+	cont "#を　つかまえてたのよ"
 	done
 
 AzaleaPokecenter1F_MapEvents:

@@ -123,7 +123,7 @@ SabrinaIntroText:
 
 	para "<WATASHI>　たたかいは"
 	line "すきじゃ　ないけど<⋯>"
-	cont "バッジ<WO>ふさわしい　あいてに"
+	cont "バッジを　ふさわしい　あいてに"
 	cont "わたすこと<GA>リーダー<NO>つとめ"
 
 	para "あなた<GA>のぞむ<NO>なら"
@@ -139,12 +139,12 @@ SabrinaWinLossText:
 
 	para "わかったわ　<WATASHI>の"
 	line "ゴールドバッジを"
-	cont "あなた<NI>さしあげ　ましょう"
+	cont "あなたに　さしあげ　ましょう"
 	done
 
 ReceivedMarshBadgeText:
 	text "<PLAYER>は"
-	line "ゴールドバッジ<WO>もらっ<TA!>"
+	line "ゴールドバッジを　もらった！"
 	done
 
 SabrinaMarshBadgeText:
@@ -153,12 +153,12 @@ SabrinaMarshBadgeText:
 	cont "ひきだして　くれる　もの<⋯>"
 
 	para "あなた<NO>つよさを"
-	line "せいかく<NI>よち　できなかったけど"
+	line "せいかくに　よち　できなかったけど"
 	cont "これだけ<WA>はっきり　わかる<⋯>"
 
 	para "あなた<NO>みらい<WA>あかるい"
 	line "すばらしい　チャンピオン　として"
-	cont "みんな<NI>かんげい　されるわ！"
+	cont "みんなに　かんげい　されるわ！"
 	done
 
 SabrinaFightDoneText:
@@ -175,7 +175,7 @@ SabrinaFightDoneText:
 MediumRebeccaSeenText:
 	text "おぬし<GA>たおしてきた"
 	line "も<NO>たち<NO>ちからが"
-	cont "<WATASHI><NO>からだ<NI>ながれこむ！"
+	cont "<WATASHI><NO>からだに　ながれこむ！"
 	done
 
 MediumRebeccaBeatenText:
@@ -211,13 +211,13 @@ MediumDorisSeenText:
 	done
 
 MediumDorisBeatenText:
-	text "てのうち　わか<TTE>も"
+	text "てのうち　わかっても"
 	line "まけ<WA>まけーっ！"
 	done
 
 MediumDorisAfterBattleText:
-	text "しまっ<TA!>"
-	line "おぬし<NI>まけること"
+	text "しまった！"
+	line "おぬしに　まけること"
 	cont "よち　していたのに"
 	cont "わすれていたっ！"
 	done
@@ -236,7 +236,7 @@ PsychicJaredAfterBattleText:
 	text "どうじょう<NO>しはん"
 	line "カラテ　だいおうも"
 
-	para "ナツメさん<NI>こてんぱんに"
+	para "ナツメさんに　こてんぱんに"
 	line "やられたのさ！"
 	done
 
@@ -246,7 +246,7 @@ SaffronGymGuideText:
 
 	para "あんた　ほど<NO><TRAINER>なら"
 	line "エスパー　タイプ<NO>こうりゃくほうは"
-	cont "もちろん　し<TTE>るよな！"
+	cont "もちろん　しってるよな！"
 
 	para "きたい　してるぜ！"
 	line "グッド　ラック！"
