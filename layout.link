@@ -127,10 +127,10 @@ ROMX $28
 	"Map Scripts 5"
 ROMX $29
 	"Map Scripts 6"
-; ROMX $2a
-; 	"Map Blocks 1"
-; ROMX $2b
-; 	"Map Blocks 2"
+ROMX $2a
+	"Map Blocks 1"
+ROMX $2b
+	"Map Blocks 2"
 ; ROMX $2c
 ; 	"Map Scripts 7"
 ; ROMX $2d
@@ -160,8 +160,7 @@ ROMX $31
 ; 	"Phone Scripts"
 ; 	"Map Scripts 12"
 ROMX $37
-; 	"Map Blocks 3"
-	org $5764
+	"Map Blocks 3"
 	"Tileset Data 5"
 ; ROMX $38
 ; 	"bank38"

@@ -64,14 +64,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 	dr MapGroupPointers, $40e5
 
 
-;SECTION "rom42", ROMX[$4000], BANK[42]
-; ROM $2a : $A8000 - $ABFFF
-
-
-;SECTION "rom43", ROMX[$4000], BANK[43]
-; ROM $2b : $AC000 - $AFFFF
-
-
 ;SECTION "rom44", ROMX[$4000], BANK[44]
 ; ROM $2c : $B0000 - $B3FFF
 
@@ -210,10 +202,6 @@ StdScripts::
 	drc ParryPhone, $53f6, $5400
 	drc ErinPhone, $543c, $5446
 	dr BikeShopPhoneCallerScript, $566b
-
-
-;SECTION "rom55", ROMX[$4000], BANK[55]
-; ROM $37 : $DC000 - $DFFFF
 
 
 SECTION "rom56", ROMX[$4000], BANK[56]
