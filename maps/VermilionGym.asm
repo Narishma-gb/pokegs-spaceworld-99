@@ -106,7 +106,7 @@ LtSurgeIntroText:
 	text "マチス『ヘーイ！"
 	line "プア　リトル　ボーイ！"
 
-	para "ミー<NI>たたかい<WO>いどむなんて"
+	para "ミーに　たたかいを　いどむなんて"
 	line "ユー<WA>みのほどしらず！"
 	cont "ミー<NO>エレクトリック　#"
 	cont "ナンバー　ワン　ねー！"
@@ -128,28 +128,28 @@ LtSurgeWinLossText:
 
 ReceivedThunderBadgeText:
 	text "<PLAYER><WA>マチスから"
-	line "オレンジバッジ<WO>もらっ<TA!>"
+	line "オレンジバッジを　もらった！"
 	done
 
 LtSurgeThunderBadgeText:
-	text "マチス『オレンジバッジ　も<TTE>ると"
+	text "マチス『オレンジバッジ　もってると"
 	line "ユー<NO>#　スピード　アップ！"
 
-	para "ミー<NI>かった　あかし　ネー！"
+	para "ミーに　かった　あかし　ネー！"
 	line "たいせつ　する　グッド！"
 	done
 
 LtSurgeFightDoneText:
 	text "マチス『ヘイ！　ボーイ！"
-	line "がんば<TTE>　ますかー？"
+	line "がんばって　ますかー？"
 
 	para "ミーと　#も"
-	line "がんば<TTE>　マース！"
+	line "がんばって　マース！"
 	done
 
 GentlemanGregorySeenText:
 	text "マチス　しょうさを"
-	line "たおし<NI>きたのか！"
+	line "たおしに　きたのか！"
 	cont "そう<WA>させないっ！"
 	done
 
@@ -159,19 +159,19 @@ GentlemanGregoryBeatenText:
 	done
 
 GentlemanGregoryAfterBattleText:
-	text "ぐんたい<NI>いた　ころだ<⋯>"
+	text "ぐんたいに　いた　ころだ<⋯>"
 	line "<WATASHI><WA>マチス　しょうさに"
-	cont "いのち<WO>すくわれた<⋯>！"
+	cont "いのちを　すくわれた<⋯>！"
 	done
 
 GuitaristVincentSeenText:
 	text "でんき　つかい<NO>うでを"
-	line "マチスさん<NI>みとめられ<TA!>"
-	cont "オレ<NI>かてるかな！？"
+	line "マチスさんに　みとめられた！"
+	cont "オレに　かてるかな！？"
 	done
 
 GuitaristVincentBeatenText:
-	text "ひゅー！　しびれ<TA!>"
+	text "ひゅー！　しびれた！"
 	done
 
 GuitaristVincentAfterBattleText:
@@ -190,7 +190,7 @@ JugglerHortonBeatenText:
 	done
 
 JugglerHortonAfterBattleText:
-	text "オレ<NI>かったから<TTE>"
+	text "オレに　かったからって"
 	line "あんしん　するなよ<⋯>"
 	cont "マチス　しょうさ<WA>つよいぜ<⋯>"
 	done
@@ -201,11 +201,11 @@ VermilionGymGuideText:
 	cont "あんた　ラッキーだよ！"
 
 	para "いつも　マチス<WA>ようじんぶかく"
-	line "トラップ<WO>しかけてるけど"
+	line "トラップを　しかけてるけど"
 	cont "いま<WA>さいわい　こしょうちゅう！"
 
 	para "こころ　おきなく"
-	line "マチスと　たたか<TTE>くれ！"
+	line "マチスと　たたかってくれ！"
 	done
 
 VermilionGymGuideWinText:
@@ -249,6 +249,6 @@ VermilionGym_MapEvents:
 	def_object_events
 	object_event  5,  2, SPRITE_SURGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, VermilionGymSurgeScript, -1
 	object_event  8,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerGentlemanGregory, -1
-	object_event  4,  7, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGuitaristVincent, -1
+	object_event  4,  6, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerGuitaristVincent, -1
 	object_event  0, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerJugglerHorton, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, VermilionGymGuideScript, -1

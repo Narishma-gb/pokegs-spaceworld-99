@@ -26,9 +26,9 @@ OlivineHouseBetaBookshelf2:
 
 OlivineHouseBetaTeacherText:
 	text "あたし<NO>#が"
-	line "びょうき<NI>なったときは"
+	line "びょうきに　なったときは"
 	cont "エンジュ<NO>クスリやさんに"
-	cont "クスリ<WO>つく<TTE>　もらったの"
+	cont "クスリを　つくって　もらったの"
 	done
 
 OlivineHouseBetaRhydonText:

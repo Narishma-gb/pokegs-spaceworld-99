@@ -19,11 +19,11 @@ BlackthornPokecenter1FTwinScript:
 	jumptextfaceplayer BlackthornPokecenter1FTwinText
 
 BlackthornPokecenter1FCooltrainerMScript:
-	jumpstd HappinessCheckScript
+	jumptextfaceplayer BlackthornPokecenter1FCooltrainerMText
 
 BlackthornPokecenter1FGentlemanText:
 	text "とおく　はなれた　セキエイこうげんの"
-	line "おくち<NI>あるという　#リーグ"
+	line "おくちに　あるという　#リーグ"
 
 	para "ぜんこくから　うで<NO>たつ"
 	line "<TRAINER><GA>あつまる　そうだ"
@@ -32,8 +32,14 @@ BlackthornPokecenter1FGentlemanText:
 BlackthornPokecenter1FTwinText:
 	text "どうしても　おぼえさせたい"
 	line "わざ<GA>あったから"
-	cont "わすれオヤジ<NI>たのんで"
-	cont "ひでん<WO>わすれさせて　もらったの！"
+	cont "わすれオヤジに　たのんで"
+	cont "ひでんを　わすれさせて　もらったの！"
+	done
+
+BlackthornPokecenter1FCooltrainerMText:
+	text "#ジム<NO>うらがわには"
+	line "ジムリーダー<GA>しゅぎょう　する"
+	cont "とくべつな　どうくつ<GA>あるってよ"
 	done
 
 BlackthornPokecenter1F_MapEvents:

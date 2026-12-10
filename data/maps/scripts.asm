@@ -205,11 +205,11 @@ INCLUDE "maps/Route5UndergroundPathEntrance.asm"
 INCLUDE "maps/Route5SaffronGate.asm"
 INCLUDE "maps/Route5CleanseTagHouse.asm"
 
-/*
-INCLUDE "maps/SilverCaveOutside.asm"
-INCLUDE "maps/Route4.asm"
-INCLUDE "maps/Route10North.asm"
-INCLUDE "maps/Route6.asm"
+
+SECTION "Map Scripts 7", ROMX
+
+INCLUDE "maps/Route28.asm"
+INCLUDE "maps/Route31.asm"
 INCLUDE "maps/OlivinePokecenter1F.asm"
 INCLUDE "maps/OlivineGym.asm"
 INCLUDE "maps/OlivineTimsHouse.asm"
@@ -221,11 +221,13 @@ INCLUDE "maps/OlivineMart.asm"
 INCLUDE "maps/Route38EcruteakGate.asm"
 INCLUDE "maps/Route39Barn.asm"
 INCLUDE "maps/Route39Farmhouse.asm"
-
-
-SECTION "Map Scripts 7", ROMX
-
-INCLUDE "maps/Route32.asm"
+INCLUDE "maps/BlackthornGym1F.asm"
+INCLUDE "maps/BlackthornGym2F.asm"
+INCLUDE "maps/BlackthornDragonSpeechHouse.asm"
+INCLUDE "maps/BlackthornEmysHouse.asm"
+INCLUDE "maps/BlackthornMart.asm"
+INCLUDE "maps/BlackthornPokecenter1F.asm"
+INCLUDE "maps/MoveDeletersHouse.asm"
 INCLUDE "maps/VermilionFishingSpeechHouse.asm"
 INCLUDE "maps/VermilionPokecenter1F.asm"
 INCLUDE "maps/VermilionPokecenter2FBeta.asm"
@@ -252,6 +254,13 @@ INCLUDE "maps/Route30BerryHouse.asm"
 INCLUDE "maps/MrPokemonsHouse.asm"
 INCLUDE "maps/Route31VioletGate.asm"
 
+/*
+INCLUDE "maps/SilverCaveOutside.asm"
+INCLUDE "maps/Route4.asm"
+INCLUDE "maps/Route10North.asm"
+INCLUDE "maps/Route6.asm"
+INCLUDE "maps/Route32.asm"
+
 
 SECTION "Map Scripts 8", ROMX
 
@@ -277,13 +286,6 @@ INCLUDE "maps/MahoganyRedGyaradosSpeechHouse.asm"
 INCLUDE "maps/MahoganyGym.asm"
 INCLUDE "maps/MahoganyPokecenter1F.asm"
 INCLUDE "maps/Route42EcruteakGate.asm"
-INCLUDE "maps/BlackthornGym1F.asm"
-INCLUDE "maps/BlackthornGym2F.asm"
-INCLUDE "maps/BlackthornDragonSpeechHouse.asm"
-INCLUDE "maps/BlackthornEmysHouse.asm"
-INCLUDE "maps/BlackthornMart.asm"
-INCLUDE "maps/BlackthornPokecenter1F.asm"
-INCLUDE "maps/MoveDeletersHouse.asm"
 INCLUDE "maps/FuchsiaMart.asm"
 INCLUDE "maps/SafariZoneMainOffice.asm"
 INCLUDE "maps/FuchsiaGym.asm"
@@ -350,7 +352,6 @@ INCLUDE "maps/Route26.asm"
 INCLUDE "maps/Route27.asm"
 INCLUDE "maps/Route29.asm"
 INCLUDE "maps/Route30.asm"
-INCLUDE "maps/Route31.asm"
 INCLUDE "maps/Route38.asm"
 INCLUDE "maps/Route41.asm"
 INCLUDE "maps/Route43.asm"
@@ -396,7 +397,6 @@ INCLUDE "maps/SeafoamGym.asm"
 
 SECTION "Map Scripts 12", ROMX
 
-INCLUDE "maps/Route28.asm"
 INCLUDE "maps/Route33.asm"
 INCLUDE "maps/Route46.asm"
 INCLUDE "maps/Route1.asm"

@@ -21,9 +21,8 @@ BlackthornMartBlackBeltScript:
 	jumptextfaceplayer BlackthornMartBlackBeltText
 
 BlackthornMartCooltrainerMText:
-	text "フレンドリィショップで　かえないけど"
-	line "げんきのかたまり<WO>あたえると"
-	cont "ひんし<NO>#も　ふっかつだ！"
+	text "げんきのかたまりを　あたえると"
+	line "ひんし<NO>#も　ふっかつだ！"
 
 	para "ただし　パワーポイントは"
 	line "かいふく　しないから　ようちゅうい！"
@@ -31,7 +30,7 @@ BlackthornMartCooltrainerMText:
 
 BlackthornMartBlackBeltText:
 	text "ゴールドスプレーは"
-	line "よわい　#<WO>よせつけない"
+	line "よわい　#を　よせつけない"
 
 	para "かずある　スプレー<NO>なかで"
 	line "いちばん　ながもち　するんだ！"

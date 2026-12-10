@@ -29,7 +29,7 @@ BrunosRoomDoorsCallback:
 
 BrunosRoomDoorLocksBehindYouScript:
 	applymovement PLAYER, BrunosRoom_EnterMovement
-	reanchormap $85
+	reanchormap $84
 	playsound SFX_STRENGTH
 	earthquake 80
 	changeblock 4, 14, $2a ; wall
@@ -81,16 +81,16 @@ BrunosRoom_EnterMovement:
 BrunoScript_BrunoBeforeText:
 	text "おれ<WA>してんのう<NO>シバ！"
 
-	para "おれ<WA>じぶんたち<GA>も<TTE>いる"
-	line "かのうせい<WO>しんじて"
+	para "おれ<WA>じぶんたち<GA>もっている"
+	line "かのうせいを　しんじて"
 	cont "いつも　げんかいまで　きたえている"
 
 	para "そうして　つよくなった"
-	line "おれたち<NI>かなうと　おもうか？"
+	line "おれたちに　かなうと　おもうか？"
 
 	para "ほう　おそれ<WA>なさそうだな"
-	line "いい　かお<WO>してる"
-	cont "それでこそ　たたかう<NI>ふさわしい"
+	line "いい　かおを　してる"
+	cont "それでこそ　たたかうに　ふさわしい"
 
 	para "いくぞ！　<PLAYER>とやら"
 	line "おれたち<NO>ハイパー　パワー"
@@ -107,7 +107,7 @@ BrunoScript_BrunoBeatenText:
 BrunoScript_BrunoDefeatText:
 	text "まけた　おれに"
 	line "なにも　いう　しかく<WA>ない！"
-	cont "つぎ<NO>へや<NI>すすむ<GA>いい！"
+	cont "つぎ<NO>へやに　すすむ<GA>いい！"
 	done
 
 BrunosRoom_MapEvents:
@@ -124,4 +124,4 @@ BrunosRoom_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  7, SPRITE_BRUNO, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BrunoScript_Battle, -1
+	object_event  5,  5, SPRITE_BRUNO, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BrunoScript_Battle, -1

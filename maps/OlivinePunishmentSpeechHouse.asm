@@ -29,7 +29,7 @@ OlivinePunishmentSpeechHouseDadText:
 
 OlivinePunishmentSpeechHouseDaughterText:
 	text "あたし<GA>イタズラすると"
-	line "おとうさん　すぐ<NI>おどかすのよ⋯"
+	line "おとうさん　すぐに　おどかすのよ⋯"
 	done
 
 OlivinePunishmentSpeechHouse_MapEvents:

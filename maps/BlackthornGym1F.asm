@@ -153,7 +153,7 @@ ClairIntroText:
 	cont "ドラゴンつかい　よ"
 
 	para "じつりょくも　#リーグ"
-	line "してんのう<NI>だ<TTE>"
+	line "してんのうに　だって"
 	cont "まけてなんか　ないわよ！"
 	cont "どう　それでも　たたかうの？"
 
@@ -161,7 +161,7 @@ ClairIntroText:
 	line "じゃ　はじめましょう！"
 
 	para "<WATASHI>も　<TRAINER>"
-	line "どんな　あいて　だ<TTE>"
+	line "どんな　あいて　だって"
 	cont "ぜんりょくで　あいて　してあげる！"
 	done
 
@@ -177,60 +177,62 @@ ClairText_GoToDragonsDen:
 
 	para "まけて　いうのも　なんだけど"
 	line "あなた<NO>じつりょく　じゃ"
-	cont "#リーグ<NI>ちょうせん　なんて"
+	cont "#リーグに　ちょうせん　なんて"
 	cont "むり　よ"
 
-	para "<⋯>　そうだわ！"
+	para "<⋯>　そうだわ"
+	line "あなた　ドラゴンつかいの"
+	cont "しゅぎょうを　なさい"
 
 	para "こ<NO>#ジム<NO>うらに"
 	line "りゅうのあな　とよばれる"
-	cont "ばしょ<GA>あるの"
+	cont "しゅぎょう　<NO>ばしょ<GA>あるの"
 
-	para "そこ<NO>おく<NI>おかれた"
-	line "りゅうのキバ<WO>と<TTE>くることが"
-	cont "ドラゴンつかい<GA>いちにんまえとして"
+	para "そこ<NO>おくに　おかれた"
+	line "りゅうのキバを　とってくる　ことが"
+	cont "ドラゴンつかい<GA>いちにんまえと"
 	cont "みとめられるため<NO>ぎしき"
 
 	para "あなたも　それ<GA>できれば"
-	line "ジムバッジ<WO>わたす<NI>ふさわしい"
-	cont "<TRAINER>として　みとめるわ！"
+	line "ジムバッジを　わたすに　ふさわしい"
+	cont "<TRAINER>として　みとめるわ"
 	done
 
 ClairText_WhatsTheMatter:
 	text "イブキ『どうしたの？"
 
-	para "<WATASHI><NI>かてたのが"
+	para "<WATASHI>に　かてたのが"
 	line "まぐれ　じゃないなら"
-	cont "と<TTE>くるくらい　かんたん　でしょ？"
+	cont "とってくるくらい　かんたん　でしょ？"
 	done
 
 BlackthornGymClairText_Cheat:
 	text "イブキ『それ<WA>りゅうのあなで"
-	line "と<TTE>きた　も<NO>じゃ　ないでしょ"
+	line "とってきた　も<NO>じゃ　ないでしょ"
 
-	para "そんな　まね<WO>するなんてね<⋯>"
+	para "そんな　まねを　するなんてね<⋯>"
 	line "がっかりだわ"
 	done
 
 BlackthornGymClairText_YouKeptMeWaiting:
 	text "イブキ『あなた<NO>じつりょく"
-	line "すなお<NI>みとめるわ"
+	line "すなおに　みとめるわ"
 
-	para "こ<NO><TM>　も<TTE>いきなさい"
+	para "こ<NO><TM>　もっていきなさい"
 	done
 
 BlackthornGymText_ReceivedTM24: ; unreferenced
 	text "<PLAYER><WA>イブキから"
-	line "<TM>２４<WO>もらっ<TA!>"
+	line "<TM>２４を　もらった！"
 	done
 
 BlackthornGymClairText_DescribeTM24:
-	text "なか<NI>はい<TTE>いるのは"
+	text "なかに　はいっているのは"
 	line "りゅうのいぶき"
 
-	para "<⋯>　べつ<NI>シャレじゃ　ないわよ"
+	para "<⋯>　べつに　シャレじゃ　ないわよ"
 	line "いらないなら　むりして"
-	cont "も<TTE>いかなくても　いいのよ"
+	cont "もっていかなくても　いいのよ"
 	done
 
 BlackthornGymClairText_League:
@@ -239,19 +241,19 @@ BlackthornGymClairText_League:
 	para "むかう<WA>セキエイこうげん"
 	line "#リーグね"
 
-	para "ばしょ<WA>し<TTE>る？"
+	para "ばしょ<WA>しってる？"
 	line "そうね　ここからだと"
-	cont "まず<WA>ワカバタウン<NI>いくことね"
+	cont "まず<WA>ワカバタウンに　いくことね"
 
 	para "そこから　なみのりで"
-	line "ずっと　ひがし<NI>いくと　いいわ"
+	line "ずっと　ひがしに　いくと　いいわ"
 	cont "ただし　きびしい　みちのりよ"
 
 	para "#リーグでも"
 	line "まけたら　ゆるさないからね！"
 
 	para "そうでないと　まけた"
-	line "<WATASHI><GA>みじめ<NI>なるでしょ！"
+	line "<WATASHI><GA>みじめに　なるでしょ！"
 	done
 
 CooltrainermPaulSeenText:
@@ -265,7 +267,7 @@ CooltrainermPaulBeatenText:
 
 CooltrainermPaulAfterBattleText:
 	text "ドラゴンつかい<NO>ワタルさんに"
-	line "あったこと<GA>ある<TTE><⋯>？"
+	line "あったこと<GA>あるって<⋯>？"
 	cont "まさか　そんな　はず　ないよ"
 	done
 
@@ -279,9 +281,9 @@ CooltrainermMikeBeatenText:
 	done
 
 CooltrainermMikeAfterBattleText:
-	text "じぶん<NO>みじゅくさ<WO>おもいしった"
-	line "それ<WO>おしえてくれた"
-	cont "きみ<NI>かんしゃ　するぜ！"
+	text "じぶん<NO>みじゅくさを　おもいしった"
+	line "それを　おしえてくれた"
+	cont "きみに　かんしゃ　するぜ！"
 	done
 
 CooltrainerfLolaSeenText:
@@ -312,19 +314,19 @@ BlackthornGymGuideText:
 	cont "せいなる　ドラゴン　#！"
 
 	para "ちょっとや　そっとじゃ"
-	line "ダメージ<WO>あたえられない！"
+	line "ダメージを　あたえられない！"
 
 	para "<⋯>　だがな"
 	line "こおりタイプ<NO>わざには"
-	cont "よわい<TTE>　はなし　だぜ！"
+	cont "よわいって　はなし　だぜ！"
 	done
 
 BlackthornGymGuideWinText:
-	text "イブキ<NI>かつなんて"
+	text "イブキに　かつなんて"
 	line "たいした　もんだぜ！"
 
-	para "あとは#リーグ<NI>ちょうせん！"
-	line "めざせ　チャンピオン！　だな"
+	para "あとは#リーグに　ちょうせん！"
+	line "めざせ　#マスター！　だな"
 	done
 
 BlackthornGym1F_MapEvents:

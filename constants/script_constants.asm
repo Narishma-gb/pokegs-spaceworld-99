@@ -210,7 +210,8 @@ DEF EMOTE_LENGTH EQU 6
 ;	const FRUITTREE_ROUTE_46_1    ; 04
 ;	const FRUITTREE_ROUTE_30_2    ; 05
 ;	const FRUITTREE_ROUTE_33      ; 06
-;	const FRUITTREE_ROUTE_31      ; 07
+	const_next 4
+	const FRUITTREE_ROUTE_31      ; 04
 ;	const FRUITTREE_ROUTE_43      ; 08
 ;	const FRUITTREE_VIOLET_CITY   ; 09
 ;	const FRUITTREE_ROUTE_46_2    ; 0a
@@ -228,7 +229,6 @@ DEF EMOTE_LENGTH EQU 6
 ;	const FRUITTREE_ROUTE_42_2    ; 16
 ;	const FRUITTREE_ROUTE_42_3    ; 17
 ;	const FRUITTREE_ROUTE_11      ; 18
-;	const FRUITTREE_ROUTE_2       ; 19
 ;	const FRUITTREE_ROUTE_1       ; 1a
 ;	const FRUITTREE_ROUTE_8       ; 1b
 ;	const FRUITTREE_PEWTER_CITY_1 ; 1c

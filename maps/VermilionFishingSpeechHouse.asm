@@ -17,21 +17,18 @@ FishingDudesHouseBookshelf: ; unreferenced
 
 FishingDudeText:
 	text "わし<WA>つりオヤジ！"
-	line "つりずき　きょうだい<NO>あに！"
+	line "つりずき　きょうだい<NO>あに　だ！"
 
-	para "きみ<WA>４４ばんどうろ<NI>いた"
-	line "つりびと<NO>ヒデノリ　し<TTE>る？"
+	para "ひると　よるで　つれる　#が"
+	line "ちがうってこと　しってたかい？"
 
-	para "あいつ<GA>でんわで　おしえてくれる"
-	line "つりじょうほう<WA>すごいよ"
-
-	para "めずらしーい　#　つれまくり！"
-	line "まさ<NI>いれぐい　だったよ！"
+	para "うみ<NO>あさせに<WA>よるに　なると"
+	line "ヒトデマン<GA>あつまるんじゃ！"
 	done
 
 FishingDudesHousePhotoText:
-	text "つり<WO>している　ひとが"
-	line "うつ<TTE>いる<⋯>"
+	text "つりを　している　ひとが"
+	line "うつっている<⋯>"
 	cont "すごく　たのしそうだ"
 	done
 
@@ -48,4 +45,4 @@ VermilionFishingSpeechHouse_MapEvents:
 	bg_event  3,  0, BGEVENT_READ, FishingDudesHousePhoto
 
 	def_object_events
-	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FishingDude, -1
+	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FishingDude, -1

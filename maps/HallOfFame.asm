@@ -31,13 +31,11 @@ HallOfFameEnterScript:
 	setval HEALMACHINE_HALL_OF_FAME
 	special HealMachineAnim
 	setevent EVENT_BEAT_ELITE_FOUR
-	setevent EVENT_TELEPORT_GUY
 	setevent EVENT_RIVAL_SPROUT_TOWER
 	clearevent EVENT_RED_IN_MT_SILVER
 	setevent EVENT_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME
 	clearevent EVENT_OLIVINE_PORT_SPRITES_AFTER_HALL_OF_FAME
 	setmapscene SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
-	special HealParty
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftrue .SkipPhoneCall
 	specialphonecall SPECIALCALL_SSTICKET
@@ -67,9 +65,9 @@ HallOfFame_LanceText:
 	line "はいるのも　ひさしぶり　だな"
 
 	para "<KOKO_WA>リーグ　チャンピオンの"
-	line "えいこう<WO>たたえるため"
-	cont "はげしい　たたかい<WO>かちぬいた"
-	cont "#たち<WO>えいえんに"
+	line "えいこうを　たたえるため"
+	cont "はげしい　たたかいを　かちぬいた"
+	cont "#たちを　えいえんに"
 	cont "きろくする　ばしょ　なんだ！"
 
 	para "いま　ここに"
@@ -77,8 +75,8 @@ HallOfFame_LanceText:
 
 	para "じぶんへ<NO>つよさと　きびしさ"
 
-	para "だいじなもの<WO>もった　あたらしい"
-	line "リーグ　チャンピオン<GA>うまれ<TA!>"
+	para "だいじなものを　もった　あたらしい"
+	line "リーグ　チャンピオン<GA>うまれた！"
 
 	para "さあ　<PLAYER>くん！"
 	line "きみと　きみ<NO>パートナーを"

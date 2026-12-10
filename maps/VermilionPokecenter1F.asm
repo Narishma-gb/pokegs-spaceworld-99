@@ -36,7 +36,7 @@ VermilionPokecenter1FBugCatcherScript:
 
 VermilionPokecenter1FFishingGuruText:
 	text "ディグダのあな<NO>まえで"
-	line "いねむり#<GA>ねむ<TTE>る！"
+	line "いねむり#<GA>ねむってる！"
 
 	para "つかまえる　チャンス　だけど"
 	line "どうやったら　おきるんだ？"
@@ -45,7 +45,7 @@ VermilionPokecenter1FFishingGuruText:
 VermilionPokecenter1FFishingGuruText_FoughtSnorlax:
 	text "ディグダのあな<NO>まえに"
 	line "いねむり#<GA>ねていたけど"
-	cont "いつのまにか　いなくなっ<TA!>"
+	cont "いつのまにか　いなくなった！"
 	done
 
 VermilionPokecenter1FSailorText:
@@ -55,10 +55,10 @@ VermilionPokecenter1FSailorText:
 
 VermilionPokecenter1FBugCatcherText:
 	text "あれ？　みたことのない"
-	line "ジムのバッジ<WO>も<TTE>るね"
+	line "ジム<NO>バッジを　もってるね"
 
 	para "あ　そうか"
-	line "ジョウト<NI>すんでる　ひとなんだね！"
+	line "ジョウトに　すんでる　ひとなんだね！"
 	done
 
 VermilionPokecenter1F_MapEvents:
@@ -75,6 +75,6 @@ VermilionPokecenter1F_MapEvents:
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FNurseScript, -1
-	object_event  7,  2, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FFishingGuruScript, -1
-	object_event  6,  5, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FSailorScript, -1
-	object_event  1,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FBugCatcherScript, -1
+	object_event  7,  2, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FFishingGuruScript, -1
+	object_event  6,  5, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FSailorScript, -1
+	object_event  1,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionPokecenter1FBugCatcherScript, -1

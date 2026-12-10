@@ -29,7 +29,7 @@ KogasRoomDoorsCallback:
 
 KogasRoomDoorLocksBehindYouScript:
 	applymovement PLAYER, KogasRoom_EnterMovement
-	reanchormap $85
+	reanchormap $84
 	playsound SFX_STRENGTH
 	earthquake 80
 	changeblock 4, 14, $2a ; wall
@@ -82,15 +82,15 @@ KogaScript_KogaBeforeText:
 	text "<⋯>　ファ　ファ　ファ！"
 
 	para "せっしゃ<WA>してんのう<NO>キョウ！"
-	line "いま<NI>いきる　しのび　よ！"
+	line "いまに　いきる　しのび　よ！"
 
 	para "せっしゃ<NO>たたかいかた"
 	line "ひとすじなわ　で<WA>いかんぞ！"
 
 	para "まどわし　ねむらせ"
-	line "どく<WO>くらわせる<⋯>"
+	line "どくを　くらわせる<⋯>"
 
-	para "まさ<NI>へんげんじざい"
+	para "まさに　へんげんじざい"
 	line "あやし<NO>わざ　よ！"
 
 	para "<⋯>　ファ　ファ　ファ！"
@@ -106,12 +106,12 @@ KogaScript_KogaBeatenText:
 	done
 
 KogaScript_KogaDefeatText:
-	text "もてる　すべて<WO>だしつくした"
+	text "もてる　すべてを　だしつくした"
 
 	para "それで　かなわぬなら"
-	line "さら<NI>しょうじん　するだけよ"
+	line "さらに　しょうじん　するだけよ"
 
-	para "おぬし！　つぎ<NO>へや<NI>すすみ"
+	para "おぬし！　つぎ<NO>へやに　すすみ"
 	line "じぶん<NO>じつりょく　ためすがよい！"
 	done
 
@@ -129,4 +129,4 @@ KogasRoom_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  7, SPRITE_KOGA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, KogaScript_Battle, -1
+	object_event  5,  5, SPRITE_KOGA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KogaScript_Battle, -1

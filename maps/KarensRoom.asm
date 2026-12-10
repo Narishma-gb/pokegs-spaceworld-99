@@ -29,7 +29,7 @@ KarensRoomDoorsCallback:
 
 KarensRoomDoorLocksBehindYouScript:
 	applymovement PLAYER, KarensRoom_EnterMovement
-	reanchormap $85
+	reanchormap $84
 	playsound SFX_STRENGTH
 	earthquake 80
 	changeblock 4, 14, $2a ; wall
@@ -89,10 +89,10 @@ KarenScript_KarenBeforeText:
 
 	para "ワイルドで　タフな　かんじ"
 	line "すてき　でしょ？"
-	cont "それ<NI>とー<TTE>も　つよいのよ"
+	cont "それに　とーっても　つよいのよ"
 
-	para "あなた　あいて<NI>なるのかしら？"
-	line "がんば<TTE>　あたくしを"
+	para "あなた　あいてに　なるのかしら？"
+	line "がんばって　あたくしを"
 	cont "たのしませて　ほしいものね"
 
 	para "じゃ　はじめましょ！"
@@ -108,17 +108,17 @@ KarenScript_KarenDefeatText:
 
 	para "よわい　#"
 
-	para "そんな<NO>ひと<NO>か<TTE>"
+	para "そんな<NO>ひと<NO>かって"
 
-	para "ほんとう<NI>つよい　<TRAINER>なら"
+	para "ほんとうに　つよい　<TRAINER>なら"
 	line "すきな　#で"
-	cont "かてるよう<NI>がんばるべき"
+	cont "かてるように　がんばるべき"
 
 	para "いいわよ　あなた"
-	line "だいじなこと　わか<TTE>るわね"
+	line "だいじなこと　わかってるわね"
 
-	para "さき<NI>すすみなさい"
-	line "チャンピオン<GA>あなた<WO>ま<TTE>るわ"
+	para "さきに　すすみなさい"
+	line "チャンピオン<GA>あなたを　まってるわ"
 	done
 
 KarensRoom_MapEvents:
@@ -135,4 +135,4 @@ KarensRoom_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  7, SPRITE_KAREN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, KarenScript_Battle, -1
+	object_event  5,  5, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KarenScript_Battle, -1

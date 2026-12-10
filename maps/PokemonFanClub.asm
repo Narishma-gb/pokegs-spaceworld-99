@@ -123,13 +123,13 @@ PokemonFanClubChairmanDidYouVisitToHearAboutMyMonText:
 	line "かいちょう<WA>わし　じゃ！"
 
 	para "そだてた　#は"
-	line "１５０ぴき<WO>こえとる！"
+	line "１５０ぴきを　こえとる！"
 
-	para "#<NI>かんしては"
+	para "#に　かんしては"
 	line "ホント　うるさい　ですぞ！"
 
 	para "きみ<WA>わし<NO>#　じまんを"
-	line "きき<NI>きた<NO>かね？"
+	line "ききに　きた<NO>かね？"
 	done
 
 PokemonFanClubChairmanRapidashText:
@@ -168,18 +168,18 @@ PokemonFanClubChairmanItsARareCandyText:
 	text "#<GA>つよくなる"
 	line "ふしぎな　アメ　じゃ！"
 
-	para "いっしょ<NI>たたか<TTE>"
+	para "いっしょに　たたかって"
 	line "つよくなる　ほうが"
 	cont "わし<WA>すきなのでな"
 
-	para "そ<NO>アメ<WA>きみ<NI>あげよう！"
+	para "そ<NO>アメ<WA>きみに　あげよう！"
 	done
 
 PokemonFanClubChairmanMoreTalesToTellText:
 	text "やー　やー　<PLAYER>くん！"
 
 	para "また　わし<NO>#　じまんを"
-	line "きき<NI>きた<NO>かね！"
+	line "ききに　きた<NO>かね！"
 
 	para "<⋯>　え？　ちがう？"
 	line "なんじゃ<⋯>　つまらん"
@@ -187,16 +187,16 @@ PokemonFanClubChairmanMoreTalesToTellText:
 
 PokemonFanClubChairmanHowDisappointingText:
 	text "なんじゃ　つまらん<⋯>"
-	line "きく　き<NI>なったら　きてくれい！"
+	line "きく　きに　なったら　きてくれい！"
 	done
 
 PokemonFanClubReceptionistText:
 	text "うち<NO>かいちょうは"
-	line "ホント　#<NI>うるさいの！"
+	line "ホント　#に　うるさいの！"
 	done
 
 PokemonFanClubClefairyGuyClefairyIsSoAdorableText:
-	text "ゆび<WO>ふ<TTE>る"
+	text "ゆびを　ふってる"
 	line "しぐさ　と　いったら<⋯>"
 	cont "むふー！"
 	cont "ピッピ　たまらーん！"
@@ -217,21 +217,21 @@ PokemonFanClubClefairyGuyTakeThisDollBackToGirlText:
 	cont "かなしんで　いるんだ<⋯>"
 
 	para "わかったよ！"
-	line "ピッピにんぎょう<WO>そのこに"
+	line "ピッピにんぎょうを　そのこに"
 	cont "かえしてあげて！"
 
 	para "ぼく<WA>じぶん<NO>ちからで"
-	line "ピッピと　ともだち<NI>なるよ！"
+	line "ピッピと　ともだちに　なるよ！"
 	done
 
 PokemonFanClubPlayerReceivedDollText:
 	text "<PLAYER>は"
-	line "ピッピにんぎょう<WO>あずかっ<TA!>"
+	line "ピッピにんぎょうを　あずかった！"
 	done
 
 PokemonFanClubClefairyGuyGoingToGetARealClefairyText:
 	text "ほんもの<NO>ピッピと"
-	line "ぜったい<NI>ともだち<NI>なるぞ！"
+	line "ぜったいに　ともだちに　なるぞ！"
 	done
 
 PokemonFanClubClefairyGuyPackIsJammedFullText:
@@ -260,7 +260,7 @@ PokemonFanClubBayleefText:
 
 PokemonFanClubListenSignText:
 	text "かいぬし<NO>じまん　ばなしには"
-	line "しずか<NI>みみ<WO>かたむけよう！"
+	line "しずかに　みみを　かたむけよう！"
 	done
 
 PokemonFanClubBraggingSignText:
@@ -283,8 +283,8 @@ PokemonFanClub_MapEvents:
 
 	def_object_events
 	object_event  3,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, -1
-	object_event  4,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubReceptionistScript, -1
+	object_event  4,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubReceptionistScript, -1
 	object_event  2,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
 	object_event  7,  2, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubTeacherScript, -1
 	object_event  2,  4, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyDollScript, EVENT_VERMILION_FAN_CLUB_DOLL
-	object_event  7,  3, SPRITE_ODDISH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubBayleefScript, -1
+	object_event  7,  3, SPRITE_ODDISH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubBayleefScript, -1

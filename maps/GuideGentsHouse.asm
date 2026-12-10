@@ -14,13 +14,13 @@ GuideGentsHouseBookshelf:
 
 GuideGentsHouseGuideGentText:
 	text "わしも　わかいころは"
-	line "ばりばり<NO><TRAINER>　じゃっ<TA!>"
+	line "ばりばり<NO><TRAINER>　じゃった！"
 
 	para "そんな　わしから　アドバイス！"
 	line "#<WA>いっぱい　つかまえろ！"
 
-	para "そして　やさしさ<WO>も<TTE>"
-	line "#<NI>せっして　やるのじゃ！"
+	para "そして　やさしさを　もって"
+	line "#に　せっして　やるのじゃ！"
 	done
 
 GuideGentsHouse_MapEvents:

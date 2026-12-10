@@ -25,8 +25,8 @@ CherrygroveEvolutionSpeechHouseBookshelf:
 	jumpstd MagazineBookshelfScript
 
 CherrygroveEvolutionSpeechHouseYoungsterText:
-	text "#<TTE>"
-	line "たたか<TTE>いると　けいけん　つんで"
+	text "#って"
+	line "たたかっていると　けいけん　つんで"
 	cont "すがたかたち<GA>かわっちゃうんだよ"
 	done
 

@@ -127,11 +127,11 @@ MoomooScript:
 
 Route39BarnTwinMoomooIsSickText:
 	text "モーモー　げんき<GA>ないの<⋯>"
-	line "たくさん　きのみ<WO>あげないと<⋯>"
+	line "たくさん　きのみを　あげないと<⋯>"
 	done
 
 Route39BarnTwinWereFeedingMoomooText:
-	text "モーモー<NI>えさ<WO>あげてるの！"
+	text "モーモーに　えさを　あげてるの！"
 	done
 
 MoomooWeakMooText:
@@ -139,7 +139,7 @@ MoomooWeakMooText:
 	done
 
 Route39BarnItsCryIsWeakText:
-	text "なきごえ<NI>げんき<GA>ない<⋯>"
+	text "なきごえに　げんき<GA>ない<⋯>"
 	done
 
 MoomooHappyMooText:
@@ -147,36 +147,36 @@ MoomooHappyMooText:
 	done
 
 Route39BarnAskGiveBerryText:
-	text "ミルタンク<NI>きのみ<WO>あげますか？"
+	text "ミルタンクに　きのみを　あげますか？"
 	done
 
 Route39BarnGaveBerryText:
 	text "<PLAYER>は"
-	line "きのみ<WO>あげ<TA!>"
+	line "きのみを　あげた！"
 	done
 
 Route39BarnLittleHealthierText:
 	text "ミルタンクは"
-	line "ちょっぴり　げんき<NI>なっ<TA!>"
+	line "ちょっぴり　げんきに　なった！"
 	done
 
 Route39BarnQuiteHealthyText:
 	text "ミルタンクは"
-	line "かなり　げんき<NI>なっ<TA!>"
+	line "かなり　げんきに　なった！"
 	done
 
 Route39BarnTotallyHealthyText:
 	text "ミルタンクは"
-	line "と<TTE>も　げんき<NI>なっ<TA!>"
+	line "とっても　げんきに　なった！"
 	done
 
 Route39BarnNoBerriesText:
 	text "<PLAYER>は"
-	line "きのみ<WO>も<TTE>いない"
+	line "きのみを　もっていない"
 	done
 
 Route39BarnRefusedBerryText:
-	text "<PLAYER><WA>きのみ<WO>あげなかった"
+	text "<PLAYER><WA>きのみを　あげなかった"
 	line "ミルタンクは"
 	cont "かなしい　めをしてる<⋯>"
 	done
@@ -194,5 +194,5 @@ Route39Barn_MapEvents:
 
 	def_object_events
 	object_event  2,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39BarnTwin1Script, -1
-	object_event  4,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route39BarnTwin2Script, -1
+	object_event  4,  3, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route39BarnTwin2Script, -1
 	object_event  3,  3, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoomooScript, -1

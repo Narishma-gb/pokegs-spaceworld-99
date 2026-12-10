@@ -21,7 +21,7 @@ LancesRoomNoopScene:
 LancesRoomDoorsCallback:
 	checkevent EVENT_LANCES_ROOM_ENTRANCE_CLOSED
 	iffalse .KeepEntranceOpen
-	changeblock 4, 22, $34 ; wall
+	changeblock 4, 16, $34 ; wall
 .KeepEntranceOpen:
 	checkevent EVENT_LANCES_ROOM_EXIT_OPEN
 	iffalse .KeepExitClosed
@@ -31,10 +31,10 @@ LancesRoomDoorsCallback:
 
 LancesRoomDoorLocksBehindYouScript:
 	applymovement PLAYER, LancesRoom_EnterMovement
-	reanchormap $85
+	reanchormap $84
 	playsound SFX_STRENGTH
 	earthquake 80
-	changeblock 4, 22, $34 ; wall
+	changeblock 4, 16, $34 ; wall
 	refreshmap
 	closetext
 	setscene SCENE_LANCESROOM_APPROACH_LANCE
@@ -71,13 +71,13 @@ LancesRoomLanceScript:
 	refreshmap
 	closetext
 	setevent EVENT_LANCES_ROOM_ENTRANCE_CLOSED
-	musicfadeout MUSIC_BEAUTY_ENCOUNTER, 16
 	pause 30
+	appear LANCESROOM_MARY
 	showemote EMOTE_SHOCK, LANCESROOM_LANCE, 15
 	turnobject LANCESROOM_LANCE, DOWN
 	pause 10
 	turnobject PLAYER, DOWN
-	appear LANCESROOM_MARY
+	playmusic MUSIC_BEAUTY_ENCOUNTER
 	applymovement LANCESROOM_MARY, LancesRoomMovementData_MaryRushesIn
 	opentext
 	writetext LancesRoomMaryOhNoOakText
@@ -209,17 +209,17 @@ LancesRoomMovementData_MaryRunsBackAndForth:
 	step_end
 
 LanceBattleIntroText:
-	text "ワタル『ま<TTE>いたよ！"
+	text "ワタル『まっていたよ！"
 
 	para "<PLAYER>くん！"
 
 	para "きみ<NO>じつりょく　なら　いずれ"
-	line "ここまで　くること<WA>わか<TTE>いた"
+	line "ここまで　くること<WA>わかっていた"
 
 	para "なにも　いうこと<WA>ない！"
 
 	para "ただ　どちら<GA>つよいか"
-	line "たたか<TTE>　きめるだけ！"
+	line "たたかって　きめるだけ！"
 
 	para "さいきょう<NO><TRAINER>　として"
 	line "リーグ　チャンピオン　として"
@@ -244,14 +244,14 @@ LanceBattleAfterText:
 
 	para "つよく　なったね"
 	line "<PLAYER>くん"
-	cont "ほんとう<NI>つよく　なったよ"
+	cont "ほんとうに　つよく　なったよ"
 
 	para "<TRAINER><NO>きみが"
-	line "ただしくて　つよい　こころ<WO>もてば"
-	cont "#も　それ<NI>こたえてくれる"
+	line "ただしくて　つよい　こころを　もてば"
+	cont "#も　それに　こたえてくれる"
 
 	para "そうして　<TRAINER>も　#も"
-	line "どんどん　つよくな<TTE>　いくんだ<⋯>"
+	line "どんどん　つよくなって　いくんだ<⋯>"
 	done
 
 LancesRoomMaryOhNoOakText:
@@ -265,11 +265,11 @@ LancesRoomOakCongratulationsText:
 	cont "いやあ　たくましくなった"
 
 	para "#　リーグ　せいは"
-	line "ほんとう<NI>すごい　ことじゃ！"
+	line "ほんとうに　すごい　ことじゃ！"
 
 	para "きみ<GA>#への"
-	line "しんらいと　あいじょう<WO>わすれずに"
-	cont "こつこつと　や<TTE>きた"
+	line "しんらいと　あいじょうを　わすれずに"
+	cont "こつこつと　やってきた"
 	cont "けっか<GA>みのったのじゃよ"
 
 	para "いやあ　#たちも　えらいぞ"
@@ -277,7 +277,7 @@ LancesRoomOakCongratulationsText:
 	cont "しんじているから　がんばれるのじゃ！"
 
 	para "<PLAYER>くん"
-	line "ほんとう<NI>おめでとう！"
+	line "ほんとうに　おめでとう！"
 	done
 
 LancesRoomMaryInterviewText:
@@ -287,7 +287,7 @@ LancesRoomMaryInterviewText:
 
 LancesRoomNoisyText:
 	text "ワタル『<⋯>　なんだか"
-	line "さわがしく　な<TTE>きたな<⋯>"
+	line "さわがしく　なってきたな<⋯>"
 
 	para "<PLAYER>くん　ちょっと！"
 
@@ -303,8 +303,8 @@ LancesRoom_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  4, 23, KARENS_ROOM, 3
-	warp_event  5, 23, KARENS_ROOM, 4
+	warp_event  4, 17, KARENS_ROOM, 3
+	warp_event  5, 17, KARENS_ROOM, 4
 	warp_event  4,  0, HALL_OF_FAME, 1
 	warp_event  5,  0, HALL_OF_FAME, 2
 
@@ -316,5 +316,5 @@ LancesRoom_MapEvents:
 
 	def_object_events
 	object_event  5,  2, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LancesRoomLanceScript, -1
-	object_event  4,  7, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LANCES_ROOM_OAK_AND_MARY
+	object_event  4,  7, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LANCES_ROOM_OAK_AND_MARY
 	object_event  4,  7, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LANCES_ROOM_OAK_AND_MARY

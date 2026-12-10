@@ -27,9 +27,9 @@ OlivineMartCooltrainerFText:
 	done
 
 OlivineMartLassText:
-	text "がいこく<NI>いる"
+	text "がいこくに　いる"
 	line "かれ　から　もらった　バタフリー"
-	cont "メール　も<TTE>たの！"
+	cont "メール　もってたの！"
 
 	para "なんて　かかれてたか　しりたい？"
 	line "えーとね<⋯>"

@@ -49,7 +49,7 @@ BlackthornGym2FSetUpStoneTableCallback:
 	end
 
 .BoulderFellText:
-	text "いわ<WA>した<NI>おち<TA!>"
+	text "いわ<WA>したに　おちた！"
 	done
 
 .FX:
@@ -84,7 +84,7 @@ TrainerCooltrainerfFran:
 
 CooltrainermCodySeenText:
 	text "ジム<NO>だれも<GA>ドラゴンタイプの"
-	line "#<WO>つかうわけ　じゃない！"
+	line "#を　つかうわけ　じゃない！"
 
 	para "ドラゴンよりも　つよい　#"
 	line "それ<GA>オレ<NO>テーマだ！"
@@ -97,15 +97,13 @@ CooltrainermCodyBeatenText:
 CooltrainermCodyAfterBattleText:
 	text "だ<GA>おれ<NO>#は"
 	line "まだまだ　つよくなる！"
-
-	para "そうして　<TRAINER>も　#も"
-	line "きたえられるのさ！"
+	cont "そのとき　また　しょうぶ　しよう！"
 	done
 
 CooltrainerfFranSeenText:
-	text "イブキさんと　いっしょに"
-	line "きびしい　しゅぎょう　してるのよ"
-	cont "まけるわけに<WA>いかないわ！"
+	text "つよい　こども<GA>いるって"
+	line "そういう　うわさよ"
+	cont "あなた<NO>こと　かしら？"
 	done
 
 CooltrainerfFranBeatenText:
@@ -113,8 +111,11 @@ CooltrainerfFranBeatenText:
 	done
 
 CooltrainerfFranAfterBattleText:
-	text "ふう<⋯>"
-	line "しゅぎょう　やりなおし　ね"
+	text "あなた<GA><ROCKET>の"
+	line "ボスを　たおしたの"
+
+	para "なるほどね"
+	line "そ<NO>つよさ　りかい　できたわ！"
 	done
 
 BlackthornGym2F_MapEvents:

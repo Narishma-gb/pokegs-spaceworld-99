@@ -13,7 +13,7 @@ OlivinePokecenter1FNurseScript:
 	jumpstd PokecenterNurseScript
 
 OlivinePokecenter1FFishingGuruScript:
-	jumpstd HappinessCheckScript
+	jumptextfaceplayer OlivinePokecenter1FFishingGuruText
 
 OlivinePokecenter1FFisherScript:
 	jumptextfaceplayer OlivinePokecenter1FFisherText
@@ -21,17 +21,23 @@ OlivinePokecenter1FFisherScript:
 OlivinePokecenter1FTeacherScript:
 	jumptextfaceplayer OlivinePokecenter1FTeacherText
 
+OlivinePokecenter1FFishingGuruText:
+	text "#と　いっしょに　あるいてると"
+	line "だんだん　なついてくれるような"
+	cont "そんな　き<GA>しないかね？"
+	done
+
 OlivinePokecenter1FFisherText:
 	text "うみのおとこ<WA>きまえ<GA>いいな"
 
-	para "おおきな　いわ<WO>おしまくる"
+	para "おおきな　いわを　おしまくる"
 	line "かいりき<NO>わざ"
 	cont "ただで　おしえてくれたよ"
 	done
 
 OlivinePokecenter1FTeacherText:
 	text "うみ<NO>むこう　タンバシティには"
-	line "めずらしい　#　も<TTE>る<TTE>"
+	line "めずらしい　#　もってるって"
 	cont "じまん　してる　ひと<GA>いるよ"
 	done
 

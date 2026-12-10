@@ -41,8 +41,8 @@ CherrygroveMartYoungsterScript:
 	jumptextfaceplayer CherrygroveMartYoungsterText
 
 CherrygroveMartCooltrainerMText:
-	text "モンスターボール　うりきれ　だ<TTE>！"
-	line "つぎ<NI>かえるの<WA>いつかなあ"
+	text "モンスターボール　うりきれ　だって！"
+	line "つぎに　かえるの<WA>いつかなあ"
 	done
 
 CherrygroveMartCooltrainerMText_PokeBallsInStock:
@@ -52,12 +52,12 @@ CherrygroveMartCooltrainerMText_PokeBallsInStock:
 
 CherrygroveMartYoungsterText:
 	text "くさむら　あるいてたら"
-	line "むし#<NI>どく　くらっ<TA!>"
+	line "むし#に　どく　くらった！"
 
 	para "しかも　そのまま　あるいてたら"
-	line "#　たおれ<TA!>"
+	line "#　たおれた！"
 
-	para "どくけし<WA>も<TTE>たほう<GA>いいよ"
+	para "どくけし<WA>もってたほう<GA>いいよ"
 	done
 
 CherrygroveMart_MapEvents:

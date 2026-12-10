@@ -103,7 +103,7 @@ Jasmine_SteelTypeIntro:
 	line "つかう　#は"
 	cont "はがねタイプ　です"
 
-	para "<⋯>　はがねタイプ<TTE>"
+	para "<⋯>　はがねタイプって"
 	line "ごぞんじ　ですか？"
 
 	para "さいきん　みつかったばかりの"
@@ -119,12 +119,12 @@ Jasmine_BetterTrainer:
 	cont "つよさも　やさしさも　ね"
 
 	para "<⋯>　で<WA>リーグ<NO>きまりどおり"
-	line "バッジ<WO><WATASHI>ます"
+	line "バッジを　<WATASHI>ます"
 	done
 
 Text_ReceivedMineralBadge:
 	text "<PLAYER><WA>ミカンから"
-	line "スチールバッジ<WO>もらっ<TA!>"
+	line "スチールバッジを　もらった！"
 	done
 
 Jasmine_BadgeSpeech:
@@ -137,44 +137,44 @@ Jasmine_BadgeSpeech:
 
 Text_ReceivedTM09: ; unreferenced
 	text "<PLAYER><WA>ミカンから"
-	line "<TM>０９<WO>もらっ<TA!>"
+	line "<TM>０９を　もらった！"
 	done
 
 Jasmine_IronTailSpeech:
-	text "<⋯>　そ<NO><TM><WO>つかうと"
-	line "アイアンテール<WO>おしえられます"
+	text "<⋯>　そ<NO><TM>を　つかうと"
+	line "アイアンテールを　おしえられます"
 	done
 
 Jasmine_GoodLuck:
 	text "あ　あの<⋯>"
 	line "あんまり　うまく　いえないけど"
 
-	para "<⋯>　がんば<TTE>　くださいね"
+	para "<⋯>　がんばって　くださいね"
 	done
 
 OlivineGymGuideText:
 	text "ミカン<GA>つかう　#は"
 	line "はっけん　されたばかりの"
-	cont "はがね<TTE>　タイプ<WO>も<TTE>る"
+	cont "はがねって　タイプを　もってる"
 
 	para "どんな　とくちょうか　"
-	line "おれにも　よく　わか<TTE>ないんだ"
+	line "おれにも　よく　わかってないんだ"
 	done
 
 OlivineGymGuideWinText:
 	text "いやあ　すごかったな"
 	line "はがねタイプ<⋯>"
-	cont "まさ<NI>みちとのそうぐう　だったな！"
+	cont "まさに　みちとのそうぐう　だったな！"
 	done
 
 OlivineGymGuidePreText:
 	text "ジムリーダー<NO>ミカン"
 	line "とうだい<NO>#の"
-	cont "ぐあい　わるいから<TTE>"
+	cont "ぐあい　わるいからって"
 	cont "ずっと　かんびょう　しているぜ"
 
 	para "つよい　<TRAINER>というのは"
-	line "やさしさも　も<TTE>いるんだな"
+	line "やさしさも　もっているんだな"
 	done
 
 OlivineGym_MapEvents:

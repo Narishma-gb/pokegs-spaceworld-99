@@ -40,9 +40,9 @@ CherrygrovePokecenter1FFisherText:
 	done
 
 CherrygrovePokecenter1FGentlemanText:
-	text "あそこ<NI>おかれた　<PC>は"
+	text "あそこに　おかれた　<PC>は"
 	line "#<TRAINER>なら　だれでも"
-	cont "じゆう<NI>つか<TTE>　いいのだよ！"
+	cont "じゆうに　つかって　いいのだよ！"
 	done
 
 CherrygrovePokecenter1FTeacherText:
@@ -50,7 +50,7 @@ CherrygrovePokecenter1FTeacherText:
 	line "つい　さいきん　できたの"
 
 	para "でも　まだ"
-	line "ちょうせいちゅう　です<TTE>"
+	line "ちょうせいちゅう　ですって"
 	done
 
 CherrygrovePokecenter1FTeacherText_CommCenterOpen:
@@ -58,7 +58,7 @@ CherrygrovePokecenter1FTeacherText_CommCenterOpen:
 	line "つい　さいきん　できたの"
 
 	para "あたし　さっそく"
-	line "#こうかん　しちゃっ<TA!>"
+	line "#こうかん　しちゃった！"
 	done
 
 CherrygrovePokecenter1F_MapEvents:

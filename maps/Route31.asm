@@ -4,8 +4,7 @@
 	const ROUTE31_BUG_CATCHER
 	const ROUTE31_COOLTRAINER_M
 	const ROUTE31_FRUIT_TREE
-	const ROUTE31_POKE_BALL1
-	const ROUTE31_POKE_BALL2
+	const ROUTE31_POKE_BALL
 
 Route31_MapScripts:
 	def_scene_scripts
@@ -167,8 +166,8 @@ Route31MailRecipientScript:
 	end
 
 ReceivedSpearowMailText:
-	db   "くらやみ<NO>ほらあな　からは"
-	next "べつ<NO>みち<NI>つづいているよ@"
+	db   "くらやみ<NO>どうくつ　からは"
+	next "べつ<NO>みちに　つづいているよ@"
 
 Route31YoungsterScript:
 	jumptextfaceplayer Route31YoungsterText
@@ -188,14 +187,11 @@ Route31FruitTree:
 Route31Antidote:
 	itemball ANTIDOTE
 
-Route31PokeBall:
-	itemball POKE_BALL
-
 Route31CooltrainerMText:
 	text "くらやみ<NO>ほらあな<⋯>"
 	line "#<GA>あたりを"
-	cont "あかるくする　わざ<WO>つかえたらなあ"
-	cont "なか<WO>しらべて　やるのに"
+	cont "あかるくする　わざを　つかえたらなあ"
+	cont "なかを　しらべて　やるのに"
 	done
 
 BugCatcherWade1SeenText:
@@ -208,10 +204,10 @@ BugCatcherWade1BeatenText:
 	done
 
 BugCatcherWade1AfterText:
-	text "６ぴき　も<TTE>るときに"
+	text "６ぴき　もってるときに"
 	line "#　つかまえると"
 	cont "<PC>　つうしんで　じどうてきに"
-	cont "ボックス<NI>おくられるんだ！"
+	cont "ボックスに　おくられるんだ！"
 	done
 
 Text_Route31SleepyMan:
@@ -229,37 +225,37 @@ Text_Route31SleepyManGotMail:
 	text "ぐー<⋯>　ムニャムニャ<⋯>"
 
 	para "え？　なに？"
-	line "ぼく<NI>メール<WO>も<TTE>きたの？"
+	line "ぼくに　メールを　もってきたの？"
 	done
 
 Text_Route31HandOverMailMon:
-	text "<PLAYER><WA>メール<WO>もった"
-	line "#<WO><WATASHI><TA!>"
+	text "<PLAYER><WA>メールを　もった"
+	line "#を　<WATASHI>た！"
 	done
 
 Text_Route31ReadingMail:
-	text "な<NI>なに<⋯>"
+	text "なに　なに<⋯>"
 
 	para "「くらやみ<NO>ほらあな　からは"
-	line "べつ<NO>みち<NI>つづいているよ」"
-	cont "だ<TTE>"
+	line "べつ<NO>みちに　つうじているよ」"
+	cont "だって"
 
 	para "わざわざ　ありがとう！"
 
 	para "ともだちも　しんせつ　だけど"
 	line "キミも　しんせつ　だな！"
 
-	para "ひと<NO>しんせつ<NI>ふれて"
+	para "ひと<NO>しんせつに　ふれて"
 	line "ボクも　なにか　したくなったよ！"
 
 	para "そうだ！"
-	line "これ<WO>あげるよ！"
+	line "これを　あげるよ！"
 	done
 
 Text_Route31DescribeNightmare:
 	text "<TM>５０<WA>あくむ"
 
-	para "ねむ<TTE>いる　あいて<NO>たいりょく"
+	para "ねむっている　あいて<NO>たいりょく"
 	line "じわじわ　へらす　おそろしい　わざ"
 
 	para "うー　ぶるぶる<⋯>"
@@ -272,25 +268,27 @@ Text_Route31WrongMail:
 
 Text_Route31MissingMail:
 	text "そ<NO>#<GA>どうかしたの？"
-	line "メール　も<TTE>ないよ"
+	line "メール　もってないよ"
 	done
+
+	db "　<LINE>" ; unreferenced
 
 Text_Route31DeclinedToHandOverMail:
 	text "なに？　なんでもないの？"
 	done
 
 Text_Route31CantTakeLastMon:
-	text "ボク<GA>そ<NO>#<WO>うけとると"
+	text "ボク<GA>そ<NO>#を　うけとると"
 	line "キミ<WA>たたかえなく　なっちゃうね！"
 	done
 
 Route31YoungsterText:
 	text "くらやみ<NO>ほらあなで"
-	line "いい　#　つかまえ<TA!>"
+	line "いい　#　つかまえた！"
 
-	para "こいつ<WO>きたえて"
+	para "こいつを　きたえて"
 	line "キキョウ<NO>ジムリーダー"
-	cont "ハヤト<NI>しょうぶ<WO>いどむぜ！"
+	cont "ハヤトに　しょうぶを　いどむぜ！"
 	done
 
 Route31SignText:
@@ -323,4 +321,3 @@ Route31_MapEvents:
 	object_event 33,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31CooltrainerMScript, -1
 	object_event 16,  7, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route31FruitTree, -1
 	object_event 29,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route31Antidote, EVENT_ROUTE_31_ANTIDOTE
-	object_event 21, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route31PokeBall, EVENT_ROUTE_31_POKE_BALL

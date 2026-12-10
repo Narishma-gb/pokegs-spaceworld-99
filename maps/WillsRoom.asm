@@ -29,7 +29,7 @@ WillsRoomDoorsCallback:
 
 WillsRoomDoorLocksBehindYouScript:
 	applymovement PLAYER, WillsRoom_EnterMovement
-	reanchormap $85
+	reanchormap $84
 	playsound SFX_STRENGTH
 	earthquake 80
 	changeblock 4, 14, $2a ; wall
@@ -81,32 +81,35 @@ WillsRoom_EnterMovement:
 WillScript_WillBeforeText:
 	text "ようこそ　#　リーグへ！"
 
-	para "ボク<NO>なまえ<WA>イツキ"
+	para "<KOKO_WA>さいこう<NO>うでを　もつ"
+	line "<TRAINER><GA>あつまる　ばしょ"
 
-	para "せかい<WO>たびしてまわり"
-	line "エスパー#の"
-	cont "しゅぎょう<NI>あけくれた"
+	para "さいしょ<NO>あいて<WA>ボク"
+	line "エスパー#つかい<NO>イツキ！"
 
-	para "そして　ようやく"
-	line "してんのう<NO>ひとり<NI>なったんだ"
+	para "いままで<NO>チャレンジャー"
+	line "ぜんいん　うちまかしてきたよ！"
 
-	para "ボク<WA>もっと　つよくなる！"
-	line "ここで　まけるわけに<WA>いかない！"
+	para "さて　きみ<WA>どうかな？"
+	line "なんとなく　つよそう　だけどね"
+
+	para "で<WA>しょうぶを　はじめよう！"
 	done
 
 WillScript_WillBeatenText:
-	text "<⋯>　まいったよ"
+	text "<⋯>　まいり　ました"
 	done
 
 WillScript_WillDefeatText:
-	text "まけたから　とい<TTE>"
-	line "ボク<NO>やること<WA>かわらない"
-	cont "<TRAINER><NO>ちょうてん<NI>たつため"
-	cont "たたかい　つづけるだけ"
+	text "ちょうせんしゃ　としての"
+	line "きみ<NO>じつりょく　みとめる"
 
-	para "きみ<WA>つぎ<NI>すすんで"
-	line "ほんとう<NO>してんのう<NO>こわさ"
-	cont "たしかめる<GA>いい！"
+	para "だ<GA>ボク<WA>まだ"
+	line "してんのうに　なった　ばかり"
+
+	para "ほんとう<NO>してんのう<NO>こわさ"
+	line "こんな　ものじゃ　ない"
+	cont "さきに　すすんで　たしかめて！"
 	done
 
 WillsRoom_MapEvents:
@@ -122,4 +125,4 @@ WillsRoom_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  7, SPRITE_WILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, WillScript_Battle, -1
+	object_event  5,  5, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WillScript_Battle, -1

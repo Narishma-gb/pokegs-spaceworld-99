@@ -131,8 +131,8 @@ ROMX $2a
 	"Map Blocks 1"
 ROMX $2b
 	"Map Blocks 2"
-; ROMX $2c
-; 	"Map Scripts 7"
+ROMX $2c
+	"Map Scripts 7"
 ; ROMX $2d
 ; 	"Map Scripts 8"
 ROMX $2e

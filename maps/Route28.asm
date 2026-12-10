@@ -6,9 +6,6 @@ Route28_MapScripts:
 Route28Sign:
 	jumptext Route28SignText
 
-Route28HiddenRareCandy:
-	hiddenitem RARE_CANDY, EVENT_ROUTE_28_HIDDEN_RARE_CANDY
-
 Route28SignText:
 	text "<KOKO_WA>２８<ROUTE>"
 	done
@@ -24,6 +21,5 @@ Route28_MapEvents:
 
 	def_bg_events
 	bg_event 31,  5, BGEVENT_READ, Route28Sign
-	bg_event 25,  2, BGEVENT_ITEM, Route28HiddenRareCandy
 
 	def_object_events

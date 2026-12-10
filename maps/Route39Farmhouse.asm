@@ -24,7 +24,6 @@ FarmerMScript_SellMilk:
 	checkitem MOOMOO_MILK
 	iftrue FarmerMScript_Milking
 	writetext FarmerMText_BuyMilk
-	special PlaceMoneyTopRight
 	yesorno
 	iffalse FarmerMScript_NoSale
 	checkmoney YOUR_MONEY, ROUTE39FARMHOUSE_MILK_PRICE
@@ -32,9 +31,6 @@ FarmerMScript_SellMilk:
 	giveitem MOOMOO_MILK
 	iffalse FarmerMScript_NoRoom
 	takemoney YOUR_MONEY, ROUTE39FARMHOUSE_MILK_PRICE
-	special PlaceMoneyTopRight
-	waitsfx
-	playsound SFX_TRANSACTION
 	writetext FarmerMText_GotMilk
 	promptbutton
 	itemnotify
@@ -95,14 +91,14 @@ FarmhouseBookshelf:
 
 FarmerMText_SickCow:
 	text "オラ<NO>ミルタンク"
-	line "ミルク<WO>ださなくな<TTE>んだー"
+	line "ミルクを　ださなくなってんだー"
 
 	para "オラんち<NO>ミルク<WA>ゆうめいだ"
-	line "みんな　のみてえ　い<TTE>るのにのー"
+	line "みんな　のみてえ　いってるのにのー"
 
-	para "きのみ<WO>いっぱい　たべさせりゃ"
-	line "げんき<NI>な<TTE>"
-	cont "おいしい　ミルク<WO>たくさん"
+	para "きのみを　いっぱい　たべさせりゃ"
+	line "げんきに　なって"
+	cont "おいしい　ミルクを　たくさん"
 	cont "だしてくれるんだけどもな"
 	done
 
@@ -110,8 +106,8 @@ FarmerMText_BuyMilk:
 	text "ぼくじょう　じまんの"
 	line "モーモーミルク<WA>いらんかー？"
 
-	para "#<NI>のませりゃ"
-	line "たいりょく　かいふく　<TTE>もんだ！"
+	para "#に　のませりゃ"
+	line "たいりょく　かいふく　ってもんだ！"
 
 	para "いまなら　{d:ROUTE39FARMHOUSE_MILK_PRICE}円だー"
 	done
@@ -151,19 +147,19 @@ FarmerFText_HealedMiltank:
 	line "おいしい　ミルク　だしはじめたのは"
 	cont "あんた<NO>おかげだー"
 
-	para "これ　あんた<NI>やるよ"
-	line "うけと<TTE>くれー"
+	para "これ　あんたに　やるよ"
+	line "うけとってくれー"
 	done
 
 Text_ReceivedTM13: ; unreferenced
 	text "<PLAYER>は"
-	line "<TM>１３<WO>もらっ<TA!>"
+	line "<TM>１３を　もらった！"
 	done
 
 FarmerFText_SnoreSpeech:
-	text "それ<WA>いびき　<TTE>　わざ　だぁ"
+	text "それ<WA>いびき　って　わざ　だぁ"
 
-	para "ねむ<TTE>いる　ときしか　つかえない"
+	para "ねむっている　ときしか　つかえない"
 	line "めずらしい　わざ　だからなぁ"
 	cont "よく　かんがえて　つかえよぉ"
 	done
@@ -182,5 +178,5 @@ Route39Farmhouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, FarmhouseBookshelf
 
 	def_object_events
-	object_event  3,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PokefanM_DairyFarmer, -1
-	object_event  5,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, PokefanF_SnoreFarmer, -1
+	object_event  3,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokefanM_DairyFarmer, -1
+	object_event  5,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokefanF_SnoreFarmer, -1

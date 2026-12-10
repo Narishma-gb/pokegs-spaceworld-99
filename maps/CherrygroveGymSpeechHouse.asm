@@ -18,16 +18,16 @@ CherrygroveGymSpeechHouseBookshelf:
 
 CherrygroveGymSpeechHousePokefanMText:
 	text "#<TRAINER>　として"
-	line "じつりょく<WO>たしかめるのか？"
+	line "じつりょくを　たしかめるのか？"
 
 	para "だったら　ジョウトちほうの"
-	line "かくち<NI>ある　#ジムで"
-	cont "バッジ<WO>あつめる　ことだな！"
+	line "かくちに　ある　#ジムで"
+	cont "バッジを　あつめる　ことだな！"
 	done
 
 CherrygroveGymSpeechHouseBugCatcherText:
 	text "ぼく　おおきくなったら"
-	line "がんば<TTE>　ジムリーダー<NI>なる！"
+	line "がんばって　ジムリーダーに　なる！"
 
 	para "そのため　ともだち<NO>#と"
 	line "たたかわせて　きたえるんだ！"

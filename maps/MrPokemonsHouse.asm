@@ -172,7 +172,7 @@ MrPokemonIntroText1:
 	line "きみ<GA><PLAYER>くん　だね"
 
 	para "ウツギはかせ　から"
-	line "れんらく<GA>あ<TTE>　ま<TTE>たんだ"
+	line "れんらく<GA>あって　まってたんだ"
 	done
 
 MrPokemonIntroText2:
@@ -182,16 +182,16 @@ MrPokemonIntroText2:
 
 MrPokemonsHouse_GotEggText:
 	text "<PLAYER><WA>#じいさん　から"
-	line "ふしぎなタマゴ<WO>あずかっ<TA!>"
+	line "ふしぎなタマゴを　あずかった！"
 	done
 
 MrPokemonIntroText3:
-	text "#<WO>あずか<TTE>　そだててる"
+	text "#を　あずかって　そだててる"
 	line "ふうふ<GA>いるんだがの"
 	cont "そこで　もらった　も<NO>なんだよ"
 
-	para "もしかしたら<⋯>　と　おも<TTE>"
-	line "ウツギはかせ<NI>メールおくったんだ"
+	para "もしかしたら<⋯>　と　おもって"
+	line "ウツギはかせに　メールおくったんだ"
 
 	para "#しんか<NO>けんきゅう　なら"
 	line "ウツギはかせ<GA>いちばん！"
@@ -203,7 +203,7 @@ MrPokemonIntroText4:
 	done
 
 MrPokemonIntroText5:
-	text "わし<NO>そうぞう<GA>あた<TTE>るか<⋯>"
+	text "わし<NO>そうぞう<GA>あたってるか<⋯>"
 	line "ウツギはかせ　なら　わかる　ハズだ！"
 	done
 
@@ -232,32 +232,32 @@ MrPokemonsHouse_OakText1:
 	line "#　けんきゅうか　じゃよ！"
 
 	para "ふるい　ともだちの"
-	line "#じいさん<WO>たずねて　みたら"
+	line "#じいさんを　たずねて　みたら"
 	cont "ウツギくん<NO>ところ　から"
 	cont "おつかい<GA>くると　きいて"
-	cont "ま<TTE>たんじゃよ！"
+	cont "まってたんじゃよ！"
 
 	para "ほほうっ！"
-	line "めずらしい　#<WO>も<TTE>るな！"
+	line "めずらしい　#を　もってるな！"
 
 	para "それに<⋯>　<⋯>"
 
 	para "ふむ　なるほど！"
 
-	para "ウツギくん<GA>#<WO>あげて"
-	line "キミ<NI>おつかい<WO>たのんだ　りゆう"
+	para "ウツギくん<GA>#を　あげて"
+	line "キミに　おつかいを　たのんだ　りゆう"
 	cont "なっとく　したよ！"
 
 	para "わしや　ウツギくん<NO>ような"
-	line "けんきゅうしゃ<NI>と<TTE>　#は"
+	line "けんきゅうしゃに　とって　#は"
 	cont "だいじな　ともだち　じゃからな！"
 
-	para "キミならば　#<WO>だいじに"
+	para "キミならば　#を　だいじに"
 	line "そだてて　くれそうだと　いうことじゃ"
 
 	para "<⋯>　そうじゃ！"
 
-	para "キミ<WO>みこんで　わしからも"
+	para "キミを　みこんで　わしからも"
 	line "ひとつ　おねがい　しようかの！"
 
 	para "じつはな<⋯>"
@@ -266,27 +266,27 @@ MrPokemonsHouse_OakText1:
 	line "こ<NO>#ずかん　じゃ！"
 
 	para "みつけた　#<NO>データが"
-	line "じどうてき<NI>かきこまれて"
+	line "じどうてきに　かきこまれて"
 	cont "ページ<GA>ふえていく　という"
 	cont "ハイテクな　ずかん　なのじゃよ！"
 	done
 
 MrPokemonsHouse_GetDexText:
 	text "<PLAYER><WA>オーキドはかせから"
-	line "#ずかん<WO>もらっ<TA!>"
+	line "#ずかんを　もらった！"
 	done
 
 MrPokemonsHouse_OakText2:
 	text "たくさん<NO>#と　であい"
 	line "こ<NO>ずかんを"
-	cont "かんぺき<NI>してほしいのじゃ！"
+	cont "かんぺきに　してほしいのじゃ！"
 
 	para "おっと！"
-	line "ながい<WO>した　ようじゃ！"
+	line "ながいを　した　ようじゃ！"
 
-	para "これから　コガネシティへ　い<TTE>"
+	para "これから　コガネシティへ　いって"
 	line "いつも<NO>ラジオばんぐみの"
-	cont "しゅうろく<WO>せねば　ならんのだ！"
+	cont "しゅうろくを　せねば　ならんのだ！"
 
 	para "それじゃ　<PLAYER>くん！"
 	line "よろしく　たのんだぞ！"
@@ -325,7 +325,7 @@ MrPokemonsHouse_BrokenComputerText:
 
 MrPokemonsHouse_StrangeCoinsText:
 	text "みたこと<NO>ない　コインが"
-	line "いっぱい　ちらば<TTE>る！"
+	line "いっぱい　ちらばってる！"
 	cont "どこか<NO>くに<NO>おかね　かな？"
 	done
 

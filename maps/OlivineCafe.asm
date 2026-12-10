@@ -32,12 +32,8 @@ OlivineCafeStrengthSailorText:
 	para "そんなんじゃあ"
 	line "おっきな　いわも　おせないだろう"
 
-	para "こいつ<WO>つか<TTE>"
+	para "こいつを　つかって"
 	line "かいりき<NO>わざ　おしえてやれ！"
-
-	para "ただし　たたか<TTE>ないときに"
-	line "つかうなら　コガネ<NO>ジムバッジが"
-	cont "ひつよう　だからな！"
 	done
 
 OlivineCafeStrengthSailorText_GotStrength:
@@ -47,13 +43,13 @@ OlivineCafeStrengthSailorText_GotStrength:
 	done
 
 OlivineCafeFishingGuruText:
-	text "うみ<WO>わたる　つもりか"
-	line "なら　はなし<WO>きけ！"
+	text "うみを　わたる　つもりか"
+	line "なら　はなしを　きけ！"
 
 	para "いいか　ここから　タンバまで"
-	line "ところどころ　うず<WO>まいている"
+	line "ところどころ　うずを　まいている"
 
-	para "とくべつな　わざ<WO>おしえないと"
+	para "とくべつな　わざを　おしえないと"
 	line "うず<NO>うえ<WA>すすめんぞ！"
 	done
 

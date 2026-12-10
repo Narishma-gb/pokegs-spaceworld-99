@@ -18,17 +18,17 @@ BlackthornDragonSpeechHouseDratiniScript:
 	closetext
 	end
 
-BlackthornDragonSpeechHousePictureBookshelf: ; unreferenced
+BlackthornDragonSpeechHousePictureBookshelf:
 	jumpstd PictureBookshelfScript
 
-BlackthornDragonSpeechHouseMagazineBookshelf: ; unreferenced
+BlackthornDragonSpeechHouseMagazineBookshelf:
 	jumpstd MagazineBookshelfScript
 
 BlackthornDragonSpeechHouseGrannyText:
 	text "イブキや　ワタルは"
-	line "ここで　しゅぎょう<WO>つんで"
+	line "ここで　しゅぎょうを　つんで"
 	cont "#<TRAINER>　としての"
-	cont "じつりょく<WO>みがいたのじゃ！"
+	cont "じつりょくを　みがいたのじゃ！"
 	done
 
 BlackthornDragonSpeechHouseDratiniText:
@@ -45,6 +45,8 @@ BlackthornDragonSpeechHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  1, BGEVENT_READ, BlackthornDragonSpeechHouseMagazineBookshelf
+	bg_event  1,  1, BGEVENT_READ, BlackthornDragonSpeechHousePictureBookshelf
 
 	def_object_events
 	object_event  2,  3, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornDragonSpeechHouseGrannyScript, -1
