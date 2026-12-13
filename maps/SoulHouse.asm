@@ -25,12 +25,12 @@ MrFujiText:
 	text "フジ『やあ　よく　きたね"
 
 	para "ふむふむ<⋯>　きみ<WA>#を"
-	line "だいじ<NI>そだてている　ようじゃね"
+	line "だいじに　そだてている　ようじゃね"
 
-	para "<KOKO_WA>#<WO>あいする　ひとが"
+	para "<KOKO_WA>#を　あいする　ひとが"
 	line "あつまる　ばしょ"
 
-	para "どうか　きみも　いの<TTE>　くれんか"
+	para "どうか　きみも　いのって　くれんか"
 	line "#たち<WA>よろこぶじゃろう"
 	done
 
@@ -39,16 +39,16 @@ SoulHouseTeacherText:
 	line "これだけじゃ　ないみたいよ"
 
 	para "フジろうじんしか　はいれない"
-	line "へや<NI>たくさん　あるらしいわ"
+	line "へやに　たくさん　あるらしいわ"
 	done
 
 SoulHouseLassText:
 	text "おかあさんと　いっしょに"
-	line "おはかまいり<NI>きたの<⋯>"
+	line "おはかまいりに　きたの<⋯>"
 	done
 
 SoulHouseGrannyText:
-	text "いっしょ<NI>くらしてた"
+	text "いっしょに　くらしてた"
 	line "#は"
 	cont "まご　みたいな　もんじゃ<⋯>"
 	done
@@ -65,7 +65,7 @@ SoulHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MrFuji, -1
-	object_event  7,  3, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SoulHouseTeacherScript, -1
-	object_event  2,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SoulHouseLassScript, -1
-	object_event  1,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SoulHouseGrannyScript, -1
+	object_event  4,  2, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFuji, -1
+	object_event  7,  3, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SoulHouseTeacherScript, -1
+	object_event  2,  5, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SoulHouseLassScript, -1
+	object_event  1,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SoulHouseGrannyScript, -1

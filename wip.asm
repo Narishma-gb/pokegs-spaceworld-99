@@ -47,6 +47,7 @@ ENDM
 
 
 EXPORT DEF DummyPredef2F     EQU $4000
+EXPORT DEF Predef42          EQU $54ff
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
 EXPORT DEF SCENE_AZALEATOWN_RIVAL_BATTLE         EQU 1
@@ -54,7 +55,6 @@ EXPORT DEF SCENE_CHERRYGROVECITY_MEET_RIVAL      EQU 1
 EXPORT DEF SCENE_NEWBARKTOWN_NOOP                EQU 1
 EXPORT DEF SCENE_ROUTE25_MISTYS_DATE             EQU 1
 EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL          EQU 1
-EXPORT DEF SCENE_ROUTE32_OFFER_SLOWPOKETAIL      EQU 1
 
 INCLUDE "main.asm"
 
@@ -63,29 +63,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 
 	dr MapScenes, $4000
 	dr MapGroupPointers, $40e5
-
-
-SECTION "rom45", ROMX[$4000], BANK[45]
-; ROM $2d : $B4000 - $B7FFF
-
-	dr Predef42, $54ff
-
-
-SECTION "rom46", ROMX[$6300], BANK[46]
-; ROM $2e : $B8000 - $BBFFF
-
-	dr CheckForHiddenItems, $6300
-	dr TreeMonEncounter, $6378
-	dr RockMonEncounter, $63a1
-	dr _CheckPokerus, $65bd
-	dr CheckForLuckyNumberWinners, $65d7
-	dr PrintTodaysLuckyNumber, $6754
-	dr CheckPartyFullAfterContest, $6766
-	dr GiveANickname_YesNo, $6877
-	dr PlayRadioShow, $689d
-	dr ReadPartyMonMail, $7507
-	dr ReadAnyMail, $7515
-	dr ItemIsMail, $7fd4
 
 
 SECTION "rom47", ROMX[$4000], BANK[47]
@@ -138,6 +115,8 @@ StdScripts::
 	drs TrashCanScript, $d
 	drs StrengthBoulderScript, $e
 	drs SmashRockScript, $f
+	drs PokecenterSignScript, $10
+	drs MartSignScript, $11
 	drs GoldenrodRocketsScript, $12
 	drs RadioTowerRocketsScript, $13
 	drs ElevatorButtonScript, $14

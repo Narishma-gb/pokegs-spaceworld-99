@@ -61,14 +61,12 @@ DayCareManScript_Outside:
 	readvar VAR_FACING
 	ifequal RIGHT, .walk_around_player
 	applymovement ROUTE34_GRAMPS, Route34MovementData_DayCareManWalksBackInside
-	playsound SFX_ENTER_DOOR
 	disappear ROUTE34_GRAMPS
 .end_fail
 	end
 
 .walk_around_player
 	applymovement ROUTE34_GRAMPS, Route34MovementData_DayCareManWalksBackInside_WalkAroundPlayer
-	playsound SFX_ENTER_DOOR
 	disappear ROUTE34_GRAMPS
 	end
 
@@ -415,7 +413,7 @@ YoungsterSamuelBeatenText:
 
 YoungsterSamuelAfterText:
 	text "れんしゅうで　ダメなら　とっくんだ！"
-	line "なんた<TTE>　おれ<NO>もくひょうは"
+	line "なんたって　おれ<NO>もくひょうは"
 	cont "ジムリーダー　だからな！"
 	done
 
@@ -450,7 +448,7 @@ CamperTodd1AfterText:
 
 PicnickerGina1SeenText:
 	text "あなた　#　<TRAINER>なの？"
-	line "じゃ　れんしゅうあいて<NI>な<TTE>よ！"
+	line "じゃ　れんしゅうあいてに　なってよ！"
 	done
 
 PicnickerGina1BeatenText:
@@ -460,12 +458,12 @@ PicnickerGina1BeatenText:
 
 PicnickerGina1AfterText:
 	text "あなた　じゃ　つよすぎて"
-	line "れんしゅう<NI>ならないわ！"
+	line "れんしゅうに　ならないわ！"
 	done
 
 OfficerKeithSeenText:
 	text "きみ　きみ"
-	line "そこで　な<NI>してるのかね？"
+	line "そこで　なに　してるのかね？"
 	done
 
 OfficerKeithWinText:
@@ -474,12 +472,12 @@ OfficerKeithWinText:
 
 OfficerKeithAfterText:
 	text "みまわり　いじょう　なし！"
-	line "きみも　き<WO>つけるんだよ"
+	line "きみも　きを　つけるんだよ"
 	done
 
 OfficerKeithDaytimeText:
 	text "あやしい　にんげん<GA>いないか"
-	line "みまわ<TTE>　いるのです"
+	line "みまわって　いるのです"
 	done
 
 PokefanmBrandonSeenText:
@@ -494,8 +492,8 @@ PokefanmBrandonBeatenText:
 
 PokefanmBrandonAfterText:
 	text "#　いつのまにか"
-	line "しらない　わざ<WO>おぼえてたから"
-	cont "わし<GA>とまど<TTE>　しまった"
+	line "しらない　わざを　おぼえてたから"
+	cont "わし<GA>とまどって　しまった"
 	done
 
 CooltrainerfIreneSeenText:
@@ -534,12 +532,12 @@ CooltrainerfJennAfterText1:
 
 CooltrainerfJennAfterText2:
 	text "マリカ『おひさま<NO>ひかりは"
-	line "からだ<WO>じょうぶ<NI>するのよ！"
+	line "からだを　じょうぶに　するのよ！"
 	done
 
 CooltrainerfKateSeenText:
 	text "マリア『いもうと　たちを"
-	line "ずいぶん　かわいが<TTE>　くれたわね！"
+	line "ずいぶん　かわいがって　くれたわね！"
 	done
 
 CooltrainerfKateBeatenText:
@@ -551,35 +549,36 @@ CooltrainerfKateOfferSoftSandText:
 	text "マリア『つよいのね"
 	line "まけたわ　かんぺきに<⋯>"
 
-	para "これ<WO>あげるわ！"
+	para "これを　あげるわ！"
 	done
 
 CooltrainerfKateAfterText:
 	text "マリア『ごめんなさい"
-	line "いきなり　たたかい<WO>いどんで"
+	line "いきなり　たたかいを　いどんで"
 
-	para "だれも　こないと　おも<TTE>たから"
+	para "だれも　こないと　おもってたから"
 	line "すこし　びっくり　したの"
 	done
 
 Route34IlexForestSignText:
-	text "ゲート<WO>ぬけると　ウバメのもり"
+	text "ゲートを　ぬけると　ウバメのもり"
 	done
 
 Route34SignText:
 	text "<KOKO_WA>３４<ROUTE>"
 	line "コガネシティ　<⋯>　ヒワダタウン"
-	cont "とちゅう　ウバメのもり"
+	cont "とちゅう　ウバメのもり<GA>あります"
 	done
 
 Route34TrainerTipsText:
 	text "おとくな　けいじばん！"
 
-	para "みのなるき<WA>１にち　たつと"
-	line "あたらしい　きのみ<WO>つけます"
+	para "ウバメのもりは"
+	line "おおく<NO>き<GA>しげっているため"
+	cont "そらをとぶ　わざ<GA>つかえません"
 
-	para "どこ<NI>なに<GA>なるか"
-	line "おぼえておいて　また　きましょう！"
+	para "ねんのため　あなぬけのヒモを"
+	line "もっていると　あんしん　かも"
 	done
 
 DayCareSignText:

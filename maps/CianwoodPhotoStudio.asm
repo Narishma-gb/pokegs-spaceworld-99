@@ -27,7 +27,7 @@ CianwoodPhotoStudioFishingGuruScript:
 
 CianwoodPhotoStudioFishingGuruText_Question:
 	text "すばらしい　#　つれてるね"
-	line "どうだい　きねん<NI>１まい"
+	line "どうだい　きねんに　１まい"
 	cont "#<NO>しゃしん　とらない？"
 	done
 
@@ -37,7 +37,7 @@ CianwoodPhotoStudioFishingGuruText_Yes:
 
 CianwoodPhotoStudioFishingGuruText_No:
 	text "そうかい　そりゃ　ざんねん"
-	line "たびのきねん<NI>なると　おもうけど"
+	line "たびのきねんに　なると　おもうけど"
 	done
 
 CianwoodPhotoStudio_MapEvents:

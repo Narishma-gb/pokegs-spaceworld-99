@@ -36,11 +36,11 @@ RockMonEncounter:
 	call GetTreeMons
 	jr nc, .no_battle
 
-	; 40% chance of an encounter
-	ld a, 10
+	; 20% chance of an encounter
+	ld a, [RockMonEncounterChance]
 	call RandomRange
-	cp 4
-	jr nc, .no_battle
+	and a
+	jr nz, .no_battle
 
 	call SelectTreeMon
 	jr nc, .no_battle
@@ -51,7 +51,8 @@ RockMonEncounter:
 	xor a
 	ret
 
-	db 5 ; unused
+RockMonEncounterChance:
+	db 5
 
 GetTreeMonSet:
 ; Return carry and treemon set in a

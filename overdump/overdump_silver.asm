@@ -633,3 +633,36 @@ SECTION "Bank 29 Overdump", ROMX[$7ff8], BANK[41]
 SECTION "Bank 2c Overdump", ROMX[$7ff4], BANK[44]
 
 INCLUDE "overdump/bank_2c.asm"
+
+
+SECTION "Bank 2d Overdump", ROMX[$7fe7], BANK[45]
+
+; partial overdump of CianwoodLugiaSpeechHouse_MapEvents
+	db SPRITE_TWIN, 2 + 4, 0 + 4, SPRITEMOVEDATA_STANDING_UP
+	dn 0, 0
+	db -1, -1
+	dn 0, OBJECTTYPE_SCRIPT
+	db 0
+	dw $7f23 ; CianwoodLugiaSpeechHouseTwinScript
+	dw -1
+
+
+SECTION "Bank 2e Overdump", ROMX[$7fe9], BANK[46]
+
+; partial overdump of ItemIsMail
+	ld hl, Overdump_MailItems
+	ld de, 1
+	jp $315f ; IsInArray
+
+Overdump_MailItems:
+	db FLOWER_MAIL
+	db SURF_MAIL
+	db LITEBLUEMAIL
+	db PORTRAITMAIL
+	db LOVELY_MAIL
+	db EON_MAIL
+	db MORPH_MAIL
+	db BLUESKY_MAIL
+	db MUSIC_MAIL
+	db MIRAGE_MAIL
+	db -1

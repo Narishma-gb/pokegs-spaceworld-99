@@ -37,27 +37,31 @@ WardensGranddaughterText1:
 
 	para "<⋯>　だったんだけど"
 	line "いま　がいこくへ　りょこうちゅう"
-	cont "「たび<NI>いくぞー！」　<TTE>"
+	cont "「たびに　いくぞー！」　って"
 	cont "ひとりで　いっちゃったわ！"
 
 	para "そのとき　サファリゾーンを"
 	line "やめちゃったの！"
+
+	para "いつか<WA>#たちを"
+	line "やせいに　かえしたいって"
+	cont "かんがえていた　みたい！"
 	done
 
 WardensGranddaughterText2:
-	text "サファリゾーン<GA>なくな<TTE>"
-	line "ざんねんが<TTE>る　ひと<GA>いるけど"
+	text "サファリゾーン<GA>なくなって"
+	line "ざんねんがってる　ひと<GA>いるけど"
 	cont "おじいちゃん　ガンコ　だったから！"
 	done
 
 WardenPhotoText:
-	text "たくさん<NO>#<NI>かこまれて"
-	line "えがお<NO>おじいさん<GA>うつ<TTE>る！"
+	text "たくさん<NO>#に　かこまれて"
+	line "えがお<NO>おじいさん<GA>うつってる！"
 	done
 
 SafariZonePhotoText:
 	text "どこか<NO>だいそうげん"
-	line "めずらしい　#<GA>うつ<TTE>る！"
+	line "めずらしい　#<GA>うつってる！"
 	done
 
 SafariZoneWardensHome_MapEvents:
@@ -76,4 +80,4 @@ SafariZoneWardensHome_MapEvents:
 	bg_event  9,  0, BGEVENT_READ, SafariZonePhoto
 
 	def_object_events
-	object_event  2,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, WardensGranddaughter, -1
+	object_event  2,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WardensGranddaughter, -1

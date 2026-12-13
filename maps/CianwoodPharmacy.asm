@@ -1,5 +1,6 @@
 	object_const_def
 	const CIANWOODPHARMACY_PHARMACIST
+	const CIANWOODPHARMACY_BIRD
 
 CianwoodPharmacy_MapScripts:
 	def_scene_scripts
@@ -35,8 +36,17 @@ CianwoodPharmacist:
 	closetext
 	end
 
+CianwoodPharmacyFearow:
+	faceplayer
+	opentext
+	writetext CianwoodPharmacyFearowText
+	cry FEAROW
+	waitbutton
+	closetext
+	end
+
 CianwoodPharmacyBookshelf:
-	jumpstd DifficultBookshelfScript
+	jumpstd PictureBookshelfScript
 
 PharmacistGiveSecretpotionText:
 	text "きみ<NO>#"
@@ -48,20 +58,24 @@ PharmacistGiveSecretpotionText:
 	para "ふーむ"
 	line "とうだい<NO>#がな"
 
-	para "わかっ<TA!>"
+	para "わかった！"
 	line "それなら　こ<NO>くすりやな"
-	cont "も<TTE>いきよし"
+	cont "もっていきよし"
 	done
 
 ReceivedSecretpotionText:
 	text "<PLAYER>は"
-	line "ひでんのくすり<WO>あずかっ<TA!>"
+	line "ひでんのくすりを　あずかった！"
 	done
 
 PharmacistDescribeSecretpotionText:
 	text "わし<NO>ひでんのくすりは"
 	line "ききめ　つよすぎるからな"
 	cont "よほどのことでないと　あげないのや"
+	done
+
+CianwoodPharmacyFearowText:
+	text "オニドリル『キュイン！"
 	done
 
 CianwoodPharmacy_MapEvents:
@@ -79,3 +93,4 @@ CianwoodPharmacy_MapEvents:
 
 	def_object_events
 	object_event  2,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CianwoodPharmacist, -1
+	object_event  6,  4, SPRITE_BIRD, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodPharmacyFearow, -1

@@ -47,13 +47,7 @@ ReadAnyMail:
 	ldh a, [hJoyPressed]
 	and PAD_A | PAD_B | PAD_START
 	jr z, .loop
-	vc_patch Forbid_printing_mail
-if DEF(_GOLD_VC) || DEF(_SILVER_VC)
-	and NO_INPUT
-else
 	and PAD_START
-endc
-	vc_patch_end
 	jr nz, .pressed_start
 	ret
 
@@ -136,9 +130,22 @@ LoadSurfMailGFX:
 	ld de, MailLaprasGFX
 	ld c, 6 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color3
-	ld de, SurfMailWaveGFX
-	ld c, 1 * TILE_1BPP_SIZE
+	ld de, MailSmallShapesGFX
+	ld c, 3 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
+	ld c, 2 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color1
+	ld de, MailLargeShapesGFX
+	ld c, 8 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color1
+	ld c, 8 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color2
+	ld de, SurfMailUnderlineGFX
+	ld c, 2 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color3
+	hlcoord 2, 15
+	ld a, $54
+	call Mail_Place16TileAlternatingRow
 	jr FinishLoadingSurfLiteBlueMailGFX
 
 LoadLiteBlueMailGFX:
@@ -150,26 +157,23 @@ LoadLiteBlueMailGFX:
 	ld de, MailDratiniGFX
 	ld c, 6 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color3
-	ld de, PortraitMailUnderlineGFX
+	ld de, MailSmallShapesGFX
+	ld c, 5 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color1
+	ld de, MailLargeShapesGFX
+	ld c, 8 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color1
+	ld c, 8 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color2
+	ld de, MailWaveGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
+	hlcoord 2, 15
+	ld a, $54
+	call Mail_Draw16TileRow
 
 FinishLoadingSurfLiteBlueMailGFX:
-	ld de, SurfLiteBlueMailSmallShapesGFX
-	ld c, 2 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color2
-	ld c, 2 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, SurfLiteBlueMailLargeShapesGFX
-	ld c, 8 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld c, 8 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color2
-
 	call DrawMailBorder
-	hlcoord 2, 15
-	ld a, $3f
-	call Mail_Draw16TileRow
 	ld a, $39
 	hlcoord 15, 14
 	call Mail_Draw3x2Graphic
@@ -196,6 +200,8 @@ FinishLoadingSurfLiteBlueMailGFX:
 	ld [hli], a
 	hlcoord 17, 5
 	ld [hli], a
+	hlcoord 6, 11
+	ld [hli], a
 	hlcoord 13, 12
 	ld [hl], a
 	ld a, $42
@@ -205,60 +211,28 @@ FinishLoadingSurfLiteBlueMailGFX:
 	ld [hli], a
 	hlcoord 3, 10
 	ld [hl], a
-	ld a, $43
-	hlcoord 6, 11
-	ld [hli], a
 	pop hl
 	jp MailGFX_PlaceMessage
 
 LoadEonMailGFX:
 	push bc
 	ld hl, vTiles2 tile $31
-	ld de, EonMailBorder1GFX
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color2
-	ld de, EonMailBorder2GFX
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, EonMailBorder2GFX
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, EonMailBorder1GFX
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color2
-	ld de, SurfMailBorderGFX + 6 * TILE_1BPP_SIZE
-	ld c, 1 * TILE_1BPP_SIZE
+	ld de, PortraitMailBorderGFX
+	ld c, 5 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
 	ld de, MailEeveeGFX
 	ld c, 6 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color3
-	ld hl, vTiles2 tile $3d
-	ld de, MailLargeCircleGFX
-	ld c, 4 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, EonMailBorder2GFX
+	ld de, EonMailUnderlineGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-
-	ld a, $31
-	hlcoord 0, 0
-	call Mail_Place18TileAlternatingRow
-	hlcoord 1, 17
-	call Mail_Place18TileAlternatingRow
-	ld a, $33
-	hlcoord 0, 1
-	call Mail_Place16TileAlternatingColumn
-	hlcoord 19, 0
-	call Mail_Place16TileAlternatingColumn
-	hlcoord 2, 15
-	ld a, $35
-	call Mail_Draw16TileRow
-	inc a
-	hlcoord 15, 14
-	call Mail_Draw3x2Graphic
-	call LovelyEonMail_PlaceIcons
-	pop hl
-	jp MailGFX_PlaceMessage
+	ld de, MailLargePokeballGFX
+	ld c, 4 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color1
+	ld de, EonMailSmallPokeballGFX
+	ld c, 1 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color2
+	jr FinishLoadingEonLovelyMailGFX
 
 LoadLovelyMailGFX:
 	push bc
@@ -279,6 +253,7 @@ LoadLovelyMailGFX:
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color1
 
+FinishLoadingEonLovelyMailGFX:
 	call DrawMailBorder2
 	hlcoord 2, 15
 	ld a, $3c
@@ -286,11 +261,6 @@ LoadLovelyMailGFX:
 	ld a, $36
 	hlcoord 15, 14
 	call Mail_Draw3x2Graphic
-	call LovelyEonMail_PlaceIcons
-	pop hl
-	jp MailGFX_PlaceMessage
-
-LovelyEonMail_PlaceIcons:
 	ld a, $3d
 	hlcoord 2, 2
 	call Mail_Draw2x2Graphic
@@ -319,23 +289,24 @@ LovelyEonMail_PlaceIcons:
 	ld [hl], a
 	hlcoord 16, 12
 	ld [hl], a
-	ret
+	pop hl
+	jp MailGFX_PlaceMessage
 
 LoadMorphMailGFX:
 	push bc
 	ld hl, vTiles2 tile $31
 	ld bc, 5 * TILE_1BPP_SIZE
 	call MailGFX_GenerateMonochromeTilesColor2
-	ld de, MorphMailBorderCornerGFX + 3 * TILE_1BPP_SIZE
+	ld de, MailLargeDiamondGFX + 3 * TILE_1BPP_SIZE
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-	ld de, MorphMailBorderCornerGFX
+	ld de, MailLargeDiamondGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-	ld de, MorphMailBorderGFX
+	ld de, MorphMailUnderlineGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-	ld de, EonMailBorder1GFX
+	ld de, MorphMailSmallSquareGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color1
 	ld de, MorphMailDividerGFX
@@ -398,88 +369,22 @@ LoadMorphMailGFX:
 LoadBlueSkyMailGFX:
 	push bc
 	ld hl, vTiles2 tile $31
-	ld de, EonMailBorder1GFX
+	ld de, FlowerMailBorderGFX
+	ld c, 8 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color2
+	ld de, MailMobileGFX
+	ld c, 4 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color3
+	ld de, BlueSkyMailUnderlineGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-	ld a, $ff
-	ld bc, 1 tiles
-	call ByteFill
-	ld de, BlueSkyMailGrassGFX
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color3
-	ld de, MailDragoniteAndSentretGFX
-	ld c, 23 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color3
-	ld de, MailCloudGFX
-	ld c, 6 * TILE_1BPP_SIZE
+	ld de, MailLargeDiamondGFX
+	ld c, 4 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color2
+	ld de, MailLargeTriangleGFX
+	ld c, 4 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color1
-	ld de, FlowerMailBorderGFX + 6 * TILE_1BPP_SIZE
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, MailCloudGFX
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, MailCloudGFX + 2 * TILE_1BPP_SIZE
-	ld c, 2 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, MailCloudGFX + 5 * TILE_1BPP_SIZE
-	ld c, 1 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-
-	ld a, $31
-	hlcoord 0, 0
-	call Mail_DrawFullWidthBorder
-	hlcoord 0, 1
-	call Mail_DrawLeftRightBorder
-	hlcoord 19, 1
-	call Mail_DrawLeftRightBorder
-	inc a
-	hlcoord 0, 17
-	call Mail_DrawFullWidthBorder
-	inc a
-	hlcoord 0, 16
-	call Mail_DrawFullWidthBorder
-	inc a
-	hlcoord 2, 2
-	call Mail_Place6TileRow
-	hlcoord 3, 3
-	call Mail_Place6TileRow
-	hlcoord 4, 4
-	call Mail_Place6TileRow
-	dec hl
-	ld [hl], $7f
-	dec a
-	hlcoord 15, 14
-	call Mail_Draw2x2Graphic
-	add $4
-	hlcoord 15, 16
-	ld [hli], a
-	inc a
-	ld [hl], a
-	inc a
-	push af
-	hlcoord 12, 1
-	call Mail_Draw3x2Graphic
-	pop af
-	hlcoord 15, 4
-	call Mail_Draw3x2Graphic
-	inc a
-	hlcoord 2, 11
-	call Mail_Draw16TileRow
-	inc a
-	hlcoord 10, 3
-	call Mail_Draw2x2Graphic
-	pop hl
-	jp MailGFX_PlaceMessage
-
-Mail_Place6TileRow:
-	ld b, $6
-.loop
-	ld [hli], a
-	inc a
-	dec b
-	jr nz, .loop
-	ret
+	jr FinishLoadingBlueSkyFlowerMailGFX
 
 LoadFlowerMailGFX:
 	push bc
@@ -490,20 +395,21 @@ LoadFlowerMailGFX:
 	ld de, MailOddishGFX
 	ld c, 4 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color3
-	ld de, FlowerMailBorderGFX + 6 * TILE_1BPP_SIZE
+	ld de, FlowerMailUnderlineGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
 	ld de, FlowerMailFlowerGFX
 	ld c, 4 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld c, 4 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
+	ld c, 4 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color1
 
+FinishLoadingBlueSkyFlowerMailGFX:
 	call DrawMailBorder
 	hlcoord 2, 15
 	ld a, $3d ; underline
 	call Mail_Draw16TileRow
-	ld a, $39 ; oddish
+	ld a, $39 ; oddish/mobile
 	hlcoord 16, 13
 	call Mail_Draw2x2Graphic
 	hlcoord 2, 13
@@ -544,21 +450,21 @@ LoadPortraitMailGFX:
 	ld de, PortraitMailUnderlineGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-	ld hl, vTiles2 tile $3d
-	ld de, PortraitMailLargePokeballGFX
+	ld de, MailLargePokeballGFX
 	ld c, 4 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, PortraitMailSmallPokeballGFX
-	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
 
 	call DrawMailBorder2
 	hlcoord 9, 15
 	ld a, $36
 	call Mail_Draw7TileRow
-	call LovelyEonMail_PlaceIcons
-	ld a, $1
-	ld [wUnownLetter], a
+	ld a, $37
+	hlcoord 2, 2
+	call Mail_Draw2x2Graphic
+	hlcoord 16, 2
+	call Mail_Draw2x2Graphic
+	hlcoord 16, 14
+	call Mail_Draw2x2Graphic
 	hlcoord 1, 10
 	call PrepMonFrontpic
 	pop hl
@@ -570,20 +476,14 @@ LoadMusicMailGFX:
 	ld de, MusicMailBorderGFX
 	ld c, 4 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
-	ld de, MorphMailBorderGFX
-	ld c, 2 * TILE_1BPP_SIZE
+	ld de, MailWaveGFX
+	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
 	ld de, MailNatuGFX
 	ld c, 6 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color3
-	xor a
-	ld bc, 1 tiles
-	call ByteFill
 	ld de, MusicMailLargeNoteGFX
-	ld c, 3 * TILE_1BPP_SIZE
-	call LoadMailGFX_Color1
-	ld de, MusicMailSmallNoteGFX
-	ld c, 1 * TILE_1BPP_SIZE
+	ld c, 4 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color1
 
 	ld a, $31
@@ -598,24 +498,39 @@ LoadMusicMailGFX:
 	call Mail_Place16TileAlternatingColumn
 	ld a, $35
 	hlcoord 2, 15
-	call Mail_Place14TileAlternatingRow
-	ld a, $37
+	call Mail_Draw16TileRow
+	inc a
 	hlcoord 15, 14
 	call Mail_Draw3x2Graphic
-	call LovelyEonMail_PlaceIcons
+	inc a
+	hlcoord 2, 2
+	call Mail_Draw2x2Graphic
+	hlcoord 16, 2
+	call Mail_Draw2x2Graphic
+	hlcoord 9, 4
+	call Mail_Draw2x2Graphic
+	hlcoord 2, 11
+	call Mail_Draw2x2Graphic
+	hlcoord 6, 12
+	call Mail_Draw2x2Graphic
+	hlcoord 12, 11
+	call Mail_Draw2x2Graphic
 	pop hl
 	jp MailGFX_PlaceMessage
 
 LoadMirageMailGFX:
 	push bc
 	ld hl, vTiles2 tile $31
-	ld bc, 5 * TILE_1BPP_SIZE
+	ld de, PortraitMailBorderGFX
+	ld c, 5 * TILE_1BPP_SIZE
+	call LoadMailGFX_Color2
+	ld bc, 1 * TILE_1BPP_SIZE
 	call MailGFX_GenerateMonochromeTilesColor2
-	ld de, BlueSkyMailGrassGFX
+	ld de, MirageMailGrassGFX
 	ld c, 1 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
 	ld de, MailMewGFX
-	ld c, 18 * TILE_1BPP_SIZE
+	ld c, 6 * TILE_1BPP_SIZE
 	call LoadMailGFX_Color2
 	ld de, LiteBlueMailBorderGFX + 1 * TILE_1BPP_SIZE
 	ld c, 1 * TILE_1BPP_SIZE
@@ -626,37 +541,18 @@ LoadMirageMailGFX:
 
 	call DrawMailBorder2
 	ld a, $36
+	hlcoord 0, 17
+	call Mail_DrawFullWidthBorder
+	hlcoord 0, 0
+	ld [hl], a
+	hlcoord 19, 0
+	ld [hl], a
+	inc a
 	hlcoord 1, 16
 	call Mail_DrawTopBottomBorder
 	inc a
-	hlcoord 15, 14
+	hlcoord 15, 15
 	call Mail_Draw3x2Graphic
-	inc a
-	hlcoord 15, 16
-	ld [hli], a
-	inc a
-	ld [hl], a
-	ld a, $3f
-	hlcoord 1, 1
-	call Mail_Place18TileAlternatingRow
-	ld a, $41
-	hlcoord 0, 2
-	call Mail_Place14TileAlternatingColumn
-	ld a, $43
-	hlcoord 19, 2
-	call Mail_Place14TileAlternatingColumn
-	ld a, $45
-	hlcoord 0, 1
-	ld [hl], a
-	inc a
-	hlcoord 19, 1
-	ld [hl], a
-	inc a
-	hlcoord 0, 16
-	ld [hl], a
-	inc a
-	hlcoord 19, 16
-	ld [hl], a
 	inc a
 	hlcoord 2, 5
 	call Mail_Draw16TileRow
@@ -755,12 +651,7 @@ DrawMailBorder2:
 	ld [hl], $31
 	ret
 
-Mail_Place14TileAlternatingRow:
-	push af
-	ld b, 14 / 2
-	jr Mail_PlaceAlternatingRow
-
-Mail_Place16TileAlternatingRow: ; unreferenced
+Mail_Place16TileAlternatingRow:
 	push af
 	ld b, 16 / 2
 	jr Mail_PlaceAlternatingRow
@@ -782,19 +673,13 @@ Mail_PlaceAlternatingRow:
 	pop af
 	ret
 
-Mail_Place14TileAlternatingColumn:
-	push af
-	ld b, 14 / 2
-	jr Mail_PlaceAlternatingColumn
-
 Mail_Place16TileAlternatingColumn:
 	push af
 	ld b, 16 / 2
+	ld de, SCREEN_WIDTH
 
-Mail_PlaceAlternatingColumn:
 .loop
 	ld [hl], a
-	ld de, SCREEN_WIDTH
 	add hl, de
 	inc a
 	ld [hl], a

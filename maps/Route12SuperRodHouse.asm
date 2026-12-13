@@ -13,7 +13,7 @@ Route12SuperRodHouseFishingGuruScript:
 	iftrue .GotSuperRod
 	writetext OfferSuperRodText
 	yesorno
-	iffalse .Refused
+	iffalse .NoRoom
 	writetext GiveSuperRodText
 	promptbutton
 	verbosegiveitem SUPER_ROD
@@ -25,7 +25,7 @@ Route12SuperRodHouseFishingGuruScript:
 	closetext
 	end
 
-.Refused:
+.Refused: ; unreferenced
 	writetext DontWantSuperRodText
 	waitbutton
 .NoRoom:
@@ -38,8 +38,8 @@ SuperRodHouseBookshelf: ; unreferenced
 OfferSuperRodText:
 	text "わし<WA>つりオヤジ　おとうと！"
 	line "キミ<WA>つり<GA>すきそうな"
-	cont "かお<WO>しておるな！"
-	cont "わし<NO>め　<NI>くるい<WA>ない！"
+	cont "かおを　しておるな！"
+	cont "わし<NO>め　に　くるい<WA>ない！"
 
 	para "どうじゃ？"
 	line "あたりだろう？"
@@ -48,13 +48,13 @@ OfferSuperRodText:
 GiveSuperRodText:
 	text "うむ　うむ！"
 	line "おもった　とおりじゃ！"
-	cont "つりずき<NO>キミ<NI>これ<WO>やろう！"
+	cont "つりずき<NO>キミに　これを　やろう！"
 	cont "すごいつりざお　じゃ！"
 	done
 
 GaveSuperRodText:
 	text "いろんな　ところで"
-	line "つり<WO>たのしんでくれ！"
+	line "つりを　たのしんでくれ！"
 
 	para "つかう　つりざおで"
 	line "つれる　#<GA>ちがうぞ！"
@@ -77,4 +77,4 @@ Route12SuperRodHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route12SuperRodHouseFishingGuruScript, -1
+	object_event  5,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route12SuperRodHouseFishingGuruScript, -1

@@ -17,26 +17,23 @@ CianwoodLugiaSpeechHouseLassScript:
 CianwoodLugiaSpeechHouseTwinScript:
 	jumptextfaceplayer CianwoodLugiaSpeechHouseTwinText
 
-CianwoodLugiaSpeechHouseBookshelf:
-	jumpstd PictureBookshelfScript
-
 CianwoodLugiaSpeechHouseTeacherText:
 	text "アサギから　きたの？"
 	line "とちゅう　４つのしま<GA>あったでしょ"
-	cont "なか<NI>うみのかみさま<GA>いるそうよ"
+	cont "なかに　うみのかみさま<GA>いるそうよ"
 	done
 
 CianwoodLugiaSpeechHouseLassText:
-	text "ぎんいろのはね<WO>も<TTE>いると"
-	line "あえる<TTE>　いいつたえ　きいたわ"
+	text "ぎんいろのハネを　もっていると"
+	line "あえるって　いいつたえ　きいたわ"
 
 	para "きっと　じぶんと"
-	line "おなじ　かおり<GA>するからね"
+	line "おなじ　におい<GA>するからね"
 	done
 
 CianwoodLugiaSpeechHouseTwinText:
 	text "しま<NO>まわり<NO>うずは"
-	line "うみのかみさま<GA>つくりだしてる<TTE>"
+	line "うみのかみさま<GA>つくりだしてるって"
 	cont "いいつたえ　きいたこと　あるよ"
 	done
 
@@ -50,8 +47,6 @@ CianwoodLugiaSpeechHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, CianwoodLugiaSpeechHouseBookshelf
-	bg_event  1,  1, BGEVENT_READ, CianwoodLugiaSpeechHouseBookshelf
 
 	def_object_events
 	object_event  2,  4, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodLugiaSpeechHouseTeacherScript, -1

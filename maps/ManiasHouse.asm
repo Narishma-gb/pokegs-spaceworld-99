@@ -95,7 +95,7 @@ ManiaScript:
 	closetext
 	end
 
-ManiasHouseUnusedBookshelf: ; unreferenced
+ManiasHouseBookshelf:
 	jumpstd PictureBookshelfScript
 
 ManiaText_AskLookAfterShuckle:
@@ -105,23 +105,23 @@ ManiaText_AskLookAfterShuckle:
 	line "めつき<GA>するどくて"
 	cont "かみのけ　ながくて"
 	cont "なんだか　こわそうな　しょうねんに"
-	cont "だいじな　#<WO>とられたよ！"
+	cont "だいじな　#を　とられたよ！"
 
-	para "てもと<NI>１ぴき　のこ<TTE>いるけど"
+	para "てもとに　１ぴき　のこっているけど"
 	line "また　おそわれたら　どうしよう<⋯>"
 
 	para "きみ　つよそうだな"
-	line "しばらく　#　あずか<TTE>よ！"
+	line "しばらく　#　あずかってよ！"
 	done
 
 ManiaText_TakeCareOfShuckle:
 	text "じゃ　じゃあ　たのむ！"
-	line "だいじ<NI>してや<TTE>くれよ"
+	line "だいじに　してやってくれよ"
 	done
 
 ManiaText_GotShuckle:
 	text "<PLAYER><WA>マニアから"
-	line "#<WO>あずかっ<TA!>"
+	line "#を　あずかった！"
 	done
 
 ManiaText_PartyFull:
@@ -136,7 +136,7 @@ ManiaText_IfHeComesBack:
 ManiaText_CanIHaveMyMonBack:
 	text "ぼく<NO>#　げんき？"
 
-	para "もう　おそわれそう<NI>ないし"
+	para "もう　おそわれそうに　ないし"
 	line "#　かえしてほしいんだ"
 	done
 
@@ -150,10 +150,10 @@ ManiaText_ShuckleNotThere:
 
 ManiaText_ShuckleLikesYou:
 	text "ぼく<NO>#"
-	line "きみ<NI>なついちゃ<TTE>るな"
+	line "きみに　なついちゃってるな"
 
-	para "わかっ<TA!>　#<WA>ゆずる！"
-	line "そのかわり　だいじ<NI>してくれよ"
+	para "わかった！　#<WA>ゆずる！"
+	line "そのかわり　だいじに　してくれよ"
 	done
 
 ManiaText_SameAsBeingRobbed:
@@ -162,13 +162,13 @@ ManiaText_SameAsBeingRobbed:
 	done
 
 ManiaText_HappinessSpeech:
-	text "#にと<TTE>　しあわせ　なのは"
-	line "だいじ<NI>してくれる　ひとと"
-	cont "いっしょ<NI>いること　じゃないかな"
+	text "#にとって　しあわせ　なのは"
+	line "だいじに　してくれる　ひとと"
+	cont "いっしょに　いること　じゃないかな"
 	done
 
 ManiaText_ShuckleIsYourLastMon:
-	text "ボク<GA>そ<NO>#<WO>うけとると"
+	text "ボク<GA>そ<NO>#を　うけとると"
 	; bug: missing "line" character
 	db   "キミ<WA>たたかえなく　なっちゃうね！"
 	done
@@ -183,6 +183,8 @@ ManiasHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  1, BGEVENT_READ, ManiasHouseBookshelf
+	bg_event  1,  1, BGEVENT_READ, ManiasHouseBookshelf
 
 	def_object_events
 	object_event  2,  4, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ManiaScript, -1

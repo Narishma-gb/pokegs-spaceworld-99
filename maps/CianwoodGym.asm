@@ -152,7 +152,7 @@ ChuckIntroText1:
 	cont "いっとく<GA>わし<WA>つよいぞ！"
 
 	para "きたえた　#は"
-	line "いわ<WO>くだき"
+	line "いわを　くだき"
 	cont "ホネをも　こなみじん　にする！"
 
 	para "ちょっと　みておれ"
@@ -168,7 +168,7 @@ ChuckIntroText2:
 ChuckIntroText3:
 	text "どうだ！　おじけづいたろ！"
 
-	para "な<NI>#と<WA>かんけい　ない？"
+	para "なに　#と<WA>かんけい　ない？"
 	line "それも　そうだ！"
 	cont "で<WA>しょうぶと　いくかあ！"
 	done
@@ -177,14 +177,14 @@ ChuckLossText:
 	text "おりょ？"
 	line "わし<GA>まけるとは<⋯>"
 
-	para "こりゃ　まいっ<TA!>"
+	para "こりゃ　まいった！"
 	line "よーしっ！　こ<NO>ショックバッジは"
-	cont "おまえ<NI>ふさわしい！"
+	cont "おまえに　ふさわしい！"
 	done
 
 GetStormBadgeText:
 	text "<PLAYER><WA>シジマから"
-	line "ショックバッジ<WO>もらっ<TA!>"
+	line "ショックバッジを　もらった！"
 	done
 
 ChuckExplainBadgeText:
@@ -195,7 +195,7 @@ ChuckExplainBadgeText:
 	para "#<NO>わざで　そらをとべる！"
 
 	para "うむっ　ついでだ"
-	line "こいつも　も<TTE>け！"
+	line "こいつも　もってけ！"
 	done
 
 ChuckExplainTMText:
@@ -205,7 +205,7 @@ ChuckExplainTMText:
 	para "あたるかどうか　いちか　ばちか　だが"
 	line "あたれば　ぜったいに"
 	cont "こんらん　させるほどの"
-	cont "いちげき<WO>おみまい　するぞ！"
+	cont "いちげきを　おみまい　するぞ！"
 	done
 
 ChuckAfterText:
@@ -261,7 +261,7 @@ BlackbeltNobAfterText:
 
 BlackbeltLungSeenText:
 	text "うなる　こぶしで　おまえ<NO>"
-	line "#<WO>こなごな<NI>してやろう！"
+	line "#を　こなごなに　してやろう！"
 	done
 
 BlackbeltLungBeatenText:
@@ -288,9 +288,9 @@ CianwoodGym_MapEvents:
 
 	def_object_events
 	object_event  4,  1, SPRITE_CHUCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CianwoodGymChuckScript, -1
-	object_event  2, 12, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltYoshi, -1
-	object_event  7, 12, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltLao, -1
-	object_event  3,  9, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBlackbeltNob, -1
+	object_event  2, 13, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltYoshi, -1
+	object_event  7, 13, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltLao, -1
+	object_event  2,  9, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBlackbeltNob, -1
 	object_event  5,  5, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerBlackbeltLung, -1
 	object_event  5,  1, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1
 	object_event  3,  7, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CianwoodGymBoulder, -1

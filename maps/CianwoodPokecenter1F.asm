@@ -32,9 +32,9 @@ CianwoodGymGuideScript:
 	end
 
 CianwoodPokecenter1FLassText:
-	text "こ<NO>まち<NO>マニア<NI>あった？"
+	text "こ<NO>まち<NO>マニアに　あった？"
 
-	para "めずらしい　#　も<TTE>る<TTE>"
+	para "めずらしい　#　もってるって"
 	line "いつも　じまん　してるんだから"
 	done
 
@@ -42,7 +42,7 @@ CianwoodGymGuideText:
 	text "こ<NO>まち<NO>#ジムは"
 	line "あらくれも<NO>ばかり！"
 
-	para "そば<NI>いると　オレまで"
+	para "そばに　いると　オレまで"
 	line "ふっとばされそうだ"
 
 	para "すまん<GA>ここで　アドバイス"
@@ -51,13 +51,13 @@ CianwoodGymGuideText:
 
 	para "だったら　こっちは"
 	line "エスパー#で　まどわしてやれ！"
-	cont "あいて<GA>パワー<WO>はっきするまえに"
+	cont "あいて<GA>パワーを　はっきするまえに"
 	cont "たおして　やるんだ！"
 	done
 
 CianwoodGymGuideWinText:
 	text "<PLAYER>！　かったんだろ？"
-	line "そ<NO>かお<WO>みりゃ　わかるぜ！"
+	line "そ<NO>かおを　みりゃ　わかるぜ！"
 	done
 
 CianwoodPokecenter1F_MapEvents:

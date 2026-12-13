@@ -44,11 +44,11 @@ MrFujisHouseBookshelf:
 	jumpstd DifficultBookshelfScript
 
 MrFujisHouseSuperNerdText:
-	text "フジろうじん<NO>いえ<WA>ここですが"
-	line "おじいさん<WA>ここ<NI>いませんよ"
+	text "フジ　ろうじん<NO>いえ<WA>ここですが"
+	line "おじいさん<WA>ここに　いませんよ"
 
 	para "たましいのいえ　に"
-	line "い<TTE>みて　ください"
+	line "いってみて　ください"
 	done
 
 MrFujisHouseLassText:
@@ -56,7 +56,7 @@ MrFujisHouseLassText:
 	line "しなくなる　ひと<GA>いるのよ"
 
 	para "かわいそうな　#たちを"
-	line "おじいちゃん<WA>あずか<TTE>"
+	line "おじいちゃん<WA>あずかって"
 	cont "そだてて　いるの"
 	done
 
@@ -86,8 +86,8 @@ MrFujisHouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, MrFujisHouseBookshelf
 
 	def_object_events
-	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MrFujisHouseSuperNerdScript, -1
+	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisHouseSuperNerdScript, -1
 	object_event  3,  4, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisHouseLassScript, -1
 	object_event  7,  4, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisPsyduck, -1
-	object_event  5,  5, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MrFujisNidorino, -1
-	object_event  1,  3, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MrFujisPidgey, -1
+	object_event  5,  5, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisNidorino, -1
+	object_event  1,  3, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrFujisPidgey, -1

@@ -35,11 +35,13 @@ MahoganyGymPryceScript:
 .FightDone:
 	checkevent EVENT_GOT_TM16_ICY_WIND
 	iftrue PryceScript_Defeat
-	setevent EVENT_BEAT_SKIER_ROXANNE
-	setevent EVENT_BEAT_SKIER_CLARISSA
-	setevent EVENT_BEAT_BOARDER_RONALD
-	setevent EVENT_BEAT_BOARDER_BRAD
-	setevent EVENT_BEAT_BOARDER_DOUGLAS
+	setevent EVENT_BEAT_SWIMMERF_LISA
+	setevent EVENT_BEAT_SWIMMERF_JILL
+	setevent EVENT_BEAT_SWIMMERF_MARY
+	setevent EVENT_BEAT_SWIMMERM_HAL
+	setevent EVENT_BEAT_SWIMMERM_PATON
+	setevent EVENT_BEAT_SWIMMERM_DARYL
+	setevent EVENT_BEAT_SWIMMERM_WALTER
 	writetext PryceText_GlacierBadgeSpeech
 	promptbutton
 	verbosegiveitem TM_ICY_WIND
@@ -68,57 +70,57 @@ MahoganyGymActivateRockets:
 .RadioTowerRockets:
 	jumpstd RadioTowerRocketsScript
 
-TrainerSkierRoxanne:
-	trainer SKIER, ROXANNE, EVENT_BEAT_SKIER_ROXANNE, SkierRoxanneSeenText, SkierRoxanneBeatenText, 0, .Script
+TrainerSwimmerfLisa:
+	trainer SWIMMERF, LISA, EVENT_BEAT_SWIMMERF_LISA, SwimmerfLisaSeenText, SwimmerfLisaBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SkierRoxanneAfterBattleText
+	writetext SwimmerfLisaAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerSkierClarissa:
-	trainer SKIER, CLARISSA, EVENT_BEAT_SKIER_CLARISSA, SkierClarissaSeenText, SkierClarissaBeatenText, 0, .Script
+TrainerSwimmerfJill:
+	trainer SWIMMERF, JILL, EVENT_BEAT_SWIMMERF_JILL, SwimmerfJillSeenText, SwimmerfJillBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext SkierClarissaAfterBattleText
+	writetext SwimmerfJillAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerBoarderRonald:
-	trainer BOARDER, RONALD, EVENT_BEAT_BOARDER_RONALD, BoarderRonaldSeenText, BoarderRonaldBeatenText, 0, .Script
+TrainerSwimmermHal:
+	trainer SWIMMERM, HAL, EVENT_BEAT_SWIMMERM_HAL, SwimmermHalSeenText, SwimmermHalBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext BoarderRonaldAfterBattleText
+	writetext SwimmermHalAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerBoarderBrad:
-	trainer BOARDER, BRAD, EVENT_BEAT_BOARDER_BRAD, BoarderBradSeenText, BoarderBradBeatenText, 0, .Script
+TrainerSwimmermPaton:
+	trainer SWIMMERM, PATON, EVENT_BEAT_SWIMMERM_PATON, SwimmermPatonSeenText, SwimmermPatonBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext BoarderBradAfterBattleText
+	writetext SwimmermPatonAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerBoarderDouglas:
-	trainer BOARDER, DOUGLAS, EVENT_BEAT_BOARDER_DOUGLAS, BoarderDouglasSeenText, BoarderDouglasBeatenText, 0, .Script
+TrainerSwimmermDaryl:
+	trainer SWIMMERM, DARYL, EVENT_BEAT_SWIMMERM_DARYL, SwimmermDarylSeenText, SwimmermDarylBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext BoarderDouglasAfterBattleText
+	writetext SwimmermDarylAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -152,13 +154,13 @@ PryceText_Intro:
 	line "いきていると　いろいろ　ある"
 
 	para "<WATASHI>も　いろいろ"
-	line "つらいこと<WO>あじわった"
+	line "つらいことを　あじわった"
 
 	para "じんせい<NO>せんぱい　として"
-	line "それ<WO>おしえて　やろう"
+	line "それを　おしえて　やろう"
 
 	para "きみ<GA>うまれるまえから"
-	line "#と　いっしょ<NI>いる"
+	line "#と　いっしょに　いる"
 	cont "おいそれと　まけたり<WA>せん"
 
 	para "ふゆ<NO>ヤナギと　よばれる"
@@ -170,24 +172,24 @@ PryceText_Impressed:
 	line "みごとな　たたかいっぷり"
 
 	para "そ<NO>つよい　きもち<GA>あれば"
-	line "なに<GA>あ<TTE>も"
+	line "なに<GA>あっても"
 	cont "のりこえて　いけるだろうよ"
 
 	para "うむ！"
-	line "こ<NO>バッジ<WO>も<TTE>いきなさい"
+	line "こ<NO>バッジを　もっていきなさい"
 	done
 
 Text_ReceivedGlacierBadge:
 	text "<PLAYER><WA>ヤナギから"
-	line "アイスバッジ<WO>もらっ<TA!>"
+	line "アイスバッジを　もらった！"
 	done
 
 PryceText_GlacierBadgeSpeech:
-	text "それ<WO>も<TTE>おると"
-	line "とくしゅのうりょく<GA>たかくなる"
+	text "それを　もっておると"
+	line "とくしゅ　こうげきに　つよくなる"
 
 	para "それから"
-	line "あれくるう　うず<NO>うえ<WO>すすめる"
+	line "あれくるう　うず<NO>うえを　すすめる"
 	cont "うずしお　なる　わざも　つかえる"
 
 	para "それから　こいつは"
@@ -197,107 +199,99 @@ PryceText_GlacierBadgeSpeech:
 PryceText_IcyWindSpeech:
 	text "そいつ<WA>こごえるかぜ"
 
-	para "ダメージ<WO>あたえつつ"
-	line "すばやさ<WO>さげる<⋯>"
+	para "ダメージを　あたえつつ"
+	line "すばやさを　さげる<⋯>"
 
-	para "まさ<NI>ふゆ<NO>きびしさを"
+	para "まさに　ふゆ<NO>きびしさを"
 	line "かんじさせる　わざ　よ"
 	done
 
 PryceText_CherishYourPokemon:
 	text "こおりと　ゆき<GA>とければ<⋯>"
-	line "はる<NI>なる"
+	line "はるに　なる"
 
 	para "きみ<WA>これから　ながいじかん"
-	line "#と　いっしょ<NI>いられる"
-	cont "それ<WO>たいせつ　にな"
+	line "#と　いっしょに　いられる"
+	cont "それを　たいせつ　にな"
 	done
 
-BoarderRonaldSeenText:
-	text "きみ<NO>#　こおらせて"
-	line "なにも　できなく　してやるぜ！"
-	done
-
-BoarderRonaldBeatenText:
-	text "こっち<GA>なにも　できなかったか"
-	done
-
-BoarderRonaldAfterBattleText:
-	text "そういえば<⋯>　こおらされても"
-	line "つかえる　わざも　あるらしいな"
-	done
-
-BoarderBradSeenText:
-	text "こ<NO>チョウジジムは"
-	line "つるつる　すべ<TTE>　たのしいだろ？"
-
-	para "だから<TTE>　オレたち"
-	line "あそんでるわけじゃ　ないぜ！"
-	done
-
-BoarderBradBeatenText:
-	text "すこし<WA>オレたち<NO>ほんき"
-	line "わか<TTE>くれたか？"
-	done
-
-BoarderBradAfterBattleText:
-	text "こ<NO>ジム<WA>いいぜ"
-	line "いつだ<TTE>　#と　いっしょに"
-	cont "すべ<TTE>　いられるもんな！"
-	done
-
-BoarderDouglasSeenText:
+SwimmermHalSeenText:
 	text "おれ<WA>ヤナギさん<NO>つよさ"
-	line "そ<NO>ひみつ<WO>し<TTE>いるぜ！"
+	line "そ<NO>ひみつを　しっているぜ！"
 	done
 
-BoarderDouglasBeatenText:
+SwimmermHalBeatenText:
 	text "しょうがない"
-	line "ひみつ<WO>おしえて　やろう"
+	line "ひみつを　おしえて　やろう"
 	done
 
-BoarderDouglasAfterBattleText:
+SwimmermHalAfterBattleText:
 	text "ヤナギさん<GA>つよい　りゆう<⋯>"
 
 	para "それ<WA>まいにち"
-	line "つめたい　たき<NI>うたれて"
+	line "つめたい　たきに　うたれて"
 	cont "みも　こころも　きたえてるからだ！"
 	done
 
-SkierRoxanneSeenText:
-	text "ジムリーダー<NO>ヤナギさんに"
-	line "あいたいなら　かんがえて"
-	cont "すべる　ひつよう<GA>あるわよ！"
+SwimmermPatonSeenText:
+	text "さっきまで　およいでたから"
+	line "からだ　ひえきってるんだ<⋯>"
 	done
 
-SkierRoxanneBeatenText:
-	text "もおー"
-	line "スキーだったら　まけてないのに<⋯>"
+SwimmermPatonBeatenText:
+	text "さ　さむい<⋯>"
 	done
 
-SkierRoxanneAfterBattleText:
-	text "きちんと　すべらないと"
-	line "いきたいところへ　いけないのが"
-	cont "このジム<NO>だいごみ　なのよね"
+SwimmermPatonAfterBattleText:
+	text "みてよ<⋯>"
+	line "くちびる　むらさきいろ　でしょ"
 	done
 
-SkierClarissaSeenText:
-	text "みてよ！　かれいな　シュプール！！"
+SwimmermDarylSeenText:
+	text "こおらされると　#"
+	line "なにも　できなくなるぞー！"
 	done
 
-SkierClarissaBeatenText:
-	text "いやん！"
-	line "びっくりして　しりもち　ついちゃった"
+SwimmermDarylBeatenText:
+	text "なにも　できなかったの<WA>こっちか"
 	done
 
-SkierClarissaAfterBattleText:
-	text "#しょうぶ　なのに"
-	line "スキーのうでまえ　じまん　しちゃった"
+SwimmermDarylAfterBattleText:
+	text "そういえば<⋯>　こおらされても"
+	line "つかえる　わざも　あるらしいなあ"
+	done
+
+SwimmerfLisaSeenText:
+	text "おねえさん<GA>しょうぶ<NO>きびしさ"
+	line "おしえて　あげるわよ！"
+	done
+
+SwimmerfLisaBeatenText:
+	text "あらら　つよいんだ！"
+	done
+
+SwimmerfLisaAfterBattleText:
+	text "しょうぶ<NO>きびしさ　わかってるのね"
+	line "だったら　いうこと<WA>なにもないわ"
+	done
+
+SwimmerfJillSeenText:
+	text "あたし<NO>ジュゴンちゃん"
+	line "さむい<NO>だいすき　なのよ！"
+	done
+
+SwimmerfJillBeatenText:
+	text "ぷかぷかー"
+	done
+
+SwimmerfJillAfterBattleText:
+	text "いいもん　ジュゴンちゃんに"
+	line "なぐさめて　もらうもん！"
 	done
 
 MahoganyGymGuideText:
 	text "ヤナギさん<WA>#と　５０ねんも"
-	line "つきあ<TTE>いる　つわもの！"
+	line "つきあっている　つわもの！"
 
 	para "こおりタイプ<NO>わざで"
 	line "あいて<NO>#を"
@@ -311,7 +305,7 @@ MahoganyGymGuideWinText:
 	text "ヤナギさんも　すごいが"
 	line "かった　おまえも　すごかったぞ！"
 
-	para "ねんれい<WO>こえた"
+	para "ねんれいを　こえた"
 	line "あつい　バトル　だったぜ！"
 	done
 
@@ -330,9 +324,9 @@ MahoganyGym_MapEvents:
 
 	def_object_events
 	object_event  5,  3, SPRITE_PRYCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MahoganyGymPryceScript, -1
-	object_event  4,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerSkierRoxanne, -1
-	object_event  0, 17, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBoarderRonald, -1
-	object_event  9, 17, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerSkierClarissa, -1
-	object_event  5,  9, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBoarderBrad, -1
-	object_event  2,  4, SPRITE_ROCKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBoarderDouglas, -1
-	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MahoganyGymGuideScript, -1
+	object_event  4,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSwimmermHal, -1
+	object_event  0, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSwimmermPaton, -1
+	object_event  9, 17, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSwimmermDaryl, -1
+	object_event  5,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSwimmerfLisa, -1
+	object_event  2,  4, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerSwimmerfJill, -1
+	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MahoganyGymGuideScript, -1

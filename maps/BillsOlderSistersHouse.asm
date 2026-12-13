@@ -1,6 +1,6 @@
 	object_const_def
 	const BILLSOlderSisterSHOUSE_POKEFAN_F
-	const BILLSOlderSisterSHOUSE_YOUNGSTER
+	const BILLSOlderSisterSHOUSE_GRAMPS
 
 BillsOlderSistersHouse_MapScripts:
 	def_scene_scripts
@@ -10,20 +10,25 @@ BillsOlderSistersHouse_MapScripts:
 BillsOlderSisterScript:
 	jumptextfaceplayer BillsOlderSisterText
 
-BillsOlderSistersHouseYoungsterScript:
-	jumptextfaceplayer BillsOlderSistersHouseYoungsterText
+BillsGrandfatherScript:
+	jumptextfaceplayer BillsGrandfatherText
 
 BillsOlderSisterText:
-	text "うち<NO>おじいさん"
-	line "ハナダのみさき<NI>ある"
-	cont "マサキちゃん<NO>いえに"
-	cont "あそび<NI>い<TTE>るの"
+	text "おじいさんを　つれて"
+	line "いちど　くらいは"
+	cont "ジョウト<NO>コガネ　シティへ"
+	cont "いってみたい　ねえ"
 	done
 
-BillsOlderSistersHouseYoungsterText:
-	text "サイクリング　ロードで"
-	line "のろのろ　うごきまわる"
-	cont "へんな　#<WO>みたよ！"
+BillsGrandfatherText:
+	text "おや？　あんた"
+	line "マサキ<NO>ことを　しっとるのかね？"
+
+	para "マサキ<WA>わし<NO>まごじゃ！"
+
+	para "ちいさい　ころから"
+	line "ものを　あつめるの<GA>すきな"
+	cont "こども　じゃった！"
 	done
 
 BillsOlderSistersHouse_MapEvents:
@@ -38,5 +43,5 @@ BillsOlderSistersHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BillsOlderSisterScript, -1
-	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsOlderSistersHouseYoungsterScript, -1
+	object_event  2,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsOlderSisterScript, -1
+	object_event  6,  4, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsGrandfatherScript, -1

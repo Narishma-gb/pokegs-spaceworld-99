@@ -35,17 +35,16 @@ LavenderPokecenter1FYoungsterScript:
 	end
 
 LavenderPokecenter1FGentlemanText:
-	text "シオン　タウン<NO>きた<NI>ある"
-	line "イワヤマ　トンネル<WO>こえると"
+	text "シオン　タウン<NO>きたに　ある"
+	line "イワヤマ　トンネルを　こえると"
 	cont "はつでんしょ<GA>あるよ"
 	done
 
 LavenderPokecenter1FTeacherText:
 	text "#のふえ　<NO>ねいろを"
-	line "ながしてる　チャンネル<GA>あるのよ"
-
-	para "かくちょうカード<GA>ないと"
-	line "じゅしん　できないけどね"
+	line "ながしてる　チャンネル<GA>あるけど"
+	cont "かくちょうカード<GA>ないと"
+	cont "じゅしん　できないのよ"
 	done
 
 LavenderPokecenter1FYoungsterText:
@@ -56,7 +55,7 @@ LavenderPokecenter1FYoungsterText:
 
 LavenderPokecenter1FYoungsterText_ReturnedMachinePart:
 	text "はつでんしょ<GA>なおったから"
-	line "ラジオ<NO>ほうそう<GA>できる<TTE>"
+	line "ラジオ<NO>ほうそう<GA>できるって"
 	cont "きょくちょう<GA>よろこんでたよ"
 	done
 
@@ -75,5 +74,5 @@ LavenderPokecenter1F_MapEvents:
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderPokecenter1FNurseScript, -1
 	object_event  7,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderPokecenter1FGentlemanScript, -1
-	object_event  5,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavenderPokecenter1FTeacherScript, -1
-	object_event  1,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavenderPokecenter1FYoungsterScript, -1
+	object_event  5,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderPokecenter1FTeacherScript, -1
+	object_event  1,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderPokecenter1FYoungsterScript, -1

@@ -12,11 +12,10 @@ FuchsiaGym_MapScripts:
 	def_callbacks
 
 FuchsiaGymJanineScript:
-	checkflag ENGINE_SOULBADGE
-	iftrue .FightDone
-	applymovement FUCHSIAGYM_JANINE, Movement_NinjaSpin
 	faceplayer
 	opentext
+	checkflag ENGINE_SOULBADGE
+	iftrue .AfterBattle
 	writetext JanineText_DisappointYou
 	waitbutton
 	closetext
@@ -39,10 +38,6 @@ FuchsiaGymJanineScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_SOULBADGE
-	sjump .AfterBattle
-.FightDone:
-	faceplayer
-	opentext
 .AfterBattle:
 	checkevent EVENT_GOT_TM06_TOXIC
 	iftrue .AfterTM
@@ -237,32 +232,32 @@ JanineText_DisappointYou:
 	text "ふふふ<⋯>"
 	line "ざんねんだったわね<⋯>"
 
-	para "<TTE>　いうの<WA>ウソー！"
+	para "って　いうの<WA>ウソー！"
 
 	para "あたい<GA>ホンモノ！"
 	line "セキチク　ジム<NO>アンズよ！"
 	done
 
 JanineText_ToughOne:
-	text "アンズ『つよいね　あん<TA!>"
+	text "アンズ『つよいね　あんた！"
 	line "まけたよ　かんぺきに<⋯>"
 
-	para "ほら　これ　も<TTE><TTE>！"
+	para "ほら　これ　もってって！"
 	line "ピンク　バッジよ！"
 	done
 
 Text_ReceivedSoulBadge:
 	text "<PLAYER><WA>アンズから"
-	line "ピンクバッジ<WO>もらっ<TA!>"
+	line "ピンクバッジを　もらった！"
 	done
 
 JanineText_ToxicSpeech:
 	text "アンズ『あんた　つよいね！"
-	line "とくべつ<NI>これ　あげるわ！"
+	line "とくべつに　これ　あげるわ！"
 
 	para "つよい　どくで"
-	line "あいて<NO>たいりょく<WO>うばう"
-	cont "どくどく　<TTE>　わざよ！"
+	line "あいて<NO>たいりょくを　うばう"
+	cont "どくどく　って　わざよ！"
 	done
 
 JanineText_ApplyMyself:
@@ -340,7 +335,7 @@ CamperBarryAfterText:
 
 FuchsiaGymGuideText:
 	text "おーす！"
-	line "みらい<NO>チャンピオン！"
+	line "みらい<NO><TRAINER>！"
 
 	para "<⋯>おっと！"
 	line "よく　みまわして　みなよ！"
@@ -371,7 +366,7 @@ FuchsiaGym_MapEvents:
 	def_object_events
 	object_event  1, 10, SPRITE_JANINE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaGymJanineScript, -1
 	object_event  5,  7, SPRITE_FUCHSIA_GYM_1, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LassAliceScript, -1
-	object_event  5, 11, SPRITE_FUCHSIA_GYM_2, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LassLindaScript, -1
-	object_event  9,  4, SPRITE_FUCHSIA_GYM_3, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PicnickerCindyScript, -1
+	object_event  1, 16, SPRITE_FUCHSIA_GYM_2, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LassLindaScript, -1
+	object_event  8,  6, SPRITE_FUCHSIA_GYM_3, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PicnickerCindyScript, -1
 	object_event  4,  2, SPRITE_FUCHSIA_GYM_4, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CamperBarryScript, -1
 	object_event  7, 15, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaGymGuideScript, -1

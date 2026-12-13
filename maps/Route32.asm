@@ -412,8 +412,8 @@ FriedaScript:
 Route32GreatBall:
 	itemball GREAT_BALL
 
-Route32Potion:
-	itemball POTION
+Route32PokeBall:
+	itemball POKE_BALL
 
 Route32Sign:
 	jumptext Route32SignText
@@ -430,8 +430,8 @@ Route32PokecenterSign:
 Route32HiddenGreatBall:
 	hiddenitem GREAT_BALL, EVENT_ROUTE_32_HIDDEN_GREAT_BALL
 
-Route32HiddenSuperPotion:
-	hiddenitem SUPER_POTION, EVENT_ROUTE_32_HIDDEN_SUPER_POTION
+Route32HiddenPotion:
+	hiddenitem POTION, EVENT_ROUTE_32_HIDDEN_POTION
 
 Movement_Route32CooltrainerMPushesYouBackToViolet:
 	step UP
@@ -453,12 +453,12 @@ Route32CooltrainerMText_WhatsTheHurry:
 
 Route32CooltrainerMText_AideIsWaiting:
 	text "<PLAYER>と<WA>おぬし<NO>ことだな？"
-	line "おぬし<WO>さがしとる"
+	line "おぬしを　さがしとる"
 	cont "メガネ<NO>おとこ<GA>おったぞ"
 
 	para "#センターで"
-	line "おぬし<WO>ま<TTE>いるだろう"
-	cont "い<TTE>みなさい！"
+	line "おぬしを　まっているだろう"
+	cont "いってみなさい！"
 	done
 
 Route32CooltrainerMText_UnusedSproutTower:
@@ -467,37 +467,37 @@ Route32CooltrainerMText_UnusedSproutTower:
 	cont "しゅぎょう　する"
 
 	para "<TRAINER><NO>じょうしき　ではないか"
-	line "い<TTE>みなさい！"
+	line "いってみなさい！"
 	done
 
 Route32CooltrainerMText_VioletGym:
 	text "#ジム　に<WA>いったのか？"
-	line "#ジム<NI>よ<TTE>"
-	cont "おのれと　#<WO>きたえる"
+	line "#ジムに　よって"
+	cont "おのれと　#を　きたえる"
 
 	para "<TRAINER><NO>じょうしき　ではないか"
-	line "い<TTE>みなさい！"
+	line "いってみなさい！"
 	done
 
 Route32CooltrainerMText_HaveThisSeed:
-	text "うむ　いい#<WO>つれておる"
+	text "うむ　いい#を　つれておる"
 	line "それも　これも　キキョウで"
 	cont "いろいろ　きたえたからだろう"
 
-	para "とく<NI>#ジム　での"
-	line "しゅぎょう<WA>ため<NI>なったはず"
+	para "とくに　マダツボミのとう　での"
+	line "しゅぎょう<WA>ために　なったはず"
 
 	para "よし！　キキョウにきた　きねんだ"
-	line "これ<WO>も<TTE>いきなさい"
+	line "これを　もっていきなさい"
 
-	para "#<NI>もたせると"
+	para "#に　もたせると"
 	line "くさタイプ<NO>わざ<NO>いりょくが"
 	cont "あがる　という　しろものだ！"
 	done
 
 Route32CooltrainerMText_ExperiencesShouldBeUseful:
 	text "キキョウで<NO>けいけんは"
-	line "そなた<NO>たび<NI>やくだつであろう"
+	line "そなた<NO>たびに　やくだつであろう"
 	done
 
 Text_MillionDollarSlowpokeTail:
@@ -512,12 +512,12 @@ Text_ThoughtKidsWereLoaded:
 	text "おかね　たりないぞ！"
 
 	para "ちっ！　さいきん<NO>こどもは"
-	line "かねもちだと　おも<TTE>たが<⋯>"
+	line "かねもちだと　おもってたが<⋯>"
 	done
 
 Text_RefusedToBuySlowpokeTail:
 	text "いらないのか！"
-	line "じゃあ　あっち　いっ<TA!>　いっ<TA!>"
+	line "じゃあ　あっち　いった！　いった！"
 	done
 
 FisherJustinSeenText:
@@ -543,7 +543,7 @@ FisherRalph1SeenText:
 	done
 
 FisherRalph1BeatenText:
-	text "しかけ<WO>あせった<⋯>"
+	text "しかけを　あせった<⋯>"
 	done
 
 FisherRalphAfterText:
@@ -553,12 +553,12 @@ FisherRalphAfterText:
 
 Route32UnusedFisher1SeenText: ; unreferenced
 	text "おなじ　#しか　つれない<⋯>"
-	line "きばらし<NI>ちょっと　たたかうか<⋯>"
+	line "きばらしに　ちょっと　たたかうか<⋯>"
 	done
 
 Route32UnusedFisher1BeatenText: ; unreferenced
 	text "ダメな　ときは"
-	line "な<NI>や<TTE>も　ダメかあ"
+	line "なに　やっても　ダメかあ"
 	done
 
 Route32UnusedFisher1AfterText: ; unreferenced
@@ -577,8 +577,8 @@ Route32UnusedFisher2BeatenText: ; unreferenced
 	done
 
 Route32UnusedFisher2AfterText: ; unreferenced
-	text "いい　#<WO>つりたきゃ"
-	line "いい　つりざお<WO>つかわないと！"
+	text "いい　#を　つりたきゃ"
+	line "いい　つりざおを　つかわないと！"
 	done
 
 FisherHenrySeenText:
@@ -606,15 +606,15 @@ YoungsterAlbertBeatenText:
 
 YoungsterAlbertAfterText:
 	text "おれ<WA>じぶん<NO>すきな　#で"
-	line "さいきょう<WO>めざすッ！"
+	line "さいきょうを　めざすッ！"
 
-	para "つよいから<TTE>　みんなと　おなじ"
+	para "つよいからって　みんなと　おなじ"
 	line "#<WA>つかわないぜ"
 	done
 
 YoungsterGordonSeenText:
-	text "くさむらで　いい#　みつけ<TA!>"
-	line "なんか　や<TTE>くれそうだぜ！"
+	text "くさむらで　いい#　みつけた！"
+	line "こいつ<WA>なんか　つよそうだぜ！"
 	done
 
 YoungsterGordonBeatenText:
@@ -629,7 +629,7 @@ YoungsterGordonAfterText:
 
 CamperRolandSeenText:
 	text "そ<NO>しせん<⋯>"
-	line "なんだか　き<NI>なるなあ"
+	line "なんだか　きに　なるなあ"
 	done
 
 CamperRolandBeatenText:
@@ -638,7 +638,7 @@ CamperRolandBeatenText:
 
 CamperRolandAfterText:
 	text "たたかいたく　なかったら"
-	line "しせん<WO>あわさなければ　いいんだよ"
+	line "しせんを　あわさなければ　いいんだよ"
 	done
 
 PicnickerLiz1SeenText:
@@ -651,7 +651,7 @@ PicnickerLiz1SeenText:
 	done
 
 PicnickerLiz1BeatenText:
-	text "もう！　むき<NI>なんないでよ！"
+	text "もう！　むきに　なんないでよ！"
 	line "おんなのこ　あいてに！"
 	done
 
@@ -663,7 +663,7 @@ BirdKeeperPeterSeenText:
 	text "おや　そ<NO>バッジは<⋯>"
 
 	para "キキョウ<NO>ジムバッジ！"
-	line "おまえ　ハヤトさん<NI>かったのか！"
+	line "おまえ　ハヤトさんに　かったのか！"
 	done
 
 BirdKeeperPeterBeatenText:
@@ -677,7 +677,7 @@ BirdKeeperPeterAfterText:
 
 Route32UnusedText: ; unreferenced
 	text "つり<NO>じゃま！"
-	line "<TTE>　おこられちゃったよ<⋯>"
+	line "って　おこられちゃったよ<⋯>"
 	done
 
 Text_RoarIntro:
@@ -686,7 +686,7 @@ Text_RoarIntro:
 	para "ほえると　みんな　にげだすけど"
 	line "きみ<WA>きてくれたあああっ！"
 	cont "かんどう　だあああっ！"
-	cont "これ<WO>も<TTE>い<TTE>よおおおっ！"
+	cont "これを　もっていってよおおおっ！"
 	done
 
 Text_RoarOutro:
@@ -696,20 +696,20 @@ Text_RoarOutro:
 	done
 
 MeetFriedaText:
-	text "カネコ『やっほー！"
+	text "かねこ『やっほー！"
 
-	para "あたし　きんようび<NO>カネコ！"
+	para "あたし　きんようび<NO>かねこ！"
 	line "よろしくねー！"
 	done
 
 FriedaGivesGiftText:
 	text "はい　どくバリ！"
-	line "キミ<NI>あげるよっ！"
+	line "キミに　あげるよっ！"
 	done
 
 FriedaGaveGiftText:
-	text "カネコ『どくタイプのわざ<WO>おぼえた"
-	line "#<NI>もたせて　ごらん！"
+	text "かねこ『どくタイプのわざを　おぼえた"
+	line "#に　もたせて　ごらん！"
 
 	para "あっ！"
 
@@ -719,8 +719,8 @@ FriedaGaveGiftText:
 	done
 
 FriedaFridayText:
-	text "カネコ『ども　ども！"
-	line "キミ<TTE>　なんようび<GA>すき？"
+	text "かねこ『ども　ども！"
+	line "キミって　なんようび<GA>すき？"
 
 	para "あたし<WA>きんようびだな！"
 	line "ぜったい！"
@@ -729,7 +729,7 @@ FriedaFridayText:
 	done
 
 FriedaNotFridayText:
-	text "カネコ『きょう<WA>きんようびじゃ"
+	text "ひこ『きょう<WA>きんようびじゃ"
 	line "ないのー？"
 	cont "つまんないー"
 	done
@@ -767,7 +767,7 @@ Route32_MapEvents:
 	bg_event 10, 84, BGEVENT_READ, Route32UnionCaveSign
 	bg_event 12, 73, BGEVENT_READ, Route32PokecenterSign
 	bg_event 12, 67, BGEVENT_ITEM, Route32HiddenGreatBall
-	bg_event 11, 40, BGEVENT_ITEM, Route32HiddenSuperPotion
+	bg_event 11, 40, BGEVENT_ITEM, Route32HiddenPotion
 
 	def_object_events
 	object_event  8, 49, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherJustin, -1
@@ -775,7 +775,7 @@ Route32_MapEvents:
 	object_event  6, 48, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherHenry, -1
 	object_event 13, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterAlbert, -1
 	object_event  4, 65, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterGordon, -1
-	object_event  1, 56, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerCamperRoland, -1
+	object_event  1, 56, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperRoland, -1
 	object_event 10, 30, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, -1
 	object_event 19,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32CooltrainerMScript, -1
 	object_event 11, 82, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperPeter, -1
@@ -783,4 +783,4 @@ Route32_MapEvents:
 	object_event  6, 53, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32GreatBall, EVENT_ROUTE_32_GREAT_BALL
 	object_event 15, 13, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32RoarTMGuyScript, -1
 	object_event 12, 67, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FriedaScript, EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
-	object_event  3, 30, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32Potion, EVENT_ROUTE_32_POTION
+	object_event  3, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route32PokeBall, EVENT_ROUTE_32_POKE_BALL

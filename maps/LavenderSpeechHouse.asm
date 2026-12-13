@@ -17,7 +17,7 @@ LavenderSpeechHousePokefanFText:
 	line "やま<NO>ふもと<NO>しずかな　まちよ！"
 
 	para "ラジオとう<GA>できてから"
-	line "すこし　にぎやか<NI>なったけどね！"
+	line "すこし　にぎやかに　なったけどね！"
 	done
 
 LavenderSpeechHouse_MapEvents:
@@ -34,4 +34,4 @@ LavenderSpeechHouse_MapEvents:
 	bg_event  1,  1, BGEVENT_READ, LavenderSpeechHouseBookshelf
 
 	def_object_events
-	object_event  2,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LavenderSpeechHousePokefanFScript, -1
+	object_event  5,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderSpeechHousePokefanFScript, -1

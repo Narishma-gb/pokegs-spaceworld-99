@@ -16,7 +16,6 @@ Pokecenter2F_MapScripts:
 Pokecenter2FCheckMysteryGiftScene:
 	special CheckMysteryGift
 	ifequal $0, .done
-	clearevent EVENT_MYSTERY_GIFT_DELIVERY_GUY
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 	iftrue .done
 	sdefer Pokecenter2F_AppearMysteryGiftDeliveryGuy
@@ -63,7 +62,7 @@ LinkReceptionistScript_Trade:
 	opentext
 	writetext Text_TradeReceptionistIntro
 	yesorno
-	iffalse .AbortLink
+	iffalse .Quit
 	writetext Text_PleaseWait
 	special WaitForLinkedFriend
 	iffalse .FriendNotReady
@@ -114,6 +113,7 @@ LinkReceptionistScript_Trade:
 	writetext Text_PleaseComeAgain
 .AbortLink:
 	special WaitForOtherPlayerToExit
+.Quit:
 	closetext
 	end
 
@@ -124,7 +124,7 @@ LinkReceptionistScript_Battle:
 	opentext
 	writetext Text_BattleReceptionistIntro
 	yesorno
-	iffalse .AbortLink
+	iffalse .Quit
 	writetext Text_PleaseWait
 	special WaitForLinkedFriend
 	iffalse .FriendNotReady
@@ -175,6 +175,7 @@ LinkReceptionistScript_Battle:
 	writetext Text_PleaseComeAgain
 .AbortLink:
 	special WaitForOtherPlayerToExit
+.Quit:
 	closetext
 	end
 
@@ -196,7 +197,7 @@ LinkReceptionistScript_TimeCapsule:
 	opentext
 	writetext Text_TimeCapsuleReceptionistIntro
 	yesorno
-	iffalse .Cancel
+	iffalse .Quit
 	special CheckTimeCapsuleCompatibility
 	ifequal $1, .MonTooNew
 	ifequal $2, .MonMoveTooNew
@@ -262,6 +263,7 @@ LinkReceptionistScript_TimeCapsule:
 
 .MonHasMail:
 	writetext Text_RejectMonWithMail
+.Quit:
 	closetext
 	end
 
@@ -313,7 +315,7 @@ Pokecenter2FLinkRecordSign:
 Pokecenter2FOfficerScript:
 	faceplayer
 	opentext
-	checkevent EVENT_MYSTERY_GIFT_DELIVERY_GUY
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iftrue .AlreadyGotGift
 	writetext Text_MysteryGiftDeliveryGuy_Intro
 	yesorno
@@ -325,6 +327,7 @@ Pokecenter2FOfficerScript:
 	iffalse .BagIsFull
 	itemnotify
 	setevent EVENT_MYSTERY_GIFT_DELIVERY_GUY
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 .AlreadyGotGift:
 	writetext Text_MysteryGiftDeliveryGuy_Outro
 	waitbutton
@@ -406,32 +409,32 @@ Pokecenter2FMovementData_ReceptionistStepsLeftLooksRight:
 
 Text_BattleReceptionistIntro:
 	text "つうしん　ケーブル　クラブ"
-	line "コロシアム<NI>ようこそ！"
+	line "コロシアムに　ようこそ！"
 
 	para "こちらで<WA>ともだちと"
 	line "#<NO>たいせんが　たのしめます"
 
-	para "たいせん<WO>しますか？"
+	para "たいせんを　しますか？"
 	done
 
 Text_TradeReceptionistIntro:
 	text "つうしん　ケーブル　クラブ"
-	line "トレードセンター<NI>ようこそ！"
+	line "トレードセンターに　ようこそ！"
 
 	para "こちらで<WA>ともだちと"
 	line "#<NO>こうかんが　たのしめます"
 
-	para "こうかん<WO>しますか？"
+	para "こうかんを　しますか？"
 	done
 
 Text_TimeCapsuleReceptionistIntro:
 	text "つうしん　ケーブル　クラブ"
-	line "タイムカプセル<NI>ようこそ！"
+	line "タイムカプセルに　ようこそ！"
 
-	para "こちらで<WA>かこ<NO>せかい<NI>い<TTE>"
+	para "こちらで<WA>かこ<NO>せかいに　いって"
 	line "#<NO>こうかんが　たのしめます"
 
-	para "タイムカプセル<WO>ごりように"
+	para "タイムカプセルを　ごりように"
 	line "なりますか？"
 	done
 
@@ -441,8 +444,8 @@ YourFriendIsNotReadyText:
 	prompt
 
 Text_MustSaveGame:
-	text "つうしん<WO>はじめるまえに"
-	line "レポート<WO>かきます"
+	text "つうしんを　はじめるまえに"
+	line "レポートを　かきます"
 	done
 
 Text_PleaseWait:
@@ -451,9 +454,9 @@ Text_PleaseWait:
 
 Text_LinkTimedOut:
 	text "まち　じかんが　ながいので"
-	line "うけつけ<WO>ちゅうし　いたします！"
+	line "うけつけを　ちゅうし　いたします！"
 
-	para "ともだちと　れんらく<WO>と<TTE>"
+	para "ともだちと　れんらくを　とって"
 	line "もういちど　おこし　ください！"
 	prompt
 
@@ -468,11 +471,11 @@ Text_PleaseComeInDuplicate: ; unreferenced
 
 Text_TemporaryStagingInLinkRoom: ; unreferenced
 	text "とりあえず　つうしんべやに"
-	line "いったこと<NI>します"
+	line "いったことに　します"
 	done
 
 Text_CantLinkToThePast:
-	text "こちらで<WA>かことの"
+	text "こちらで<WA>１との"
 	line "つうしん<WA>できません"
 	prompt
 
@@ -498,14 +501,14 @@ Text_RejectNewMon:
 
 Text_RejectMonWithNewMove:
 	text_ram wStringBuffer2
-	text "<WO>も<TTE>いる"
+	text "を　もっている"
 	line "@"
 	text_ram wStringBuffer1
 	text "<WA>つれていけません！"
 	prompt
 
 Text_RejectMonWithMail:
-	text "メール<WO>も<TTE>いる"
+	text "メールを　もっている"
 	line "@"
 	text_ram wStringBuffer1
 	text "<WA>つれていけません！"
@@ -535,7 +538,7 @@ Text_MysteryGiftDeliveryGuy_Intro:
 	done
 
 Text_MysteryGiftDeliveryGuy_HereYouGo:
-	text "これ<WO>どうぞ！"
+	text "これを　どうぞ！"
 	done
 
 Text_MysteryGiftDeliveryGuy_Outro:
@@ -547,8 +550,8 @@ Text_MysteryGiftDeliveryGuy_NoRoom:
 	text "それいじょう　もてないようですね"
 
 	para "<WATASHI>たち　ぜんこくの"
-	line "#センター<NI>いますので"
-	cont "いつでも　うけとり<NI>きてください"
+	line "#センターに　いますので"
+	cont "いつでも　うけとりに　きてください"
 	done
 
 Text_MysteryGiftDeliveryGuy_SaidNo:
@@ -570,7 +573,7 @@ Pokecenter2F_MapEvents:
 	bg_event  7,  3, BGEVENT_READ, Pokecenter2FLinkRecordSign
 
 	def_object_events
-	object_event  5,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Trade, -1
-	object_event  9,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Battle, -1
-	object_event 13,  3, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_TimeCapsule, -1
-	object_event  1,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Pokecenter2FOfficerScript, EVENT_MYSTERY_GIFT_DELIVERY_GUY
+	object_event  5,  2, SPRITE_DAISY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Trade, -1
+	object_event  9,  2, SPRITE_DAISY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Battle, -1
+	object_event 13,  3, SPRITE_DAISY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_TimeCapsule, -1
+	object_event  0,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Pokecenter2FOfficerScript, EVENT_MYSTERY_GIFT_DELIVERY_GUY

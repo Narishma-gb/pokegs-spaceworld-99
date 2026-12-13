@@ -28,11 +28,6 @@ VermilionMachop:
 	cry MACHOP
 	waitbutton
 	closetext
-	earthquake 30
-	opentext
-	writetext VermilionMachopText2
-	waitbutton
-	closetext
 	end
 
 VermilionCitySuperNerdScript:
@@ -52,8 +47,7 @@ VermilionSnorlax:
 	pause 15
 	cry SNORLAX
 	closetext
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon SNORLAX, 50
+	loadwildmon SNORLAX, 60
 	startbattle
 	disappear VERMILIONCITY_BIG_SNORLAX
 	setevent EVENT_FOUGHT_SNORLAX
@@ -120,11 +114,11 @@ VermilionCityPokecenterSign:
 VermilionCityMartSign:
 	jumpstd MartSignScript
 
-VermilionCityHiddenFullHeal:
-	hiddenitem FULL_HEAL, EVENT_VERMILION_CITY_HIDDEN_FULL_HEAL
+VermilionCityHiddenGuardSpec:
+	hiddenitem GUARD_SPEC, EVENT_VERMILION_CITY_HIDDEN_GUARD_SPEC
 
 VermilionCityTeacherText:
-	text "ここ　クチバ<NO>みなとは"
+	text "ここ　クチバのみなとは"
 	line "カントー<NO>うみ<NO>げんかんなの"
 
 	para "がいこくから"
@@ -132,47 +126,48 @@ VermilionCityTeacherText:
 	done
 
 VermilionMachopOwnerText:
-	text "#<NI>じならし　させとるが"
-	line "ビル<WO>たてる　おかね<GA>ないのじゃ"
+	text "#に　じならし　させとるが"
+	line "ビルを　たてる"
+	cont "おかね<GA>ないのじゃ"
 	done
 
 VermilionMachopText1:
 	text "ワンリキー『ごおーっ　ごごごー"
 	done
 
-VermilionMachopText2:
+VermilionMachopText2: ; unreferenced
 	text "ワンリキー<WA>うなり　ながら"
-	line "じめん<WO>ならしてる！"
+	line "じめんを　ならしてる！"
 	done
 
 VermilionCitySuperNerdText:
 	text "カントーにも"
-	line "８つ<NO>ジム<GA>あるんだ"
+	line "８つのジム<GA>あるんだ"
 
 	para "ほら　そこ<NO>おおきな　たてものが"
-	line "クチバ<NO>#　ジムさ！"
+	line "クチバ<NO>マチス　ジムさ！"
 	done
 
 VermilionCitySnorlaxSleepingText:
 	text "カビゴン<WA>きもちよさそうに"
-	line "いびき<WO>かいている<⋯>"
+	line "いびきを　かいている<⋯>"
 	done
 
 VermilionCityRadioNearSnorlaxText:
 	text "カビゴンに"
-	line "ポケギア<WO>ちかづけた<⋯>"
+	line "ポケギアを　ちかづけた<⋯>"
 
 	para "<⋯>　<⋯>　<⋯>　<⋯>　<⋯>"
 	line "　<⋯>　<⋯>　<⋯>　<⋯>　<⋯>"
 
-	para "カビゴン<GA>めをさまし<TA!>"
+	para "カビゴン<GA>めをさました！"
 	done
 
 VermilionCityBadgeGuyTrainerText:
 	text "カントー<NO>ジムには"
-	line "つよい　<TRAINER><GA>あつま<TTE>る"
+	line "つよい　<TRAINER><GA>あつまってる"
 
-	para "とく<NI>ジムリーダー<WA>きょうてき"
+	para "とくに　ジム　リーダー<WA>きょうてき"
 	line "かんたんに<WA>かてないと　おもうよ"
 	done
 
@@ -189,7 +184,7 @@ VermilionCityBadgeGuyMostBadgesText:
 	line "カントー　ジムも　せい<WA>だね！"
 
 	para "８こ　ぜんぶ　あつめたら"
-	line "ぼく<NI>おしえてくれ！"
+	line "ぼくに　おしえてくれ！"
 	done
 
 VermilionCityBadgeGuyAllBadgesText:
@@ -197,12 +192,12 @@ VermilionCityBadgeGuyAllBadgesText:
 	line "ぜんぶ　あつめたね！"
 
 	para "がんばった　きみには"
-	line "これ<WO>あげよう！"
+	line "これを　あげよう！"
 	done
 
 VermilionCityBadgeGuyBattleEdgeText:
 	text "ともだちと　たたかう　ときは"
-	line "いろんな　タイプ<WO>も<TTE>ると"
+	line "いろんな　タイプを　もってると"
 	cont "ゆうり　だからね"
 
 	para "きっと　カントー<NO>バッジが"
@@ -258,12 +253,12 @@ VermilionCity_MapEvents:
 	bg_event 27, 15, BGEVENT_READ, VermilionCityPortSign
 	bg_event 10,  5, BGEVENT_READ, VermilionCityPokecenterSign
 	bg_event 22, 13, BGEVENT_READ, VermilionCityMartSign
-	bg_event 12, 19, BGEVENT_ITEM, VermilionCityHiddenFullHeal
+	bg_event 12, 19, BGEVENT_ITEM, VermilionCityHiddenGuardSpec
 
 	def_object_events
 	object_event 18,  9, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityTeacherScript, -1
 	object_event 23,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachopOwner, -1
-	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
-	object_event 14, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
+	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachop, -1
+	object_event 14, 16, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
 	object_event 34,  8, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionSnorlax, EVENT_VERMILION_CITY_SNORLAX
-	object_event 31, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1
+	object_event 31, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1

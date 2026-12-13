@@ -26,19 +26,19 @@ MahoganyPokecenter1FPokefanMText:
 	line "<ROCKET>　ふっかつ　したのか？"
 
 	para "いかり<NO>みずうみで"
-	line "くろずくめ<NO>やつ<WO>みかけたんだが"
+	line "くろずくめ<NO>やつを　みかけたんだが"
 	done
 
 MahoganyPokecenter1FYoungsterText:
-	text "ぼく<WA>しんかキャンセル　つか<TTE>"
-	line "さき<NI>わざ<WO>おぼえさせてから"
+	text "ぼく<WA>しんかキャンセル　つかって"
+	line "さきに　わざを　おぼえさせてから"
 	cont "#　そだててるよ"
 	done
 
 MahoganyPokecenter1FCooltrainerFText:
 	text "#<WA>しんか　するとね"
 	line "ちからづよく　なるけど"
-	cont "わざ<WO>おぼえるの<WA>おそくなるの"
+	cont "わざを　おぼえるの<WA>おそくなるの"
 	done
 
 MahoganyPokecenter1F_MapEvents:

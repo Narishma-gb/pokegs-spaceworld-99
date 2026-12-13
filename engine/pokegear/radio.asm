@@ -30,68 +30,67 @@ RadioJumptable:
 	dw RocketRadio1      ; $06
 	dw PokeFluteRadio    ; $07
 	dw UnownRadio        ; $08
-	dw EvolutionRadio    ; $09
 	assert_table_length NUM_RADIO_CHANNELS
 ; OaksPKMNTalk
-	dw OaksPKMNTalk2     ; $0a
-	dw OaksPKMNTalk3     ; $0b
-	dw OaksPKMNTalk4     ; $0c
-	dw OaksPKMNTalk5     ; $0d
-	dw OaksPKMNTalk6     ; $0e
-	dw OaksPKMNTalk7     ; $0f
-	dw OaksPKMNTalk8     ; $10
-	dw OaksPKMNTalk9     ; $11
-	dw PokedexShow2      ; $12
-	dw PokedexShow3      ; $13
-	dw PokedexShow4      ; $14
-	dw PokedexShow5      ; $15
+	dw OaksPKMNTalk2     ; $09
+	dw OaksPKMNTalk3     ; $0a
+	dw OaksPKMNTalk4     ; $0b
+	dw OaksPKMNTalk5     ; $0c
+	dw OaksPKMNTalk6     ; $0d
+	dw OaksPKMNTalk7     ; $0e
+	dw OaksPKMNTalk8     ; $0f
+	dw OaksPKMNTalk9     ; $10
+	dw PokedexShow2      ; $11
+	dw PokedexShow3      ; $12
+	dw PokedexShow4      ; $13
+	dw PokedexShow5      ; $14
 ; Ben Music
-	dw BenMonMusic2      ; $16
-	dw BenMonMusic3      ; $17
-	dw BenFernMusic4     ; $18
-	dw BenFernMusic5     ; $19
-	dw BenFernMusic6     ; $1a
-	dw BenFernMusic7     ; $1b
-	dw FernMonMusic2     ; $1c
+	dw BenMonMusic2      ; $15
+	dw BenMonMusic3      ; $16
+	dw BenFernMusic4     ; $17
+	dw BenFernMusic5     ; $18
+	dw BenFernMusic6     ; $19
+	dw BenFernMusic7     ; $1a
+	dw FernMonMusic2     ; $1b
 ; Lucky Number Show
-	dw LuckyNumberShow2  ; $1d
-	dw LuckyNumberShow3  ; $1e
-	dw LuckyNumberShow4  ; $1f
-	dw LuckyNumberShow5  ; $20
-	dw LuckyNumberShow6  ; $21
-	dw LuckyNumberShow7  ; $22
-	dw LuckyNumberShow8  ; $23
-	dw LuckyNumberShow9  ; $24
-	dw LuckyNumberShow10 ; $25
-	dw LuckyNumberShow11 ; $26
-	dw LuckyNumberShow12 ; $27
-	dw LuckyNumberShow13 ; $28
-	dw LuckyNumberShow14 ; $29
-	dw LuckyNumberShow15 ; $2a
+	dw LuckyNumberShow2  ; $1c
+	dw LuckyNumberShow3  ; $1d
+	dw LuckyNumberShow4  ; $1e
+	dw LuckyNumberShow5  ; $1f
+	dw LuckyNumberShow6  ; $20
+	dw LuckyNumberShow7  ; $21
+	dw LuckyNumberShow8  ; $22
+	dw LuckyNumberShow9  ; $23
+	dw LuckyNumberShow10 ; $24
+	dw LuckyNumberShow11 ; $25
+	dw LuckyNumberShow12 ; $26
+	dw LuckyNumberShow13 ; $27
+	dw LuckyNumberShow14 ; $28
+	dw LuckyNumberShow15 ; $29
 ; People & Places
-	dw PeoplePlaces2     ; $2b
-	dw PeoplePlaces3     ; $2c
-	dw PeoplePlaces4     ; $2d
-	dw PeoplePlaces5     ; $2e
-	dw PeoplePlaces6     ; $2f
-	dw PeoplePlaces7     ; $30
+	dw PeoplePlaces2     ; $2a
+	dw PeoplePlaces3     ; $2b
+	dw PeoplePlaces4     ; $2c
+	dw PeoplePlaces5     ; $2d
+	dw PeoplePlaces6     ; $2e
+	dw PeoplePlaces7     ; $2f
 ; Rocket Radio
-	dw RocketRadio2      ; $31
-	dw RocketRadio3      ; $32
-	dw RocketRadio4      ; $33
-	dw RocketRadio5      ; $34
-	dw RocketRadio6      ; $35
-	dw RocketRadio7      ; $36
-	dw RocketRadio8      ; $37
-	dw RocketRadio9      ; $38
-	dw RocketRadio10     ; $39
+	dw RocketRadio2      ; $30
+	dw RocketRadio3      ; $31
+	dw RocketRadio4      ; $32
+	dw RocketRadio5      ; $33
+	dw RocketRadio6      ; $34
+	dw RocketRadio7      ; $35
+	dw RocketRadio8      ; $36
+	dw RocketRadio9      ; $37
+	dw RocketRadio10     ; $38
 ; More Pokemon Channel stuff
-	dw OaksPKMNTalk10    ; $3a
-	dw OaksPKMNTalk11    ; $3b
-	dw OaksPKMNTalk12    ; $3c
-	dw OaksPKMNTalk13    ; $3d
-	dw OaksPKMNTalk14    ; $3e
-	dw RadioScroll       ; $3f
+	dw OaksPKMNTalk10    ; $39
+	dw OaksPKMNTalk11    ; $3a
+	dw OaksPKMNTalk12    ; $3b
+	dw OaksPKMNTalk13    ; $3c
+	dw OaksPKMNTalk14    ; $3d
+	dw RadioScroll       ; $3e
 	assert_table_length NUM_RADIO_SEGMENTS
 
 PrintRadioLine:
@@ -476,9 +475,9 @@ OaksPKMNTalk9:
 	dw .OPT_FriendlyText
 	dw .OPT_HotHotHotText
 	dw .OPT_StimulatingText
-	dw .OPT_GuardedText
-	dw .OPT_LovelyText
-	dw .OPT_SpeedyText
+	dw .OPT_BugsText
+	dw .OPT_DivideText
+	dw .OPT_FastPunchText
 	assert_table_length NUM_OAKS_POKEMON_TALK_ADJECTIVES
 
 .OPT_CuteText:
@@ -546,23 +545,24 @@ OaksPKMNTalk9:
 	line "しびれるー！"
 	done
 
-.OPT_GuardedText:
+.OPT_BugsText:
 	text_start
-	line "だいじに　したいね！"
+	line "バグってるかもね"
 	done
 
-.OPT_LovelyText:
+.OPT_DivideText:
 	text_start
-	line "メロメロって　かんじー！"
+	line "ぶんれつするところ<GA>みてみたいね"
 	done
 
-.OPT_SpeedyText:
+.OPT_FastPunchText:
 	text_start
-	line "うごき<GA>すばやいよねー"
+	line "パンチ<GA>はやいよね"
 	done
 
 OaksPKMNTalk10:
-	farcall RadioMusicRestartPokemonChannel
+	ld de, MUSIC_POKEMON_CHANNEL
+	callfar RadioMusicRestartDE
 	ld hl, OPT_RestartText
 	call PrintText
 	call WaitBGMap
@@ -615,7 +615,7 @@ OaksPKMNTalk13:
 	jp PlaceRadioString
 
 .terminator
-	db "@"
+	db "１２@"
 
 OaksPKMNTalk14:
 	ld hl, wRadioTextDelay
@@ -1055,7 +1055,7 @@ LuckyNumberShow15:
 
 LC_Text1:
 	text_start
-	line "ツゲ『ヤー！　ラジオ<WO>きいてる"
+	line "ツゲ『ヤー！　ラジオを　きいてる"
 	done
 
 LC_Text2:
@@ -1164,26 +1164,17 @@ PeoplePlaces4: ; People
 	call Random
 	maskbits NUM_TRAINER_CLASSES
 	inc a
-	cp NUM_TRAINER_CLASSES + 1
+	cp NUM_TRAINER_CLASSES
 	jr nc, PeoplePlaces4
-	push af
-	ld hl, PnP_HiddenPeople
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_HALL_OF_FAME_F, a
-	jr z, .ok
-	ld hl, PnP_HiddenPeople_BeatE4
-	ld a, [wKantoBadges]
-	cp %11111111 ; all badges
-	jr nz, .ok
-	ld hl, PnP_HiddenPeople_BeatKanto
-.ok
-	pop af
+	cp RIVAL1
+	jr z, PeoplePlaces4
+	cp CAL
+	jr z, PeoplePlaces4
+	cp RED
+	jr z, PeoplePlaces4
+	cp BLUE
+	jr z, PeoplePlaces4
 	ld c, a
-	ld de, 1
-	push bc
-	call IsInArray
-	pop bc
-	jr c, PeoplePlaces4
 	push bc
 	callfar GetTrainerClassName
 	ld de, wStringBuffer1
@@ -1194,8 +1185,6 @@ PeoplePlaces4: ; People
 	ld hl, PnP_Text4
 	ld a, PLACES_AND_PEOPLE_5
 	jp NextRadioLine
-
-INCLUDE "data/radio/pnp_hidden_people.asm"
 
 PnP_Text4:
 	text_start
@@ -1224,10 +1213,9 @@ PeoplePlaces5:
 	cp 4 percent
 	ld a, PLACES_AND_PEOPLE
 	jr c, .ok
-	call Random
-	cp 49 percent - 1
 	ld a, PLACES_AND_PEOPLE_4 ; People
-	jr c, .ok
+	cp 49 percent - 1
+	jr c, .ok ; bug: a is PLACES_AND_PEOPLE_4, this always branches to .ok
 	ld a, PLACES_AND_PEOPLE_6 ; Places
 .ok
 	jp NextRadioLine
@@ -1269,7 +1257,7 @@ PnP_HappyText:
 
 PnP_NoisyText:
 	text_start
-	line "とっても　にぎやか"
+	line "とッても　にぎやか"
 	done
 
 PnP_PrecociousText:
@@ -1304,7 +1292,7 @@ PnP_GreatText:
 
 PnP_MyTypeText:
 	text_start
-	line "わたしてきに<WA>タイプかも！"
+	line "わたしてきに<WA>すきかも！"
 	done
 
 PnP_CoolText:
@@ -1379,10 +1367,9 @@ PeoplePlaces7:
 	cp 4 percent
 	ld a, PLACES_AND_PEOPLE
 	jr c, .ok
-	call Random
-	cp 49 percent - 1
 	ld a, PLACES_AND_PEOPLE_4 ; People
-	jr c, .ok
+	cp 49 percent - 1
+	jr c, .ok ; bug: a is PLACES_AND_PEOPLE_4, this always branches to .ok
 	ld a, PLACES_AND_PEOPLE_6 ; Places
 .ok
 	jp PrintRadioLine
@@ -1476,7 +1463,7 @@ RocketRadioText2:
 
 RocketRadioText3:
 	text_start
-	line "そしき<NO>たてなおし<WO>すすめた"
+	line "そしき<NO>たてなおしを　すすめた"
 	done
 
 RocketRadioText4:
@@ -1491,7 +1478,7 @@ RocketRadioText5:
 
 RocketRadioText6:
 	text_start
-	line "ふっかつ<WO>せんげん　する！"
+	line "ふっかつを　せんげん　する！"
 	done
 
 RocketRadioText7:
@@ -1519,7 +1506,7 @@ RocketRadioText9:
 
 RocketRadioText10:
 	text_start
-	line "ラジオ<WO>きいてるかなあ@"
+	line "ラジオを　きいてるかなあ@"
 	text_pause
 	text "<⋯>　@"
 	text_pause
@@ -1533,12 +1520,6 @@ PokeFluteRadio:
 	ret
 
 UnownRadio:
-	call StartRadioStation
-	ld a, 1
-	ld [wNumRadioLinesPrinted], a
-	ret
-
-EvolutionRadio:
 	call StartRadioStation
 	ld a, 1
 	ld [wNumRadioLinesPrinted], a

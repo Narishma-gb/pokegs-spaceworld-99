@@ -24,6 +24,8 @@ FuchsiaPokecenter1FCooltrainerFScript:
 
 FuchsiaPokecenter1FJanineImpersonatorScript:
 	faceplayer
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	iftrue .skip
 	opentext
 	writetext FuchsiaPokecenter1FJanineImpersonatorText1
 	waitbutton
@@ -32,14 +34,13 @@ FuchsiaPokecenter1FJanineImpersonatorScript:
 	faceplayer
 	variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_JANINE
 	special LoadUsedSpritesGFX
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS
+.skip:
 	opentext
 	writetext FuchsiaPokecenter1FJanineImpersonatorText2
 	waitbutton
 	closetext
-	applymovement FUCHSIAPOKECENTER1F_JANINE_IMPERSONATOR, FuchsiaPokecenter1FJanineImpersonatorSpinMovement
-	faceplayer
-	variablesprite SPRITE_JANINE_IMPERSONATOR, SPRITE_LASS
-	special LoadUsedSpritesGFX
 	end
 
 FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
@@ -59,13 +60,12 @@ FuchsiaPokecenter1FJanineImpersonatorSpinMovement:
 	step_end
 
 FuchsiaPokecenter1FCooltrainerMText:
-	text "お！"
-	line "さいしんがた<NO>#ずかん！"
-	cont "オーキドはかせ<NI>もらったのかい？"
+	text "お！　#ずかん！"
+	line "オーキドはかせに　もらったのかい？"
 	done
 
 FuchsiaPokecenter1FCooltrainerFText:
-	text "ジム<NI>いったら　ビックリ！"
+	text "ジムに　いったら　ビックリ！"
 	line "おなじ　かお<NO>おんなのこが"
 	cont "たくさん　いたのよ！"
 	done
@@ -92,7 +92,7 @@ FuchsiaPokecenter1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FNurseScript, -1
+	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FNurseScript, -1
 	object_event  8,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FCooltrainerMScript, -1
 	object_event  1,  4, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FCooltrainerFScript, -1
-	object_event  5,  3, SPRITE_JANINE_IMPERSONATOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FJanineImpersonatorScript, -1
+	object_event  5,  3, SPRITE_JANINE_IMPERSONATOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaPokecenter1FJanineImpersonatorScript, -1

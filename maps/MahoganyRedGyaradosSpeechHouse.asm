@@ -26,18 +26,18 @@ MahoganyRedGyaradosSpeechHouseTeacherScript:
 	closetext
 	end
 
-MahoganyRedGyaradosSpeechHouseUnusedBookshelf1: ; unreferenced
+MahoganyRedGyaradosSpeechHousePictureBookshelf:
 	jumpstd PictureBookshelfScript
 
-MahoganyRedGyaradosSpeechHouseUnusedBookshelf2: ; unreferenced
+MahoganyRedGyaradosSpeechHouseMagazineBookshelf:
 	jumpstd MagazineBookshelfScript
 
 MahoganyRedGyaradosSpeechHouseBlackBeltText:
 	text "まっかな　ギャラドスが"
-	line "みずうみ<NI>あらわれたらしいな！"
+	line "みずうみに　あらわれたらしいな！"
 
-	para "あ<NO>みずうみ<NI>ギャラドスが"
-	line "いることだ<TTE>　めずらしいのに<⋯>"
+	para "あ<NO>みずうみに　ギャラドスが"
+	line "いることだって　めずらしいのに<⋯>"
 	done
 
 MahoganyRedGyaradosSpeechHouseTeacherText:
@@ -61,6 +61,8 @@ MahoganyRedGyaradosSpeechHouse_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  0,  1, BGEVENT_READ, MahoganyRedGyaradosSpeechHousePictureBookshelf
+	bg_event  1,  1, BGEVENT_READ, MahoganyRedGyaradosSpeechHouseMagazineBookshelf
 
 	def_object_events
 	object_event  2,  3, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyRedGyaradosSpeechHouseBlackBeltScript, -1

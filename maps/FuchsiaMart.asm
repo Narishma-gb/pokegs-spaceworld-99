@@ -21,15 +21,14 @@ FuchsiaMartCooltrainerFScript:
 	jumptextfaceplayer FuchsiaMartCooltrainerFText
 
 FuchsiaMartFisherText:
-	text "サファリゾーン<NO>おみやげを"
-	line "かおうと　おも<TTE>　きたのに"
-	cont "きゅうぎょうちゅう　とは"
-	cont "ほんと　ついてないよ！"
+	text "どうして　なくなったのだ！"
+	line "サファリゾーン<NO>おみやげを"
+	cont "かおうと　おもって　きたのに！"
 	done
 
 FuchsiaMartCooltrainerFText:
 	text "えんちょう<NO>おまご　さんが"
-	line "こ<NO>まち<NI>いるわよ"
+	line "こ<NO>まちに　いるわよ"
 	done
 
 FuchsiaMart_MapEvents:
@@ -45,5 +44,5 @@ FuchsiaMart_MapEvents:
 
 	def_object_events
 	object_event  1,  3, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaMartClerkScript, -1
-	object_event  3,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaMartFisherScript, -1
-	object_event  7,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaMartCooltrainerFScript, -1
+	object_event  3,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaMartFisherScript, -1
+	object_event  7,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaMartCooltrainerFScript, -1

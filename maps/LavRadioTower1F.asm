@@ -86,16 +86,16 @@ LavRadioTower1FOfficerText:
 	text "けんがく<WA>１かい　フロア　だけです"
 
 	para "ジョウト<NO>ラジオとうが"
-	line "あくにん<NI>せんりょう　されたので"
-	cont "けいび<WO>きょうか　したのです！"
+	line "あくにんに　せんりょう　されたので"
+	cont "けいびを　きょうか　したのです！"
 	done
 
 LavRadioTower1FSuperNerd1Text:
 	text "たくさん<NO>ひとが"
-	line "ラジオとうで　はたらいてるんだ<TTE>！"
+	line "ラジオとうで　はたらいてるんだって！"
 
-	para "おもしろい　ばんぐみ<WO>つくるために"
-	line "みんな　がんば<TTE>るんだね！"
+	para "おもしろい　ばんぐみを　つくるために"
+	line "みんな　がんばってるんだね！"
 	done
 
 LavRadioTower1FGentlemanText:
@@ -104,7 +104,7 @@ LavRadioTower1FGentlemanText:
 	para "はつでんしょ<GA>うごかないと"
 	line "ラジオほうそうも　できなくなる！"
 
-	para "せっかく　ラジオ<WO>はじめたのに"
+	para "せっかく　ラジオを　はじめたのに"
 	line "ほうそう　できなく　なったら"
 	cont "ワシゃあ　はめつ　じゃあー！"
 	done
@@ -115,17 +115,17 @@ LavRadioTower1FGentlemanText_ReturnedMachinePart:
 	cont "かいけつした　<PLAYER>くんか！"
 
 	para "キミ<NO>おかげで　ワシゃあ"
-	line "クビ<NI>ならず<NI>すんだわい！"
-	cont "ほんと<NI>たすかったよっ！"
+	line "クビに　ならずに　すんだわい！"
+	cont "ほんとに　たすかったよっ！"
 
 	para "ワシ<NO>きもちだ！"
-	line "これ<WO>うけと<TTE>　くれたまえ！"
+	line "これを　うけとって　くれたまえ！"
 	done
 
 LavRadioTower1FGentlemanText_GotExpnCard:
 	text "それ<GA>あれば"
 	line "あたらしい　ラジオばんぐみを"
-	cont "きくこと<GA>できるよう<NI>なるぞ！"
+	cont "きくこと<GA>できるように　なるぞ！"
 	cont "がっはっはっはっはっはっ！"
 	done
 
@@ -134,12 +134,11 @@ LavRadioTower1FSuperNerd2Text:
 	line "ボク<WA>おんがく　ばんぐみの"
 	cont "スーパー　ディレクター！"
 
-	para "<⋯>おや　キミ<NO>ポケギアじゃ"
+	para "<⋯>おや　キミ<NO>ラジオカードじゃ"
 	line "ざんねんだけど　ボク<NO>ばんぐみを"
-	cont "じゅしん　できないね！"
-
-	para "グレードアップした　ラジオカードを"
-	line "つければ　きけるよう<NI>なるよ！"
+	cont "じゅしん　すること<WA>できないね"
+	cont "あたらしい　カードを"
+	cont "とりつけないと！"
 	done
 
 LavRadioTower1FSuperNerd2Text_GotExpnCard:
@@ -186,8 +185,8 @@ LavRadioTower1F_MapEvents:
 	bg_event  5,  0, BGEVENT_READ, LavRadioTower1FPokeFluteSign
 
 	def_object_events
-	object_event  6,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FReceptionistScript, -1
-	object_event 15,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FOfficerScript, -1
-	object_event  1,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd1Script, -1
+	object_event  6,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FReceptionistScript, -1
+	object_event 15,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FOfficerScript, -1
+	object_event  1,  3, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd1Script, -1
 	object_event  9,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FGentlemanScript, -1
 	object_event 14,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavRadioTower1FSuperNerd2Script, -1

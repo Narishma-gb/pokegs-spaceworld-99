@@ -123,7 +123,8 @@ CheckPartyFullAfterContest:
 GiveANickname_YesNo:
 	ld hl, CaughtAskNicknameText
 	call PrintText
-	jp YesNoBox
+	call YesNoBox
+	ret
 
 CaughtAskNicknameText:
 	text "もらった　@"
