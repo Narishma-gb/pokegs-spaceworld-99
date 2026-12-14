@@ -32,7 +32,7 @@ MountMoonRivalBattleScript:
 	iftrue .Chikorita
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
-	loadtrainer RIVAL2, RIVAL2_1_TOTODILE
+	loadtrainer RIVAL1, RIVAL1_6_TOTODILE
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
@@ -41,7 +41,7 @@ MountMoonRivalBattleScript:
 .Totodile:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
-	loadtrainer RIVAL2, RIVAL2_1_CHIKORITA
+	loadtrainer RIVAL1, RIVAL1_6_CHIKORITA
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
@@ -50,7 +50,7 @@ MountMoonRivalBattleScript:
 .Chikorita:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
-	loadtrainer RIVAL2, RIVAL2_1_CYNDAQUIL
+	loadtrainer RIVAL1, RIVAL1_6_CYNDAQUIL
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
@@ -67,7 +67,6 @@ MountMoonRivalBattleScript:
 	applymovement MOUNTMOON_RIVAL, MountMoonRivalMovementAfter
 	disappear MOUNTMOON_RIVAL
 	setscene SCENE_MOUNTMOON_NOOP
-	setevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	playmapmusic
 	end
 
@@ -92,21 +91,21 @@ MountMoonRivalTextBefore:
 
 	para "ひさしぶりだな　<PLAYER>"
 
-	para "<⋯>　オレ<WA>おまえ<NI>まけてから"
-	line "じぶん<NI>なに<GA>たりないのか"
+	para "<⋯>　オレ<WA>おまえに　まけてから"
+	line "じぶんに　なに<GA>たりないのか"
 	cont "こいつらと　いっしょに"
 	cont "ずっと　かんがえてた<⋯>"
 
 	para "そして　みつけだした　こたえ"
 	line "<PLAYER>！"
-	cont "おまえ<NI>みせてやるよ"
+	cont "おまえに　みせてやるよ"
 	done
 
 MountMoonRivalTextWin:
 	text "<⋯>　<⋯>　<⋯>"
 
 	para "こいつら<NO>もてる　ちから"
-	line "さいだいげん<NI>だせるよう"
+	line "さいだいげんに　だせるよう"
 	cont "そだてた　つもり　なのに<⋯>"
 
 	para "<⋯>　まだ　たりないのか"
@@ -115,19 +114,19 @@ MountMoonRivalTextWin:
 MountMoonRivalTextAfter:
 	text "<⋯>　<⋯>　<⋯>"
 
-	para "<⋯>　たしか<NI>オレ<NO>まけだ"
+	para "<⋯>　たしかに　オレ<NO>まけだ"
 
 	para "それ<WA>みとめるよ"
 	line "だけど　これで　おわり　じゃない"
 
 	para "いつか　さいきょうの"
-	line "#<TRAINER><NI>な<TTE>みせる"
+	line "#<TRAINER>に　なってみせる"
 
 	para "<⋯>　こいつらも"
-	line "オレ<NI>ついてきて　くれるからな"
+	line "オレに　ついてきて　くれるからな"
 
 	para "<⋯>　いいか　<PLAYER>"
-	line "いつか　おまえ<WO>たおして"
+	line "いつか　おまえを　たおして"
 	cont "オレ<NO>つよさ　おしえてやるからな"
 	done
 
@@ -137,9 +136,9 @@ MountMoonRivalTextLoss:
 	para "これで　かり<WA>かえした"
 
 	para "<⋯>　あと<WA>こいつらと　いっしょに"
-	line "チャンピオン<WO>たおして"
+	line "チャンピオンを　たおして"
 	cont "せかい　さいきょうの"
-	cont "#<TRAINER><NI>なるぜ"
+	cont "#<TRAINER>に　なるぜ"
 	done
 
 MountMoon_MapEvents:

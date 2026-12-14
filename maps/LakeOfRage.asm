@@ -7,6 +7,7 @@
 	const LAKEOFRAGE_FISHER2
 	const LAKEOFRAGE_COOLTRAINER_M
 	const LAKEOFRAGE_COOLTRAINER_F2
+	const LAKEOFRAGE_FRUIT_TREE
 	const LAKEOFRAGE_GYARADOS
 	const LAKEOFRAGE_WESLEY
 	const LAKEOFRAGE_POKE_BALL1
@@ -88,6 +89,7 @@ RedGyarados:
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle
 	ifequal LOSE, .NotBeaten
+	ifequal DRAW, .RanAway
 	disappear LAKEOFRAGE_GYARADOS
 .NotBeaten:
 	reloadmapafterbattle
@@ -102,6 +104,10 @@ RedGyarados:
 	setscene 0 ; Lake of Rage does not have a scene variable
 	appear LAKEOFRAGE_LANCE
 	end
+
+.RanAway:
+	reloadmapafterbattle
+	sjump RedGyarados
 
 LakeOfRageGrampsScript:
 	faceplayer
@@ -223,8 +229,11 @@ WesleyNotWednesdayScript:
 	closetext
 	end
 
-LakeOfRageMaxEther:
-	itemball MAX_ETHER
+LakeOfRageFruitTree:
+	fruittree FRUITTREE_LAKE_OF_RAGE
+
+LakeOfRageEther:
+	itemball ETHER
 
 LakeOfRageTMDetect:
 	itemball TM_DETECT
@@ -235,8 +244,8 @@ LakeOfRageHiddenFullRestore:
 LakeOfRageHiddenRareCandy:
 	hiddenitem RARE_CANDY, EVENT_LAKE_OF_RAGE_HIDDEN_RARE_CANDY
 
-LakeOfRageHiddenMaxPotion:
-	hiddenitem MAX_POTION, EVENT_LAKE_OF_RAGE_HIDDEN_MAX_POTION
+LakeOfRageHiddenSuperPotion:
+	hiddenitem SUPER_POTION, EVENT_LAKE_OF_RAGE_HIDDEN_SUPER_POTION
 
 LakeOfRageLanceTeleportIntoSkyMovement:
 	teleport_from
@@ -252,18 +261,18 @@ LakeOfRageLanceForcedToEvolveText:
 	done
 
 LakeOfRageLanceIntroText:
-	text "きみも　うわさ<WO>ききつけて"
-	line "や<TTE>きたのかい？"
+	text "きみも　うわさを　ききつけて"
+	line "やってきたのかい？"
 
 	para "そう　<PLAYER>　というのか"
 	line "おれ<WA>ワタル"
 	cont "きみと　おなじ　<TRAINER>さ"
 
-	para "ここ<NO>うわさ<WO>ききつけ"
-	line "しんそう<WO>しらべていたんだが<⋯>"
+	para "ここ<NO>うわさを　ききつけ"
+	line "しんそうを　しらべていたんだが<⋯>"
 
 	para "<PLAYER>くん！"
-	line "さっき<NO>たたかい<WO>みれば"
+	line "さっき<NO>たたかいを　みれば"
 	cont "きみ<GA>そうとうな　じつりょくの"
 	cont "<TRAINER>だと　わかる"
 
@@ -280,7 +289,7 @@ LakeOfRageLanceRadioSignalText:
 	cont "しんか　させられている　ようなんだ"
 
 	para "<PLAYER>くん！"
-	line "さき<NI>い<TTE>　ま<TTE>るよ！"
+	line "さきに　いって　まってるよ！"
 	done
 
 LakeOfRageLanceRefusedText:
@@ -290,7 +299,7 @@ LakeOfRageLanceRefusedText:
 
 LakeOfRageLanceAskHelpText:
 	text "ワタル『ん？"
-	line "てつだ<TTE>　くれるのかい？"
+	line "てつだって　くれるのかい？"
 	done
 
 LakeOfRageGyaradosCryText:
@@ -299,7 +308,7 @@ LakeOfRageGyaradosCryText:
 
 LakeOfRageGotRedScaleText:
 	text "<PLAYER>は"
-	line "あかいウロコ<WO>てにいれ<TA!>"
+	line "あかいウロコを　てにいれた！"
 	done
 
 LakeOfRageGrampsText:
@@ -314,7 +323,7 @@ LakeOfRageGrampsText_ClearedRocketHideout:
 
 LakeOfRageSuperNerdText:
 	text "<KOKO_WA>むかし　ギャラドスが"
-	line "あばれまわ<TTE>　できたんだ<TTE>"
+	line "あばれまわって　できたんだって"
 
 	para "こんかい<NO>たいりょうはっせいと"
 	line "なにか　かんけい　あるのかな？"
@@ -325,7 +334,7 @@ LakeOfRageCooltrainerFText:
 	line "みずうみ<NO>まんなかに"
 	cont "あかい　ギャラドス<GA>いたの<⋯>"
 
-	para "でも　ギャラドス<TTE>"
+	para "でも　ギャラドスって"
 	line "ふつう　あおいろ　でしょ？"
 	done
 
@@ -341,12 +350,12 @@ FisherAndreBeatenText:
 
 FisherAndreAfterBattleText:
 	text "つり<NO>うでまえなら　まけへんで！"
-	line "なんた<TTE>　１にちじゅう"
-	cont "#<WO>つっとるからな！"
+	line "なんたって　１にちじゅう"
+	cont "#を　つっとるからな！"
 	done
 
 FisherRaymondSeenText:
-	text "どんな<NI>がんば<TTE>も"
+	text "どんなに　がんばっても"
 	line "おなじ　#しか　つれねーぞ！"
 	done
 
@@ -360,7 +369,7 @@ FisherRaymondAfterBattleText:
 	done
 
 CooltrainermAaronSeenText:
-	text "<TRAINER><WO>みかけたら"
+	text "<TRAINER>を　みかけたら"
 	line "かならず　ちょうせん　する！"
 	cont "それ<WA><TRAINER><NO>しゅくめい！"
 	done
@@ -372,8 +381,8 @@ CooltrainermAaronBeatenText:
 
 CooltrainermAaronAfterBattleText:
 	text "#と　<TRAINER>は"
-	line "たたか<TTE>　たたかい　ぬいて"
-	cont "じぶん<WO>きたえるんだ！"
+	line "たたかって　たたかい　ぬいて"
+	cont "じぶんを　きたえるんだ！"
 	done
 
 CooltrainerfLoisSeenText:
@@ -395,24 +404,24 @@ CooltrainerfLoisAfterBattleText:
 	done
 
 MeetWesleyText:
-	text "ミズオ『やあ　はじめまして！"
+	text "みずお『やあ　はじめまして！"
 
-	para "ぼく<WA>すいようび<NO>ミズオ！"
+	para "ぼく<WA>すいようび<NO>みずお！"
 	done
 
 WesleyGivesGiftText:
 	text "せっかく　であったんだ"
-	line "これ　うけと<TTE>　くれよ！"
+	line "これ　うけとって　くれよ！"
 	done
 
 WesleyGaveGiftText:
-	text "ミズオ『そ<NO>くろおびは"
+	text "みずお『そ<NO>くろおびは"
 	line "かくとうタイプ<NO>わざの"
-	cont "いりょく<WO>たかめる　どうぐさ！"
+	cont "いりょくを　たかめる　どうぐさ！"
 	done
 
 WesleyWednesdayText:
-	text "ミズオ『ぼく<WO>みつけられたなら"
+	text "みずお『ぼくを　みつけられたなら"
 	line "ほか<NO>ねえさん　たちとは"
 	cont "もう　あったんじゃ　ないかい？"
 
@@ -420,7 +429,7 @@ WesleyWednesdayText:
 	done
 
 WesleyNotWednesdayText:
-	text "ミズオ『きょう<WA>すいようびじゃ"
+	text "みずお『きょう<WA>すいようびじゃ"
 	line "ないみたいだな！"
 	cont "おしいなー"
 	done
@@ -448,18 +457,19 @@ LakeOfRage_MapEvents:
 	bg_event 25, 31, BGEVENT_READ, MagikarpHouseSignScript
 	bg_event 11, 28, BGEVENT_ITEM, LakeOfRageHiddenFullRestore
 	bg_event  4,  4, BGEVENT_ITEM, LakeOfRageHiddenRareCandy
-	bg_event 35,  5, BGEVENT_ITEM, LakeOfRageHiddenMaxPotion
+	bg_event 35,  5, BGEVENT_ITEM, LakeOfRageHiddenSuperPotion
 
 	def_object_events
 	object_event 21, 28, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageLanceScript, EVENT_LAKE_OF_RAGE_LANCE
 	object_event 20, 26, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageGrampsScript, -1
 	object_event 36, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageSuperNerdScript, -1
-	object_event 25, 29, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageCooltrainerFScript, -1
-	object_event 30, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerFisherAndre, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event 24, 26, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerFisherRaymond, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event  4, 15, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainermAaron, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event 36,  7, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerCooltrainerfLois, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 26, 28, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageCooltrainerFScript, -1
+	object_event 30, 22, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerFisherAndre, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event  2, 28, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerFisherRaymond, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event  4, 15, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerCooltrainermAaron, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 10, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerCooltrainerfLois, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 37,  6, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageFruitTree, -1
 	object_event 18, 22, SPRITE_GYARADOS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RedGyarados, EVENT_LAKE_OF_RAGE_RED_GYARADOS
 	object_event  4,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WesleyScript, EVENT_LAKE_OF_RAGE_WESLEY_OF_WEDNESDAY
-	object_event  7, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageMaxEther, EVENT_LAKE_OF_RAGE_MAX_ETHER
+	object_event  7, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageEther, EVENT_LAKE_OF_RAGE_ETHER
 	object_event 35,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, LakeOfRageTMDetect, EVENT_LAKE_OF_RAGE_TM_DETECT

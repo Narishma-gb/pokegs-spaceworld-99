@@ -15,8 +15,8 @@ DarkCaveVioletEntrance_MapScripts:
 DarkCaveVioletEntrancePotion:
 	itemball POTION
 
-DarkCaveVioletEntranceFullHeal:
-	itemball FULL_HEAL
+DarkCaveVioletEntranceSuperPotion:
+	itemball SUPER_POTION
 
 DarkCaveVioletEntranceHyperPotion:
 	itemball HYPER_POTION
@@ -24,8 +24,10 @@ DarkCaveVioletEntranceHyperPotion:
 DarkCaveVioletEntranceRock:
 	jumpstd SmashRockScript
 
-DarkCaveVioletEntranceHiddenElixer:
-	hiddenitem ELIXER, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_ELIXER
+DarkCaveVioletEntranceHiddenFullHeal:
+; bug: overload
+DEF EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_FULL_HEAL EQU EVENT_ICE_PATH_B2F_BLACKTHORN_SIDE_HIDDEN_DIRE_HIT
+	hiddenitem FULL_HEAL, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_FULL_HEAL
 
 DarkCaveVioletEntrance_MapEvents:
 	db 0, 0 ; filler
@@ -38,7 +40,7 @@ DarkCaveVioletEntrance_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 26,  3, BGEVENT_ITEM, DarkCaveVioletEntranceHiddenElixer
+	bg_event 26,  3, BGEVENT_ITEM, DarkCaveVioletEntranceHiddenFullHeal
 
 	def_object_events
 	object_event  6,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntrancePotion, EVENT_DARK_CAVE_VIOLET_ENTRANCE_POTION
@@ -46,5 +48,5 @@ DarkCaveVioletEntrance_MapEvents:
 	object_event 27,  6, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveVioletEntranceRock, -1
 	object_event  7, 14, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveVioletEntranceRock, -1
 	object_event 36, 31, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveVioletEntranceRock, -1
-	object_event 36, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntranceFullHeal, EVENT_DARK_CAVE_VIOLET_ENTRANCE_FULL_HEAL
+	object_event 36, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntranceSuperPotion, EVENT_DARK_CAVE_VIOLET_ENTRANCE_SUPER_POTION
 	object_event 35,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntranceHyperPotion, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HYPER_POTION

@@ -110,3 +110,15 @@ INCLUDE "overdump/bank_27.asm"
 SECTION "Bank 2c Overdump", ROMX[$7ff4], BANK[44]
 
 INCLUDE "overdump/bank_2c.asm"
+
+
+SECTION "Bank 2f Overdump", ROMX[$7fed], BANK[47]
+
+; partial overdump of OaksLab_MapEvents
+	db 4 + 4, 1 + 4, SPRITEMOVEDATA_WANDER
+	dn 1, 1
+	db -1, -1
+	dn 0, OBJECTTYPE_SCRIPT
+	db 0
+	dw $7bf5 ; OaksAssistant3Script
+	dw -1

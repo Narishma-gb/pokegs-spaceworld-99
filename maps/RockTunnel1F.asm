@@ -7,17 +7,20 @@ RockTunnel1F_MapScripts:
 
 	def_callbacks
 
-RockTunnel1FElixer:
-	itemball ELIXER
+RockTunnel1FEther:
+	itemball ETHER
 
 RockTunnel1FTMSteelWing:
 	itemball TM_STEEL_WING
 
-RockTunnel1FHiddenXAccuracy:
-	hiddenitem X_ACCURACY, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_ACCURACY
-
 RockTunnel1FHiddenXDefend:
 	hiddenitem X_DEFEND, EVENT_ROCK_TUNNEL_1F_HIDDEN_X_DEFEND
+
+RockTunnel1FHiddenMaxRevive:
+	hiddenitem MAX_REVIVE, EVENT_ROCK_TUNNEL_1F_HIDDEN_MAX_REVIVE
+
+RockTunnel1FHiddenFullRestore:
+	hiddenitem FULL_RESTORE, EVENT_ROCK_TUNNEL_1F_HIDDEN_FULL_RESTORE
 
 RockTunnel1F_MapEvents:
 	db 0, 0 ; filler
@@ -33,9 +36,10 @@ RockTunnel1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 24,  4, BGEVENT_ITEM, RockTunnel1FHiddenXAccuracy
-	bg_event 21, 15, BGEVENT_ITEM, RockTunnel1FHiddenXDefend
+	bg_event 24,  4, BGEVENT_ITEM, RockTunnel1FHiddenXDefend
+	bg_event 13, 13, BGEVENT_ITEM, RockTunnel1FHiddenMaxRevive
+	bg_event 21, 15, BGEVENT_ITEM, RockTunnel1FHiddenFullRestore
 
 	def_object_events
-	object_event  4, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnel1FElixer, EVENT_ROCK_TUNNEL_1F_ELIXER
+	object_event  4, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnel1FEther, EVENT_ROCK_TUNNEL_1F_ETHER
 	object_event 10, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnel1FTMSteelWing, EVENT_ROCK_TUNNEL_1F_TM_STEEL_WING

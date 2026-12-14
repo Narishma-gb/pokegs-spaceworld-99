@@ -235,6 +235,9 @@ CherrygroveCityPokecenterSign:
 CherrygroveCityMartSign:
 	jumpstd MartSignScript
 
+CherrygroveCityHiddenRevive:
+	hiddenitem REVIVE, EVENT_CHERRYGROVE_CITY_HIDDEN_REVIVE
+
 GuideGentMovement1:
 	step LEFT
 	step LEFT
@@ -338,7 +341,7 @@ GuideGentIntroText:
 	line "ずぼし　じゃな！"
 
 	para "よいよい"
-	line "だれだ<TTE>　はじめてはある"
+	line "だれだって　はじめてはある"
 
 	para "よければ　わしが"
 	line "いろいろと　おしえて　やろうかの？"
@@ -350,18 +353,18 @@ GuideGentTourText1:
 
 GuideGentPokecenterText:
 	text "<KOKO_WA>#センター！"
-	line "きずついた　#<WO>あずけると"
-	cont "あっというま<NI>なおしてくれる！"
+	line "きずついた　#を　あずけると"
+	cont "あっというまに　なおしてくれる！"
 
 	para "これからさき　なんかいも"
-	line "せわ<NI>なるじゃろう"
+	line "せわに　なるじゃろう"
 	cont "おぼえておいた　ほう<GA>ええぞ！"
 	done
 
 GuideGentMartText:
 	text "<KOKO_WA>フレンドリィショップ！"
-	line "#<WO>つかまえる　ボールとか"
-	cont "いろんな　グッズ<GA>う<TTE>るぞ！"
+	line "#を　つかまえる　ボールとか"
+	cont "いろんな　グッズ<GA>うってるぞ！"
 	done
 
 GuideGentRoute30Text:
@@ -381,20 +384,20 @@ GuideGentGiftText:
 	text "ここは<⋯>"
 
 	para "わし<NO>いえじゃ"
-	line "つきあ<TTE>くれて　ありがとよ"
+	line "つきあってくれて　ありがとよ"
 
 	para "こいつ<WA>おれい　じゃ"
 	done
 
 GotMapCardText:
 	text "<PLAYER><NO>#ギアで"
-	line "マップ<GA>みられるよう<NI>なっ<TA!>"
+	line "マップ<GA>みられるように　なった！"
 	done
 
 GuideGentPokegearText:
 	text "#ギアは"
-	line "べんりカード　<WO>とりつけると"
-	cont "どんどん　べんり<NI>なるのじゃ！"
+	line "べんりカード　を　とりつけると"
+	cont "どんどん　べんりに　なるのじゃ！"
 
 	para "それじゃ　がんばるんじゃぞ！"
 	done
@@ -409,16 +412,16 @@ CherrygroveRivalText_Seen:
 	text "<⋯>　<⋯>　<⋯>"
 
 	para "おまえ　けんきゅうしょで"
-	line "#　もら<TTE>たな"
-	cont "よわいくせ<NI>もったいないぜ"
+	line "#　もらってたな"
+	cont "よわいくせに　もったいないぜ"
 
 	para "<⋯>　<⋯>　<⋯>"
 
-	para "なんだよ　な<NI>いわれてるのか"
+	para "なんだよ　なに　いわれてるのか"
 	line "わからないのか"
 
 	para "<⋯>　だったら　しかたない"
-	line "オレも　いい#　も<TTE>るからな"
+	line "オレも　いい#　もってるからな"
 	cont "どういうことか　おしえて　やるよ"
 	done
 
@@ -451,17 +454,17 @@ CherrygroveRivalText_YouWon:
 	done
 
 CherrygroveTeacherText_NoMapCard:
-	text "#センター<NO>そば<NI>いる"
+	text "#センター<NO>そばに　いる"
 	line "おじいさん<NO>はなし　きいた？"
 
-	para "あなた<NO>も<TTE>る　ポケギアで"
+	para "あなた<NO>もってる　ポケギアで"
 	line "ジョウトちほう<NO>タウンマップが"
-	cont "みられるよう<NI>してもらえるわ"
+	cont "みられるように　してもらえるわ"
 	done
 
 CherrygroveTeacherText_HaveMapCard:
 	text "#と　いっしょなら"
-	line "どこ<NI>いくのも　たのしいわよね"
+	line "どこに　いくのも　たのしいわよね"
 	done
 
 CherrygroveYoungsterText_NoPokedex:
@@ -470,25 +473,25 @@ CherrygroveYoungsterText_NoPokedex:
 	done
 
 CherrygroveYoungsterText_HavePokedex:
-	text "どうろ<NI>た<TTE>る　<TRAINER>と"
-	line "ゆうかん<NI>たたかったんだけど<⋯>"
+	text "どうろに　たってる　<TRAINER>と"
+	line "ゆうかんに　たたかったんだけど<⋯>"
 
 	para "ぼく<NO>#　まけて　"
-	line "ボロボロ<NI>なっちゃった<⋯>"
-	cont "#センター<NI>いかないと<⋯>"
+	line "ボロボロに　なっちゃった<⋯>"
+	cont "#センターに　いかないと<⋯>"
 	done
 
 MysticWaterGuyTextBefore:
 	text "このまえ　つった　#が"
-	line "どうぐ<WO>も<TTE>たよ"
+	line "どうぐを　もってたよ"
 
-	para "しんぴのしずく　<TTE>いうらしいけど"
+	para "しんぴのしずく　っていうらしいけど"
 	line "わし　#　つるだけだから"
-	cont "よかったら　きみ　も<TTE>いきなよ"
+	cont "よかったら　きみ　もっていきなよ"
 	done
 
 MysticWaterGuyTextAfter:
-	text "さてと　んじゃ　つり<WO>つづけるか"
+	text "さてと　んじゃ　つりを　つづけるか"
 	done
 
 CherrygroveCitySignText:
@@ -519,6 +522,7 @@ CherrygroveCity_MapEvents:
 	bg_event 23,  9, BGEVENT_READ, GuideGentsHouseSign
 	bg_event 24,  3, BGEVENT_READ, CherrygroveCityMartSign
 	bg_event 30,  3, BGEVENT_READ, CherrygroveCityPokecenterSign
+	bg_event  4, 13, BGEVENT_ITEM, CherrygroveCityHiddenRevive
 
 	def_object_events
 	object_event 32,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveCityGuideGent, EVENT_GUIDE_GENT_IN_HIS_HOUSE

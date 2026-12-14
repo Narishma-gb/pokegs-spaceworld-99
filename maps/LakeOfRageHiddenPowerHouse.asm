@@ -35,22 +35,22 @@ HiddenPowerGuyText1:
 	line "わざわざ　こんな　ところまで<⋯>"
 
 	para "わし<WA>ここで　めいそう　することで"
-	line "あらたな　ちから<WO>みにつけ<TA!>"
+	line "あらたな　ちからを　みにつけた！"
 
 	para "そ<NO>ちから"
 	line "きみ<NO>#にも　わけよう"
-	cont "これ<WO>も<TTE>いきなさい"
+	cont "これを　もっていきなさい"
 	done
 
 HiddenPowerGuyText2:
 	text "<⋯>　わかるか"
 	line "それ<WA>めざめるパワー！"
 
-	para "#<NO>ちから<WO>ひきだし"
-	line "<KOUGEKI>　する　わざ！"
+	para "#<NO>ちからを　ひきだし"
+	line "こうげき　する　わざ！"
 
 	para "ただし　おぼえさせた　#により"
-	line "タイプと　いりょく<WA>ちが<TTE>くる"
+	line "タイプと　いりょく<WA>ちがってくる"
 	done
 
 HiddenPowerGuyText3:

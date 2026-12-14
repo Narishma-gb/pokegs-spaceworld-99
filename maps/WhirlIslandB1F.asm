@@ -11,8 +11,8 @@ WhirlIslandB1F_MapScripts:
 
 	def_callbacks
 
-WhirlIslandB1FFullRestore:
-	itemball FULL_RESTORE
+WhirlIslandB1FIron:
+	itemball IRON
 
 WhirlIslandB1FCarbos:
 	itemball CARBOS
@@ -20,23 +20,14 @@ WhirlIslandB1FCarbos:
 WhirlIslandB1FCalcium:
 	itemball CALCIUM
 
-WhirlIslandB1FNugget:
-	itemball NUGGET
+WhirlIslandB1FMysticWater:
+	itemball MYSTIC_WATER
 
 WhirlIslandB1FEscapeRope:
 	itemball ESCAPE_ROPE
 
 WhirlIslandB1FBoulder:
 	jumpstd StrengthBoulderScript
-
-WhirlIslandB1FHiddenRareCandy:
-	hiddenitem RARE_CANDY, EVENT_WHIRL_ISLAND_B1F_HIDDEN_RARE_CANDY
-
-WhirlIslandB1FHiddenUltraBall:
-	hiddenitem ULTRA_BALL, EVENT_WHIRL_ISLAND_B1F_HIDDEN_ULTRA_BALL
-
-WhirlIslandB1FHiddenFullRestore:
-	hiddenitem FULL_RESTORE, EVENT_WHIRL_ISLAND_B1F_HIDDEN_FULL_RESTORE
 
 WhirlIslandB1F_MapEvents:
 	db 0, 0 ; filler
@@ -55,14 +46,11 @@ WhirlIslandB1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 30,  4, BGEVENT_ITEM, WhirlIslandB1FHiddenRareCandy
-	bg_event 36, 18, BGEVENT_ITEM, WhirlIslandB1FHiddenUltraBall
-	bg_event  2, 23, BGEVENT_ITEM, WhirlIslandB1FHiddenFullRestore
 
 	def_object_events
-	object_event  7, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FFullRestore, EVENT_WHIRL_ISLAND_B1F_FULL_RESTORE
+	object_event  7, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FIron, EVENT_WHIRL_ISLAND_B1F_IRON
 	object_event  2, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FCarbos, EVENT_WHIRL_ISLAND_B1F_CARBOS
 	object_event 33, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FCalcium, EVENT_WHIRL_ISLAND_B1F_CALCIUM
-	object_event 17,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FNugget, EVENT_WHIRL_ISLAND_B1F_NUGGET
+	object_event 17,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FMysticWater, EVENT_WHIRL_ISLAND_B1F_MYSTIC_WATER
 	object_event 19, 26, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhirlIslandB1FEscapeRope, EVENT_WHIRL_ISLAND_B1F_ESCAPE_ROPE
 	object_event 23, 26, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WhirlIslandB1FBoulder, -1

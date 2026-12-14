@@ -260,6 +260,9 @@ Route35TMRollout:
 Route35FruitTree:
 	fruittree FRUITTREE_ROUTE_35
 
+Route35HiddenXAccuracy:
+	hiddenitem X_ACCURACY, EVENT_ROUTE_35_HIDDEN_X_ACCURACY
+
 CamperIvanSeenText:
 	text "ラジオで　いろいろ　#の"
 	line "じょうほう　あつめてるからね"
@@ -267,7 +270,7 @@ CamperIvanSeenText:
 	done
 
 CamperIvanBeatenText:
-	text "まいっ<TA!>"
+	text "まいった！"
 	done
 
 CamperIvanAfterBattleText:
@@ -287,13 +290,13 @@ CamperElliotBeatenText:
 	done
 
 CamperElliotAfterBattleText:
-	text "かのじょ<NI>かっこわるい　ところ"
+	text "かのじょに　かっこわるい　ところ"
 	line "みられちゃったなあ<⋯>"
 	done
 
 PicnickerBrookeSeenText:
 	text "あたし<NO>かれ　よわくて"
-	line "たより<NI>ならないの<⋯>"
+	line "たよりに　ならないの<⋯>"
 	done
 
 PicnickerBrookeBeatenText:
@@ -302,11 +305,11 @@ PicnickerBrookeBeatenText:
 
 PicnickerBrookeAfterBattleText:
 	text "かれ　より　#<NO>ほうが"
-	line "たより<NI>なるのも　こまりものね"
+	line "たよりに　なるのも　こまりものね"
 	done
 
 PicnickerKimSeenText:
-	text "あなた　#ジム<NI>い<TTE>るの？"
+	text "あなた　#ジムに　いってるの？"
 	line "あたしも　そうなのよ"
 	done
 
@@ -321,7 +324,7 @@ PicnickerKimAfterBattleText:
 
 BirdKeeperBryanSeenText:
 	text "きみ　#　つかまえるとき"
-	line "どんな　ボール　つか<TTE>る？"
+	line "どんな　ボール　つかってる？"
 	done
 
 BirdKeeperBryanBeatenText:
@@ -331,12 +334,12 @@ BirdKeeperBryanBeatenText:
 
 BirdKeeperBryanAfterBattleText:
 	text "すぐ　にげる　#　いるだろ？"
-	line "そんなとき　やく<NI>たつのは"
+	line "そんなとき　やくに　たつのは"
 	cont "ガンテツさん<NO>スピードボール！"
 
 	para "おれ　しろい　ぼんぐり　みつけては"
-	line "ガンテツさん<NO>ところ<NI>も<TTE><TTE>"
-	cont "とくせいボール<NI>してもら<TTE>んだ"
+	line "ガンテツさん<NO>ところに　もってって"
+	cont "とくせいボールに　してもらってんだ"
 	done
 
 JugglerIrwin1SeenText:
@@ -350,13 +353,13 @@ JugglerIrwin1BeatenText:
 
 JugglerIrwinAfterBattleText:
 	text "じまん<NO>#で"
-	line "しびれさせようと　おも<TTE>いたのに"
-	cont "きみ<NO>つよさ<NI>しびれたよ"
+	line "しびれさせようと　おもっていたのに"
+	cont "きみ<NO>つよさに　しびれたよ"
 	done
 
 BugCatcherArnieSeenText:
 	text "むし#<GA>いるなら"
-	line "どんな　ところ<NI>だ<TTE>　いくよ"
+	line "どんな　ところに　だって　いくよ"
 	done
 
 BugCatcherArnieBeatenText:
@@ -372,7 +375,7 @@ BugCatcherArnieAfterBattleText:
 
 FirebreatherWaltSeenText:
 	text "こんな　ところで"
-	line "ひ<WO>ふく　れんしゅうっ！"
+	line "ひを　ふく　れんしゅうっ！"
 	done
 
 FirebreatherWaltBeatenText:
@@ -400,7 +403,7 @@ OfficerDirkAfterBattleText:
 
 OfficerDirkPrettyToughText:
 	text "つよそうな　#だ"
-	line "それなら　どこへい<TTE>も　あんしんだ"
+	line "それなら　どこへいっても　あんしんだ"
 	done
 
 Route35SignText:
@@ -420,16 +423,17 @@ Route35_MapEvents:
 	def_bg_events
 	bg_event  1,  7, BGEVENT_READ, Route35Sign
 	bg_event 11, 31, BGEVENT_READ, Route35Sign
+	bg_event  0, 10, BGEVENT_ITEM, Route35HiddenXAccuracy
 
 	def_object_events
-	object_event  3, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerCamperIvan, -1
+	object_event  8, 29, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerCamperIvan, -1
 	object_event  8, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperElliot, -1
 	object_event  7, 20, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerBrooke, -1
-	object_event 11, 24, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerKim, -1
-	object_event 14, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 0, TrainerBirdKeeperBryan, -1
-	object_event  2, 10, SPRITE_FISHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherWalt, -1
+	object_event 11, 25, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerKim, -1
+	object_event  2, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerBirdKeeperBryan, -1
+	object_event  2, 10, SPRITE_FISHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerFirebreatherWalt, -1
 	object_event 16,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 2, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherArnie, -1
-	object_event  5, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerJugglerIrwin, -1
+	object_event  5, 10, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerJugglerIrwin, -1
 	object_event  5,  6, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TrainerOfficerDirk, -1
 	object_event  2, 25, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route35FruitTree, -1
-	object_event 13, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route35TMRollout, EVENT_ROUTE_35_TM_ROLLOUT
+	object_event 15, 27, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route35TMRollout, EVENT_ROUTE_35_TM_ROLLOUT

@@ -9,7 +9,6 @@
 	const ROUTE25_LASS3
 	const ROUTE25_SUPER_NERD
 	const ROUTE25_COOLTRAINER_M2
-	const ROUTE25_POKE_BALL
 
 Route25_MapScripts:
 	def_scene_scripts
@@ -32,7 +31,6 @@ Route25MistyDate1Script:
 	applymovement ROUTE25_COOLTRAINER_M1, Route25MistysDateLeavesMovement1
 	disappear ROUTE25_COOLTRAINER_M1
 	pause 15
-	playmusic MUSIC_BEAUTY_ENCOUNTER
 	turnobject ROUTE25_MISTY, UP
 	pause 10
 	applymovement ROUTE25_MISTY, Route25MistyApproachesPlayerMovement1
@@ -47,7 +45,6 @@ Route25MistyDate1Script:
 	disappear ROUTE25_MISTY
 	clearevent EVENT_TRAINERS_IN_CERULEAN_GYM
 	setscene SCENE_ROUTE25_NOOP
-	special RestartMapMusic
 	end
 
 Route25MistyDate2Script:
@@ -58,7 +55,6 @@ Route25MistyDate2Script:
 	applymovement ROUTE25_COOLTRAINER_M1, Route25MistysDateLeavesMovement2
 	disappear ROUTE25_COOLTRAINER_M1
 	pause 15
-	playmusic MUSIC_BEAUTY_ENCOUNTER
 	turnobject ROUTE25_MISTY, UP
 	pause 10
 	applymovement ROUTE25_MISTY, Route25MistyApproachesPlayerMovement2
@@ -73,7 +69,6 @@ Route25MistyDate2Script:
 	disappear ROUTE25_MISTY
 	clearevent EVENT_TRAINERS_IN_CERULEAN_GYM
 	setscene SCENE_ROUTE25_NOOP
-	special RestartMapMusic
 	end
 
 TrainerSchoolboyDudley:
@@ -185,11 +180,8 @@ TrainerCooltrainermKevin:
 BillsHouseSign:
 	jumptext BillsHouseSignText
 
-Route25Protein:
-	itemball PROTEIN
-
-Route25HiddenPotion:
-	hiddenitem POTION, EVENT_ROUTE_25_HIDDEN_POTION
+Route25HiddenMaxRevive:
+	hiddenitem MAX_REVIVE, EVENT_ROUTE_25_HIDDEN_MAX_REVIVE
 
 Route25MistysDateLeavesMovement1:
 	big_step DOWN
@@ -240,19 +232,19 @@ Route25MistyDateText:
 	line "なによ　いきなり　あらわれてっ！"
 
 	para "あんたのこと　なんていうか"
-	line "し<TTE>る！？"
-	cont "オジャマムシ　<TTE>　いうのよ！"
+	line "しってる！？"
+	cont "オジャマムシ　って　いうのよ！"
 
 	para "<⋯>　<⋯>　<⋯>"
-	line "<⋯>あら？　あんた<NO>バッジ<TTE>"
+	line "<⋯>あら？　あんた<NO>バッジって"
 	cont "もしかして　ジョウトのジムバッジ？"
 
-	para "８つ　も<TTE>る<TTE>　ことは"
+	para "８つ　もってるって　ことは"
 	line "けっこう　やる　みたいね<⋯>！"
 
 	para "いいわ！"
-	line "ハナダのジム<NI>きなさいよ！"
-	cont "あいて<WO>して　あげるから！"
+	line "ハナダのジムに　きなさいよ！"
+	cont "あいてを　して　あげるから！"
 
 	para "<WATASHI><WA>カスミ！"
 	line "ハナダ<NO>ジムリーダーよ！"
@@ -263,7 +255,7 @@ SchoolboyDudleySeenText:
 	line "ごうかな　しょうひん<GA>もらえる！"
 
 	para "さて！"
-	line "おまえ<NI>ぬけられるかな？"
+	line "おまえに　ぬけられるかな？"
 	done
 
 SchoolboyDudleyBeatenText:
@@ -271,7 +263,7 @@ SchoolboyDudleyBeatenText:
 	done
 
 SchoolboyDudleyAfterBattleText:
-	text "ベスト<WO>つくしたんだ"
+	text "ベストを　つくしたんだ"
 	line "くい<WA>ない！"
 	done
 
@@ -285,7 +277,7 @@ LassEllenBeatenText:
 	done
 
 LassEllenAfterBattleText:
-	text "ベスト<WO>つくしたんだから"
+	text "ベストを　つくしたんだから"
 	line "くい<WA>ないわ！"
 	done
 
@@ -299,7 +291,7 @@ SchoolboyJoeBeatenText:
 	done
 
 SchoolboyJoeAfterBattleText:
-	text "ベスト<WO>つくしたんだ"
+	text "ベストを　つくしたんだ"
 	line "くい<WA>ない！"
 	done
 
@@ -314,7 +306,7 @@ LassLauraBeatenText:
 	done
 
 LassLauraAfterBattleText:
-	text "ベスト<WO>つくしたんだから"
+	text "ベストを　つくしたんだから"
 	line "くい<WA>ないわ！"
 	done
 
@@ -328,7 +320,7 @@ CamperLloydBeatenText:
 	done
 
 CamperLloydAfterBattleText:
-	text "ベスト<WO>つくしたんだ"
+	text "ベストを　つくしたんだ"
 	line "くい<WA>ない！"
 	done
 
@@ -342,7 +334,7 @@ LassShannonBeatenText:
 	done
 
 LassShannonAfterBattleText:
-	text "ベスト<WO>つくしたんだから"
+	text "ベストを　つくしたんだから"
 	line "くい<WA>ないわ！"
 	done
 
@@ -352,13 +344,13 @@ SupernerdPatSeenText:
 	para "ボク<WA>６にんぬきとは"
 	line "まったく　かんけいのない　おとこ"
 
-	para "たたかい<WO>かちぬいて"
-	line "つかれた　きみ<WO>たおすため"
-	cont "ここで　ま<TTE>いたのだ！"
+	para "たたかいを　かちぬいて"
+	line "つかれた　きみを　たおすため"
+	cont "ここで　まっていたのだ！"
 	done
 
 SupernerdPatBeatenText:
-	text "つかれ<WO>しらない"
+	text "つかれを　しらない"
 	line "ふじみ<NO>おとこか　きみは！？"
 	done
 
@@ -369,41 +361,37 @@ SupernerdPatAfterBattleText:
 
 CooltrainermKevinNuggetText:
 	text "なんか　ひとり　おおく"
-	line "たたかう　ハメ<NI>なったけど"
-	cont "キミ<WA>みごと　かちぬい<TA!>"
+	line "たたかう　ハメに　なったけど"
+	cont "キミ<WA>みごと　かちぬいた！"
 
 	para "やくそく　どおり"
-	line "しょうひん<WO>あげよう！"
+	line "しょうひんを　あげよう！"
 	done
 
 CooltrainermKevinSeenText:
 	text "<⋯>さて"
-	line "きみ<NO>たたかい<WO>みていたら"
-	cont "ぼくも　たたか<TTE>　みたくなったよ"
+	line "きみ<NO>たたかいを　みていたら"
+	cont "ぼくも　たたかって　みたくなったよ"
 
 	para "ぜひ　ぼくと　しょうぶしてくれ！"
 	line "いくぞ！"
 	done
 
 CooltrainermKevinBeatenText:
-	text "こんな<NI>いい　しょうぶは"
+	text "こんなに　いい　しょうぶは"
 	line "はじめてだ！"
 	done
 
 CooltrainermKevinAfterBattleText:
-	text "すばらしい　たたかいだっ<TA!>"
+	text "すばらしい　たたかいだった！"
 
 	para "きみと　きみ<NO>#たちは"
-	line "ほんとう<NI>つよい！"
+	line "ほんとうに　つよい！"
 	done
 
 BillsHouseSignText:
 	text "<KOKO_WA>みさき<NO>こや"
 	line "マサキ<NO>いえ"
-	done
-
-UnusedBillsHouseSignText: ; unreferenced
-	text "マサキ<NO>いえ"
 	done
 
 Route25_MapEvents:
@@ -418,7 +406,7 @@ Route25_MapEvents:
 
 	def_bg_events
 	bg_event 45,  5, BGEVENT_READ, BillsHouseSign
-	bg_event  4,  5, BGEVENT_ITEM, Route25HiddenPotion
+	bg_event 24,  7, BGEVENT_ITEM, Route25HiddenMaxRevive
 
 	def_object_events
 	object_event 46,  9, SPRITE_MISTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_25_MISTY_BOYFRIEND
@@ -429,6 +417,5 @@ Route25_MapEvents:
 	object_event 22,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerLassLaura, -1
 	object_event 25,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerCamperLloyd, -1
 	object_event 28, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerLassShannon, -1
-	object_event 31,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerSupernerdPat, -1
-	object_event 37,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TrainerCooltrainermKevin, -1
-	object_event 32,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route25Protein, EVENT_ROUTE_25_PROTEIN
+	object_event 33,  7, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerSupernerdPat, -1
+	object_event 38,  8, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, TrainerCooltrainermKevin, -1

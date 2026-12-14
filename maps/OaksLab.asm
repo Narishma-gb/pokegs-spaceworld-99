@@ -95,7 +95,7 @@ OakLabDexCheckText:
 
 OakLabGoodbyeText:
 	text "ちかくまで　きたら"
-	line "また　かお<WO>みせて　くれ"
+	line "また　かおを　みせて　くれ"
 	done
 
 OakOpenMtSilverText:
@@ -104,17 +104,17 @@ OakOpenMtSilverText:
 	cont "わし<NO>みこんだ　とおりじゃ！"
 
 	para "そうじゃ！　<PLAYER>くんが"
-	line "シロガネやま<NI>はいれるよう"
+	line "シロガネやまに　はいれるよう"
 	cont "てはい　しておこう！"
 
 	para "シロガネやま<WA>やせい　#が"
 	line "たくさんいる　おおきな　やまじゃ！"
 
 	para "ふつう<NO><TRAINER><WA>キケンだから"
-	line "はいれない　よう<NI>しているが"
+	line "はいれない　ように　しているが"
 	cont "<PLAYER>くんなら　だいじょうぶ！"
 
-	para "セキエイこうげん<NI>い<TTE>みなさい"
+	para "セキエイこうげんに　いってみなさい"
 	line "そこから　シロガネやまへ　いけるよ"
 	done
 
@@ -124,7 +124,7 @@ OakNoKantoBadgesText:
 	cont "あつめていない　みたいじゃな"
 
 	para "カントー<NO>ジム　リーダーたちも"
-	line "ジョウト<NI>まけず　おとらず"
+	line "ジョウトに　まけず　おとらず"
 	cont "きょうてき　ぞろい！"
 	cont "ちょうせん　してみて<WA>どうかな？"
 	done
@@ -138,8 +138,8 @@ OakYesKantoBadgesText:
 	cont "ちからと　なる！"
 
 	para "すべて　あつめ　おえたら"
-	line "また　あそび<NI>きなさい"
-	cont "わしから　プレゼント<WO>あげよう！"
+	line "また　あそびに　きなさい"
+	cont "わしから　プレゼントを　あげよう！"
 
 	para "<PLAYER>くん"
 	line "がんばるんじゃ！"
@@ -148,14 +148,14 @@ OakYesKantoBadgesText:
 OaksAssistant1Text:
 	text "はかせ<NO>#こうざ"
 	line "カントーで<WA>ほうそう　してません"
-	cont "ききたいの<NI>ざんねんです"
+	cont "ききたいのに　ざんねんです"
 	done
 
 OaksAssistant2Text:
 	text "<PLAYER>くんが"
-	line "ずかん<WO>つく<TTE>　くれてるので"
+	line "ずかんを　つくって　くれてるので"
 	cont "はかせ<NO>けんきゅうが"
-	cont "はかど<TTE>ますよ！"
+	cont "はかどってますよ！"
 	done
 
 OaksAssistant3Text:
@@ -166,13 +166,13 @@ OaksAssistant3Text:
 	done
 
 OaksLabPoster1Text:
-	text "スタート　ボタン<WO>プシュ！"
+	text "スタート　ボタンを　プシュ！"
 	line "おすと　メニュー<GA>ひらくなり"
 	done
 
 OaksLabPoster2Text:
 	text "セーブするに<WA>#　レポート"
-	line "こまめ<NI>かくと　いいなり"
+	line "こまめに　かくと　いいなり"
 	done
 
 OaksLabTrashcanText:
@@ -180,8 +180,8 @@ OaksLabTrashcanText:
 	done
 
 OaksLabPCText:
-	text "<PC><WO>みると"
-	line "なんと　でんしメール<GA>きてい<TA!>"
+	text "<PC>を　みると"
+	line "なんと　でんしメール<GA>きていた！"
 
 	para "<⋯>　<⋯>　<⋯>"
 
@@ -189,10 +189,10 @@ OaksLabPCText:
 	line "すすんで　いますか？"
 
 	para "<WATASHI><NO>ほうは<⋯>"
-	line "がんば<TTE>いる　さいちゅう　です！"
+	line "がんばっている　さいちゅう　です！"
 
 	para "ところで　<PLAYER>くんが"
-	line "がんば<TTE>いると　うわさ<NI>きいて"
+	line "がんばっていると　うわさに　きいて"
 	cont "とても　うれしいです！"
 
 	para "<⋯>　ワカバタウン　ウツギ　より"
@@ -228,6 +228,6 @@ OaksLab_MapEvents:
 
 	def_object_events
 	object_event  4,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Oak, -1
-	object_event  1,  8, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant1Script, -1
-	object_event  8,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant2Script, -1
-	object_event  1,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, OaksAssistant3Script, -1
+	object_event  1,  8, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksAssistant1Script, -1
+	object_event  8,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksAssistant2Script, -1
+	object_event  1,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OaksAssistant3Script, -1

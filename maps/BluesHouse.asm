@@ -7,118 +7,14 @@ BluesHouse_MapScripts:
 	def_callbacks
 
 DaisyScript:
-	faceplayer
-	opentext
-	readvar VAR_HOUR
-	ifequal 15, .ThreePM
-	writetext DaisyHelloText
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer DaisyText
 
-.ThreePM:
-	checkflag ENGINE_DAISYS_GROOMING
-	iftrue .AlreadyGroomedMon
-	writetext DaisyOfferGroomingText
-	yesorno
-	iffalse .Refused
-	writetext DaisyWhichMonText
-	waitbutton
-	special DaisysGrooming
-	ifequal $0, .Refused
-	ifequal $1, .CantGroomEgg
-	setflag ENGINE_DAISYS_GROOMING
-	writetext DaisyAlrightText
-	waitbutton
-	closetext
-	special FadeOutToWhite
-	playmusic MUSIC_HEAL
-	pause 60
-	special FadeInFromWhite
-	special RestartMapMusic
-	opentext
-	writetext GroomedMonLooksContentText
-	special PlayCurMonCry
-	promptbutton
-	writetext DaisyAllDoneText
-	waitbutton
-	closetext
-	end
-
-.AlreadyGroomedMon:
-	writetext DaisyAlreadyGroomedText
-	waitbutton
-	closetext
-	end
-
-.Refused:
-	writetext DaisyRefusedText
-	waitbutton
-	closetext
-	end
-
-.CantGroomEgg:
-	writetext DaisyCantGroomEggText
-	waitbutton
-	closetext
-	end
-
-DaisyHelloText:
+DaisyText:
 	text "ナナミ『<WATASHI><NO>おとうと"
-	line "トキワ　シティ<NO>ジムリーダーなの"
+	line "トキワ　シティ<NO>ジム　リーダーよ"
 
-	para "しょっちゅう　ジム<WO>るすにして"
-	line "みんな<WO>こまらせてる　みたい"
-	done
-
-DaisyOfferGroomingText:
-	text "ナナミ『いらっしゃい"
-	line "ちょうど　よかったわ！"
-	cont "これから　おちゃ<NO>じかんなの"
-
-	para "あら？　あなた<NO>#"
-	line "すこし　よごれちゃ<TTE>る　みたい！"
-	cont "<WATASHI><GA>けづくろい　しましょうか？"
-	done
-
-DaisyWhichMonText:
-	text "ナナミ『ど<NO>#<NI>する？"
-	done
-
-DaisyAlrightText:
-	text "ナナミ『じゃあ"
-	line "けづくろい　してあげるわね！"
-	done
-
-GroomedMonLooksContentText:
-	text "@"
-	text_ram wStringBuffer3
-	text "は"
-	line "とても　きもちよさそう！"
-	done
-
-DaisyAllDoneText:
-	text "ナナミ『はい！"
-	line "と<TTE>も　きれい<NI>なったわ！"
-
-	para "うふふ"
-	line "かわいい　#ね！"
-	done
-
-DaisyAlreadyGroomedText:
-	text "ナナミ『こ<NO>じかんは"
-	line "まいにち　おちゃ<WO>しているの"
-	cont "また　きてね！"
-	done
-
-DaisyRefusedText:
-	text "ナナミ『けづくろい　しないの？"
-	line "じゃあ　おちゃ<NI>しましょう"
-	done
-
-DaisyCantGroomEggText:
-	text "ナナミ『うふふ！"
-	line "タマゴ<WA>けづくろい　できないわ"
+	para "しょっちゅう　ジムを　るすにして"
+	line "みんなを　こまらせてる　みたい"
 	done
 
 BluesHouse_MapEvents:

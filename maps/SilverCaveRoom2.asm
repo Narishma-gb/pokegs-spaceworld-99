@@ -3,9 +3,6 @@ SilverCaveRoom2_MapScripts:
 
 	def_callbacks
 
-SilverCaveRoom2HiddenMaxPotion:
-	hiddenitem MAX_POTION, EVENT_SILVER_CAVE_ROOM_2_HIDDEN_MAX_POTION
-
 SilverCaveRoom2_MapEvents:
 	db 0, 0 ; filler
 
@@ -18,6 +15,5 @@ SilverCaveRoom2_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 14, 31, BGEVENT_ITEM, SilverCaveRoom2HiddenMaxPotion
 
 	def_object_events

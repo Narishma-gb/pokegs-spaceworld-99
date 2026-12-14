@@ -191,7 +191,7 @@ FastShipWhatIsThisText: ; unreferenced
 	line "これは<⋯>？"
 	done
 
-FastShipReceivedTicleStickText: ; unreferenced
+FastShipReceivedTickleStickText: ; unreferenced
 	text "<PLAYER>は"
 	line "こちょこちょぼうを　てにいれた！"
 	done

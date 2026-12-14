@@ -12,7 +12,7 @@ WhirlIslandLugiaChamberLugiaCallback:
 	iftrue .NoAppear
 	checkitem SILVER_WING
 	iftrue .Appear
-	sjump .NoAppear
+	endcallback
 
 .Appear:
 	appear WHIRLISLANDLUGIACHAMBER_LUGIA
@@ -32,7 +32,6 @@ Lugia:
 	setevent EVENT_FOUGHT_LUGIA
 	checkver
 	iftrue .Silver
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
 	loadwildmon LUGIA, 70
 	startbattle
 	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
@@ -40,8 +39,7 @@ Lugia:
 	end
 
 .Silver:
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
-	loadwildmon LUGIA, 40
+	loadwildmon LUGIA, 50
 	startbattle
 	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
 	reloadmapafterbattle

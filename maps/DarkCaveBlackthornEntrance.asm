@@ -25,29 +25,32 @@ DarkCaveBlackthornEntrancePharmacistScript:
 	closetext
 	end
 
-DarkCaveBlackthornEntranceRevive:
-	itemball REVIVE
+DarkCaveBlackthornEntranceMaxPotion:
+	itemball MAX_POTION
 
 DarkCaveBlackthornEntranceTMSnore:
 	itemball TM_SNORE
 
+DarkCaveBlackthornEntranceHiddenElixer:
+	hiddenitem ELIXER, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_HIDDEN_ELIXER
+
 DarkCaveBlackthornEntrancePharmacistText1:
-	text "うわ！　びっくりし<TA!>"
+	text "うわ！　びっくりした！"
 
-	para "くろいメガネ<WO>かけてるから"
-	line "ぜんぜん　きづかなかっ<TA!>"
+	para "くろいメガネを　かけてるから"
+	line "ぜんぜん　きづかなかった！"
 
-	para "ここで　なにしてるか<TTE>？"
+	para "ここで　なにしてるかって？"
 
 	para "まあ　いいじゃないか"
-	line "きみにも　くろいメガネ<WO>あげるから"
-	cont "き<NI>しないでよ"
+	line "きみにも　くろいメガネを　あげるから"
+	cont "きに　しないでよ"
 	done
 
 DarkCaveBlackthornEntrancePharmacistText2:
 	text "くろいメガネ<⋯>"
-	line "#<NI>もたせると　あくタイプの"
-	cont "わざ<NO><KOUGEKI>りょく<GA>あがるんだ"
+	line "#に　もたせると　あくタイプの"
+	cont "わざ<NO>こうげきりょく<GA>あがるんだ"
 	done
 
 DarkCaveBlackthornEntrance_MapEvents:
@@ -60,8 +63,9 @@ DarkCaveBlackthornEntrance_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event 11, 11, BGEVENT_ITEM, DarkCaveBlackthornEntranceHiddenElixer
 
 	def_object_events
 	object_event  7,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveBlackthornEntrancePharmacistScript, -1
-	object_event 21, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceRevive, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_REVIVE
+	object_event 21, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceMaxPotion, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_MAX_POTION
 	object_event  7, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceTMSnore, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_TM_SNORE

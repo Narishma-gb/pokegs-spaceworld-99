@@ -4,7 +4,6 @@
 	const VICTORYROAD_POKE_BALL2
 	const VICTORYROAD_POKE_BALL3
 	const VICTORYROAD_POKE_BALL4
-	const VICTORYROAD_POKE_BALL5
 
 VictoryRoad_MapScripts:
 	def_scene_scripts
@@ -94,20 +93,17 @@ VictoryRoadRivalNext:
 	closetext
 	end
 
-VictoryRoadTMEarthquake:
-	itemball TM_EARTHQUAKE
-
 VictoryRoadMaxRevive:
 	itemball MAX_REVIVE
-
-VictoryRoadFullRestore:
-	itemball FULL_RESTORE
 
 VictoryRoadFullHeal:
 	itemball FULL_HEAL
 
-VictoryRoadXSpecial:
-	itemball X_SPECIAL
+VictoryRoadRareCandy:
+	itemball RARE_CANDY
+
+VictoryRoadFullRestore:
+	itemball FULL_RESTORE
 
 VictoryRoadHiddenMaxPotion:
 	hiddenitem MAX_POTION, EVENT_VICTORY_ROAD_HIDDEN_MAX_POTION
@@ -173,7 +169,7 @@ VictoryRoadRivalBeforeText:
 	para "いままで<NO>オレと　おもうなよ！"
 
 	para "さいこう　さいきょうの"
-	line "#<WO>てにいれ<TA!>"
+	line "#を　てにいれた！"
 	cont "オレに<WA>だれも　かてないぜ！"
 
 	para "<PLAYER>！"
@@ -185,10 +181,10 @@ VictoryRoadRivalDefeatText:
 
 	para "ぜんりょくで　たたかったのに<⋯>"
 
-	para "おまえ<GA>も<TTE>いて"
-	line "オレ<NI>ない　もの<⋯>"
+	para "おまえ<GA>もっていて"
+	line "オレに　ない　もの<⋯>"
 
-	para "あ<NO>ドラゴンつかい<NI>いわれたこと"
+	para "あ<NO>ドラゴンつかいに　いわれたこと"
 	line "なんとなく　わかったかもな<⋯>"
 	done
 
@@ -200,7 +196,7 @@ VictoryRoadRivalAfterText:
 
 	para "いま<NO>オレ<GA>かてない　りゆう"
 	line "きっと　みつけだして　つよくなる"
-	cont "そして　おまえ<NI>いどむ"
+	cont "そして　おまえに　いどむ"
 
 	para "そのとき<WA>もてる　ちから"
 	line "すべて　だして　まかしてやるさ"
@@ -241,8 +237,7 @@ VictoryRoad_MapEvents:
 
 	def_object_events
 	object_event 18, 13, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_VICTORY_ROAD
-	object_event  3, 28, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadTMEarthquake, EVENT_VICTORY_ROAD_TM_EARTHQUAKE
-	object_event 12, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadMaxRevive, EVENT_VICTORY_ROAD_MAX_REVIVE
-	object_event 18, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullRestore, EVENT_VICTORY_ROAD_FULL_RESTORE
-	object_event 15, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullHeal, EVENT_VICTORY_ROAD_FULL_HEAL
-	object_event  7, 38, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadXSpecial, EVENT_VICTORY_ROAD_X_SPECIAL
+	object_event  3, 28, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadMaxRevive, EVENT_VICTORY_ROAD_MAX_REVIVE
+	object_event 12, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullHeal, EVENT_VICTORY_ROAD_FULL_HEAL
+	object_event 18, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadRareCandy, EVENT_VICTORY_ROAD_RARE_CANDY
+	object_event 15, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullRestore, EVENT_VICTORY_ROAD_FULL_RESTORE

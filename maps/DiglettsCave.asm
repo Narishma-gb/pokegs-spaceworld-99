@@ -9,12 +9,12 @@ DiglettsCave_MapScripts:
 DiglettsCavePokefanMScript:
 	jumptextfaceplayer DiglettsCavePokefanMText
 
-DiglettsCaveHiddenMaxRevive:
-	hiddenitem MAX_REVIVE, EVENT_DIGLETTS_CAVE_HIDDEN_MAX_REVIVE
+DiglettsCaveHiddenXSpeed:
+	hiddenitem X_SPEED, EVENT_DIGLETTS_CAVE_HIDDEN_X_SPEED
 
 DiglettsCavePokefanMText:
 	text "つちのなか　から　ディグダが"
-	line "たくさん　とびだしてき<TA!>"
+	line "たくさん　とびだしてきた！"
 	cont "あー　びっくり　したー！"
 	done
 
@@ -32,7 +32,7 @@ DiglettsCave_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  6, 11, BGEVENT_ITEM, DiglettsCaveHiddenMaxRevive
+	bg_event  6, 11, BGEVENT_ITEM, DiglettsCaveHiddenXSpeed
 
 	def_object_events
 	object_event  3, 31, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DiglettsCavePokefanMScript, -1

@@ -3,11 +3,11 @@ UndergroundPath_MapScripts:
 
 	def_callbacks
 
-UndergroundPathHiddenFullRestore:
-	hiddenitem FULL_RESTORE, EVENT_UNDERGROUND_PATH_HIDDEN_FULL_RESTORE
-
 UndergroundPathHiddenXSpecial:
 	hiddenitem X_SPECIAL, EVENT_UNDERGROUND_PATH_HIDDEN_X_SPECIAL
+
+UndergroundPathHiddenNugget:
+	hiddenitem NUGGET, EVENT_UNDERGROUND_PATH_HIDDEN_NUGGET
 
 UndergroundPath_MapEvents:
 	db 0, 0 ; filler
@@ -19,7 +19,7 @@ UndergroundPath_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  9, BGEVENT_ITEM, UndergroundPathHiddenFullRestore
-	bg_event  1, 19, BGEVENT_ITEM, UndergroundPathHiddenXSpecial
+	bg_event  3,  9, BGEVENT_ITEM, UndergroundPathHiddenXSpecial
+	bg_event  1, 19, BGEVENT_ITEM, UndergroundPathHiddenNugget
 
 	def_object_events

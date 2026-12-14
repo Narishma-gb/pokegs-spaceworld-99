@@ -37,9 +37,6 @@ MagikarpLengthRaterScript:
 	end
 
 .AskedForMagikarp:
-	setval MAGIKARP
-	special FindPartyMonThatSpecies
-	iffalse .ClearedRocketHideout
 	writetext MagikarpLengthRaterText_YouHaveAMagikarp
 	waitbutton
 	special CheckMagikarpLength
@@ -92,7 +89,7 @@ MagikarpHouseBookshelf:
 MagikarpLengthRaterText_LakeOfRageHistory:
 	text "こ<NO>いかりのみずうみ　は"
 	line "ギャラドス<GA>あばれたあと<NO>あなに"
-	cont "あまみず<GA>たま<TTE>　できた<TTE>よ"
+	cont "あまみず<GA>たまって　できたってよ"
 
 	para "じいさん<NO>じいさん<NO>そのまた"
 	line "じいさん<NO>はなし　だけどな"
@@ -112,19 +109,19 @@ MagikarpLengthRaterText_MenInBlack:
 
 MagikarpLengthRaterText_WorldsLargestMagikarp:
 	text "いやあ　いかりのみずうみ"
-	line "むかしのよう<NI>いき<NO>いい"
-	cont "コイキング<GA>つれるよう<NI>なった"
+	line "むかしのように　いき<NO>いい"
+	cont "コイキング<GA>つれるように　なった"
 
 	para "これで　せかいいち"
-	line "おおきな　コイキング<WO>みるという"
+	line "おおきな　コイキングを　みるという"
 	cont "ゆめ<GA>はたせそうだ"
 
-	para "キミ<WA>つりざお　も<TTE>る？"
-	line "よかったら　てつだ<TTE>くれたまえ"
+	para "キミ<WA>つりざお　もってる？"
+	line "よかったら　てつだってくれたまえ"
 	done
 
 MagikarpLengthRaterText_YouHaveAMagikarp:
-	text "おっ　コイキング<WO>も<TTE>いるのか"
+	text "おっ　コイキングを　もっているのか"
 	line "で<WA>じまん<NO>コイキング"
 	cont "みせて　もらうよ！"
 	done
@@ -132,8 +129,8 @@ MagikarpLengthRaterText_YouHaveAMagikarp:
 MagikarpLengthRaterText_Memento:
 	text "こいつ<WA>みごと！"
 
-	para "きみ<NO>うでまえ<NI>だつぼう　だな"
-	line "きねん<NI>これ<WO>も<TTE>いきなさい"
+	para "きみ<NO>うでまえに　だつぼう　だな"
+	line "きねんに　これを　もっていきなさい"
 	done
 
 MagikarpLengthRaterText_Bonus:
@@ -144,7 +141,7 @@ MagikarpLengthRaterText_Bonus:
 MagikarpLengthRaterText_TooShort:
 	text "こいつ<WA>みごと！"
 
-	para "といいたい<GA>まえ<NI>つったほうが"
+	para "といいたい<GA>まえに　つったほうが"
 	line "おおも<NO>だったな"
 	done
 

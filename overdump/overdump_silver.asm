@@ -666,3 +666,10 @@ Overdump_MailItems:
 	db MUSIC_MAIL
 	db MIRAGE_MAIL
 	db -1
+
+
+SECTION "Bank 2f Overdump", ROMX[$7fed], BANK[47]
+
+; partial overdump of OaksLab_MapEvents
+	db $7f ; HIGH(OaksAssistant3Script)
+	dw -1

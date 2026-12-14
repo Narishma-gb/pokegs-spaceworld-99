@@ -2,6 +2,7 @@ DEF ROUTE43GATE_TOLL EQU 1000
 
 	object_const_def
 	const ROUTE43GATE_OFFICER
+	const ROUTE43GATE_COOLTRAINER_M
 	const ROUTE43GATE_ROCKET1
 	const ROUTE43GATE_ROCKET2
 
@@ -11,7 +12,6 @@ Route43Gate_MapScripts:
 	scene_script Route43GateNoopScene,            SCENE_ROUTE43GATE_NOOP
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, Route43GateCheckIfRocketsCallback
 
 Route43GateRocketShakedownScene:
 	sdefer Route43GateRocketTakeoverScript
@@ -20,18 +20,7 @@ Route43GateRocketShakedownScene:
 Route43GateNoopScene:
 	end
 
-Route43GateCheckIfRocketsCallback:
-	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .NoRockets
-	setmapscene ROUTE_43, 0 ; Route 43 does not have a scene variable
-	endcallback
-
-.NoRockets:
-	setmapscene ROUTE_43, 1 ; Route 43 does not have a scene variable
-	endcallback
-
 Route43GateRocketTakeoverScript:
-	playmusic MUSIC_ROCKET_ENCOUNTER
 	readvar VAR_FACING
 	ifequal DOWN, RocketScript_Southbound
 	ifequal UP, RocketScript_Northbound
@@ -68,7 +57,6 @@ RocketScript_ShakeDownSouth:
 	applymovement ROUTE43GATE_ROCKET1, Rocket1Script_LetsYouPassSouth
 	applymovement ROUTE43GATE_ROCKET2, Rocket2Script_LetsYouPassSouth
 	setscene SCENE_ROUTE43GATE_NOOP
-	special RestartMapMusic
 	end
 
 RocketScript_Northbound:
@@ -100,11 +88,13 @@ RocketScript_ShakeDownNorth:
 	applymovement ROUTE43GATE_ROCKET2, Rocket2Script_LetsYouPassNorth
 	applymovement ROUTE43GATE_ROCKET1, Rocket1Script_LetsYouPassNorth
 	setscene SCENE_ROUTE43GATE_NOOP
-	special RestartMapMusic
 	end
 
 RocketScript_MakingABundle:
 	jumptextfaceplayer RocketText_MakingABundle
+
+CooltrainerMScript_Fisherman:
+	jumptextfaceplayer CooltrainerMText_Fisherman
 
 OfficerScript_GuardWithSludgeBomb:
 	faceplayer
@@ -196,7 +186,7 @@ RocketText_TollFee:
 	text "おっと！"
 
 	para "こちら<NO>つうこうりょうは"
-	line "{d:ROUTE43GATE_TOLL}円と　な<TTE>いますです"
+	line "{d:ROUTE43GATE_TOLL}円と　なっていますです"
 	done
 
 RocketText_ThankYou:
@@ -209,27 +199,36 @@ RocketText_AllYouGot:
 
 RocketText_MakingABundle:
 	text "へへへ　いかりのみずうみで"
-	line "おかしな　こと<GA>おきてるから<TTE>"
+	line "おかしな　こと<GA>おきてるからって"
 	cont "とおる　やつ　ばかりで　もうかるよ！"
 	done
 
+CooltrainerMText_Fisherman:
+	text "みずうみ<NO>ほとり<NO>つりびと"
+	line "せかいいち<NO>コイキングを"
+	cont "みたいんだってさ"
+
+	para "おおきな　コイキング　みせたら"
+	line "きねんに　なにか　もらえるってさ"
+	done
+
 OfficerText_FoundTM:
-	text "いきなり　くろずくめ<NO>やつらに"
+	text "いきなり　くろづくめ<NO>やつらに"
 	line "おいだされて　たいへん　だったよ"
 
-	para "こんな<NO>のこ<TTE>いたけど"
+	para "こんな<NO>のこっていたけど"
 	line "なんだか　きみ<GA>わるいから"
-	cont "きみ　よかったら　も<TTE>い<TTE>よ"
+	cont "きみ　よかったら　もっていってよ"
 	done
 
 Text_ReceivedTM30: ; unreferenced
 	text "<PLAYER>は"
-	line "<TM>３０<WO>もらっ<TA!>"
+	line "<TM>３０を　もらった！"
 	done
 
 OfficerText_AvoidGrass:
 	text "こ<NO>ゲートは"
-	line "くさむら<WO>よけて　あるきたい"
+	line "くさむらを　よけて　あるきたい"
 	cont "ひと<NO>ため<NO>ゲートなんだよ"
 	done
 
@@ -247,6 +246,7 @@ Route43Gate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OfficerScript_GuardWithSludgeBomb, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficerScript_GuardWithSludgeBomb, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event  6,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CooltrainerMScript_Fisherman, EVENT_LAKE_OF_RAGE_CIVILIANS
 	object_event  2,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketScript_MakingABundle, EVENT_ROUTE_43_GATE_ROCKETS
 	object_event  7,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketScript_MakingABundle, EVENT_ROUTE_43_GATE_ROCKETS

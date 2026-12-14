@@ -35,13 +35,13 @@ RedsHouse1FBookshelf:
 RedsMomText1:
 	text "こんにちは！"
 
-	para "レッド<WA>ずっと　たび<NI>い<TTE>るの"
+	para "レッド<WA>ずっと　たびに　いってるの"
 	line "もう　ずっと　れんらくを"
 	cont "よこさないのよ"
-	cont "どこで　なに<WO>してるのやら<⋯>"
+	cont "どこで　なにを　してるのやら<⋯>"
 
 	para "たより<GA>ないのは"
-	line "げんきな　しょうこ　<TTE>　いうけど"
+	line "げんきな　しょうこ　って　いうけど"
 	cont "やっぱり　しんぱい　よね"
 	done
 
@@ -52,7 +52,7 @@ RedsMomText2:
 
 RedsHouse1FTVText:
 	text "ジョウトで<WA>みたこと　ない"
-	line "ばんぐみ<WO>ほうそう　してる<⋯>！"
+	line "ばんぐみを　ほうそう　してる<⋯>！"
 	done
 
 RedsHouse1F_MapEvents:

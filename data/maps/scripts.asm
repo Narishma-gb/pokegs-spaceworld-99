@@ -293,13 +293,16 @@ INCLUDE "maps/CianwoodPharmacy.asm"
 INCLUDE "maps/CianwoodPhotoStudio.asm"
 INCLUDE "maps/CianwoodLugiaSpeechHouse.asm"
 
-/*
-INCLUDE "maps/SilverCaveOutside.asm"
-INCLUDE "maps/Route4.asm"
-INCLUDE "maps/Route10North.asm"
-INCLUDE "maps/Route6.asm"
 
-INCLUDE "maps/CianwoodCity.asm"
+SECTION "Map Scripts 9", ROMX
+
+INCLUDE "maps/CherrygroveCity.asm"
+INCLUDE "maps/AzaleaTown.asm"
+INCLUDE "maps/LakeOfRage.asm"
+INCLUDE "maps/Route35.asm"
+INCLUDE "maps/Route36.asm"
+INCLUDE "maps/Route46.asm"
+INCLUDE "maps/Route25.asm"
 INCLUDE "maps/WhirlIslandNW.asm"
 INCLUDE "maps/WhirlIslandNE.asm"
 INCLUDE "maps/WhirlIslandSW.asm"
@@ -317,17 +320,6 @@ INCLUDE "maps/DarkCaveBlackthornEntrance.asm"
 INCLUDE "maps/DragonsDen1F.asm"
 INCLUDE "maps/DragonsDenB1F.asm"
 INCLUDE "maps/TohjoFalls.asm"
-
-
-SECTION "Map Scripts 9", ROMX
-
-INCLUDE "maps/CherrygroveCity.asm"
-INCLUDE "maps/AzaleaTown.asm"
-INCLUDE "maps/LakeOfRage.asm"
-INCLUDE "maps/Route35.asm"
-INCLUDE "maps/Route36.asm"
-INCLUDE "maps/Route11.asm"
-INCLUDE "maps/Route25.asm"
 INCLUDE "maps/DiglettsCave.asm"
 INCLUDE "maps/MountMoon.asm"
 INCLUDE "maps/UndergroundPath.asm"
@@ -344,6 +336,14 @@ INCLUDE "maps/RedsHouse1F.asm"
 INCLUDE "maps/RedsHouse2F.asm"
 INCLUDE "maps/BluesHouse.asm"
 INCLUDE "maps/OaksLab.asm"
+
+/*
+INCLUDE "maps/SilverCaveOutside.asm"
+INCLUDE "maps/Route4.asm"
+INCLUDE "maps/Route10North.asm"
+INCLUDE "maps/Route6.asm"
+INCLUDE "maps/CianwoodCity.asm"
+INCLUDE "maps/Route11.asm"
 
 
 SECTION "Map Scripts 10", ROMX
@@ -399,7 +399,6 @@ INCLUDE "maps/SeafoamGym.asm"
 SECTION "Map Scripts 12", ROMX
 
 INCLUDE "maps/Route33.asm"
-INCLUDE "maps/Route46.asm"
 INCLUDE "maps/Route1.asm"
 INCLUDE "maps/PalletTown.asm"
 INCLUDE "maps/Route21.asm"

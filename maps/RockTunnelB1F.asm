@@ -8,17 +8,22 @@ RockTunnelB1F_MapScripts:
 
 	def_callbacks
 
-RockTunnelB1FIron:
-	itemball IRON
+RockTunnelB1FEther:
+	itemball ETHER
 
-RockTunnelB1FPPUp:
-	itemball PP_UP
+RockTunnelB1FMaxEther:
+	itemball MAX_ETHER
 
-RockTunnelB1FRevive:
-	itemball REVIVE
+RockTunnelB1FElixer:
+	itemball ELIXER
 
-RockTunnelB1FHiddenMaxPotion:
-	hiddenitem MAX_POTION, EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
+RockTunnelB1FHiddenMaxEther:
+	hiddenitem MAX_ETHER, EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_ETHER
+
+RockTunnelB1FHiddenNugget:
+; bug: overload
+DEF EVENT_ROCK_TUNNEL_B1F_HIDDEN_NUGGET EQU EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_ETHER
+	hiddenitem NUGGET, EVENT_ROCK_TUNNEL_B1F_HIDDEN_NUGGET
 
 RockTunnelB1F_MapEvents:
 	db 0, 0 ; filler
@@ -32,9 +37,10 @@ RockTunnelB1F_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  4, 14, BGEVENT_ITEM, RockTunnelB1FHiddenMaxPotion
+	bg_event  4, 14, BGEVENT_ITEM, RockTunnelB1FHiddenMaxEther
+	bg_event 12,  7, BGEVENT_ITEM, RockTunnelB1FHiddenNugget
 
 	def_object_events
-	object_event  7, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FIron, EVENT_ROCK_TUNNEL_B1F_IRON
-	object_event  6, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FPPUp, EVENT_ROCK_TUNNEL_B1F_PP_UP
-	object_event 15,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FRevive, EVENT_ROCK_TUNNEL_B1F_REVIVE
+	object_event  7, 25, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FEther, EVENT_ROCK_TUNNEL_B1F_ETHER
+	object_event  6, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FMaxEther, EVENT_ROCK_TUNNEL_B1F_MAX_ETHER
+	object_event 15,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, RockTunnelB1FElixer, EVENT_ROCK_TUNNEL_B1F_ELIXER

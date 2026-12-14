@@ -10,10 +10,8 @@ RedsHouse2FPCScript:
 	jumptext RedsHouse2FPCText
 
 RedsHouse2FN64Text:
-	text "<PLAYER>は"
-	line "ロクヨン<WO>してる！"
-	cont "<⋯>　<⋯>　よし！"
-	cont "そろそろ　でかけよう！"
+	text "<⋯>　<⋯>　<⋯>"
+	line "ふるい　ゲームき　だ！"
 	done
 
 RedsHouse2FPCText:

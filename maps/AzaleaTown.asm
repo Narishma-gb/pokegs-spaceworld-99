@@ -207,14 +207,14 @@ AzaleaTownRivalBeforeText:
 	text "<⋯>　ききたいこと<GA>ある"
 
 	para "<⋯>　<ROCKET>が"
-	line "ふっかつ　してる<TTE>　ほんとか？"
+	line "ふっかつ　してるって　ほんとか？"
 
-	para "な<NI>おまえ<GA>たおした　だ<TTE>？"
+	para "なに　おまえ<GA>たおした　だって？"
 	line "ウソ　いうなよな"
 
 	para "<⋯>　ほんとかよ？"
 	line "じゃあ　そ<NO>じつりょく"
-	cont "オレ<NI>みせてみろ"
+	cont "オレに　みせてみろ"
 	done
 
 AzaleaTownRivalWinText:
@@ -239,8 +239,8 @@ AzaleaTownRivalAfterText:
 	para "<ROCKET>も　おなじ"
 
 	para "ひとり　ひとり<WA>よわいくせに"
-	line "あつま<TTE>　えらそう<NI>する　やつら"
-	cont "ぜったい<NI>ゆるせない"
+	line "あつまって　えらそうに　する　やつら"
+	cont "ぜったいに　ゆるせない"
 
 	para "<⋯>　おまえ<WA>じゃま　するなよ"
 	line "よわい　やつ<GA>うろちょろ　してると"
@@ -255,17 +255,17 @@ AzaleaTownRivalLossText:
 AzaleaTownRocket1Text:
 	text "なか<WA>あぶないからな"
 	line "こうして　だれも　はいらないよう"
-	cont "みは<TTE>いるのだよ"
+	cont "みはっているのだよ"
 
-	para "くー　おれ<TTE>　いいひと？"
+	para "くー　おれって　いいひと？"
 	done
 
 AzaleaTownRocket2Text:
-	text "きみ　ヤドンのシッポ<TTE>　し<TTE>る？"
+	text "きみ　ヤドンのシッポって　しってる？"
 	line "ウワサだけど　おいしい　らしいね"
 
 	para "こんな　いいこと　おしえる　なんて"
-	line "くー　おれ<TTE>　いいひと？"
+	line "くー　おれって　いいひと？"
 	done
 
 AzaleaTownGrampsTextBefore:
@@ -276,26 +276,26 @@ AzaleaTownGrampsTextBefore:
 	done
 
 AzaleaTownGrampsTextAfter:
-	text "ヤドン<GA>もど<TTE>きたよ"
+	text "ヤドン<GA>もどってきたよ"
 	line "まあ　のんびりや<NO>ヤドンのことだし"
 	cont "どこかで　のんびり　してただけかもな"
 	done
 
 AzaleaTownTeacherText:
 	text "あなたも　ガンテツさんに"
-	line "ボール<WO>つく<TTE>もらい<NI>きたの？"
+	line "ボールを　つくってもらいに　きたの？"
 	cont "おおいのよね　そういう　ひと"
 	done
 
 AzaleaTownYoungsterText:
-	text "ヒワダ<NO>まち<WO>ぬけると"
+	text "ヒワダ<NO>まちを　ぬけると"
 	line "ウバメ<NO>もり"
 
 	para "でも　ほそい　き<GA>じゃまして"
-	line "さき<NI>すすめない"
+	line "さきに　すすめない"
 
 	para "スミしょくにん<NO>#なら"
-	line "き<WO>きる　わざ<WO>おぼえてるけどね"
+	line "きを　きる　わざを　おぼえてるけどね"
 	done
 
 AzaleaTownSlowpokeText1:
@@ -315,7 +315,7 @@ WoosterText:
 AzaleaTownSignText:
 	text "<KOKO_WA>ヒワダ　タウン"
 	line "#と　ひとが"
-	cont "とも<NI>なかよく　くらす　まち"
+	cont "ともに　なかよく　くらす　まち"
 	done
 
 KurtsHouseSignText:
@@ -333,13 +333,13 @@ SlowpokeWellSignText:
 	line "べつめい　あめふらし<NO>いど"
 
 	para "こ<NO>ちほうでは"
-	line "ヤドン<GA>あくび<WO>するたびに"
+	line "ヤドン<GA>あくびを　するたびに"
 	cont "あめ<GA>ふると　しんじられています"
 
 	para "じっさい　４００ねんまえの"
-	line "ひでりのとき　みんな<WO>すくったのは"
-	cont "ヤドン<GA>あくび<WO>したからだと"
-	cont "とうじ<NO>きろく<NI>のこされています"
+	line "ひでりのとき　みんなを　すくったのは"
+	cont "ヤドン<GA>あくびを　したからだと"
+	cont "とうじ<NO>きろくに　のこされています"
 	done
 
 CharcoalKilnSignText:
@@ -347,7 +347,7 @@ CharcoalKilnSignText:
 	done
 
 AzaleaTownIlexForestSignText:
-	text "ゲート<WO>ぬけると　ウバメのもり"
+	text "ゲートを　ぬけると　ウバメのもり"
 	done
 
 AzaleaTown_MapEvents:

@@ -268,19 +268,19 @@ WeirdTreeMovement_Flee:
 
 UseSquirtbottleText:
 	text "おかしな　き　だ！"
-	line "ゼニガメじょうろ<WO>つかいますか？"
+	line "ゼニガメじょうろを　つかいますか？"
 	done
 
 UsedSquirtbottleText:
 	text "<PLAYER>は"
-	line "ゼニガメじょうろ<WO>つかっ<TA!>"
+	line "ゼニガメじょうろを　つかった！"
 	done
 
 SudowoodoAttackedText:
 	text "おかしな　きは"
-	line "ゼニガメじょうろ<WO>いやが<TTE>る！"
+	line "ゼニガメじょうろを　いやがってる！"
 
-	para "おかしな　き<GA>おそいかか<TTE>き<TA!>"
+	para "おかしな　き<GA>おそいかかってきた！"
 	done
 
 RockSmashGuyText1:
@@ -288,7 +288,7 @@ RockSmashGuyText1:
 
 	para "わい<NO>キョーレツな　ぶちかまし　で"
 	line "き　<NO>１ぽんや　２ほん　ぽっきりと"
-	cont "へしお<TTE>　やろうと　おもったが<⋯>"
+	cont "へしおって　やろうと　おもったが<⋯>"
 
 	para "ダメだったで　ごわす！"
 	line "むねんで　ごわす！"
@@ -299,12 +299,12 @@ RockSmashGuyText2:
 	line "かたづけて　くれたで　ごわすか？"
 
 	para "おそれ　いったで　ごわす！"
-	line "これ<WO>あげるで　ごわす！"
+	line "これを　あげるで　ごわす！"
 	done
 
 Text_ReceivedTM08: ; unreferenced
 	text "<PLAYER>は"
-	line "<TM>０８<WO>もらっ<TA!>"
+	line "<TM>０８を　もらった！"
 	done
 
 RockSmashGuyText3:
@@ -317,8 +317,8 @@ RockSmashGuyText3:
 	done
 
 Route36LassText:
-	text "おかしな　き<GA>はえちゃ<TTE>"
-	line "コガネ<NI>おかいもの<NI>いけないの"
+	text "おかしな　き<GA>はえちゃって"
+	line "コガネに　おかいものに　いけないの"
 	cont "だれか　なんとか　してほしいわ"
 	done
 
@@ -338,8 +338,8 @@ PsychicMarkBeatenText:
 	done
 
 PsychicMarkAfterBattleText:
-	text "あいて<NO>かんがえ<WO>よんで"
-	line "<KOUGEKI>　できりゃ　つよいんだけどな"
+	text "あいて<NO>かんがえを　よんで"
+	line "こうげき　できりゃ　つよいんだけどな"
 	done
 
 SchoolboyAlan1SeenText:
@@ -361,9 +361,9 @@ SchoolboyAlanBooksText:
 	done
 
 MeetArthurText:
-	text "モクオ『キミ　だれ？"
+	text "もくお『キミ　だれ？"
 
-	para "オレ<WA>もくようび<NO>モクオ"
+	para "オレ<WA>もくようび<NO>もくお"
 	done
 
 ArthurGivesGiftText:
@@ -371,21 +371,21 @@ ArthurGivesGiftText:
 	done
 
 ArthurGaveGiftText:
-	text "モクオ『いわタイプ<NO>わざをつかえる"
-	line "#<NI>もたせて　みなよ"
+	text "もくお『いわタイプ<NO>わざをつかえる　"
+	line "#に　もたせて　みなよ"
 
 	para "いわタイプ<NO>わざの"
-	line "<KOUGEKI>りょく<GA>あがるからさ"
+	line "こうげきりょく<GA>あがるからさ"
 	done
 
 ArthurThursdayText:
-	text "モクオ『オレは"
-	line "もくようび<NO>モクオ！"
+	text "もくお『オレは"
+	line "もくようび<NO>もくお！"
 	cont "７にんきょうだい<NO>じなん　さ！"
 	done
 
 ArthurNotThursdayText:
-	text "モクオ『きょう<WA>もくようびじゃ"
+	text "もくお『きょう<WA>もくようびじゃ"
 	line "ないのか<⋯>"
 	cont "ざんねんだな"
 	done
@@ -406,18 +406,18 @@ Route36TrainerTips1Text:
 	line "つよさ<WA>いろいろ"
 
 	para "さいしょ<WA>ほとんど　おなじでも"
-	line "そだつうち<NI>おおきく　かわります"
+	line "そだつうちに　おおきく　かわります"
 	done
 
 Route36TrainerTips2Text:
 	text "おとくな　けいじばん！"
 
 	para "あなをほる　という"
-	line "わざ<WO>つかうと　いっしゅんで"
+	line "わざを　つかうと　いっしゅんで"
 	cont "いりぐち　まで　もどれます"
 
-	para "どうくつなど<WO>たんけん　するとき"
-	line "そ<NO>わざ<WO>おぼえた　#が"
+	para "どうくつなどを　たんけん　するとき"
+	line "そ<NO>わざを　おぼえた　#が"
 	cont "１ぴき　いると　べんりかも"
 	done
 
@@ -440,7 +440,7 @@ Route36_MapEvents:
 
 	def_object_events
 	object_event 20, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPsychicMark, -1
-	object_event 31, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerSchoolboyAlan1, -1
+	object_event 27, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyAlan1, -1
 	object_event 35,  9, SPRITE_WEIRD_TREE, SPRITEMOVEDATA_SUDOWOODO, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SudowoodoScript, EVENT_ROUTE_36_SUDOWOODO
 	object_event 51,  8, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route36LassScript, -1
 	object_event 44,  9, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route36RockSmashGuyScript, -1
