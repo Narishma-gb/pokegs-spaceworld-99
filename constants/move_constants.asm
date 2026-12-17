@@ -287,5 +287,4 @@ DEF BATTLE_AFTERANIMS EQU const_value
 	const ANIM_PLAYER_DAMAGE     ; 112
 	const ANIM_WOBBLE            ; 113
 	const ANIM_SHAKE             ; 114
-	const ANIM_HIT_CONFUSION     ; 115
 DEF NUM_BATTLE_ANIMS EQU const_value - 1

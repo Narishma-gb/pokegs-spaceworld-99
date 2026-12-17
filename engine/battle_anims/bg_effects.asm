@@ -2759,12 +2759,12 @@ BGEffect_CheckFlyDigStatus:
 	xor [hl]
 	jr nz, .player
 	ld a, [wEnemySubStatus3] ; EnemySubStatus3
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	bit SUBSTATUS_FLYING, a
 	ret
 
 .player
 	ld a, [wPlayerSubStatus3] ; PlayerSubStatus3
-	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	bit SUBSTATUS_FLYING, a
 	ret
 
 BattleBGEffects_CheckSGB:

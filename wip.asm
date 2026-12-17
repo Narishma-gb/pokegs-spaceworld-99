@@ -62,12 +62,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 	dr MapGroupPointers, $40e5
 
 
-SECTION "rom50", ROMX[$4000], BANK[50]
-; ROM $32 : $C8000 - $CBFFF
-BattleAnimations::
-	dr LoadPoisonBGPals, $7c2f
-
-
 SECTION "rom51", ROMX[$4000], BANK[51]
 ; ROM $33 : $CC000 - $CFFFF
 ClearBattleAnims::
@@ -77,7 +71,9 @@ BattleAnimCommands::
 	dr PlayBattleAnim, $4001
 	dr BattleAnimCmd_RaiseSub, $44cc
 	dr BattleAnimCmd_MinimizeOpp, $4551
+	dr QueueBattleAnimation, $47c3
 	dr BattleAnim_Sine_e, $6561
+	dr BattleAnim_Cosine_e, $6567
 
 
 ;SECTION "rom52", ROMX[$4000], BANK[52]

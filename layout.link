@@ -145,8 +145,8 @@ ROMX $30
 	"Sprites 1"
 ROMX $31
 	"Sprites 2"
-; ROMX $32
-; 	"bank32"
+ROMX $32
+	"bank32"
 ; 	"The End"
 ; ROMX $33
 ; 	"Move Animations"

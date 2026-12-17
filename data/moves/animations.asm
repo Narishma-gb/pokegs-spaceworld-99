@@ -281,7 +281,6 @@ BattleAnimations::
 	dw BattleAnim_PlayerDamage
 	dw BattleAnim_Wobble
 	dw BattleAnim_Shake
-	dw BattleAnim_HitConfusion
 	assert_table_length NUM_BATTLE_ANIMS + 1
 
 BattleAnim_Dummy:
@@ -489,7 +488,7 @@ BattleAnimSub_Return:
 
 BattleAnim_Confused:
 	anim_1gfx BATTLE_ANIM_GFX_STATUS
-	anim_sound 0, 0, SFX_KINESIS
+	anim_sound 0, 1, SFX_KINESIS
 	anim_obj BATTLE_ANIM_OBJ_CHICK, 44, 56, $15
 	anim_obj BATTLE_ANIM_OBJ_CHICK, 44, 56, $aa
 	anim_obj BATTLE_ANIM_OBJ_CHICK, 44, 56, $bf
@@ -558,11 +557,11 @@ BattleAnim_Par:
 	anim_ret
 
 BattleAnim_InLove:
-	anim_1gfx BATTLE_ANIM_GFX_OBJECTS
-	anim_sound 0, 0, SFX_LICK
+	anim_1gfx BATTLE_ANIM_GFX_MISC
+	anim_sound 0, 1, SFX_LICK
 	anim_obj BATTLE_ANIM_OBJ_HEART, 64, 76, $0
 	anim_wait 32
-	anim_sound 0, 0, SFX_LICK
+	anim_sound 0, 1, SFX_LICK
 	anim_obj BATTLE_ANIM_OBJ_HEART, 36, 72, $0
 	anim_wait 32
 	anim_ret
@@ -598,13 +597,6 @@ BattleAnim_InWhirlpool:
 	anim_loop 6, .loop
 	anim_incbgeffect BATTLE_BG_EFFECT_WHIRLPOOL
 	anim_wait 1
-	anim_ret
-
-BattleAnim_HitConfusion:
-	anim_1gfx BATTLE_ANIM_GFX_HIT
-	anim_sound 0, 0, SFX_POUND
-	anim_obj BATTLE_ANIM_OBJ_HIT, 44, 96, $0
-	anim_wait 16
 	anim_ret
 
 BattleAnim_Miss:
@@ -1895,7 +1887,7 @@ BattleAnim_Screech:
 BattleAnim_ConfuseRay:
 	anim_1gfx BATTLE_ANIM_GFX_SPEED
 	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $2, $0
 	anim_obj BATTLE_ANIM_OBJ_CONFUSE_RAY, 64, 88, $0
 	anim_obj BATTLE_ANIM_OBJ_CONFUSE_RAY, 64, 88, $80
 	anim_obj BATTLE_ANIM_OBJ_CONFUSE_RAY, 64, 88, $88
@@ -2031,7 +2023,7 @@ BattleAnim_Dig:
 	anim_ret
 
 .hit
-	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_sound 0, 0, SFX_MEGA_PUNCH
 	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 56, $0
 	anim_wait 32
 .fail
@@ -2663,13 +2655,13 @@ BattleAnim_Withdraw:
 BattleAnim_Psybeam:
 	anim_1gfx BATTLE_ANIM_GFX_PSYCHIC
 	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $2, $0
 .loop
 	anim_sound 6, 2, SFX_PSYBEAM
 	anim_obj BATTLE_ANIM_OBJ_WAVE, 64, 88, $4
 	anim_wait 4
 	anim_loop 10, .loop
-	anim_wait 48
+	anim_wait 56
 	anim_ret
 
 BattleAnim_DreamEater:
@@ -2791,7 +2783,7 @@ BattleAnim_Smokescreen:
 BattleAnim_Strength:
 	anim_2gfx BATTLE_ANIM_GFX_ROCKS, BATTLE_ANIM_GFX_HIT
 	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_Y, $10, $1, $20
-	anim_sound 0, 0, SFX_STRENGTH
+	anim_sound 0, 1, SFX_STRENGTH
 	anim_obj BATTLE_ANIM_OBJ_STRENGTH, 64, 104, $1
 	anim_wait 128
 	anim_incobj 1
@@ -2870,7 +2862,7 @@ BattleAnim_DefenseCurl:
 BattleAnim_SeismicToss:
 	anim_2gfx BATTLE_ANIM_GFX_GLOBE, BATTLE_ANIM_GFX_HIT
 	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_Y, $10, $1, $20
-	anim_sound 0, 0, SFX_STRENGTH
+	anim_sound 0, 1, SFX_STRENGTH
 	anim_obj BATTLE_ANIM_OBJ_SEISMIC_TOSS, 64, 104, $1
 	anim_wait 128
 	anim_incobj 1
@@ -2884,7 +2876,6 @@ BattleAnim_Rage:
 	anim_1gfx BATTLE_ANIM_GFX_HIT
 	anim_call BattleAnim_TargetObj_1Row
 	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
-	anim_sound 0, 0, SFX_RAGE
 	anim_wait 72
 	anim_incbgeffect BATTLE_BG_EFFECT_CYCLE_MON_LIGHT_DARK_REPEATING
 	anim_call BattleAnim_ShowMon_0
@@ -2940,6 +2931,14 @@ BattleAnim_Barrier:
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj BATTLE_ANIM_OBJ_SCREEN, 72, 80, $0
 	anim_wait 32
+	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_wait 72
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 1
+	anim_call BattleAnim_ShowMon_0
+	anim_wait 8
 	anim_ret
 
 BattleAnim_Waterfall:
@@ -3245,8 +3244,10 @@ BattleAnim_Curse:
 	anim_sound 0, 0, SFX_SHARPEN
 	anim_wait 64
 	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_BLACK_REPEATING
+	anim_call BattleAnim_ShowMon_0
 	anim_wait 1
 	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT, $0, BG_EFFECT_USER, $40
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 .loop
 	anim_sound 0, 0, SFX_SWORDS_DANCE
 	anim_obj BATTLE_ANIM_OBJ_FOCUS, 44, 108, $6
@@ -3422,7 +3423,7 @@ BattleAnim_ScaryFace:
 
 BattleAnim_FaintAttack:
 	anim_1gfx BATTLE_ANIM_GFX_HIT
-	anim_sound 0, 0, SFX_CURSE
+	anim_sound 0, 1, SFX_CURSE
 	anim_call BattleAnim_TargetObj_1Row
 	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_WHITE_WAIT_FADE_BACK, $0, BG_EFFECT_USER, $80
 	anim_wait 96
@@ -3852,7 +3853,7 @@ BattleAnim_FuryCutter:
 BattleAnim_SteelWing:
 	anim_1gfx BATTLE_ANIM_GFX_REFLECT
 	anim_obp0 $0
-	anim_sound 0, 0, SFX_RAGE
+	anim_sound 0, 1, SFX_RAGE
 	anim_call BattleAnim_TargetObj_1Row
 	anim_call BattleAnimSub_Metallic
 	anim_call BattleAnim_ShowMon_0
@@ -3969,12 +3970,17 @@ BattleAnim_Present:
 	anim_ret
 
 .heal
+	anim_wait 1
+	anim_call BattleAnim_UserObj_1Row
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_TARGET, $40
 	anim_sound 0, 1, SFX_METRONOME
 .loop2
 	anim_obj BATTLE_ANIM_OBJ_RECOVER, 132, 48, $24
 	anim_wait 8
 	anim_loop 8, .loop2
 	anim_wait 128
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING
+	anim_call BattleAnim_ShowMon_1
 	anim_ret
 
 BattleAnim_Frustration:
@@ -4014,15 +4020,17 @@ BattleAnim_Safeguard:
 
 BattleAnim_PainSplit:
 	anim_2gfx BATTLE_ANIM_GFX_HIT, BATTLE_ANIM_GFX_OBJECTS
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $1, $0
 	anim_call BattleAnim_TargetObj_1Row
 	anim_bgeffect BATTLE_BG_EFFECT_TACKLE, $0, BG_EFFECT_USER, $0
 	anim_wait 4
 	anim_sound 0, 1, SFX_TACKLE
 	anim_obj BATTLE_ANIM_OBJ_HIT, 112, 48, $0
 	anim_obj BATTLE_ANIM_OBJ_HIT, 76, 96, $0
+	anim_obj BATTLE_ANIM_OBJ_ENCORE_STAR, 112, 32, $34
+	anim_obj BATTLE_ANIM_OBJ_ENCORE_STAR, 76, 80, $2c
 	anim_wait 8
 	anim_call BattleAnim_ShowMon_0
-	anim_wait 1
 	anim_ret
 
 BattleAnim_SacredFire:
@@ -4176,19 +4184,19 @@ BattleAnim_SweetScent:
 	anim_obj BATTLE_ANIM_OBJ_FLOWER, 64, 96, $2
 	anim_wait 2
 	anim_obj BATTLE_ANIM_OBJ_FLOWER, 64, 80, $2
-	anim_wait 96
-	anim_obp0 $54
+	anim_wait 64
 	anim_sound 0, 1, SFX_SWEET_SCENT_2
 	anim_obj BATTLE_ANIM_OBJ_COTTON, 136, 40, $15
 	anim_obj BATTLE_ANIM_OBJ_COTTON, 136, 40, $2a
 	anim_obj BATTLE_ANIM_OBJ_COTTON, 136, 40, $3f
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_wait 128
 	anim_ret
 
 BattleAnim_IronTail:
 	anim_1gfx BATTLE_ANIM_GFX_REFLECT
 	anim_obp0 $0
-	anim_sound 0, 0, SFX_RAGE
+	anim_sound 0, 1, SFX_RAGE
 	anim_call BattleAnim_TargetObj_1Row
 	anim_call BattleAnimSub_Metallic
 	anim_wait 4
@@ -4206,7 +4214,7 @@ BattleAnim_IronTail:
 BattleAnim_MetalClaw:
 	anim_1gfx BATTLE_ANIM_GFX_REFLECT
 	anim_obp0 $0
-	anim_sound 0, 0, SFX_RAGE
+	anim_sound 0, 1, SFX_RAGE
 	anim_call BattleAnim_TargetObj_1Row
 	anim_call BattleAnimSub_Metallic
 	anim_call BattleAnim_ShowMon_0
@@ -4796,7 +4804,7 @@ BattleAnim_TargetObj_2Row:
 BattleAnim_ShowMon_0:
 	anim_wait 1
 	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
-	anim_wait 5
+	anim_wait 4
 	anim_incobj 1
 	anim_wait 1
 	anim_ret
@@ -4810,7 +4818,7 @@ BattleAnim_UserObj_1Row:
 BattleAnim_UserObj_2Row:
 	anim_battlergfx_1row
 	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_2ROW, $0, BG_EFFECT_USER, $0
-	anim_wait 4
+	anim_wait 6
 	anim_ret
 
 BattleAnim_ShowMon_1:
