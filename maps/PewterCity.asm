@@ -2,8 +2,6 @@
 	const PEWTERCITY_COOLTRAINER_F
 	const PEWTERCITY_BUG_CATCHER
 	const PEWTERCITY_GRAMPS
-	const PEWTERCITY_FRUIT_TREE1
-	const PEWTERCITY_FRUIT_TREE2
 
 PewterCity_MapScripts:
 	def_scene_scripts
@@ -73,23 +71,16 @@ PewterCityPokecenterSign:
 PewterCityMartSign:
 	jumpstd MartSignScript
 
-PewterCityFruitTree1:
-	fruittree FRUITTREE_PEWTER_CITY_1
-
-PewterCityFruitTree2:
-	fruittree FRUITTREE_PEWTER_CITY_2
-
 PewterCityCooltrainerFText:
 	text "ニビ<NO>ジムに<WA>いった？"
 
-	para "いわタイプ<NO>#<WO>つかう"
-	line "ジムリーダー<GA>いるわよ！"
+	para "いわタイプ<NO>#を　つかう"
+	line "ジム　リーダー<GA>いるわよ！"
 	done
 
 PewterCityBugCatcherText:
-	text "よる<NI>なると"
-	line "おつきみやま<NI>ピッピが"
-	cont "や<TTE>くる　らしいよ"
+	text "よるに　なると　おつきみやまに"
+	line "ピッピ<GA>やってくる　らしいよ"
 
 	para "まいにちじゃ　ない　みたいだけど"
 	done
@@ -100,16 +91,16 @@ PewterCityGrampsText:
 
 	para "うむ　なつかしいの"
 	line "わしも　わかいころ　ジョウトで"
-	cont "<TRAINER>しゅぎょう<WO>してたのだ"
+	cont "<TRAINER>しゅぎょうを　してたのだ"
 
 	para "きみに<WA>したしみ<GA>わくよ"
-	line "ジョウトで　みつけた　こ<NO>はね"
-	cont "きみ<NI>おゆずりしようぞ！"
+	line "ジョウトで　みつけた　このハネ"
+	cont "きみに　おゆずりしようぞ！"
 	done
 
 PewterCityGrampsText_GotSilverWing:
 	text "いろんな　ところへ　いき"
-	line "いろんな　はっけん<WO>する"
+	line "いろんな　はっけんを　する"
 	cont "それ<GA>たび<NO>だいごみ　なんだ"
 	done
 
@@ -125,17 +116,17 @@ PewterGymSignText:
 	done
 
 PewterMuseumSignText:
-	text "<⋯>　チラシ<GA>は<TTE>　ある！"
+	text "<⋯>　チラシ<GA>はって　ある！"
 
 	para "ニビ　かがく　はくぶつかんは"
 	line "かいそう　こうじのため　へいさちゅう"
 	done
 
 PewterCityMtMoonGiftShopSignText:
-	text "<⋯>　チラシ<GA>は<TTE>　ある！"
+	text "<⋯>　チラシ<GA>はって　ある！"
 
 	para "おつきみやま　みやげものやが"
-	line "オープン　しまし<TA!>"
+	line "オープン　しました！"
 	done
 
 PewterCityWelcomeSignText:
@@ -164,8 +155,6 @@ PewterCity_MapEvents:
 	bg_event 24, 17, BGEVENT_READ, PewterCityMartSign
 
 	def_object_events
-	object_event 19, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PewterCityCooltrainerFScript, -1
-	object_event 14, 29, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PewterCityBugCatcherScript, -1
-	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, -1
-	object_event 32,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree1, -1
-	object_event 30,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree2, -1
+	object_event 19, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityCooltrainerFScript, -1
+	object_event 14, 29, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityBugCatcherScript, -1
+	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, -1

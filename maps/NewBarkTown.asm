@@ -23,7 +23,6 @@ NewBarkTownFlypointCallback:
 	endcallback
 
 NewBarkTown_TeacherStopsYouScene1:
-	playmusic MUSIC_MOM
 	turnobject NEWBARKTOWN_TEACHER, LEFT
 	opentext
 	writetext Text_WaitPlayer
@@ -42,11 +41,9 @@ NewBarkTown_TeacherStopsYouScene1:
 	writetext Text_ItsDangerousToGoAlone
 	waitbutton
 	closetext
-	special RestartMapMusic
 	end
 
 NewBarkTown_TeacherStopsYouScene2:
-	playmusic MUSIC_MOM
 	turnobject NEWBARKTOWN_TEACHER, LEFT
 	opentext
 	writetext Text_WaitPlayer
@@ -66,7 +63,6 @@ NewBarkTown_TeacherStopsYouScene2:
 	writetext Text_ItsDangerousToGoAlone
 	waitbutton
 	closetext
-	special RestartMapMusic
 	end
 
 NewBarkTownTeacherScript:
@@ -188,7 +184,7 @@ NewBarkTown_RivalReturnsToTheShadowsMovement:
 
 Text_GearIsImpressive:
 	text "あら　かっこいい　ポケギアね！"
-	line "おかあさん<NI>か<TTE>もらったの？"
+	line "おかあさんに　かってもらったの？"
 	done
 
 Text_WaitPlayer:
@@ -201,7 +197,7 @@ Text_WhatDoYouThinkYoureDoing:
 
 Text_ItsDangerousToGoAlone:
 	text "もう！　#　もたずに"
-	line "どうろ<NI>いくなんて　あぶないよ！"
+	line "どうろに　いくなんて　あぶないよ！"
 
 	para "となりまち　までは"
 	line "やせい<NO>#<GA>とびだす"
@@ -233,7 +229,7 @@ Text_ElmDiscoveredNewMon:
 	text "よっ！　<PLAYER>"
 
 	para "ウツギはかせ<GA>あたらしい"
-	line "#　みつけたんだ<TTE>な"
+	line "#　みつけたんだってな"
 	done
 
 NewBarkTownRivalText1:
@@ -250,7 +246,7 @@ NewBarkTownRivalText2:
 
 NewBarkTownSignText:
 	text "<KOKO_WA>ワカバ　タウン"
-	line "はじまり<WO>つげる　かぜがふく　まち"
+	line "はじまりを　つげる　かぜがふく　まち"
 	done
 
 NewBarkTownPlayersHouseSignText:

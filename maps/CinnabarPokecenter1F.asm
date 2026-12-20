@@ -19,13 +19,18 @@ CinnabarPokecenter1FFisherScript:
 
 CinnabarPokecenter1FCooltrainerFText:
 	text "グレン　ジム<NO>カツラさん"
-	line "ふたごじま　<NO>どうくつに"
-	cont "ひとりで　いる　らしいわ<⋯>"
+	line "ジム<GA>なくなって　かわいそう<⋯>"
+
+	para "ふたごじま　<NO>どうくつに"
+	line "ひとりで　いる　らしいわ<⋯>"
 	done
 
 CinnabarPokecenter1FFisherText:
 	text "ここ<NO>かざん<GA>ふんか　したのは"
 	line "１ねん　まえ　だったよ"
+
+	para "さいわい　みんな　ぶじに"
+	line "ひなん　できた　みたいだけど"
 	done
 
 CinnabarPokecenter1F_MapEvents:
@@ -42,5 +47,5 @@ CinnabarPokecenter1F_MapEvents:
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarPokecenter1FNurseScript, -1
-	object_event  7,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CinnabarPokecenter1FCooltrainerFScript, -1
-	object_event  2,  4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CinnabarPokecenter1FFisherScript, -1
+	object_event  7,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarPokecenter1FCooltrainerFScript, -1
+	object_event  2,  4, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarPokecenter1FFisherScript, -1

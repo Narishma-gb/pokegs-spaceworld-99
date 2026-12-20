@@ -1,4 +1,4 @@
-DEF MAHOGANYTOWN_RAGECANDYBAR_PRICE EQU 300
+DEF MAHOGANYTOWN_RAGECANDYBAR_PRICE EQU 200
 
 	object_const_def
 	const MAHOGANYTOWN_POKEFAN_M
@@ -53,19 +53,16 @@ RageCandyBarMerchantScript:
 .SellRageCandyBars:
 	opentext
 	writetext RageCandyBarMerchantTryOneText
-	special PlaceMoneyTopRight
 	yesorno
 	iffalse .Refused
 	checkmoney YOUR_MONEY, MAHOGANYTOWN_RAGECANDYBAR_PRICE
 	ifequal HAVE_LESS, .NotEnoughMoney
-	giveitem RAGECANDYBAR
+	verbosegiveitem RAGECANDYBAR
 	iffalse .NoRoom
-	waitsfx
-	playsound SFX_TRANSACTION
 	takemoney YOUR_MONEY, MAHOGANYTOWN_RAGECANDYBAR_PRICE
-	special PlaceMoneyTopRight
 	writetext RageCandyBarMerchantSavorItText
 	waitbutton
+.NoRoom:
 	closetext
 	end
 
@@ -77,12 +74,6 @@ RageCandyBarMerchantScript:
 
 .Refused:
 	writetext RageCandyBarMerchantRefusedText
-	waitbutton
-	closetext
-	end
-
-.NoRoom:
-	writetext RageCandyBarMerchantNoRoomText
 	waitbutton
 	closetext
 	end
@@ -124,6 +115,9 @@ MahoganyTownPokecenterSign:
 MahoganyTownMartSign: ; unreferenced
 	jumpstd MartSignScript
 
+MahoganyTownHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_MAHOGANY_TOWN_HIDDEN_ESCAPE_ROPE
+
 MahoganyTownPlayerStepLeftMovement:
 	step LEFT
 	step_end
@@ -142,9 +136,9 @@ MahoganyTownRageCandyBarMerchantReturnsMovement:
 RageCandyBarMerchantTryOneText:
 	text "ちょっと　ちょっと　ぼうや！"
 
-	para "チョウジタウン<NI>きたなら"
-	line "いかりまんじゅう<WO>かうのが"
-	cont "たび<NO>じょうしき　<TTE>もんだ"
+	para "チョウジタウンに　きたなら"
+	line "いかりまんじゅうを　かうのが"
+	cont "たび<NO>じょうしき　ってもんだ"
 
 	para "いまなら　たった<NO>{d:MAHOGANYTOWN_RAGECANDYBAR_PRICE}円"
 	line "どう　かうでしょ？"
@@ -162,24 +156,20 @@ RageCandyBarMerchantRefusedText:
 	text "あっ　そう<⋯>"
 	done
 
-RageCandyBarMerchantNoRoomText:
-	text "それ　いじょう　もてないよ"
-	done
-
 RageCandyBarMerchantSoldOutText:
 	text "いかりまんじゅう<WA>うりきれ"
-	line "あとかたづけ<WO>してるんだ"
+	line "あとかたづけを　してるんだ"
 	cont "さあ　じゃま　しないでおくれ"
 	done
 
 MahoganyTownGrampsText:
-	text "おまえさんも　みずうみ<NI>い<TTE>"
-	line "ギャラドス<NO>おどり<WO>みるのかね"
+	text "おまえさんも　みずうみに　いって"
+	line "ギャラドス<NO>おどりを　みるのかね"
 	done
 
 MahoganyTownGrampsText_ClearedRocketHideout:
 	text "いかりのみずうみ　じゃがな"
-	line "コイキング<GA>もど<TTE>きたらしいの"
+	line "コイキング<GA>もどってきたらしいの"
 
 	para "これで　みずうみ<NO>ほとりの"
 	line "つりびとも　よろこんでるじゃろ"
@@ -194,7 +184,7 @@ MahoganyTownFisherText:
 	done
 
 MahoganyTownLassText:
-	text "おばあちゃん<NO>おみせ<NI>よ<TTE><TTE>"
+	text "おばあちゃん<NO>おみせに　よってって"
 	line "ここでしか　かえないものも　あるのよ"
 	done
 
@@ -204,14 +194,13 @@ MahoganyTownSignText:
 	done
 
 MahoganyTownRagecandybarSignText:
-	text "チョウジ　タウン<NI>きたなら"
+	text "チョウジ　タウンに　きたなら"
 	line "めいぶつ　「いかりまんじゅう」！！"
 	done
 
 MahoganyGymSignText:
 	text "チョウジ　タウン　#ジム"
 	line "リーダー　ヤナギ"
-	cont "ふゆ<NO>きびしさ<WO>おしえるもの"
 	done
 
 MahoganyTown_MapEvents:
@@ -233,8 +222,9 @@ MahoganyTown_MapEvents:
 	bg_event  9,  7, BGEVENT_READ, MahoganyTownRagecandybarSign
 	bg_event  3, 13, BGEVENT_READ, MahoganyGymSign
 	bg_event 16, 13, BGEVENT_READ, MahoganyTownPokecenterSign
+	bg_event  5,  4, BGEVENT_ITEM, MahoganyTownHiddenEscapeRope
 
-	def_object_events
+	def_object_events 6 ; bug: there are only 4 object_event
 	object_event 19,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownPokefanMScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
 	object_event  6,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownGrampsScript, -1
 	object_event  6, 14, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MahoganyTownFisherScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM

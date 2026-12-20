@@ -43,7 +43,7 @@ TrainerFisherArnold:
 
 SwimmermSethSeenText:
 	text "がんばれ！"
-	line "りくち<GA>みえてき<TA!>"
+	line "りくち<GA>みえてきた！"
 	done
 
 SwimmermSethBeatenText:
@@ -58,12 +58,12 @@ SwimmermSethAfterBattleText:
 SwimmerfNikkiSeenText:
 	text "あ！　きみ！"
 
-	para "いま　<WATASHI><NI>サンオイル"
+	para "いま　<WATASHI>に　サンオイル"
 	line "ぬりたいと　おもったでしょ！"
 	done
 
 SwimmerfNikkiBeatenText:
-	text "ひやけ<GA>き<NI>なるわ<⋯>"
+	text "ひやけ<GA>きに　なるわ<⋯>"
 	done
 
 SwimmerfNikkiAfterBattleText:
@@ -72,7 +72,7 @@ SwimmerfNikkiAfterBattleText:
 	done
 
 FisherArnoldSeenText:
-	text "つりも　あき<TA!>"
+	text "つりも　あきた！"
 	line "よし！　しょうぶだ！"
 	done
 
@@ -81,7 +81,7 @@ FisherArnoldBeatenText:
 	done
 
 FisherArnoldAfterBattleText:
-	text "おとなしく　つり<WO>してるよ<⋯>"
+	text "おとなしく　つりを　してるよ<⋯>"
 	done
 
 Route21_MapEvents:

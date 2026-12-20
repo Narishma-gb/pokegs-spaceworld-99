@@ -110,6 +110,9 @@ OlivineCityPokecenterSign:
 OlivineCityMartSign:
 	jumpstd MartSignScript
 
+OlivineCityHiddenEther:
+	hiddenitem ETHER, EVENT_OLIVINE_CITY_HIDDEN_ETHER
+
 OlivineCityRivalApproachesTopMovement:
 	step DOWN
 	step RIGHT
@@ -167,15 +170,15 @@ OlivineCityRivalText:
 
 	para "<⋯>　また　おまえか"
 
-	para "な<NI>みがまえてんだ？"
+	para "なに　みがまえてんだ？"
 	line "オレ<WA>おまえ　みたいな"
-	cont "よわい　やつ　あいて<NI>しない"
+	cont "よわい　やつ　あいてに　しない"
 
 	para "よわいと　いえば"
 	line "ここ<NO>ジムリーダーも　いないぜ"
 
 	para "とうだいで　よわった"
-	line "#<NO>せわ　してる<TTE>よ"
+	line "#<NO>せわ　してるってよ"
 
 	para "<⋯>　フン！　ばかばかしい"
 	line "よわった　#なんか"
@@ -200,13 +203,13 @@ OlivineCitySailor1Text:
 	done
 
 OlivineCityStandingYoungsterPokegearText:
-	text "きみ<NO>も<TTE>る　それ<TTE>"
+	text "きみ<NO>もってる　それって"
 	line "ポケギア　だろ？"
 	cont "いいなあ　かっこいいなあ"
 	done
 
 OlivineCityStandingYoungsterPokedexText:
-	text "きみ<NO>も<TTE>る　それ<TTE>"
+	text "きみ<NO>もってる　それって"
 	line "#ずかん　だろ？"
 	cont "いいなあ　かっこいいなあ"
 	done
@@ -231,7 +234,7 @@ OlivineCityPortSignText:
 	done
 
 OlivineGymSignText:
-	text "アサギ　シティ　#ジム"
+	text "アサギ　#ジム"
 	line "リーダー　ミカン"
 	cont "てっぺき　ガード<NO>おんなのこ"
 	done
@@ -268,6 +271,7 @@ OlivineCity_MapEvents:
 	bg_event 30, 28, BGEVENT_READ, OlivineLighthouseSign
 	bg_event 14, 21, BGEVENT_READ, OlivineCityPokecenterSign
 	bg_event 20, 17, BGEVENT_READ, OlivineCityMartSign
+	bg_event 23,  9, BGEVENT_ITEM, OlivineCityHiddenEther
 
 	def_object_events
 	object_event 26, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1

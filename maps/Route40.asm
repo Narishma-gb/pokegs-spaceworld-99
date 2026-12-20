@@ -114,8 +114,8 @@ Route40Sign:
 Route40Rock:
 	jumpstd SmashRockScript
 
-Route40HiddenHyperPotion:
-	hiddenitem HYPER_POTION, EVENT_ROUTE_40_HIDDEN_HYPER_POTION
+Route40HiddenDireHit:
+	hiddenitem DIRE_HIT, EVENT_ROUTE_40_HIDDEN_DIRE_HIT
 
 Route40_StepRightUp6Movement: ; unreferenced
 	step RIGHT
@@ -143,14 +143,14 @@ Route40_StepUp4Movement: ; unreferenced
 	step_end
 
 SwimmermSimonSeenText:
-	text "みず<NI>はいる　まえには"
+	text "みずに　はいる　まえには"
 	line "じゅんび　うんどう！"
 
 	para "これ<WA>きほん　だからな！"
 	done
 
 SwimmermSimonBeatenText:
-	text "うー　まいっ<TA!>"
+	text "うー　まいった！"
 	done
 
 SwimmermSimonAfterBattleText:
@@ -160,7 +160,7 @@ SwimmermSimonAfterBattleText:
 
 SwimmermRandallSeenText:
 	text "しょうねん"
-	line "#<NI>のらず　およぎなさい！"
+	line "#に　のらず　およぎなさい！"
 	done
 
 SwimmermRandallBeatenText:
@@ -168,14 +168,14 @@ SwimmermRandallBeatenText:
 	done
 
 SwimmermRandallAfterBattleText:
-	text "およぐの<WA>ぜんしん<WO>つかうから"
-	line "けんこう<NI>いいこと　なのだ！"
+	text "およぐの<WA>ぜんしんを　つかうから"
+	line "けんこうに　いいこと　なのだ！"
 	done
 
 SwimmerfElaineSeenText:
 	text "タンバまで　およぎきる　つもり？"
 
-	para "そのまえ<NI>ちょっと"
+	para "そのまえに　ちょっと"
 	line "ひとしょうぶ　しない？"
 	done
 
@@ -190,7 +190,7 @@ SwimmerfElaineAfterBattleText:
 
 SwimmerfPaulaSeenText:
 	text "うきわ<NO>かわりに"
-	line "うみ<NO>#<NI>つかま<TTE>るの"
+	line "うみ<NO>#に　つかまってるの"
 	done
 
 SwimmerfPaulaBeatenText:
@@ -199,43 +199,43 @@ SwimmerfPaulaBeatenText:
 	done
 
 SwimmerfPaulaAfterBattleText:
-	text "こうや<TTE>　ぷかぷか　うかんでると"
-	line "なみ<NI>ながされちゃうのよ"
+	text "こうやって　ぷかぷか　うかんでると"
+	line "なみに　ながされちゃうのよ"
 	done
 
 Route40Lass1Text:
 	text "ここからじゃ　みえないけど"
-	line "おおきな　うみ<WO>こえていくと"
-	cont "タンバ<TTE>　まち<GA>あるのよ"
+	line "おおきな　うみを　こえていくと"
+	cont "タンバって　まち<GA>あるのよ"
 	done
 
 MeetMonicaText:
-	text "ツキコ『はじめまして！"
-	line "<WATASHI>　げつようび<NO>ツキコ　です"
+	text "つきこ『はじめまして！"
+	line "<WATASHI>　げつようび<NO>つきこ　です"
 	done
 
 MonicaGivesGiftText:
-	text "おちかづき<NO>しるし<NI>はい　これ！"
+	text "おちかづき<NO>しるしに　はい　これ！"
 	done
 
 MonicaGaveGiftText:
-	text "ツキコ『それ<WA>ひこうタイプの"
-	line "<KOUGEKI>りょく<WO>あげる　どうぐ"
+	text "つきこ『それ<WA>ひこうタイプの"
+	line "こうげきりょくを　あげる　どうぐ"
 
 	para "あなた<NO>とり#に"
 	line "もたせると　いいわよ！"
 	done
 
 MonicaMondayText:
-	text "ツキコ『<WATASHI>の"
+	text "つきこ『<WATASHI>の"
 	line "おとうと　や　いもうと　たちが"
-	cont "いろんな　ばしょ<NI>いるわ"
+	cont "いろんな　ばしょに　いるわ"
 
 	para "さがして　みてね！"
 	done
 
 MonicaNotMondayText:
-	text "ツキコ『きょう<WA>げつようびじゃ"
+	text "つきこ『きょう<WA>げつようびじゃ"
 	line "ないみたいね<⋯>"
 	cont "ざんねんだわ"
 	done
@@ -254,7 +254,7 @@ Route40_MapEvents:
 
 	def_bg_events
 	bg_event 16,  8, BGEVENT_READ, Route40Sign
-	bg_event 11,  7, BGEVENT_ITEM, Route40HiddenHyperPotion
+	bg_event 11,  7, BGEVENT_ITEM, Route40HiddenDireHit
 
 	def_object_events
 	object_event 14, 15, SPRITE_OLIVINE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerSwimmermSimon, -1

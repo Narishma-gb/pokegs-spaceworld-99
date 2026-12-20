@@ -81,31 +81,34 @@ EcruteakCityPokecenterSign:
 EcruteakCityMartSign:
 	jumpstd MartSignScript
 
-EcruteakCityHiddenHyperPotion:
-	hiddenitem HYPER_POTION, EVENT_ECRUTEAK_CITY_HIDDEN_HYPER_POTION
+EcruteakCityHiddenPotion:
+	hiddenitem POTION, EVENT_ECRUTEAK_CITY_HIDDEN_POTION
 
 UnusedMissingDaughterText: ; unreferenced
 	text "おろおろ<⋯>"
 	line "わし<NO>むすめ<GA>いなくなった"
 
 	para "まさか"
-	line "やけた　とう<NI>いったのか？"
+	line "やけた　とうに　いったのか？"
 
-	para "あそこ<WA>かみかくし<NI>あうから"
-	line "ちかづくな<TTE>　いったあったのに"
+	para "あそこ<WA>かみかくしに　あうから"
+	line "ちかづくなって　いったあったのに"
 	cont "どうしたら　いいものか<⋯>"
 	done
 
 EcruteakCityGramps1Text:
 	text "エンジュに<WA>にしと　ひがしに"
 	line "２つ<NO>とう<GA>あったらしいが<⋯>"
+
+	para "ひとつ<WA>やけて　このとおり"
+	line "もうひとつ<WA>どこに　あるのやら"
 	done
 
 EcruteakCityGramps2Text:
 	text "ほっほう　おわかいの"
 	line "まいこさん<NO>おどり<WA>おぼえたか"
 
-	para "いま　おどりば<NI>いくと"
+	para "いま　おどりばに　いくと"
 	line "へんな　だんなさんから"
 	cont "いいもの<GA>もらえる　らしいぞ"
 	done
@@ -117,14 +120,14 @@ EcruteakCityLass1Text:
 	done
 
 EcruteakCityLass2Text:
-	text "ここ<NI>あった　とう<⋯>"
+	text "ここに　あった　とう<⋯>"
 	line "ほんとう<WA>もっと　たかかったけど"
-	cont "かじで　やけて　しまったんだ<TTE>"
+	cont "かじで　やけて　しまったんだって"
 	done
 
 EcruteakCityLass2Text_ReleasedBeasts:
 	text "３びき<NO>おおきな　#"
-	line "あちこち<NI>はしりさ<TTE>いったわ"
+	line "あちこちに　はしりさっていったわ"
 	cont "なんだったのかしら？"
 	done
 
@@ -132,39 +135,39 @@ EcruteakCityFisherText:
 	text "きいた　はなし　だけど"
 	line "アサギシティ<NO>とうだい<⋯>"
 
-	para "くらやみ<WO>てらす　#が"
-	line "ばてちゃ<TTE>　たいへん　らしいな"
+	para "くらやみを　てらす　#が"
+	line "ばてちゃって　たいへん　らしいな"
 	done
 
 EcruteakCityFisherText_JasmineReturned:
 	text "アサギ<NO>とうだい#"
-	line "びょうき　なおったんだ<TTE>"
-	cont "これで　よるも　ふね<GA>だせる<TTE>よ"
+	line "びょうき　なおったんだって"
+	cont "これで　よるも　ふね<GA>だせるってよ"
 	done
 
 EcruteakCityYoungsterText:
 	text "いかりのみずうみで"
-	line "#<GA>あばれまわ<TTE>るんだ<TTE>"
-	cont "い<TTE>みたいなあ"
+	line "#<GA>あばれまわってるんだって"
+	cont "いってみたいなあ"
 	done
 
 EcruteakCitySignText:
 	text "<KOKO_WA>エンジュ　シティ"
 	line "むかしと　いまが"
-	cont "どうじ<NI>ながれる　れきし<NO>まち"
+	cont "どうじに　ながれる　れきし<NO>まち"
 	done
 
 TinTowerSignText:
-	text "スズ<NO>とう"
+	text "すず<NO>とう"
 
 	para "でんせつ<NO>#<GA>まいおりると"
 	line "つたえられて　います"
 	done
 
 EcruteakGymSignText:
-	text "エンジュ　シティ　#ジム"
+	text "エンジュ　#ジム"
 	line "リーダー　マツバ"
-	cont "せんりがん<WO>もつ　しゅげんじゃ"
+	cont "せんりがんで　すべてを　みぬく　もの"
 	done
 
 EcruteakDanceTheaterSignText:
@@ -209,10 +212,10 @@ EcruteakCity_MapEvents:
 	bg_event  2, 10, BGEVENT_READ, BurnedTowerSign
 	bg_event 24, 27, BGEVENT_READ, EcruteakCityPokecenterSign
 	bg_event 30, 21, BGEVENT_READ, EcruteakCityMartSign
-	bg_event 23, 14, BGEVENT_ITEM, EcruteakCityHiddenHyperPotion
+	bg_event 23, 14, BGEVENT_ITEM, EcruteakCityHiddenPotion
 
 	def_object_events
-	object_event 18, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1
+	object_event 20, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps1Script, -1
 	object_event 20, 21, SPRITE_GRAMPS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityGramps2Script, -1
 	object_event 21, 29, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EcruteakCityLass1Script, -1
 	object_event  3,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakCityLass2Script, -1

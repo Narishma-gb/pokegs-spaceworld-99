@@ -4,7 +4,6 @@
 	const ROUTE8_BIKER3
 	const ROUTE8_SUPER_NERD1
 	const ROUTE8_SUPER_NERD2
-	const ROUTE8_FRUIT_TREE
 
 Route8_MapScripts:
 	def_scene_scripts
@@ -72,9 +71,6 @@ Route8LockedDoor:
 Route8UndergroundPathSign:
 	jumptext Route8UndergroundPathSignText
 
-Route8FruitTree:
-	fruittree FRUITTREE_ROUTE_8
-
 BikerDwayneSeenText:
 	text "オレら　<TRAINER>　グループ"
 	line "「カントー　#　れんごう」！"
@@ -87,12 +83,12 @@ BikerDwayneBeatenText:
 
 BikerDwayneAfterBattleText:
 	text "「カントー　#　れんごう」は"
-	line "えいえん<NI>ふめつだっ！"
+	line "えいえんに　ふめつだっ！"
 	done
 
 BikerHarrisSeenText:
 	text "オレたち<NO>なわばり"
-	line "ちかつうろ<WO>へいさ　しやがっ<TA!>"
+	line "ちかつうろを　へいさ　しやがった！"
 	cont "むかつくーっ！"
 	done
 
@@ -116,22 +112,22 @@ BikerZekeBeatenText:
 
 BikerZekeAfterBattleText:
 	text "これから<WA>あまり"
-	line "ひと<NI>めいわくを"
-	cont "かけない　よう<NI>します<⋯>ハイ"
+	line "ひとに　めいわくを"
+	cont "かけない　ように　します<⋯>ハイ"
 	done
 
 SupernerdSamSeenText:
-	text "リニア<NO>メカニズム　<TTE>"
-	line "どう　な<TTE>るのかなー？"
+	text "リニア<NO>メカニズム　って"
+	line "どう　なってるのかなー？"
 	done
 
 SupernerdSamBeatenText:
-	text "リニア<WO>ひとめ　だけでも"
+	text "リニアを　ひとめ　だけでも"
 	line "みたかった　<⋯>　<⋯>"
 	done
 
 SupernerdSamAfterBattleText:
-	text "じしゃく<NO>ちから<TTE>"
+	text "じしゃく<NO>ちからって"
 	line "すげー！"
 	done
 
@@ -139,8 +135,8 @@ SupernerdTomSeenText:
 	text "ボクたち<NO>くらしに"
 	line "でんき<WA>ひつよう"
 
-	para "はつでんしょ<GA>がんば<TTE>"
-	line "でんき<WO>つく<TTE>います"
+	para "はつでんしょ<GA>がんばって"
+	line "でんきを　つくっています"
 	done
 
 SupernerdTomBeatenText:
@@ -148,14 +144,14 @@ SupernerdTomBeatenText:
 	done
 
 SupernerdTomAfterBattleText:
-	text "シオン　タウン<NO>きた<NI>ある"
+	text "シオン　タウン<NO>きたに　ある"
 	line "はつでんしょで"
 	cont "リニアで　つかう　でんきを"
-	cont "つく<TTE>るんだ<TTE>"
+	cont "つくってるんだって"
 	done
 
 Route8LockedDoorText:
-	text "カギ<GA>かか<TTE>いる！"
+	text "カギ<GA>かかっている！"
 	line "<⋯>あけられない！"
 	done
 
@@ -183,4 +179,3 @@ Route8_MapEvents:
 	object_event 10, 10, SPRITE_BIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerBikerZeke, -1
 	object_event 20,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerSupernerdSam, -1
 	object_event 27,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerSupernerdTom, -1
-	object_event 33,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route8FruitTree, -1

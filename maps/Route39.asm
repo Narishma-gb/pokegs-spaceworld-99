@@ -158,7 +158,7 @@ Route39MiltankText:
 	done
 
 SailorEugeneSeenText:
-	text "ひさしぶり<NI>アサギ<NI>もど<TTE>きた"
+	text "ひさしぶりに　アサギに　もどってきた"
 	line "どれ　#　たたかわせてみるか！"
 	done
 
@@ -182,7 +182,7 @@ PokefanmDerekBeatenText:
 
 PokefanMDerekText_NotBragging:
 	text "ひと<NO>じまんばなし<WA>きかないぞ！"
-	line "だ<TTE>　それが"
+	line "だって　それが"
 	cont "だいすきクラブ<NO>きまりごと！"
 	done
 
@@ -192,12 +192,12 @@ PokefanfRuthSeenText:
 	done
 
 PokefanfRuthBeatenText:
-	text "まけた<TTE>　いいですわ"
+	text "まけたって　いいですわ"
 	done
 
 PokefanfRuthAfterBattleText:
 	text "あなた　#の"
-	line "あかちゃん<TTE>　ごぞんじ？"
+	line "あかちゃんって　ごぞんじ？"
 	cont "きっと　とても　かわいいですのよ"
 	done
 
@@ -208,15 +208,15 @@ PsychicNormanSeenText:
 
 PsychicNormanBeatenText:
 	text "いいねえ　きみ<NO>#"
-	line "いい　かのうせい<WO>も<TTE>るよ"
+	line "いい　かのうせいを　もってるよ"
 	done
 
 PsychicNormanAfterBattleText:
 	text "#　いろんな"
-	line "のうりょく　も<TTE>るだろ"
+	line "のうりょく　もってるだろ"
 
 	para "それと　おなじで　ひとも"
-	line "いろんな　かのうせい<WO>も<TTE>るのさ"
+	line "いろんな　かのうせいを　もってるのさ"
 	done
 
 Route39SignText:
@@ -226,17 +226,17 @@ Route39SignText:
 
 MoomooFarmSignText:
 	text "モーモー　ぼくじょう"
-	line "うまい　しぼりたてミルク<WO>どうぞ！"
+	line "うまい　しぼりたてミルクを　どうぞ！"
 	done
 
 Route39TrainerTipsText:
 	text "おとくな　けいじばん！"
 
-	para "ずつきで　き<WO>ゆらしたとき"
-	line "おちてくる　#は"
-	cont "きによ<TTE>　いろいろ　です"
+	para "みのなるき<WA>１にち　たつと"
+	line "あたらしい　きのみを　つけます"
 
-	para "いろんな　き<NI>ずつき<WO>しよう！"
+	para "どこに　なに<GA>なるか"
+	line "おぼえておいて　また　きましょう！"
 	done
 
 Route39_MapEvents:
@@ -249,7 +249,7 @@ Route39_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event  5, 31, BGEVENT_READ, Route39TrainerTips
+	bg_event  7, 31, BGEVENT_READ, Route39TrainerTips
 	bg_event  9,  5, BGEVENT_READ, MoomooFarmSign
 	bg_event 15,  7, BGEVENT_READ, Route39Sign
 	bg_event  5, 13, BGEVENT_ITEM, Route39HiddenNugget

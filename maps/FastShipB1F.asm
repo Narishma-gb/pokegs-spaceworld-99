@@ -161,7 +161,7 @@ TrainerSailorKenneth:
 	end
 
 TrainerTeacherfShirley:
-	trainer TEACHERF, SHIRLEY, EVENT_BEAT_TEACHER_SHIRLEY, TeacherfShirleySeenText, TeacherfShirleyBeatenText, 0, .Script
+	trainer TEACHERF, SHIRLEY, EVENT_BEAT_TEACHERF_SHIRLEY, TeacherfShirleySeenText, TeacherfShirleyBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled

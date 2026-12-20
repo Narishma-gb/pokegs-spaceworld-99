@@ -133,8 +133,8 @@ Route42Sign2:
 Route42UltraBall:
 	itemball ULTRA_BALL
 
-Route42SuperPotion:
-	itemball SUPER_POTION
+Route42XSpecial:
+	itemball X_SPECIAL
 
 Route42FruitTree1:
 	fruittree FRUITTREE_ROUTE_42_1
@@ -159,7 +159,7 @@ FisherChrisBeatenText:
 
 FisherChrisAfterBattleText:
 	text "ほっほっほ　つりあげた　#で"
-	line "さいきょう<NO><TRAINER><WO>めざす！"
+	line "さいきょう<NO><TRAINER>を　めざす！"
 	cont "これぞ　つりびと<NO>だいごみ"
 	done
 
@@ -173,7 +173,7 @@ HikerBenjaminBeatenText:
 	done
 
 HikerBenjaminAfterBattleText:
-	text "そら<NO>おおきさ<NI>くらべりゃ"
+	text "そら<NO>おおきさに　くらべりゃ"
 	line "まけたのなんて　ちいさい　ちいさい！"
 	done
 
@@ -190,9 +190,9 @@ PokemaniacShaneBeatenText:
 	done
 
 PokemaniacShaneAfterBattleText:
-	text "へえ　#ずかん　つく<TTE>るの？"
+	text "へえ　#ずかん　つくってるの？"
 	line "じゃあ　めずらしい　#とか"
-	cont "いろいろ　し<TTE>るんだ？"
+	cont "いろいろ　しってるんだ？"
 
 	para "ねえ　ぼくにも　ずかん　みせてよ"
 	done
@@ -244,4 +244,4 @@ Route42_MapEvents:
 	object_event 28, 16, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route42FruitTree2, -1
 	object_event 29, 16, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route42FruitTree3, -1
 	object_event  6,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route42UltraBall, EVENT_ROUTE_42_ULTRA_BALL
-	object_event 33,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route42SuperPotion, EVENT_ROUTE_42_SUPER_POTION
+	object_event 33,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route42XSpecial, EVENT_ROUTE_42_X_SPECIAL

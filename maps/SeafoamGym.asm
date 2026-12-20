@@ -63,20 +63,20 @@ SeafoamGymGuideScript:
 BlaineIntroText:
 	text "カツラ『うおおーいっ！"
 
-	para "グレン<NI>あった　わし<NO>ジムが"
-	line "きえて　なくなっ<TA!>"
+	para "グレンに　あった　わし<NO>ジムが"
+	line "きえて　なくなった！"
 
-	para "ほのお　#<WO>あやつる"
+	para "ほのお　#を　あやつる"
 	line "わし<NO>ジムが"
-	cont "かざん<NI>やかれて　しまっ<TA!>"
+	cont "かざんに　やかれて　しまった！"
 
 	para "うおおーいっ！"
 
 	para "だ<GA>わし<WA>こ<NO>どうくつで"
-	line "リーダー<NO>つとめ<WO>はたしている！"
+	line "リーダー<NO>つとめを　はたしている！"
 
-	para "みごと　わし<NI>かてれば"
-	line "バッジ<WO>わたそう！"
+	para "みごと　わしに　かてれば"
+	line "バッジを　わたそう！"
 
 	para "うおおーす！"
 	line "やけどなおし<NO>ようい<WA>いいか！"
@@ -86,17 +86,17 @@ BlaineWinLossText:
 	text "カツラ『み　<⋯>　みごと！"
 	line "わし<WA>もえつきた<⋯>！"
 
-	para "クリムゾンバッジ<WO>うけと<TTE>くれ！"
+	para "クリムゾンバッジを　うけとってくれ！"
 	done
 
 ReceivedVolcanoBadgeText:
 	text "<PLAYER><WA>カツラから"
-	line "クリムゾンバッジ<WO>もらっ<TA!>"
+	line "クリムゾンバッジを　もらった！"
 	done
 
 BlaineAfterBattleText:
 	text "カツラ『こんかい<WA>わし<NO>まけだが"
-	line "グレン　ジム<WO>つくり　なおして"
+	line "グレン　ジムを　つくり　なおして"
 	cont "つぎこそ<WA>かつ！"
 	cont "いつか　また　たたかおう！"
 	done
@@ -113,12 +113,12 @@ SeafoamGymGuideWinText:
 	line "おわっちゃった　みたいだなあ"
 
 	para "スマン　スマン！"
-	line "グレン<NI>ジム<GA>なく<TTE>さあ"
+	line "グレンに　ジム<GA>なくってさあ"
 	cont "さがしたよ　オレっち！"
 
 	para "まあ　オレ<NO>アドバイス　なくても"
 	line "あんた　つよそう　だからねえー"
-	cont "かてる<TTE>　しんじてたよ！"
+	cont "かてるって　しんじてたよ！"
 	done
 
 SeafoamGymGuideWinText2:

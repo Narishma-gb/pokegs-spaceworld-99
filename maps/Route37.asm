@@ -2,10 +2,8 @@
 	const ROUTE37_WEIRD_TREE1
 	const ROUTE37_WEIRD_TREE2
 	const ROUTE37_YOUNGSTER
-	const ROUTE37_FRUIT_TREE1
+	const ROUTE37_FRUIT_TREE
 	const ROUTE37_SUNNY
-	const ROUTE37_FRUIT_TREE2
-	const ROUTE37_FRUIT_TREE3
 
 Route37_MapScripts:
 	def_scene_scripts
@@ -95,17 +93,11 @@ SunnyNotSundayScript:
 Route37Sign:
 	jumptext Route37SignText
 
-Route37FruitTree1:
-	fruittree FRUITTREE_ROUTE_37_1
+Route37FruitTree:
+	fruittree FRUITTREE_ROUTE_37
 
-Route37FruitTree2:
-	fruittree FRUITTREE_ROUTE_37_2
-
-Route37FruitTree3:
-	fruittree FRUITTREE_ROUTE_37_3
-
-Route37HiddenEther:
-	hiddenitem ETHER, EVENT_ROUTE_37_HIDDEN_ETHER
+Route37HiddenFullHeal:
+	hiddenitem FULL_HEAL, EVENT_ROUTE_37_HIDDEN_FULL_HEAL
 
 TwinsAnnandanne1SeenText:
 	text "マナ『カナと　ふたり"
@@ -150,22 +142,22 @@ PsychicGregBeatenText:
 
 PsychicGregAfterBattleText:
 	text "ねむらせたり　まひさせたり"
-	line "あいて<NO>じゆう<WO>うばうのは"
+	line "あいて<NO>じゆうを　うばうのは"
 	cont "じゅうような　テクニック　だね"
 	done
 
 MeetSunnyText:
-	text "ニチオ『ぼくねー"
-	line "にちようび<NO>ニチオ　だよ！"
+	text "にちお『ぼくねー"
+	line "にちようび<NO>にちお　だよ！"
 	done
 
 SunnyGivesGiftText1:
-	text "おにいちゃん<NI>あったらね"
-	line "これ　わたせ<TTE>　いわれてんの！"
+	text "おにいちゃんに　あったらね"
+	line "これ　わたせって　いわれてんの！"
 	done
 
 SunnyGaveGiftText:
-	text "ニチオ『それはねー"
+	text "にちお『それはねー"
 
 	para "えっとねー"
 
@@ -176,27 +168,27 @@ SunnyGaveGiftText:
 	para "あ！"
 	line "おもいだしたあ！"
 
-	para "でんきタイプ<NO>わざ<WO>おぼえた"
-	line "#<NI>もたせると"
-	cont "わざ<NO>いりょく<GA>つよくなる<TTE>！"
-	cont "ツキコ　おねえちゃん<GA>い<TTE>たよ！"
+	para "でんきタイプ<NO>わざを　おぼえた"
+	line "#に　もたせると"
+	cont "わざ<NO>いりょく<GA>つよくなるって！"
+	cont "つきこ　おねえちゃん<GA>いってたよ！"
 	done
 
 SunnySundayText:
-	text "ニチオ『ツキコ　おねえちゃんとー"
-	line "ヒコ　おねえちゃんとー"
-	cont "ミズオ　おにいちゃんとー"
-	cont "モクオ　おにいちゃんとー"
-	cont "カネコ　おねえちゃんとー"
-	cont "ツチオ　おにいちゃん！"
+	text "にちお『つきこ　おねえちゃんとー"
+	line "ひこ　おねえちゃんとー"
+	cont "みずお　おにいちゃんとー"
+	cont "もくお　おにいちゃんとー"
+	cont "かねこ　おねえちゃんとー"
+	cont "つちお　おにいちゃん！"
 
 	para "ぼく　すえっこ　なんだ！"
 	done
 
 SunnyNotSundayText:
-	text "ニチオ『きょう<WA>にちようびじゃ"
+	text "にちお『きょう<WA>にちようびじゃ"
 	line "ないのー？"
-	cont "えっとねー　わすれちゃっ<TA!>"
+	cont "えっとねー　わすれちゃった！"
 	done
 
 Route37SignText:
@@ -212,13 +204,11 @@ Route37_MapEvents:
 
 	def_bg_events
 	bg_event  5,  3, BGEVENT_READ, Route37Sign
-	bg_event  4,  2, BGEVENT_ITEM, Route37HiddenEther
+	bg_event  4,  2, BGEVENT_ITEM, Route37HiddenFullHeal
 
 	def_object_events
 	object_event  6, 12, SPRITE_WEIRD_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAnnandanne1, -1
 	object_event  7, 12, SPRITE_WEIRD_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAnnandanne2, -1
-	object_event  9,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicGreg, -1
-	object_event 13,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route37FruitTree1, -1
-	object_event 16,  8, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SunnyScript, EVENT_ROUTE_37_SUNNY_OF_SUNDAY
-	object_event 16,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route37FruitTree2, -1
-	object_event 15,  7, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route37FruitTree3, -1
+	object_event  9,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerPsychicGreg, -1
+	object_event 14,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route37FruitTree, -1
+	object_event 15,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SunnyScript, EVENT_ROUTE_37_SUNNY_OF_SUNDAY

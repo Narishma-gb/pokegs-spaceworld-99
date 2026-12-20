@@ -85,12 +85,15 @@ ViridianCityPokecenterSign:
 ViridianCityMartSign:
 	jumpstd MartSignScript
 
+ViridianCityHiddenXAccuracy:
+	hiddenitem X_ACCURACY, EVENT_VIRIDIAN_CITY_HIDDEN_X_ACCURACY
+
 ViridianCityCoffeeGrampsQuestionText:
 	text "ういーっ！　ひっく<⋯>　まちやがれ！"
-	line "わし<NO>はなし<WO>きけ！"
+	line "わし<NO>はなしを　きけ！"
 
 	para "こうみえても　むかしは"
-	line "#<WO>つかまえるのが"
+	line "#を　つかまえるのが"
 	cont "うまかったんじゃ！"
 
 	para "しんじて　くれるかの？"
@@ -102,10 +105,10 @@ ViridianCityCoffeeGrampsBelievedText:
 	done
 
 ViridianCityCoffeeGrampsDoubtedText:
-	text "なに<WO>こわっぱ　が！"
+	text "なにを　こわっぱ　が！"
 
 	para "わし<GA>もうすこし　わかけりゃ"
-	line "おてほん<WO>みせて　やったのにな"
+	line "おてほんを　みせて　やったのにな"
 	done
 
 ViridianCityGrampsNearGymText:
@@ -113,7 +116,7 @@ ViridianCityGrampsNearGymText:
 	line "リーダー<GA>いなかったのじゃ"
 
 	para "さいきん　マサラ<NO>わかものが"
-	line "リーダー<NI>なった　そうじゃが"
+	line "リーダーに　なった　そうじゃが"
 	cont "<⋯>はて　いま　るす　じゃの"
 	done
 
@@ -125,16 +128,16 @@ ViridianCityGrampsNearGymBlueReturnedText:
 ViridianCityDreamEaterFisherText:
 	text "ふあー！"
 	line "ひなたぼっこ　してて"
-	cont "ねむ<TTE>　しまっ<TA!>"
+	cont "ねむって　しまった！"
 
-	para "<⋯>　へんな　ゆめ<WO>みた"
-	line "スリープ<GA>ゆめ<WO>く<TTE>い<TA!>"
+	para "<⋯>　へんな　ゆめを　みた"
+	line "スリープ<GA>ゆめを　くっていた！"
 	cont "<⋯>およ？　ぼく　いつのまに"
-	cont "<TM>　も<TTE>るけど？"
+	cont "<TM>　もってるけど？"
 
 	para "うーん"
 	line "きみ<GA>わるい！"
-	cont "これ　きみ<NI>あげる！"
+	cont "これ　きみに　あげる！"
 	done
 
 ViridianCityDreamEaterFisherGotDreamEaterText:
@@ -146,7 +149,7 @@ ViridianCityDreamEaterFisherGotDreamEaterText:
 ViridianCityYoungsterText:
 	text "トキワのもりには"
 	line "みえない　どうぐ<GA>いっぱい"
-	cont "おちている<TTE>　はなし　だよ！"
+	cont "おちているって　はなし　だよ！"
 	done
 
 ViridianCitySignText:
@@ -156,8 +159,6 @@ ViridianCitySignText:
 
 ViridianGymSignText:
 	text "トキワ　シティ　#ジム"
-	line "リーダー　<⋯>"
-	cont "あと<WA>もじ<GA>よめない！"
 	done
 
 ViridianCityWelcomeSignText:
@@ -189,9 +190,10 @@ ViridianCity_MapEvents:
 	bg_event 21, 15, BGEVENT_READ, TrainerHouseSign
 	bg_event 24, 25, BGEVENT_READ, ViridianCityPokecenterSign
 	bg_event 30, 19, BGEVENT_READ, ViridianCityMartSign
+	bg_event 13,  4, BGEVENT_ITEM, ViridianCityHiddenXAccuracy
 
 	def_object_events
 	object_event 18,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
-	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, -1
-	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
-	object_event 17, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1
+	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, -1
+	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
+	object_event 17, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1

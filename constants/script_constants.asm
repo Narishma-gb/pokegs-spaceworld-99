@@ -208,39 +208,25 @@ DEF EMOTE_LENGTH EQU 6
 	const FRUITTREE_ROUTE_30_1    ; 02
 	const FRUITTREE_ROUTE_30_2    ; 03
 	const FRUITTREE_ROUTE_31      ; 04
-;	const FRUITTREE_VIOLET_CITY   ; 09
 	const_skip
 	const FRUITTREE_ROUTE_35      ; 06
 	const FRUITTREE_ROUTE_26      ; 07
 	const FRUITTREE_ROUTE_36      ; 08
 	const FRUITTREE_ROUTE_38      ; 09
-	const_skip
+	const FRUITTREE_ROUTE_37      ; 0a
 	const FRUITTREE_ROUTE_43      ; 0b
-	const_skip
-;	const FRUITTREE_ROUTE_39      ; 0f
+	const FRUITTREE_ROUTE_42_1    ; 0c
 	const FRUITTREE_ROUTE_44      ; 0d
-;	const FRUITTREE_ROUTE_37_1    ; 11
-;	const FRUITTREE_ROUTE_37_2    ; 12
-;	const FRUITTREE_ROUTE_37_3    ; 13
-	const_skip
+	const FRUITTREE_ROUTE_42_2    ; 0e
 	const FRUITTREE_ROUTE_45      ; 0f
 	const FRUITTREE_ROUTE_46_2    ; 10
-	const_skip
+	const FRUITTREE_VIOLET_CITY   ; 11
 	const FRUITTREE_ROUTE_46_1    ; 12
 	const FRUITTREE_AZALEA_TOWN   ; 13
-	const_skip
+	const FRUITTREE_ROUTE_39      ; 14
 	const FRUITTREE_LAKE_OF_RAGE  ; 15
-;	const FRUITTREE_ROUTE_42_1    ; 15
-;	const FRUITTREE_ROUTE_42_2    ; 16
-;	const FRUITTREE_ROUTE_42_3    ; 17
-;	const FRUITTREE_ROUTE_11      ; 18
-;	const FRUITTREE_ROUTE_1       ; 1a
-;	const FRUITTREE_ROUTE_8       ; 1b
-;	const FRUITTREE_PEWTER_CITY_1 ; 1c
-;	const FRUITTREE_PEWTER_CITY_2 ; 1d
-;	const FRUITTREE_FUCHSIA_CITY  ; 1e
-;DEF NUM_FRUIT_TREES EQU const_value - 1
-DEF NUM_FRUIT_TREES EQU 22
+	const FRUITTREE_ROUTE_42_3    ; 16
+DEF NUM_FRUIT_TREES EQU const_value - 1
 
 ; describedecoration arguments
 ; DescribeDecoration.JumpTable indexes (see engine/overworld/decorations.asm)

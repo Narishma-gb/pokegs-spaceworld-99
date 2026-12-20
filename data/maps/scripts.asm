@@ -360,19 +360,12 @@ INCLUDE "maps/PewterPokecenter1F.asm"
 INCLUDE "maps/PewterPokecenter2FBeta.asm"
 INCLUDE "maps/PewterSnoozeSpeechHouse.asm"
 
-/*
-INCLUDE "maps/SilverCaveOutside.asm"
-INCLUDE "maps/Route4.asm"
-INCLUDE "maps/Route10North.asm"
-INCLUDE "maps/Route6.asm"
-INCLUDE "maps/CianwoodCity.asm"
-INCLUDE "maps/Route11.asm"
-
 
 SECTION "Map Scripts 11", ROMX
 
 INCLUDE "maps/NewBarkTown.asm"
 INCLUDE "maps/VioletCity.asm"
+INCLUDE "maps/CianwoodCity.asm"
 INCLUDE "maps/OlivineCity.asm"
 INCLUDE "maps/EcruteakCity.asm"
 INCLUDE "maps/MahoganyTown.asm"
@@ -382,11 +375,12 @@ INCLUDE "maps/Route40.asm"
 INCLUDE "maps/Route42.asm"
 INCLUDE "maps/PewterCity.asm"
 INCLUDE "maps/ViridianCity.asm"
+INCLUDE "maps/Route21.asm"
 INCLUDE "maps/Route19.asm"
-INCLUDE "maps/Route16.asm"
 INCLUDE "maps/CeladonCity.asm"
 INCLUDE "maps/Route15.asm"
 INCLUDE "maps/Route13.asm"
+INCLUDE "maps/Route12.asm"
 INCLUDE "maps/Route9.asm"
 INCLUDE "maps/Route24.asm"
 INCLUDE "maps/Route8.asm"
@@ -395,20 +389,26 @@ INCLUDE "maps/CinnabarPokecenter2FBeta.asm"
 INCLUDE "maps/Route19FuchsiaGate.asm"
 INCLUDE "maps/SeafoamGym.asm"
 
+/*
+INCLUDE "maps/SilverCaveOutside.asm"
+INCLUDE "maps/Route4.asm"
+INCLUDE "maps/Route10North.asm"
+INCLUDE "maps/Route6.asm"
+INCLUDE "maps/Route11.asm"
+INCLUDE "maps/Route16.asm"
+
 
 SECTION "Map Scripts 12", ROMX
 
 INCLUDE "maps/Route33.asm"
 INCLUDE "maps/Route1.asm"
 INCLUDE "maps/PalletTown.asm"
-INCLUDE "maps/Route21.asm"
 INCLUDE "maps/CinnabarIsland.asm"
 INCLUDE "maps/Route20.asm"
 INCLUDE "maps/FuchsiaCity.asm"
 INCLUDE "maps/Route18.asm"
 INCLUDE "maps/Route17.asm"
 INCLUDE "maps/Route14.asm"
-INCLUDE "maps/Route12.asm"
 INCLUDE "maps/LavenderTown.asm"
 INCLUDE "maps/Route5.asm"
 INCLUDE "maps/Route3.asm"

@@ -34,7 +34,21 @@ CeladonCityTeacher1Script:
 	jumptextfaceplayer CeladonCityTeacher1Text
 
 CeladonCityGramps1Script:
-	jumptextfaceplayer CeladonCityGramps1Text
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_LUCKY_EGG
+	iftrue .GotLuckyEgg
+	writetext CeladonCityGramps1TextBefore
+	promptbutton
+	verbosegiveitem LUCKY_EGG
+	iffalse .BagFull
+	setevent EVENT_GOT_LUCKY_EGG
+.GotLuckyEgg:
+	writetext CeladonCityGramps1TextAfter
+	waitbutton
+.BagFull:
+	closetext
+	end
 
 CeladonCityGramps2Script:
 	jumptextfaceplayer CeladonCityGramps2Text
@@ -72,15 +86,15 @@ CeladonCityTrainerTips:
 CeladonCityPokecenterSign:
 	jumpstd PokecenterSignScript
 
-CeladonCityHiddenPpUp:
-	hiddenitem PP_UP, EVENT_CELADON_CITY_HIDDEN_PP_UP
+CeladonCityHiddenDireHit:
+	hiddenitem DIRE_HIT, EVENT_CELADON_CITY_HIDDEN_DIRE_HIT
 
 CeladonCityFisherText:
-	text "こいつ　おれ<NO>あいか<TA!>"
+	text "こいつ　おれ<NO>あいかた！"
 	line "ニョロボン！"
 
 	para "こいつも　いつかは"
-	line "かえる#<NI>なるのかな？"
+	line "かえる#に　なるのかな？"
 	done
 
 CeladonCityPoliwrathText:
@@ -92,20 +106,26 @@ CeladonCityTeacher1Text:
 	line "スロットで　また　まけちゃった"
 
 	para "さいきん　おんなのこも"
-	line "スロット<NI>むちゅう　なのよ！"
+	line "スロットに　むちゅう　なのよ！"
 	cont "あなたも　あそんで　みたら？"
 	done
 
-CeladonCityGramps1Text:
-	text "ちかごろ　ベトベターが"
-	line "しゅつぼつ　するよう<NI>な<TTE>な"
+CeladonCityGramps1TextBefore:
+	text "やあ　やあ！"
+	line "ジョウトから　はるばる　こられたか！"
 
-	para "ほれ　いえのまえ<NO>いけ　にも"
-	line "ベトベター<GA>いるのじゃ！"
-
-	para "どこから　や<TTE>きたのじゃろう？"
-	line "こまったのう<⋯>"
+	para "それで<WA>とっておきの"
+	line "これを！　きみに　あげよう！"
 	done
+
+CeladonCityGramps1TextAfter:
+	text "しあわせタマゴを　もった　#は"
+	line "すっごく　しあわせである！"
+
+	para "たたかいのとき　いつもより　たくさん"
+	line "けいけんを　つめるのである！"
+	done
+
 
 CeladonCityGramps2Text:
 	text "にひひ！　こ<NO>ジム<WA>ええ！"
@@ -130,14 +150,14 @@ CeladonCityTeacher2Text:
 	line "しなぞろえ　ナンバー　ワン！"
 	cont "ほしい　もの<GA>なんでも　かえるわ！"
 
-	para "<⋯>　<TTE>　<WATASHI>"
+	para "<⋯>　って　<WATASHI>"
 	line "うりこみ<NO>ひと　みたいね！"
 	done
 
 CeladonCityLassText:
 	text "<⋯>　どうろ<NO>もようを"
 	line "じっと　みながら　あるいてたら"
-	cont "め<GA>チカチカ　しちゃっ<TA!>"
+	cont "め<GA>チカチカ　しちゃった！"
 	done
 
 CeladonCitySignText:
@@ -148,7 +168,7 @@ CeladonCitySignText:
 CeladonGymSignText:
 	text "タマムシ　シティ　#ジム"
 	line "リーダー　エリカ"
-	cont "しぜん<WO>あいする　おじょうさま"
+	cont "しぜんを　あいする　おじょうさま"
 	done
 
 CeladonCityDeptStoreSignText:
@@ -171,10 +191,10 @@ CeladonCityTrainerTipsText:
 	para "エフェクトガードは"
 	line "ほのお　や　みず　でんき　など"
 
-	para "とくしゅな　<KOUGEKI>　から"
-	line "#<WO>まも<TTE>　くれる！"
+	para "とくしゅな　こうげき　から"
+	line "#を　まもって　くれる！"
 
-	para "どうぐ<NO>おかいもとめは"
+	para "アイテム<NO>おかいもとめは"
 	line "タマムシ　デパートで　どうぞ！"
 	done
 
@@ -202,15 +222,15 @@ CeladonCity_MapEvents:
 	bg_event 19, 21, BGEVENT_READ, CeladonCityGameCornerSign
 	bg_event 29, 21, BGEVENT_READ, CeladonCityTrainerTips
 	bg_event 30,  9, BGEVENT_READ, CeladonCityPokecenterSign
-	bg_event 37, 21, BGEVENT_ITEM, CeladonCityHiddenPpUp
+	bg_event 37, 21, BGEVENT_ITEM, CeladonCityHiddenDireHit
 
 	def_object_events
-	object_event 26, 11, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityFisherScript, -1
-	object_event 27, 11, SPRITE_POLIWAG, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityPoliwrath, -1
-	object_event 20, 24, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher1Script, -1
-	object_event 14, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps1Script, -1
-	object_event  8, 31, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps2Script, -1
-	object_event 18, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
-	object_event 24, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
-	object_event  6, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
-	object_event  7, 22, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
+	object_event 26, 11, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityFisherScript, -1
+	object_event 27, 11, SPRITE_POLIWAG, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityPoliwrath, -1
+	object_event 20, 24, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher1Script, -1
+	object_event 14, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps1Script, -1
+	object_event  8, 31, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps2Script, -1
+	object_event 18, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
+	object_event 24, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
+	object_event  6, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
+	object_event  7, 22, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1

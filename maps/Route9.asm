@@ -80,12 +80,15 @@ TrainerHikerSidney:
 Route9Sign:
 	jumptext Route9SignText
 
-Route9HiddenEther:
-	hiddenitem ETHER, EVENT_ROUTE_9_HIDDEN_ETHER
+Route9HiddenXSpecial:
+	hiddenitem X_SPECIAL, EVENT_ROUTE_9_HIDDEN_X_SPECIAL
+
+Route9HiddenMaxEther:
+	hiddenitem MAX_ETHER, EVENT_ROUTE_9_HIDDEN_MAX_ETHER
 
 CamperDeanSeenText:
 	text "イワヤマ　トンネルを"
-	line "たんけんし<NI>きたのさ！"
+	line "たんけんしに　きたのさ！"
 	done
 
 CamperDeanBeatenText:
@@ -100,7 +103,7 @@ CamperDeanAfterBattleText:
 
 PicnickerHeidiSeenText:
 	text "あなた　ピクニック　したこと　ある？"
-	line "と<TTE>も　おもしろいのよ！"
+	line "とっても　おもしろいのよ！"
 	done
 
 PicnickerHeidiBeatenText:
@@ -108,7 +111,7 @@ PicnickerHeidiBeatenText:
 	done
 
 PicnickerHeidiAfterBattleText:
-	text "たくさん　おかし<WO>つく<TTE>"
+	text "たくさん　おかしを　つくって"
 	line "みんなで　たべるの！"
 	cont "おいしいわよ！"
 	done
@@ -123,7 +126,7 @@ CamperSidBeatenText:
 	done
 
 CamperSidAfterBattleText:
-	text "タバコなんて　す<TTE>　ないね"
+	text "タバコなんて　すって　ないね"
 	line "ボク<NO>みまちがえ　だった"
 	done
 
@@ -139,18 +142,18 @@ PicnickerEdnaBeatenText:
 
 PicnickerEdnaAfterBattleText:
 	text "でんきも　たいせつ　だけど"
-	line "しぜんも　たいせつ<NI>してね"
+	line "しぜんも　たいせつに　してね"
 	done
 
 HikerTimSeenText:
 	text "やーまー<WA>しろーがねー<⋯>"
 
-	para "シロガネ<TTE>　やまが"
-	line "ジョウト<NI>あるでしょ？"
+	para "シロガネって　やまが"
+	line "ジョウトに　あるでしょ？"
 	done
 
 HikerTimBeatenText:
-	text "うた<NI>むちゅうで"
+	text "うたに　むちゅうで"
 	line "#　おろそか<⋯>"
 	done
 
@@ -159,8 +162,8 @@ HikerTimAfterBattleText:
 	done
 
 HikerSidneySeenText:
-	text "ヒミツ<WO>おしえて　あげよう！"
-	line "でも　そのまえ<NI>#だ！"
+	text "ヒミツを　おしえて　あげよう！"
+	line "でも　そのまえに　#だ！"
 	done
 
 HikerSidneyBeatenText:
@@ -169,7 +172,7 @@ HikerSidneyBeatenText:
 	done
 
 HikerSidneyAfterBattleText:
-	text "ほそい　かわ<WO>わたると"
+	text "ほそい　かわを　わたると"
 	line "おおきな　はつでんしょ<GA>あるぜ"
 	done
 
@@ -188,12 +191,13 @@ Route9_MapEvents:
 
 	def_bg_events
 	bg_event 15,  7, BGEVENT_READ, Route9Sign
-	bg_event 10,  5, BGEVENT_ITEM, Route9HiddenEther
+	bg_event  4,  9, BGEVENT_ITEM, Route9HiddenXSpecial
+	bg_event 10,  5, BGEVENT_ITEM, Route9HiddenMaxEther
 
 	def_object_events
-	object_event 23, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerCamperDean, -1
+	object_event 11,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerCamperDean, -1
 	object_event 35,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerPicnickerHeidi, -1
-	object_event 11,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerCamperSid, -1
+	object_event 22, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerCamperSid, -1
 	object_event  9, 10, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerEdna, -1
-	object_event 32,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerHikerTim, -1
+	object_event 32,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerTim, -1
 	object_event 33, 15, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerHikerSidney, -1

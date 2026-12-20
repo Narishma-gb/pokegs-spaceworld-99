@@ -12,24 +12,24 @@ Route15_MapScripts:
 
 	def_callbacks
 
-TrainerTeacherColette:
-	trainer TEACHER, COLETTE, EVENT_BEAT_TEACHER_COLETTE, TeacherColetteSeenText, TeacherColetteBeatenText, 0, .Script
+TrainerTeacherfColette:
+	trainer TEACHERF, COLETTE, EVENT_BEAT_TEACHERF_COLETTE, TeacherfColetteSeenText, TeacherfColetteBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext TeacherColetteAfterBattleText
+	writetext TeacherfColetteAfterBattleText
 	waitbutton
 	closetext
 	end
 
-TrainerTeacherHillary:
-	trainer TEACHER, HILLARY, EVENT_BEAT_TEACHER_HILLARY, TeacherHillarySeenText, TeacherHillaryBeatenText, 0, .Script
+TrainerTeacherfHillary:
+	trainer TEACHERF, HILLARY, EVENT_BEAT_TEACHERF_HILLARY, TeacherfHillarySeenText, TeacherfHillaryBeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext TeacherHillaryAfterBattleText
+	writetext TeacherfHillaryAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -84,47 +84,47 @@ Route15Sign:
 Route15PPUp:
 	itemball PP_UP
 
-TeacherColetteSeenText:
+TeacherfColetteSeenText:
 	text "わすれもの<WA>ないかしら？"
 	done
 
-TeacherColetteBeatenText:
+TeacherfColetteBeatenText:
 	text "きゃーっ！"
 	done
 
-TeacherColetteAfterBattleText:
+TeacherfColetteAfterBattleText:
 	text "せんせいも　こどものころ"
 	line "よく　わすれも<NO>しちゃったわ"
 	done
 
-TeacherHillarySeenText:
+TeacherfHillarySeenText:
 	text "おてんき<NO>いい　ひは"
 	line "きょうしつで　べんきょう　するより"
 	cont "こうていで　うんどう　したいわね！"
 	done
 
-TeacherHillaryBeatenText:
+TeacherfHillaryBeatenText:
 	text "まけちゃった<⋯>"
 	done
 
-TeacherHillaryAfterBattleText:
+TeacherfHillaryAfterBattleText:
 	text "べんきょう<WA>だいじ　だけど"
 	line "うんどうも　たいせつ　なのよ！"
 	done
 
 SchoolboyKippSeenText:
-	text "ちょっと　ま<TTE>"
-	line "おかあさん<NI>でんわ　するから"
+	text "ちょっと　まって"
+	line "おかあさんに　でんわ　するから"
 	done
 
 SchoolboyKippBeatenText:
 	text "ごめんね　おかあさん！"
-	line "ボク　まけちゃっ<TA!>"
+	line "ボク　まけちゃった！"
 	done
 
 SchoolboyKippAfterBattleText:
 	text "すごく　しんぱいするからね"
-	line "よく　おかあさん<NI>でんわ　するよ"
+	line "よく　おかあさんに　でんわ　するよ"
 	done
 
 SchoolboyTommySeenText:
@@ -144,7 +144,7 @@ SchoolboyTommyAfterBattleText:
 
 SchoolboyJohnnySeenText:
 	text "シオン　タウン<NO>ラジオとうに"
-	line "しゃかいか　けんがく<NI>いくんだ！"
+	line "しゃかいか　けんがくに　いくんだ！"
 	done
 
 SchoolboyJohnnyBeatenText:
@@ -167,7 +167,7 @@ SchoolboyBillyBeatenText:
 	done
 
 SchoolboyBillyAfterBattleText:
-	text "じゅぎょう<NI>#<GA>あったら"
+	text "じゅぎょうに　#<GA>あったら"
 	line "ボク<GA>いちばん　なのに！"
 	done
 
@@ -189,10 +189,10 @@ Route15_MapEvents:
 	bg_event 19,  9, BGEVENT_READ, Route15Sign
 
 	def_object_events
-	object_event 11, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSchoolboyKipp, -1
-	object_event 11, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyTommy, -1
-	object_event 33, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJohnny, -1
-	object_event 27, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyBilly, -1
-	object_event 30, 12, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerTeacherColette, -1
-	object_event 16, 10, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherHillary, -1
+	object_event 17, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyKipp, -1
+	object_event 15, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerSchoolboyTommy, -1
+	object_event 31, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJohnny, -1
+	object_event 29, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyBilly, -1
+	object_event 30, 12, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerTeacherfColette, -1
+	object_event 16, 10, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherfHillary, -1
 	object_event 12,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route15PPUp, EVENT_ROUTE_15_PP_UP

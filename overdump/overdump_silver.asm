@@ -673,3 +673,36 @@ SECTION "Bank 2f Overdump", ROMX[$7fed], BANK[47]
 ; partial overdump of OaksLab_MapEvents
 	db $7f ; HIGH(OaksAssistant3Script)
 	dw -1
+
+
+SECTION "Bank 35 Overdump", ROMX[$7fd8], BANK[53]
+
+; partial overdump of SeafoamGym_MapEvents
+	db 0 ; filler
+
+	db 1 ; warp events
+
+	db 5, 5, 1
+	map_id ROUTE_20
+
+	db 0 ; coord events
+
+	db 0 ; bg events
+
+	db 2 ; object events
+
+	db SPRITE_BLAINE, 2 + 4, 5 + 4, SPRITEMOVEDATA_STANDING_DOWN
+	dn 0, 0
+	db -1, -1
+	dn PAL_NPC_BROWN, OBJECTTYPE_SCRIPT
+	db 0
+	dw $7dbb ; SeafoamGymBlaineScript
+	dw -1
+
+	db SPRITE_GYM_GUIDE, 5 + 4, 6 + 4, SPRITEMOVEDATA_STANDING_UP
+	dn 0, 0
+	db -1, -1
+	dn PAL_NPC_BLUE, OBJECTTYPE_SCRIPT
+	db 0
+	dw $7df1 ; SeafoamGymGuideScript
+	dw EVENT_SEAFOAM_GYM_GYM_GUIDE

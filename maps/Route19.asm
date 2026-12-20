@@ -107,7 +107,7 @@ CarefulSwimmingSign:
 	jumptext CarefulSwimmingSignText
 
 SwimmermHaroldSeenText:
-	text "くらく　な<TTE>　から"
+	text "くらく　なって　から"
 	line "うみで　およいだこと　ある？"
 	done
 
@@ -116,8 +116,8 @@ SwimmermHaroldBeatenText:
 	done
 
 SwimmermHaroldAfterBattleText:
-	text "よる<NI>なると　うみ<GA>まっくろで"
-	line "すいこまれそうな　きぶん<NI>なるよ"
+	text "よるに　なると　うみ<GA>まっくろで"
+	line "すいこまれそうな　きぶんに　なるよ"
 	done
 
 SwimmermTuckerSeenText:
@@ -131,8 +131,8 @@ SwimmermTuckerBeatenText:
 	done
 
 SwimmermTuckerAfterBattleText:
-	text "かのじょ<NI>セキチクまで"
-	line "およごう<TTE>　いったんだよ<⋯>"
+	text "かのじょに　セキチクまで"
+	line "およごうって　いったんだよ<⋯>"
 	cont "ぜえぜえ<⋯>"
 	done
 
@@ -173,19 +173,19 @@ Route19Fisher1Text:
 	done
 
 Route19Fisher1Text_RocksCleared:
-	text "あせ<WO>いっぱい　かいたから"
+	text "あせを　いっぱい　かいたから"
 	line "ひとおよぎでも　するか！"
 	done
 
 Route19Fisher2Text:
-	text "こ<NO>いわ<WO>どかすのに"
+	text "こ<NO>いわを　どかすのに"
 	line "どれくらい　かかるかなぁ<⋯>"
 	done
 
 Route19Fisher2Text_RocksCleared:
 	text "やっと　こうじ<GA>おわったよ！"
 
-	para "これで　つり<NI>いける<TTE>　もんだ！"
+	para "これで　つりに　いけるって　もんだ！"
 	done
 
 Route19SignText:
@@ -213,9 +213,9 @@ Route19_MapEvents:
 	bg_event 11,  1, BGEVENT_READ, CarefulSwimmingSign
 
 	def_object_events
-	object_event  9, 23, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerSwimmerfDawn, -1
-	object_event 13, 28, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermHarold, -1
-	object_event 11, 17, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermJerome, -1
-	object_event  8, 23, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerSwimmermTucker, -1
+	object_event  9, 23, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerSwimmerfDawn, -1
+	object_event 11, 31, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermHarold, -1
+	object_event 10, 17, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermJerome, -1
+	object_event  8, 23, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerSwimmermTucker, -1
 	object_event  9,  5, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 1, Route19Fisher1Script, -1
 	object_event 11,  5, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, Route19Fisher2Script, -1

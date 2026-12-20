@@ -79,17 +79,17 @@ CianwoodPokecenterSign:
 CianwoodCityRock:
 	jumpstd SmashRockScript
 
-CianwoodCityHiddenRevive:
-	hiddenitem REVIVE, EVENT_CIANWOOD_CITY_HIDDEN_REVIVE
+CianwoodCityHiddenXDefend:
+	hiddenitem X_DEFEND, EVENT_CIANWOOD_CITY_HIDDEN_X_DEFEND
 
-CianwoodCityHiddenMaxEther:
-	hiddenitem MAX_ETHER, EVENT_CIANWOOD_CITY_HIDDEN_MAX_ETHER
+CianwoodCityHiddenXAttack:
+	hiddenitem X_ATTACK, EVENT_CIANWOOD_CITY_HIDDEN_X_ATTACK
 
 ChucksWifeEasierToFlyText:
-	text "あ<NO>うみ<WO>わた<TTE>きたの？"
+	text "あ<NO>うみを　わたってきたの？"
 	line "それ<WA>たいへん　だったでしょ"
 
-	para "#<GA>そら<WO>とぶ　わざを"
+	para "#<GA>そらを　とぶ　わざを"
 	line "おぼえていれば　らく　なんだけど<⋯>"
 	done
 
@@ -97,25 +97,25 @@ ChucksWifeBeatChuckText:
 	text "ジムバッジ<GA>ないと　つかえないのよ"
 	line "あなた　このまち<NO>ジムリーダーに"
 	cont "かったら　また　いらっしゃい"
-	cont "いいもの<WO>あげるから"
+	cont "いいものを　あげるから"
 	done
 
 ChucksWifeGiveHMText:
 	text "それ<WA>タンバ<NO>ジムバッジ！"
 
 	para "じゃあ　こ<NO>ひでんマシンを"
-	line "も<TTE>いくと　いいわ"
+	line "もっていくと　いいわ"
 	done
 
 ChucksWifeFlySpeechText:
-	text "そらをとぶ<WO>おぼえさせると"
+	text "そらをとぶを　おぼえさせると"
 	line "いままで　いった　ばしょに"
-	cont "いっしゅんで　いけるよう<NI>なるわ"
+	cont "いっしゅんで　いけるように　なるわ"
 	done
 
 ChucksWifeChubbyText:
 	text "ふふふ　うち<NO>だんなったら"
-	line "あなた<NI>まけたから　とっくんね"
+	line "あなたに　まけたから　とっくんね"
 
 	para "いいのよ　さいきん"
 	line "おなか　たるんできたから"
@@ -126,12 +126,14 @@ CianwoodCityYoungsterText:
 	line "アサギシティにも　すぐ　いけるよね！"
 	done
 
+	db "　<LINE>" ; unreferenced
+
 CianwoodCityPokefanMText:
-	text "まち<NO>きたにある　いわ<WO>くだくと"
+	text "まち<NO>きたにある　いわを　くだくと"
 	line "いろんな　もの<GA>でてくるんだわ"
 
-	para "いわ<WO>こわしたきゃ"
-	line "#<NI>いわくだきを"
+	para "いわを　こわしたきゃ"
+	line "#に　いわくだきを"
 	cont "させりゃあ　いいんだわ"
 	done
 
@@ -146,12 +148,12 @@ CianwoodCityUnusedText:
 	line "いくつか　しま<GA>あったでしょ"
 
 	para "なかに<WA>うみのかみさまが"
-	line "すんでいる<TTE>　はなし　なの"
+	line "すんでいるって　はなし　なの"
 	done
 
 CianwoodCitySignText:
 	text "<KOKO_WA>タンバ　シティ"
-	line "あらなみ<NI>かこまれた　うみのまち"
+	line "あらなみに　かこまれた　うみのまち"
 	done
 
 CianwoodGymSignText:
@@ -163,12 +165,12 @@ CianwoodGymSignText:
 CianwoodPharmacySignText:
 	text "そうぎょう　５００ねん"
 	line "タンバ　くすりや"
-	cont "くすり<NO>そうだん　ま<TTE>おります"
+	cont "くすり<NO>そうだん　まっております"
 	done
 
 CianwoodPhotoStudioSignText:
 	text "タンバ　しゃしんオヤジ"
-	line "たび<NO>きねん<NI>１まい　どうぞ"
+	line "たび<NO>きねんに　１まい　どうぞ"
 	done
 
 CianwoodCity_MapEvents:
@@ -190,8 +192,8 @@ CianwoodCity_MapEvents:
 	bg_event 24, 43, BGEVENT_READ, CianwoodPokecenterSign
 	bg_event 19, 47, BGEVENT_READ, CianwoodPharmacySign
 	bg_event  8, 32, BGEVENT_READ, CianwoodPhotoStudioSign
-	bg_event  8, 16, BGEVENT_ITEM, CianwoodCityHiddenRevive
-	bg_event  5, 29, BGEVENT_ITEM, CianwoodCityHiddenMaxEther
+	bg_event  8, 16, BGEVENT_ITEM, CianwoodCityHiddenXDefend
+	bg_event  5, 29, BGEVENT_ITEM, CianwoodCityHiddenXAttack
 
 	def_object_events
 	object_event 21, 37, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CianwoodCityYoungster, -1

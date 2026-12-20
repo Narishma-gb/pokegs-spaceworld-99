@@ -56,13 +56,13 @@ TrainerFisherBarney:
 	end
 
 Route12Sign:
-	jumptext Route12SignText
+	jumptextfaceplayer Route12SignText
 
 FishingSpotSign:
-	jumptext FishingSpotSignText
+	jumptextfaceplayer FishingSpotSignText
 
-Route12Calcium:
-	itemball CALCIUM
+Route12PPUp:
+	itemball PP_UP
 
 Route12Nugget:
 	itemball NUGGET
@@ -86,7 +86,7 @@ FisherMartinAfterBattleText:
 
 FisherStephenSeenText:
 	text "つり　しながら　ラジオに"
-	line "みみ<WO>かたむける　しあわせ！"
+	line "みみを　かたむける　しあわせ！"
 	done
 
 FisherStephenBeatenText:
@@ -97,7 +97,7 @@ FisherStephenBeatenText:
 FisherStephenAfterBattleText:
 	text "カントー<NO>ラジオほうそう"
 	line "きいたことある？"
-	cont "いろんな　ばんぐみ　や<TTE>るよ"
+	cont "いろんな　ばんぐみ　やってるよ"
 	done
 
 FisherBarneySeenText:
@@ -128,13 +128,13 @@ FisherKyleBeatenText:
 
 FisherKyleAfterBattleText:
 	text "#<GA>つれる　ときの"
-	line "あ<NO>さお<WO>つたわる　てごたえ！"
+	line "あ<NO>さおを　つたわる　てごたえ！"
 	cont "つり<NO>だいごみ　だよね！"
 	done
 
 Route12SignText:
 	text "<KOKO_WA>１２<ROUTE>"
-	line "きた　<⋯>　シオンタウン"
+	line "きた　<⋯>　シオン　タウン"
 	done
 
 FishingSpotSignText:
@@ -155,9 +155,9 @@ Route12_MapEvents:
 	bg_event 14, 13, BGEVENT_ITEM, Route12HiddenElixer
 
 	def_object_events
-	object_event  5, 15, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherMartin, -1
+	object_event 15, 13, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherMartin, -1
 	object_event 15, 28, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherStephen, -1
-	object_event 13, 39, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherBarney, -1
+	object_event 12, 39, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherBarney, -1
 	object_event  6,  6, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherKyle, -1
-	object_event  5, 43, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route12Calcium, EVENT_ROUTE_12_CALCIUM
-	object_event  5, 51, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route12Nugget, EVENT_ROUTE_12_NUGGET
+	object_event  5, 43, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route12PPUp, EVENT_ROUTE_12_PP_UP
+	object_event  5, 52, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route12Nugget, EVENT_ROUTE_12_NUGGET

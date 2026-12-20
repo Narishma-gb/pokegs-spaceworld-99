@@ -60,10 +60,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 	dr MapGroupPointers, $40e5
 
 
-;SECTION "rom53", ROMX[$4000], BANK[53]
-; ROM $35 : $D4000 - $D7FFF
-
-
 SECTION "rom54", ROMX[$4000], BANK[54]
 ; ROM $36 : $D8000 - $DBFFF
 StdScripts::

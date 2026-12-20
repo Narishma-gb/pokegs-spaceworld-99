@@ -86,8 +86,8 @@ VioletCityPokecenterSign:
 VioletCityMartSign:
 	jumpstd MartSignScript
 
-VioletCityPPUp:
-	itemball PP_UP
+VioletCitySuperPotion:
+	itemball SUPER_POTION
 
 VioletCityRareCandy:
 	itemball RARE_CANDY
@@ -95,8 +95,8 @@ VioletCityRareCandy:
 VioletCityFruitTree:
 	fruittree FRUITTREE_VIOLET_CITY
 
-VioletCityHiddenHyperPotion:
-	hiddenitem HYPER_POTION, EVENT_VIOLET_CITY_HIDDEN_HYPER_POTION
+VioletCityHiddenFullHeal:
+	hiddenitem FULL_HEAL, EVENT_VIOLET_CITY_HIDDEN_FULL_HEAL
 
 VioletCityFollowEarl_MovementData:
 	big_step DOWN
@@ -200,18 +200,18 @@ Text_HereTeacherIAm:
 	done
 
 VioletCityLassText:
-	text "マダツボミのとう　よる<NI>なると"
-	line "おばけ<GA>でる<TTE>　うわさよ"
+	text "マダツボミのとう　よるに　なると"
+	line "おばけ<GA>でるって　うわさよ"
 
-	para "でね　#<WO>たたかわせても"
+	para "でね　#を　たたかわせても"
 	line "ノーマルタイプ<NO>わざじゃ"
-	cont "ぜんぜん　きかなかったんです<TTE>"
+	cont "ぜんぜん　きかなかったんですって"
 	done
 
 VioletCitySuperNerdText:
 	text "おっ　#<TRAINER>か？"
 
-	para "このまち<NO>ジムリーダー<NI>かてたら"
+	para "このまち<NO>ジムリーダーに　かてたら"
 	line "<TRAINER>としても"
 	cont "いちにんまえ　だろうなあ"
 	done
@@ -220,12 +220,12 @@ VioletCityGrampsText:
 	text "キキョウ　#ジムの"
 	line "ハヤト<WA>すごうで<NO><TRAINER>！"
 
-	para "ちちおや<NO>あと<WO>うけて"
-	line "りっぱ<NI>ジム<WO>まもっとるぞ！"
+	para "ちちおや<NO>あとを　うけて"
+	line "りっぱに　ジムを　まもっとるぞ！"
 	done
 
 VioletCityYoungsterText:
-	text "このさきで　うごく　き　み<TA!>"
+	text "このさきで　うごく　き　みた！"
 
 	para "さわると　ふらふら　おどりだすんだ"
 	line "すんごい　おもしろいぜ"
@@ -237,14 +237,14 @@ VioletCitySignText:
 	done
 
 VioletGymSignText:
-	text "キキョウ　シティ　#ジム"
+	text "キキョウ　#ジム"
 	line "リーダー　ハヤト"
 	cont "かれいなる　ひこう#　つかい！"
 	done
 
 SproutTowerSignText:
 	text "<KOKO_WA>マダツボミのとう"
-	line "#<NO>しゅぎょう<WO>なされよ"
+	line "#<NO>しゅぎょうを　なされよ"
 	done
 
 EarlsPokemonAcademySignText:
@@ -274,14 +274,14 @@ VioletCity_MapEvents:
 	bg_event 27, 17, BGEVENT_READ, EarlsPokemonAcademySign
 	bg_event 32, 25, BGEVENT_READ, VioletCityPokecenterSign
 	bg_event 10, 17, BGEVENT_READ, VioletCityMartSign
-	bg_event 37, 14, BGEVENT_ITEM, VioletCityHiddenHyperPotion
+	bg_event 37, 14, BGEVENT_ITEM, VioletCityHiddenFullHeal
 
 	def_object_events
-	object_event 13, 16, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityEarlScript, EVENT_VIOLET_CITY_EARL
+	object_event 13, 16, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletCityEarlScript, EVENT_VIOLET_CITY_EARL
 	object_event 28, 28, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityLassScript, -1
 	object_event 24, 14, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletCitySuperNerdScript, -1
 	object_event 17, 20, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletCityGrampsScript, -1
 	object_event  5, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityYoungsterScript, -1
 	object_event 14, 29, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletCityFruitTree, -1
-	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityPPUp, EVENT_VIOLET_CITY_PP_UP
-	object_event 35,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityRareCandy, EVENT_VIOLET_CITY_RARE_CANDY
+	object_event 35,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCitySuperPotion, EVENT_VIOLET_CITY_SUPER_POTION
+	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityRareCandy, EVENT_VIOLET_CITY_RARE_CANDY

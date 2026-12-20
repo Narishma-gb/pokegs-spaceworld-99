@@ -6,35 +6,22 @@ Route24_MapScripts:
 
 	def_callbacks
 
-Route24RocketScript:
-	faceplayer
-	playmusic MUSIC_ROCKET_ENCOUNTER
+TrainerGruntM31:
+	trainer GRUNTM, GRUNTM_31, EVENT_BEAT_ROCKET_GRUNTM_31, GruntM31SeenText, GruntM31BeatenText, 0, .Script
+
+.Script:
 	opentext
-	writetext Route24RocketSeenText
-	waitbutton
-	closetext
-	winlosstext Route24RocketBeatenText, -1
-	loadtrainer GRUNTM, GRUNTM_31
-	startbattle
-	dontrestartmapmusic
-	reloadmapafterbattle
-	playmusic MUSIC_ROCKET_ENCOUNTER
-	opentext
-	writetext Route24RocketAfterBattleText
-	promptbutton
-	special FadeOutMusic
-	writetext Route24RocketDisappearsText
+	writetext GruntM31AfterBattleText
 	waitbutton
 	closetext
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
 	disappear ROUTE24_ROCKET
-	pause 25
+	pause 15
 	special FadeInFromBlack
-	playmapmusic
 	end
 
-Route24RocketSeenText:
+GruntM31SeenText:
 	text "ヘーイ　キッド！"
 	line "<WATASHI>　<ROCKET>　メンバーね！"
 
@@ -44,31 +31,33 @@ Route24RocketSeenText:
 	para "<WATASHI>　ひとりで　シンキング"
 	line "ストップ　ザ　エネルギーで"
 	cont "ピープル　おどろき　もものき！"
-	cont "パニック<NI>なるね！"
+	cont "パニックに　なるね！"
 
 	para "マイ　オペレーション"
-	line "ユー<NI>おしえる　できませーん！"
+	line "ユーに　おしえる　できませーん！"
 
 	para "しかーし！"
-	line "<WATASHI><NI>ウイン　できたなら"
-	cont "<WATASHI>　おとこらしく　シークレット"
-	cont "ユー<NI>おしえまーす！"
+	line "ユー　<WATASHI>に　ウイン　できたなら"
+	cont "<WATASHI>　おとこらしく"
+	cont "<WATASHI><NO>シークレット"
+	cont "オンリー　ユーに　おしえまーす！"
 
 	para "ヘイ！　キッド！"
 	line "レッツ　バトル　ビギンよ！"
 	done
 
-Route24RocketBeatenText:
+GruntM31BeatenText:
 	text "オー　ノー！"
 	line "キャント　ビリーブ！"
 
 	para "ユー<WA>ブルーベリー　ストロベリー！"
 	line "<⋯>ソーリー　ミステイク！"
 	cont "ユー<WA>ベリー　ストロング！"
+	cont "ティース　キャント　スタンダップ！"
 	cont "は<GA>たちませーん！"
 	done
 
-Route24RocketAfterBattleText:
+GruntM31AfterBattleText:
 	text "わかりました<⋯>"
 	line "マイ　シークレット　おしえまーす"
 
@@ -82,14 +71,12 @@ Route24RocketAfterBattleText:
 	para "しかーし！"
 	line "ドント　フォーゲット！"
 
-	para "<ROCKET>　ユー<WO>かならず"
+	para "<ROCKET>　ユーを　かならず"
 	line "たおしてごらんにいれまーす！"
 	cont "ジョウト<NO>マイ　フレンド"
-	cont "みんな　ここ<NI>や<TTE>きまーす！"
-	done
+	cont "みんな　ここに　やってきまーす！"
 
-Route24RocketDisappearsText:
-	text "<⋯>　<⋯>　<⋯>"
+	para "<⋯>　<⋯>　<⋯>"
 	line "<⋯>　<⋯>　<⋯>"
 	cont "フォワット？"
 	cont "<ROCKET>　ブロークン？"
@@ -110,4 +97,4 @@ Route24_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  8,  7, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route24RocketScript, EVENT_ROUTE_24_ROCKET
+	object_event  8,  7, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 0, TrainerGruntM31, EVENT_ROUTE_24_ROCKET

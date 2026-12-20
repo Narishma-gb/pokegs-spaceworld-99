@@ -151,8 +151,8 @@ ROMX $33
 	"Move Animations"
 ROMX $34
 	"Map Scripts 10"
-; ROMX $35
-; 	"Map Scripts 11"
+ROMX $35
+	"Map Scripts 11"
 ; ROMX $36
 ; 	"Standard Scripts"
 ; 	"Phone Scripts"
