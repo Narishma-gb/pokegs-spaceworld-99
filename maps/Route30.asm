@@ -201,7 +201,7 @@ Text_UseTackle:
 Text_ThisIsABigBattle:
 	text "なんだよ？"
 	line "だいじな　しょうぶ　なんだ！"
-	cont "むこう<NI>い<TTE>てよ！"
+	cont "むこうに　いっててよ！"
 	done
 
 YoungsterJoey1SeenText:
@@ -218,7 +218,7 @@ YoungsterJoey1BeatenText:
 	done
 
 YoungsterJoey1AfterText:
-	text "やっぱ　もっと　#も<TTE>ないと"
+	text "やっぱ　もっと　#もってないと"
 	line "しょうぶのとき　きびしいな！"
 	cont "もっと　#　つかまえるぞ！"
 	done
@@ -252,10 +252,10 @@ BugCatcherDonBeatenText:
 
 BugCatcherDonAfterText:
 	text "#　つかまえてたら"
-	line "モンスターボール　なくな<TTE><⋯>"
+	line "モンスターボール　なくなって<⋯>"
 
 	para "もっと　たくさん"
-	line "か<TTE>おけば　よかったよ"
+	line "かっておけば　よかったよ"
 	done
 
 Route30YoungsterText_DirectionsToMrPokemonsHouse:
@@ -274,7 +274,7 @@ Route30CooltrainerFText:
 
 	para "でも　<TRAINER>どうし"
 	line "しせん<GA>あうのは"
-	cont "しょうぶしよう<TTE>　サイン　なのよね"
+	cont "しょうぶしようって　サイン　なのよね"
 	done
 
 Route30SignText:
@@ -283,7 +283,7 @@ Route30SignText:
 	done
 
 MrPokemonsHouseDirectionsSignText:
-	text "ここ<WO>まっすぐ！"
+	text "ここを　まっすぐ！"
 	line "#じいさん　のいえ"
 	done
 
@@ -319,7 +319,7 @@ Route30_MapEvents:
 
 	def_object_events
 	object_event  5, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, YoungsterJoey_ImportantBattleScript, EVENT_ROUTE_30_BATTLE
-	object_event  6, 29, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerYoungsterJoey, EVENT_ROUTE_30_YOUNGSTER_JOEY
+	object_event  6, 29, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerYoungsterJoey, EVENT_ROUTE_30_YOUNGSTER_JOEY
 	object_event  5, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerYoungsterMikey, -1
 	object_event  4,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerBugCatcherDon, -1
 	object_event  7, 31, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route30YoungsterScript, -1

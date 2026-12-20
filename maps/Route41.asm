@@ -128,6 +128,9 @@ TrainerSwimmermMathew:
 Route41Rock: ; unreferenced
 	jumpstd SmashRockScript
 
+Route41HiddenRevive:
+	hiddenitem REVIVE, EVENT_ROUTE_41_HIDDEN_REVIVE
+
 Route41HiddenMaxEther:
 	hiddenitem MAX_ETHER, EVENT_ROUTE_41_HIDDEN_MAX_ETHER
 
@@ -142,14 +145,14 @@ SwimmermCharlieBeatenText:
 	done
 
 SwimmermCharlieAfterBattleText:
-	text "こうや<TTE>　うかんでると"
+	text "こうやって　うかんでると"
 	line "ここち　いい　よな"
 	done
 
 SwimmermGeorgeSeenText:
 	text "ちょっと　つかれてきた"
 	line "ぼく<GA>かったら"
-	cont "きみ<NO>#<WO>かしてくれない？"
+	cont "きみ<NO>#を　かしてくれない？"
 	done
 
 SwimmermGeorgeBeatenText:
@@ -158,7 +161,7 @@ SwimmermGeorgeBeatenText:
 
 SwimmermGeorgeAfterBattleText:
 	text "タンバ　まで　とおいなあ"
-	line "アサギ<NI>もどるのも　つらそうだし"
+	line "アサギに　もどるのも　つらそうだし"
 	cont "どうしようかな？"
 	done
 
@@ -177,7 +180,7 @@ SwimmermBerkeAfterBattleText:
 
 	para "うずまきじま　から"
 	line "おおきな　#が"
-	cont "ぎんいろのはね<WO>ちらしながら"
+	cont "ぎんいろのハネを　ちらしながら"
 	cont "とんでいった<NO>みたことあるよ"
 	done
 
@@ -191,13 +194,13 @@ SwimmermKirkBeatenText:
 	done
 
 SwimmermKirkAfterBattleText:
-	text "しお<NO>ながれ<NI>じゃま　されて"
-	line "あ<NO>しま<NI>たどりつけないんだ"
+	text "しお<NO>ながれに　じゃま　されて"
+	line "あ<NO>しまに　たどりつけないんだ"
 	done
 
 SwimmermMathewSeenText:
 	text "きみも　うずまきじま<NO>ひみつを"
-	line "さぐり<NI>きたのか？"
+	line "さぐりに　きたのか？"
 	done
 
 SwimmermMathewBeatenText:
@@ -206,12 +209,15 @@ SwimmermMathewBeatenText:
 
 SwimmermMathewAfterBattleText:
 	text "うずまきじま<NO>ひみつ<⋯>"
-	line "とりあえず　なか<WA>まっくらだ！"
+
+	para "みずのいしを　つかわないと"
+	line "しんか　させられない"
+	cont "パルシェンや　スターミー<GA>いるぞ！"
 	done
 
 SwimmerfKayleeSeenText:
 	text "ともだちと　いっしょに"
-	line "うずまきじま<WO>たんけん　するの！"
+	line "うずまきじまを　たんけん　するの！"
 	done
 
 SwimmerfKayleeBeatenText:
@@ -225,7 +231,7 @@ SwimmerfKayleeAfterBattleText:
 	done
 
 SwimmerfSusieSeenText:
-	text "あら？　#<NI>の<TTE>"
+	text "あら？　#に　のって"
 	line "なんだか　ゆう<GA>ですわね"
 	done
 
@@ -234,7 +240,7 @@ SwimmerfSusieBeatenText:
 	done
 
 SwimmerfSusieAfterBattleText:
-	text "ラプラス<NI>のった　しょうねん"
+	text "ラプラスに　のった　しょうねん"
 	line "そんな　うた　なかったかしら？"
 	done
 
@@ -250,13 +256,13 @@ SwimmerfDeniseBeatenText:
 SwimmerfDeniseAfterBattleText:
 	text "ひやけ<WA>おはだ<NO>てんてき"
 
-	para "だから<TTE>　クリーム<WA>ぬ<TTE>ないわ"
+	para "だからって　クリーム<WA>ぬってないわ"
 	line "うみ<GA>よごれちゃうもの"
 	done
 
 SwimmerfKaraSeenText:
 	text "およぎながら　やすむときは"
-	line "たちおよぎ　<WO>すればいいのよ"
+	line "たちおよぎ　を　すればいいのよ"
 	cont "つかれも　とれて　げんきいっぱい！"
 	done
 
@@ -271,9 +277,9 @@ SwimmerfKaraAfterBattleText:
 	done
 
 SwimmerfWendySeenText:
-	text "よる<NI>なるとね"
+	text "よるに　なるとね"
 	line "ヒトデマン<GA>すいめん　ちかくに"
-	cont "あつま<TTE>　くるのよ"
+	cont "あつまって　くるのよ"
 	done
 
 SwimmerfWendyBeatenText:
@@ -282,8 +288,8 @@ SwimmerfWendyBeatenText:
 
 SwimmerfWendyAfterBattleText:
 	text "あつまった　ヒトデマン"
-	line "いっせい<NI>ひかりだすの！"
-	cont "こわいくらい<NI>きれい　だったわ！"
+	line "いっせいに　ひかりだすの！"
+	cont "こわいくらいに　きれい　だったわ！"
 	done
 
 Route41_MapEvents:
@@ -298,6 +304,7 @@ Route41_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event 11,  8, BGEVENT_ITEM, Route41HiddenRevive
 	bg_event  9, 35, BGEVENT_ITEM, Route41HiddenMaxEther
 
 	def_object_events

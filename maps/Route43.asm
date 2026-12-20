@@ -246,14 +246,17 @@ Route43TrainerTips:
 Route43FruitTree:
 	fruittree FRUITTREE_ROUTE_43
 
-Route43MaxEther:
-	itemball MAX_ETHER
+Route43XAttack:
+	itemball X_ATTACK
+
+Route43HiddenXSpeed:
+	hiddenitem X_SPEED, EVENT_ROUTE_43_HIDDEN_X_SPEED
 
 PokemaniacBenSeenText:
 	text "ぼく<WA>#<GA>だいすきだ！"
 
 	para "だから　ずっと　ずーっと"
-	line "#と　いっしょ<NI>いるのだ！"
+	line "#と　いっしょに　いるのだ！"
 	done
 
 PokemaniacBenBeatenText:
@@ -261,7 +264,7 @@ PokemaniacBenBeatenText:
 	done
 
 PokemaniacBenAfterBattleText:
-	text "#<NO>ほか<NI>すきなもの？"
+	text "#<NO>ほかに　すきなもの？"
 
 	para "<⋯>　ラジオ<NO>クルミちゃん"
 	line "きっと　かわいいよ"
@@ -269,7 +272,7 @@ PokemaniacBenAfterBattleText:
 
 PokemaniacBrentSeenText:
 	text "おたく　なにか　めずらしい"
-	line "#　も<TTE>ない？"
+	line "#　もってない？"
 	done
 
 PokemaniacBrentBeatenText:
@@ -278,22 +281,22 @@ PokemaniacBrentBeatenText:
 
 PokemaniacBrentAfterBattleText:
 	text "ぼくなら　めずらしい　#"
-	line "も<TTE>いるだけで　しあわせ　だなあ"
+	line "もっているだけで　しあわせ　だなあ"
 	done
 
 PokemaniacRonSeenText:
 	text "きいてくれよ！"
 
-	para "<RIVAL>　<TTE>　やつが"
+	para "<RIVAL>　って　やつが"
 	line "ぼく<NO>だいじな　#を"
-	cont "バカ<NI>したんだよ！"
+	cont "バカに　したんだよ！"
 
 	para "ちくしょー"
 	line "ぼく<NO>#　すごいんだぞ！"
 	done
 
 PokemaniacRonBeatenText:
-	text "どう　ぼく<NO>ニドキング"
+	text "どう　ぼく<NO>ベロリンガ"
 	line "けっこう　やるだろ？"
 	done
 
@@ -302,14 +305,14 @@ PokemaniacRonAfterBattleText:
 	line "ひとそれぞれで　いーと　おもうんだ"
 
 	para "つよーい　#だけが"
-	line "#<TTE>　わけじゃ　ないからね"
+	line "#って　わけじゃ　ないからね"
 	done
 
 FisherMarvinSeenText:
 	text "さいきん　スランプ　なんだよな"
-	line "つか<TTE>る　どうぐ<GA>わるいのか"
+	line "つかってる　どうぐ<GA>わるいのか"
 
-	para "まあいい　きぶん<WO>かえよう"
+	para "まあいい　きぶんを　かえよう"
 	line "#　しょうぶだ！"
 	done
 
@@ -328,7 +331,7 @@ FisherMarvinAfterBattleText:
 	done
 
 CamperSpencerSeenText:
-	text "#と　いっしょ<NI>いると"
+	text "#と　いっしょに　いると"
 	line "いろんなこと　できて　たのしいよ！"
 	done
 
@@ -342,8 +345,8 @@ CamperSpencerAfterBattleText:
 	done
 
 PicnickerTiffanySeenText:
-	text "きみも　いかりのみずうみ<NI>いくの？"
-	line "そのまえ<NI>ちょっと　あそぼうよ！"
+	text "きみも　いかりのみずうみに　いくの？"
+	line "そのまえに　ちょっと　あそぼうよ！"
 	done
 
 PicnickerTiffanyBeatenText:
@@ -351,8 +354,8 @@ PicnickerTiffanyBeatenText:
 	done
 
 PicnickerTiffanyWantsPicnicText:
-	text "#と　いっしょ<NI>ピクニック"
-	line "きみも　いっしょ<NI>どう？"
+	text "#と　いっしょに　キャンプ"
+	line "きみも　いっしょに　どう？"
 	done
 
 Route43Sign1Text:
@@ -397,6 +400,7 @@ Route43_MapEvents:
 	bg_event 13,  3, BGEVENT_READ, Route43Sign1
 	bg_event 11, 49, BGEVENT_READ, Route43Sign2
 	bg_event 16, 38, BGEVENT_READ, Route43TrainerTips
+	bg_event 11, 34, BGEVENT_ITEM, Route43HiddenXSpeed
 
 	def_object_events
 	object_event 14,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacBen, -1
@@ -406,4 +410,4 @@ Route43_MapEvents:
 	object_event  9, 29, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerTiffany, -1
 	object_event 15, 43, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerCamperSpencer, -1
 	object_event  1, 26, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route43FruitTree, -1
-	object_event 12, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route43MaxEther, EVENT_ROUTE_43_MAX_ETHER
+	object_event 12, 32, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route43XAttack, EVENT_ROUTE_43_X_ATTACK

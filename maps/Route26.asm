@@ -6,7 +6,8 @@
 	const ROUTE26_YOUNGSTER
 	const ROUTE26_FISHER
 	const ROUTE26_FRUIT_TREE
-	const ROUTE26_POKE_BALL
+	const ROUTE26_POKE_BALL1
+	const ROUTE26_POKE_BALL2
 
 Route26_MapScripts:
 	def_scene_scripts
@@ -229,16 +230,19 @@ Route26Sign:
 Route26FruitTree:
 	fruittree FRUITTREE_ROUTE_26
 
-Route26MaxElixer:
-	itemball MAX_ELIXER
+Route26GuardSpec:
+	itemball GUARD_SPEC
+
+Route26DireHit:
+	itemball DIRE_HIT
 
 CooltrainermJakeSeenText:
 	text "#リーグ　ちょうせん<NO>ため"
-	line "さいご<NO>ちょうせい<WO>してるんだ"
+	line "さいご<NO>ちょうせいを　してるんだ"
 	done
 
 CooltrainermJakeBeatenText:
-	text "し　しくじっ<TA!>"
+	text "し　しくじった！"
 	done
 
 CooltrainermJakeAfterBattleText:
@@ -246,29 +250,29 @@ CooltrainermJakeAfterBattleText:
 	line "かちぬくの<WA>きびしそうだ"
 
 	para "いままで<NO>ジムリーダーより"
-	line "はるか<NI>つよいと　きくからな"
+	line "はるかに　つよいと　きくからな"
 	cont "#リーグにいる　してんのうは！"
 	done
 
 CooltrainermGaven3SeenText:
-	text "きびしい　たたかい<WO>つづけて"
-	line "ほんとう<NO>つよさ<GA>み<NI>つく！"
+	text "きびしい　たたかいを　つづけて"
+	line "ほんとう<NO>つよさ<GA>みに　つく！"
 	done
 
 CooltrainermGaven3BeatenText:
-	text "じんせい<TTE>　もっと　きびしい！"
+	text "じんせいって　もっと　きびしい！"
 	done
 
 CooltrainermGavenAfterText:
-	text "#リーグ<NI>いくには"
-	line "チャンピオンロード<WO>こえないと<⋯>"
+	text "#リーグに　いくには"
+	line "チャンピオンロードを　こえないと<⋯>"
 
 	para "でも　チャンピオンロード"
 	line "だれも　いないほど　きびしいんだ"
 	done
 
 CooltrainerfJoyceSeenText:
-	text "ここにいる　<TTE>ことは"
+	text "ここにいる　ってことは"
 	line "それなり<NO>じつりょくしゃ！"
 
 	para "<WATASHI>も　ぜんりょくで"
@@ -281,18 +285,18 @@ CooltrainerfJoyceBeatenText:
 	done
 
 CooltrainerfJoyceAfterBattleText:
-	text "８にん<NO>ジムリーダー<NI>か<TTE>"
+	text "８にん<NO>ジムリーダーに　かって"
 	line "じしん　あったのに<⋯>"
 
 	para "もっと　がんばらなくちゃ！"
 	done
 
 CooltrainerfBeth1SeenText:
-	text "<RIVAL>　<TTE>いう"
-	line "<TRAINER><NI>まけたの<⋯>"
+	text "<RIVAL>　っていう"
+	line "<TRAINER>に　まけたの<⋯>"
 
 	para "すごく　つよかったけど"
-	line "ぜったい<NI>かたなきゃ<TTE>　かんじで"
+	line "ぜったいに　かたなきゃって　かんじで"
 	cont "#　かわいそうだったよ"
 	done
 
@@ -310,7 +314,7 @@ PsychicRichardSeenText:
 	text "そ<NO>バッジ<NO>かず"
 	line "たいしたもんだぜ！"
 
-	para "でも　バッジ<WO>あつめただけで"
+	para "でも　バッジを　あつめただけで"
 	line "まんぞく　してるんじゃ　ないだろうな"
 	done
 
@@ -319,17 +323,17 @@ PsychicRichardBeatenText:
 	done
 
 PsychicRichardAfterBattleText:
-	text "あらゆる　こと<WO>けいけんして"
-	line "ひとも　#も　そだ<TTE>いく"
+	text "あらゆる　ことを　けいけんして"
+	line "ひとも　#も　そだっていく"
 
 	para "きみ　これからも"
-	line "ゆだん　せず<NI>がんばるんだぜ！"
+	line "ゆだん　せずに　がんばるんだぜ！"
 	done
 
 FisherScottSeenText:
 	text "きょう<WA>ぜっこうちょう！"
 	line "いまなら　#リーグの"
-	cont "チャンピオンにだ<TTE>　かてそうだ！"
+	cont "チャンピオンにだって　かてそうだ！"
 	done
 
 FisherScottBeatenText:
@@ -362,10 +366,11 @@ Route26_MapEvents:
 
 	def_object_events
 	object_event 11, 16, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainermJake, -1
-	object_event  9, 38, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainermGaven3, -1
-	object_event 10, 56, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfJoyce, -1
+	object_event  9, 38, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerCooltrainermGaven3, -1
+	object_event  9, 56, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfJoyce, -1
 	object_event  5,  8, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerCooltrainerfBeth1, -1
-	object_event 13, 79, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerPsychicRichard, -1
-	object_event 10, 92, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerFisherScott, -1
+	object_event 10, 79, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicRichard, -1
+	object_event  9, 95, SPRITE_FISHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerFisherScott, -1
 	object_event 14, 54, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route26FruitTree, -1
-	object_event  9, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route26MaxElixer, EVENT_ROUTE_26_MAX_ELIXER
+	object_event  9, 15, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route26GuardSpec, EVENT_ROUTE_26_GUARD_SPEC
+	object_event 11, 83, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route26DireHit, EVENT_ROUTE_26_DIRE_HIT

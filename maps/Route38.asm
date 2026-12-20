@@ -225,12 +225,12 @@ BirdKeeperTobySeenText:
 	done
 
 BirdKeeperTobyBeatenText:
-	text "このまま　とり#<NI>の<TTE>"
-	line "どこか<NI>いきたい　きぶんだよ"
+	text "このまま　とり#に　のって"
+	line "どこかに　いきたい　きぶんだよ"
 	done
 
 BirdKeeperTobyAfterBattleText:
-	text "#<NI>そらをとぶ　わざ"
+	text "#に　そらをとぶ　わざ"
 	line "おぼえさせるため　タンバシティに"
 	cont "しゅぎょうへ　いくつもりなんだ！"
 	done
@@ -254,10 +254,10 @@ SchoolboyChadSoManyTestsText:
 	done
 
 LassDana1SeenText:
-	text "キミ<TTE>さ　#　つよいの？"
+	text "キミってさ　#　つよいの？"
 
 	para "つよいんだったら"
-	line "いろいろ　コツ<WO>おしえてほしいよ"
+	line "いろいろ　コツを　おしえてほしいよ"
 	done
 
 LassDana1BeatenText:
@@ -269,14 +269,14 @@ LassDanaMoomooMilkText:
 	text "あたしも　いいこと　おしえてあげる"
 
 	para "モーモーぼくじょう<NO>ミルク"
-	line "おいしい<TTE>　ひょうばん　なんだよ"
+	line "おいしいって　ひょうばん　なんだよ"
 	done
 
 BeautyValerieSeenText:
 	text "はあーん"
 	line "かわいい　<TRAINER>さん"
 
-	para "どんな　#　も<TTE>るか"
+	para "どんな　#　もってるか"
 	line "みせて　くださらない？"
 	done
 
@@ -287,18 +287,18 @@ BeautyValerieBeatenText:
 
 BeautyValerieAfterBattleText:
 	text "#　みてると"
-	line "なごむ<TTE>　いうか"
+	line "なごむって　いうか"
 	cont "こころ<GA>おちつくのよね"
 	done
 
 SailorHarrySeenText:
-	text "おれ<WA>がいこく<WO>まわ<TTE>"
-	line "いろんな　#　し<TTE>るぞ！"
+	text "おれ<WA>がいこくを　まわって"
+	line "いろんな　#　しってるぞ！"
 	done
 
 SailorHarryBeatenText:
 	text "そ<NO>つよさ"
-	line "まさ<NI>ワールドクラス！"
+	line "まさに　ワールドクラス！"
 	done
 
 SailorHarryAfterBattleText:
@@ -316,9 +316,9 @@ Route38TrainerTipsText:
 	text "おとくな　けいじばん！"
 
 	para "#<GA>しんか　しそうなとき"
-	line "ビーボタン<WO>おすと"
-	cont "びっくりして　しんか<WO>やめます"
-	cont "これ<WO>しんかキャンセルと　いいます"
+	line "ビーボタンを　おすと"
+	cont "びっくりして　しんかを　やめます"
+	cont "これを　しんかキャンセルと　いいます"
 	done
 
 Route38_MapEvents:
@@ -336,7 +336,7 @@ Route38_MapEvents:
 
 	def_object_events
 	object_event  4,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyChad1, -1
-	object_event 15,  3, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerLassDana1, -1
+	object_event 15,  3, SPRITE_LASS, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerLassDana1, -1
 	object_event 15, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBirdKeeperToby, -1
 	object_event  9,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerBeautyValerie, -1
 	object_event 25,  5, SPRITE_SAILOR, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerSailorHarry, -1

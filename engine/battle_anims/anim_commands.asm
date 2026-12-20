@@ -1,15 +1,16 @@
 ; Battle animation command interpreter.
 
+DummyPredef2F:
+DummyPredef38:
+DummyPredef39:
+	ret
+
 PlayBattleAnim:
-	ld c, 6
+	ld c, 8
 .wait
 	call BattleAnimDelayFrame
 	dec c
 	jr nz, .wait
-
-	call BattleAnimAssignPals
-	call BattleAnimRequestPals
-	call BattleAnimDelayFrame
 
 	ld hl, hVBlank
 	ld a, [hl]
@@ -39,17 +40,8 @@ BattleAnimRunScript:
 	bit BATTLE_SCENE, a
 	jr nz, .disabled
 
-	vc_hook Reduce_move_anim_flashing
 	call BattleAnimClearHud
 	call RunBattleAnimScript
-
-	call BattleAnimAssignPals
-	call BattleAnimRequestPals
-
-	xor a
-	ldh [hSCX], a
-	ldh [hSCY], a
-	call BattleAnimDelayFrame
 	call BattleAnimRestoreHuds
 
 .disabled
@@ -96,7 +88,6 @@ RunBattleAnimScript:
 BattleAnimClearHud:
 	call BattleAnimDelayFrame
 	call WaitTop
-	call ClearActorHud
 	ld a, $1
 	ldh [hBGMapMode], a
 	call BattleAnimDelayFrame
@@ -120,14 +111,9 @@ BattleAnimRestoreHuds:
 	call BattleAnimDelayFrame
 	call BattleAnimDelayFrame
 	call WaitTop
-	vc_hook Stop_reducing_move_anim_flashing
 	ret
 
 BattleAnimRequestPals:
-	ldh a, [hCGB]
-	and a
-	ret z
-
 	ldh a, [rBGP]
 	ld b, a
 	ld a, [wBGP]
@@ -150,22 +136,6 @@ BattleAnimDelayFrame:
 	ld a, [wVBlankOccurred]
 	and a
 	jr nz, .wait
-	ret
-
-ClearActorHud:
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .player
-
-	hlcoord 1, 0
-	lb bc, 4, 10
-	call ClearBox
-	ret
-
-.player
-	hlcoord 9, 7
-	lb bc, 5, 10
-	call ClearBox
 	ret
 
 PlaceWindowOverBattleTextbox: ; unreferenced
@@ -625,7 +595,6 @@ BattleAnimCmd_5GFX:
 	xor a
 	ld [wBattleAnimGFXTempTileID], a
 .loop
-	vc_hook Reduce_move_anim_flashing_PRESENT
 	ld a, [wBattleAnimGFXTempTileID]
 	cp (vTiles1 - vTiles0) / TILE_SIZE - BATTLEANIM_BASE_TILE
 	ret nc
@@ -1127,7 +1096,6 @@ endr
 	push hl
 	call LoadCry
 	pop hl
-	jr c, .done
 
 	ld a, [hli]
 	ld c, a
@@ -1163,8 +1131,6 @@ endr
 	ld [wStereoPanningMask], a
 
 	callfar _PlayCry
-
-.done
 	ret
 
 .CryData:

@@ -32,6 +32,7 @@ SaffronCityLass1Script:
 	writetext SaffronCityLass1Text_ReturnedMachinePart
 	waitbutton
 	closetext
+	setevent EVENT_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM
 	end
 
 SaffronCityPokefanMScript:
@@ -106,49 +107,51 @@ SaffronCityMartSign:
 	jumpstd MartSignScript
 
 SaffronCityLass1Text:
-	text "<KOKO_WA>モノマネ<GA>じょうずな"
-	line "おんなのこ<NO>おうち　なの"
-
-	para "ひと<NO>マネして　しゃべるから"
-	line "はなしをすると　こんらん　しちゃうわ"
+	text "リニア　モーター　カー"
+	line "せっかく　せんろ<GA>できたのに"
+	cont "でんき<GA>おくられて　こなくて"
+	cont "うごかないの！"
 	done
 
 SaffronCityLass1Text_ReturnedMachinePart:
-	text "モノマネ　じょうず<NO>おんなのこ"
-	line "たいせつ<NI>していた"
-	cont "ピッピにんぎょう<WO>なくして"
-	cont "こま<TTE>　いたわ"
+	text "こ<NO>まちには"
+	line "モノマネ<GA>じょうずな"
+	cont "おねえさん<GA>いるのよ"
+
+	para "でも　たいせつに　していた"
+	line "ピッピにんぎょうを　なくして"
+	cont "こまって　いたわ"
 	done
 
 SaffronCityPokefanMText:
 	text "ジョウトから　きたのかい？"
 
 	para "リニア<GA>うごけば"
-	line "すぐ　ジョウト<NI>かえれるのにね！"
+	line "すぐ　ジョウトに　かえれるのにね！"
 	done
 
 SaffronCityPokefanMText_ReturnedMachinePart:
 	text "ジョウトから　きたのかい？"
 
-	para "リニア<NI>のれば　あっというまに"
+	para "リニアに　のれば　あっというまに"
 	line "ジョウトへ　かえれるね！"
 	done
 
 SaffronCityCooltrainerMText:
 	text "さあ　ジム<TRAINER>と　たたかうぞ！"
-	line "<TTE>　ジム<NI>はいったら<⋯>"
+	line "って　ジムに　はいったら<⋯>"
 
-	para "いま<WA>や<TTE>いない　"
-	line "となりのジム<NI>はいっちゃった<⋯>"
+	para "むかし　つぶれた　"
+	line "となりのジムに　はいっちゃった<⋯>"
 	cont "ちょっと　はずかしかったよ<⋯>"
 	done
 
 SaffronCityCooltrainerFText:
 	text "<KOKO_WA>#　グッズで　"
-	line "ゆうめいな　シルフ　カンパニー！"
+	line "ゆうめいな　シルフコーポレーション"
 
 	para "だから　むかし"
-	line "<ROCKET><NI>ねらわれたの"
+	line "<ROCKET>に　ねらわれたの"
 	done
 
 SaffronCityFisherText:
@@ -167,21 +170,21 @@ SaffronCityFisherText_ReturnedMachinePart:
 	done
 
 SaffronCityYoungster1Text:
-	text "はじめて　はいる　ろじうら<TTE>"
+	text "はじめて　はいる　ろじうらって"
 	line "ちょっと　ワクワク　するよね！"
 	done
 
 SaffronCityYoungster2Text:
 	text "<TRAINER><GA>たくさん　あつまる"
-	line "<TRAINER>ハウス<TTE>　たてものが"
-	cont "トキワシティ<NI>あるんだ<TTE>！"
+	line "<TRAINER>ハウスって　たてものが"
+	cont "トキワシティに　あるんだって！"
 	done
 
 SaffronCityLass2Text:
 	text "ラジオばんぐみで　こ<NO>まちが"
 	line "しょうかい　されたのよ！"
 
-	para "すんでる　まち<WO>ほめられる<TTE>"
+	para "すんでる　まちを　ほめられるって"
 	line "ちょっと　くすぐったいね！"
 	done
 
@@ -193,7 +196,6 @@ SaffronCitySignText:
 SaffronGymSignText:
 	text "ヤマブキ　シティ　#ジム"
 	line "リーダー　ナツメ"
-	cont "エスパー　レディ"
 	done
 
 FightingDojoSignText:
@@ -202,7 +204,7 @@ FightingDojoSignText:
 	done
 
 SilphCoSignText:
-	text "シルフ　カンパニー"
+	text "シルフ　コーポレーション"
 	line "ほんしゃ　ビル"
 	done
 
@@ -224,7 +226,7 @@ SaffronCity_MapEvents:
 	warp_event 25, 11, SAFFRON_MART, 2
 	warp_event  9, 29, SAFFRON_POKECENTER_1F, 1
 	warp_event 27, 29, MR_PSYCHICS_HOUSE, 1
-	warp_event  8,  3, SAFFRON_MAGNET_TRAIN_STATION, 2
+	warp_event  8,  3, SAFFRON_MAGNET_TRAIN_STATION, 1
 	warp_event 18, 21, SILPH_CO_1F, 1
 	warp_event  9, 11, COPYCATS_HOUSE_1F, 1
 	warp_event 18,  3, ROUTE_5_SAFFRON_GATE, 3
@@ -243,16 +245,16 @@ SaffronCity_MapEvents:
 	bg_event 25,  5, BGEVENT_READ, FightingDojoSign
 	bg_event 15, 21, BGEVENT_READ, SilphCoSign
 	bg_event 25, 29, BGEVENT_READ, MrPsychicsHouseSign
-	bg_event 11,  5, BGEVENT_READ, SaffronCityMagnetTrainStationSign
+	bg_event  7,  5, BGEVENT_READ, SaffronCityMagnetTrainStationSign
 	bg_event 10, 29, BGEVENT_READ, SaffronCityPokecenterSign
 	bg_event 26, 11, BGEVENT_READ, SaffronCityMartSign
 
 	def_object_events
-	object_event  7, 14, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityLass1Script, -1
-	object_event 19, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SaffronCityPokefanMScript, -1
-	object_event 32,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerMScript, -1
-	object_event 20, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerFScript, -1
-	object_event 27, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityFisherScript, -1
-	object_event 15, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster1Script, -1
-	object_event 35, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster2Script, -1
-	object_event 19,  8, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, SaffronCityLass2Script, -1
+	object_event  7, 14, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityLass1Script, -1
+	object_event 19, 30, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityPokefanMScript, -1
+	object_event 32,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerMScript, -1
+	object_event 20, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityCooltrainerFScript, -1
+	object_event 27, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityFisherScript, -1
+	object_event 15, 19, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster1Script, -1
+	object_event 35, 22, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityYoungster2Script, -1
+	object_event 19,  8, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronCityLass2Script, -1

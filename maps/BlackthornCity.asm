@@ -6,6 +6,7 @@
 	const BLACKTHORNCITY_BLACK_BELT
 	const BLACKTHORNCITY_COOLTRAINER_F1
 	const BLACKTHORNCITY_YOUNGSTER1
+	const BLACKTHORNCITY_POKE_BALL
 	const BLACKTHORNCITY_SANTOS
 	const BLACKTHORNCITY_COOLTRAINER_F2
 
@@ -142,13 +143,19 @@ BlackthornCityPokecenterSign:
 BlackthornCityMartSign:
 	jumpstd MartSignScript
 
+BlackthornCityMaxElixer:
+	itemball MAX_ELIXER
+
+BlackthornCityHiddenEscapeRope:
+	hiddenitem ESCAPE_ROPE, EVENT_BLACKTHORN_CITY_HIDDEN_ESCAPE_ROPE
+
 Text_ClairIsOut:
 	text "もうしわけ　ございません"
 
 	para "ジムリーダー<WA>うら<NO>どうくつにて"
 	line "しゅぎょうちゅう　です"
 
-	para "もどられるの<WA>いつ<NI>なるやら<⋯>"
+	para "もどられるの<WA>いつに　なるやら<⋯>"
 	done
 
 Text_ClairIsIn:
@@ -159,7 +166,7 @@ Text_ClairIsIn:
 	done
 
 Text_ClairIsBeaten:
-	text "ジムリーダー<NI>かてたのですか！"
+	text "ジムリーダーに　かてたのですか！"
 	line "それ<WA>すごい<⋯>"
 
 	para "それほど<NO>じつりょく　ならば"
@@ -168,7 +175,7 @@ Text_ClairIsBeaten:
 
 BlackthornGrampsRefusesEntryText:
 	text "<KOKO_WA>ドラゴンつかい　だけが"
-	line "しゅぎょう<WO>ゆるされた　ばしょ"
+	line "しゅぎょうを　ゆるされた　ばしょ"
 	cont "おひきとり　くださいまし"
 	done
 
@@ -198,14 +205,14 @@ BlackthornCooltrainerF1Text:
 	done
 
 BlackthornYoungsterText:
-	text "おれも　イブキさんのような"
-	line "ドラゴンつかい<NI>なるんだ！"
+	text "おれも　もうすぐ　ドラゴンつかいの"
+	line "しゅぎょうを　はじめるんだ"
 	done
 
 MeetSantosText:
-	text "ツチオ『<⋯>　<⋯>　<⋯>"
+	text "つちお『<⋯>　<⋯>　<⋯>"
 
-	para "ぼく　どようび<NO>ツチオ<⋯>"
+	para "ぼく　どようび<NO>つちお<⋯>"
 	done
 
 SantosGivesGiftText:
@@ -213,7 +220,7 @@ SantosGivesGiftText:
 	done
 
 SantosGaveGiftText:
-	text "ツチオ『<⋯>　<⋯>　<⋯>"
+	text "つちお『<⋯>　<⋯>　<⋯>"
 
 	para "のろいのおふだ<⋯>"
 
@@ -222,7 +229,7 @@ SantosGaveGiftText:
 	done
 
 SantosSaturdayText:
-	text "ツチオ『<⋯>　<⋯>　<⋯>"
+	text "つちお『<⋯>　<⋯>　<⋯>"
 
 	para "こんど<NO>どようびに"
 	line "また　あおうね<⋯>"
@@ -231,14 +238,14 @@ SantosSaturdayText:
 	done
 
 SantosNotSaturdayText:
-	text "ツチオ『きょう<WA>どようびじゃ"
+	text "つちお『きょう<WA>どようびじゃ"
 	line "ないよ<⋯>"
 	cont "<⋯>　<⋯>　<⋯>　<⋯>　<⋯>"
 	done
 
 BlackthornCooltrainerF2Text:
 	text "へえ！"
-	line "こおりのぬけみち<WO>ぬけてきたの！"
+	line "こおりのぬけみちを　ぬけてきたの！"
 
 	para "あなた　#<TRAINER>として"
 	line "けっこう　すごうで　なのね！！"
@@ -246,7 +253,7 @@ BlackthornCooltrainerF2Text:
 
 BlackthornCitySignText:
 	text "<KOKO_WA>フスベ　シティ"
-	line "やまあい<NI>たたずむ　しずかな　まち"
+	line "やまあいに　たたずむ　しずかな　まち"
 	done
 
 BlackthornGymSignText:
@@ -266,7 +273,7 @@ DragonDensSignText:
 BlackthornCityTrainerTipsText:
 	text "おとくな　けいじばん！"
 
-	para "きせきのみ　<WO>もたせていると"
+	para "きせきのみ　を　もたせていると"
 	line "どんな　とくしゅ　じょうたいも"
 	cont "かいふく　します！"
 	done
@@ -294,6 +301,7 @@ BlackthornCity_MapEvents:
 	bg_event  5, 25, BGEVENT_READ, BlackthornCityTrainerTips
 	bg_event 16, 29, BGEVENT_READ, BlackthornCityMartSign
 	bg_event 22, 29, BGEVENT_READ, BlackthornCityPokecenterSign
+	bg_event 22, 20, BGEVENT_ITEM, BlackthornCityHiddenEscapeRope
 
 	def_object_events
 	object_event 18, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_BLOCKS_GYM
@@ -303,5 +311,6 @@ BlackthornCity_MapEvents:
 	object_event 24, 31, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlackthornBlackBeltScript, -1
 	object_event  9, 25, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornCooltrainerF1Script, -1
 	object_event 13, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornYoungsterScript, -1
+	object_event 34, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BlackthornCityMaxElixer, EVENT_BLACKTHORN_CITY_MAX_ELIXER
 	object_event 22, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SantosScript, EVENT_BLACKTHORN_CITY_SANTOS_OF_SATURDAY
 	object_event 35, 19, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BlackthornCooltrainerF2Script, -1

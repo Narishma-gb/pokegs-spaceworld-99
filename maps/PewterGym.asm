@@ -81,45 +81,45 @@ BrockIntroText:
 	line "リーダー<NO>タケシ！"
 	cont "いわ　タイプ<NO>エキスパートさ！"
 
-	para "ちょっとや　そっと<NO><KOUGEKI>じゃ"
+	para "ちょっとや　そっと<NO>こうげきじゃ"
 	line "おれ<NO>#たち<WA>へいき"
 	cont "いたくも　かゆくも　ないぜ！"
 
-	para "かか<TTE>こい！"
+	para "かかってこい！"
 	done
 
 BrockWinLossText:
-	text "タケシ『<⋯>まもり<WO>うわまわる"
-	line "きょうれつな　<KOUGEKI><⋯>"
+	text "タケシ『<⋯>まもりを　うわまわる"
+	line "きょうれつな　こうげき<⋯>"
 	cont "おれ<NO>よそう　いじょうだ<⋯>！"
 
 	para "さあ　こ<NO>バッジを"
-	line "も<TTE>い<TTE>　くれ！"
+	line "もっていって　くれ！"
 	done
 
 ReceivedBoulderBadgeText:
 	text "<PLAYER><WA>タケシから"
-	line "グレーバッジ<WO>もらっ<TA!>"
+	line "グレーバッジを　もらった！"
 	done
 
 BrockBoulderBadgeText:
 	text "タケシ『ありがとう"
 	line "<PLAYER>くん！"
-	cont "いい　しあい<GA>でき<TA!>"
+	cont "いい　しあい<GA>できた！"
 
 	para "ぼく<NO>グレーバッジで"
 	line "きみ<NO>#は"
-	cont "さら<NI>つよくなるよ"
+	cont "さらに　つよくなるよ"
 	cont "ちょっと　くやしい　けどね！"
 	done
 
 BrockFightDoneText:
 	text "タケシ『よのなか<WA>ひろいな<⋯>"
-	line "こんな<NI>つよい　<TRAINER>が"
+	line "こんなに　つよい　<TRAINER>が"
 	cont "まだまだ　たくさん　いるんだ"
 
 	para "おれも　もっと　もっと"
-	line "つよい　<TRAINER><NI>なるよ！"
+	line "つよい　<TRAINER>に　なるよ！"
 	done
 
 CamperJerrySeenText:
@@ -139,7 +139,7 @@ CamperJerryBeatenText:
 
 CamperJerryAfterBattleText:
 	text "タケシさん<WA>つよいぜ！"
-	line "ゆだん　すると　いたい　め<NI>あうぜ"
+	line "ゆだん　すると　いたい　めに　あうぜ"
 	cont "ジョウト<NO><TRAINER>！"
 	done
 
@@ -148,9 +148,9 @@ PewterGymGuideText:
 	line "ちょうし　よさそう　だなあ！"
 
 	para "カントー<NO>ジム　リーダーと"
-	line "たたか<TTE>るかい？"
+	line "たたかってるかい？"
 
-	para "ジョウト<NI>まけず　おとらず"
+	para "ジョウトに　まけず　おとらず"
 	line "てごわい　ヤツら　だぜ！"
 	done
 

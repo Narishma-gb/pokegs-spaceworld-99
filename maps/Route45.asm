@@ -10,7 +10,6 @@
 	const ROUTE45_POKE_BALL1
 	const ROUTE45_POKE_BALL2
 	const ROUTE45_POKE_BALL3
-	const ROUTE45_POKE_BALL4
 
 Route45_MapScripts:
 	def_scene_scripts
@@ -49,9 +48,9 @@ TrainerBlackbeltKenji:
 	scall Route45RematchM
 	winlosstext BlackbeltKenjiBeatenText, 0
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight1
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .LoadFight2
 	loadtrainer BLACKBELT_T, KENJI3
 	startbattle
 	reloadmapafterbattle
@@ -123,7 +122,7 @@ TrainerHikerMichael:
 	end
 
 TrainerHikerParry:
-	trainer HIKER, PARRY3, EVENT_BEAT_HIKER_PARRY, HikerParry3SeenText, HikerParry3BeatenText, 0, .Script
+	trainer HIKER, PARRY1, EVENT_BEAT_HIKER_PARRY, HikerParry3SeenText, HikerParry3BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
@@ -157,21 +156,21 @@ TrainerHikerParry:
 	iftrue .LoadFight2
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight1
-	loadtrainer HIKER, PARRY3
-	startbattle
-	reloadmapafterbattle
-	clearevent EVENT_PARRY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
 	loadtrainer HIKER, PARRY1
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_PARRY_READY_FOR_REMATCH
 	end
 
-.LoadFight2:
+.LoadFight1:
 	loadtrainer HIKER, PARRY2
+	startbattle
+	reloadmapafterbattle
+	clearevent EVENT_PARRY_READY_FOR_REMATCH
+	end
+
+.LoadFight2:
+	loadtrainer HIKER, PARRY3
 	startbattle
 	reloadmapafterbattle
 	clearevent EVENT_PARRY_READY_FOR_REMATCH
@@ -216,24 +215,21 @@ Route45Sign:
 Route45FruitTree:
 	fruittree FRUITTREE_ROUTE_45
 
-Route45XSpecial:
-	itemball X_SPECIAL
+Route45XDefend:
+	itemball X_DEFEND
 
-Route45Revive:
-	itemball REVIVE
+Route45HardStone:
+	itemball HARD_STONE
 
-Route45Elixer:
-	itemball ELIXER
-
-Route45MaxPotion:
-	itemball MAX_POTION
+Route45Nugget:
+	itemball NUGGET
 
 Route45HiddenPpUp:
 	hiddenitem PP_UP, EVENT_ROUTE_45_HIDDEN_PP_UP
 
 HikerErikSeenText:
 	text "そなえ　あれば　うれい　なし！"
-	line "#　きたえてるか　みせてみろ！"
+	line "しゅぎょう　してるか　みせてみろー！"
 	done
 
 HikerErikBeatenText:
@@ -242,13 +238,13 @@ HikerErikBeatenText:
 
 HikerErikAfterBattleText:
 	text "フスベ<NO>こおりのぬけみち　に"
-	line "もど<TTE>　きたえなおすと　するか"
+	line "もどって　しゅぎょう　しなおすか"
 	done
 
 HikerMichaelSeenText:
 	text "おう！　げんき　そうだな"
 	line "だ<GA>げんき　なら"
-	cont "おじさん　だ<TTE>　まけてないぞ！"
+	cont "おじさん　だって　まけてないぞ！"
 	done
 
 HikerMichaelBeatenText:
@@ -280,15 +276,15 @@ HikerParryAfterBattleText:
 	done
 
 HikerTimothySeenText:
-	text "どうして　やま<NI>のぼるのか"
-	line "<⋯>　そこ<NI>やま<GA>あるからだ"
+	text "どうして　やまに　のぼるのか"
+	line "<⋯>　そこに　やま<GA>あるからだ"
 
 	para "どうして　#　するのか"
 	line "そりゃ　#<GA>いるからだ！"
 	done
 
 HikerTimothyBeatenText:
-	text "そこ<NI>まけ<GA>あったー！"
+	text "そこに　まけ<GA>あったー！"
 	done
 
 HikerTimothyAfterBattleText:
@@ -298,7 +294,7 @@ HikerTimothyAfterBattleText:
 
 BlackbeltKenjiSeenText:
 	text "ここで　ひとり"
-	line "しゅぎょう<WO>していた<⋯>"
+	line "しゅぎょうを　していた<⋯>"
 
 	para "そ<NO>せいか　みせてやろう！"
 	done
@@ -308,13 +304,13 @@ BlackbeltKenjiBeatenText:
 	done
 
 BlackbeltKenjiAfterBattleText:
-	text "まゆげ<WO>そ<TTE>"
+	text "まゆげを　そって"
 	line "やまごもりでも　せねば　ならぬか<⋯>"
 	done
 
 CooltrainermRyanSeenText:
 	text "きみ<WA>どんな　かんがえで"
-	line "#<WO>そだてて　いるんだい？"
+	line "#を　そだてて　いるんだい？"
 	done
 
 CooltrainermRyanBeatenText:
@@ -322,17 +318,19 @@ CooltrainermRyanBeatenText:
 	done
 
 CooltrainermRyanAfterBattleText:
-	text "だいじ<NI>#　そだててるね"
+	text "だいじに　#　そだててるね"
 
-	para "そういう　きずな　<TTE>"
-	line "いざ　というとき　だいじ<NI>なるよ！"
+	para "そういう　きずな　って"
+	line "いざ　というとき　だいじに　なるよ！"
 	done
+
+	db "　<LINE>" ; unreferenced
 
 CooltrainerfKellySeenText:
 	text "#で　たたかうとき"
 	line "あなた　なにか　かんがえてる？"
 
-	para "むやみ<NI>つよい　わざを"
+	para "むやみに　つよい　わざを"
 	line "めいれいする　だけじゃ　ダメなのよ"
 	done
 
@@ -345,13 +343,13 @@ CooltrainerfKellyAfterBattleText:
 	line "わざ<WA>このみ　じゃないわ"
 
 	para "しょうぶ<WA>かちたいけど"
-	line "べつ<NI>#　きずつけたい"
+	line "べつに　#　きずつけたい"
 	cont "わけじゃないもの"
 	done
 
 Route45DummyText: ; unreferenced
 	text "ぼくも　#"
-	line "それなり<NI>じしん　あるよ！"
+	line "それなりに　じしん　あるよ！"
 	done
 
 Route45SignText:
@@ -380,7 +378,6 @@ Route45_MapEvents:
 	object_event 17, 18, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainermRyan, -1
 	object_event  4, 36, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfKelly, -1
 	object_event 16, 82, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route45FruitTree, -1
-	object_event  6, 51, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45XSpecial, EVENT_ROUTE_45_X_SPECIAL
-	object_event  6, 66, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45Revive, EVENT_ROUTE_45_REVIVE
-	object_event  4, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45Elixer, EVENT_ROUTE_45_ELIXER
-	object_event  8, 33, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45MaxPotion, EVENT_ROUTE_45_MAX_POTION
+	object_event  5, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45XDefend, EVENT_ROUTE_45_X_DEFEND
+	object_event 15, 52, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45HardStone, EVENT_ROUTE_45_HARD_STONE
+	object_event  6, 66, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route45Nugget, EVENT_ROUTE_45_NUGGET

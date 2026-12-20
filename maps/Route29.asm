@@ -6,7 +6,6 @@
 	const ROUTE29_FISHER
 	const ROUTE29_COOLTRAINER_M2
 	const ROUTE29_TUSCANY
-	const ROUTE29_POKE_BALL
 
 Route29_MapScripts:
 	def_scene_scripts
@@ -23,16 +22,12 @@ Route29Noop2Scene:
 	end
 
 Route29TuscanyCallback:
-	checkflag ENGINE_ZEPHYRBADGE
-	iftrue .DoesTuscanyAppear
-
-.TuscanyDisappears:
+	readvar VAR_WEEKDAY
+	ifequal TUESDAY, .TuscanyAppears
 	disappear ROUTE29_TUSCANY
 	endcallback
 
-.DoesTuscanyAppear:
-	readvar VAR_WEEKDAY
-	ifnotequal TUESDAY, .TuscanyDisappears
+.TuscanyAppears:
 	appear ROUTE29_TUSCANY
 	endcallback
 
@@ -209,8 +204,8 @@ Route29Sign2:
 Route29FruitTree:
 	fruittree FRUITTREE_ROUTE_29
 
-Route29Potion:
-	itemball POTION
+Route29HiddenPotion:
+	hiddenitem POTION, EVENT_ROUTE_29_HIDDEN_POTION
 
 DudeMovementData1a:
 	step UP
@@ -252,7 +247,7 @@ CatchingTutorialBoxFullText:
 	done
 
 CatchingTutorialIntroText:
-	text "きみ　なんども　とお<TTE>るけど"
+	text "きみ　なんども　とおってるけど"
 	line "どれくらい　#　つかまえた"
 
 	para "なんだったら　ぼく<GA>#の"
@@ -283,17 +278,17 @@ Route29YoungsterText:
 	text "よお"
 	line "おまえ<NO>#　げんき？"
 
-	para "#<GA>よわ<TTE>きて"
+	para "#<GA>よわってきて"
 	line "たたかわせたくない　ときは"
-	cont "なるべく　くさむら<WO>よけて"
+	cont "なるべく　くさむらを　よけて"
 	cont "あるいたほう<GA>いいよ"
 	done
 
 Route29TeacherText:
-	text "そこ<NI>だんさ<GA>あるじゃない？"
+	text "そこに　だんさ<GA>あるじゃない？"
 
 	para "とびおりるの<WA>こわいけど"
-	line "くさむら<WO>あるかずに"
+	line "くさむらを　あるかずに"
 	cont "ワカバまで　いけるのよね！"
 	done
 
@@ -304,52 +299,52 @@ Route29FisherText:
 
 Route29CooltrainerMText_WaitingForDay: ; unreferenced
 	text "ひる　しか　でない　#"
-	line "つかまえるため　ここで　ま<TTE>んだ"
+	line "つかまえるため　ここで　まってんだ"
 	done
 
 Route29CooltrainerMText_WaitingForNight:
 	text "よる　しか　でない　#"
-	line "つかまえるため　ここで　ま<TTE>んだ"
+	line "つかまえるため　ここで　まってんだ"
 	done
 
 Route29CooltrainerMText_WaitingForMorning:
 	text "あさ　しか　でない　#"
-	line "つかまえるため　ここで　ま<TTE>んだ"
+	line "つかまえるため　ここで　まってんだ"
 	done
 
 MeetTuscanyText:
-	text "ヒコ『はじめて　おあい　しますよね？"
+	text "ひこ『はじめて　おあい　しますよね？"
 
 	para "わたくし"
-	line "かようび<NO>ヒコ　と　もうします"
+	line "かようび<NO>ひこ　と　もうします"
 	done
 
 TuscanyGivesGiftText:
 	text "あいさつ　がわりに"
-	line "これ<WO>うけと<TTE>　ください"
+	line "これを　うけとって　ください"
 	cont "ピンクのリボンで　ございます"
 	done
 
 TuscanyGaveGiftText:
-	text "ヒコ『なんて　かわいらしい"
+	text "ひこ『なんて　かわいらしい"
 	line "リボン　だと　おもいませんこと？"
 
 	para "それ<WA>ノーマルタイプ<NO>わざを"
 	line "つよくする　どうぐで　ございます"
-	cont "きっと　やく<NI>たつと　おもいますわ"
+	cont "きっと　やくに　たつと　おもいますわ"
 	done
 
 TuscanyTuesdayText:
-	text "ヒコ『ツキコ　おねえさまには"
+	text "ひこ『つきこ　おねえさまには"
 	line "もう　あわれました？"
-	cont "ミズオ　さん　には？"
+	cont "みずお　さん　には？"
 
 	para "わたくし　７にん　きょうだいの"
 	line "２ばんめ　ですのよ"
 	done
 
 TuscanyNotTuesdayText:
-	text "ヒコ『きょう<WA>かようびじゃ"
+	text "ひこ『きょう<WA>かようびじゃ"
 	line "ないみたい　ですね"
 	cont "ざんねんですわ⋯"
 	done
@@ -377,6 +372,7 @@ Route29_MapEvents:
 	def_bg_events
 	bg_event 51,  7, BGEVENT_READ, Route29Sign1
 	bg_event  3,  5, BGEVENT_READ, Route29Sign2
+	bg_event 48,  2, BGEVENT_ITEM, Route29HiddenPotion
 
 	def_object_events
 	object_event 50, 12, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CatchingTutorialDudeScript, -1
@@ -385,5 +381,4 @@ Route29_MapEvents:
 	object_event 12,  2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29FruitTree, -1
 	object_event 25,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FisherScript, -1
 	object_event 13,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29CooltrainerMScript, -1
-	object_event 29, 12, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TuscanyScript, EVENT_ROUTE_29_TUSCANY_OF_TUESDAY
-	object_event 48,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route29Potion, EVENT_ROUTE_29_POTION
+	object_event 48,  2, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TuscanyScript, EVENT_ROUTE_29_TUSCANY_OF_TUESDAY

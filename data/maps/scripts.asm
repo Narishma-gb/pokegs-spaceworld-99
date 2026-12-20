@@ -337,14 +337,6 @@ INCLUDE "maps/RedsHouse2F.asm"
 INCLUDE "maps/BluesHouse.asm"
 INCLUDE "maps/OaksLab.asm"
 
-/*
-INCLUDE "maps/SilverCaveOutside.asm"
-INCLUDE "maps/Route4.asm"
-INCLUDE "maps/Route10North.asm"
-INCLUDE "maps/Route6.asm"
-INCLUDE "maps/CianwoodCity.asm"
-INCLUDE "maps/Route11.asm"
-
 
 SECTION "Map Scripts 10", ROMX
 
@@ -360,12 +352,21 @@ INCLUDE "maps/Route43.asm"
 INCLUDE "maps/Route44.asm"
 INCLUDE "maps/Route45.asm"
 INCLUDE "maps/SaffronCity.asm"
+INCLUDE "maps/CeruleanCity.asm"
 INCLUDE "maps/PewterNidoranSpeechHouse.asm"
 INCLUDE "maps/PewterGym.asm"
 INCLUDE "maps/PewterMart.asm"
 INCLUDE "maps/PewterPokecenter1F.asm"
 INCLUDE "maps/PewterPokecenter2FBeta.asm"
 INCLUDE "maps/PewterSnoozeSpeechHouse.asm"
+
+/*
+INCLUDE "maps/SilverCaveOutside.asm"
+INCLUDE "maps/Route4.asm"
+INCLUDE "maps/Route10North.asm"
+INCLUDE "maps/Route6.asm"
+INCLUDE "maps/CianwoodCity.asm"
+INCLUDE "maps/Route11.asm"
 
 
 SECTION "Map Scripts 11", ROMX
@@ -386,7 +387,6 @@ INCLUDE "maps/Route16.asm"
 INCLUDE "maps/CeladonCity.asm"
 INCLUDE "maps/Route15.asm"
 INCLUDE "maps/Route13.asm"
-INCLUDE "maps/CeruleanCity.asm"
 INCLUDE "maps/Route9.asm"
 INCLUDE "maps/Route24.asm"
 INCLUDE "maps/Route8.asm"

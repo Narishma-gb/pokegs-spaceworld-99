@@ -282,7 +282,7 @@ Route27FisherText:
 	text "きみ<WA>いま！"
 
 	para "カントーちほう　への"
-	line "だいいっぽ<WO>ふみだし<TA!>"
+	line "だいいっぽを　ふみだした！"
 
 	para "なんだったら　タウンマップで"
 	line "かくにんして　ごらん！"
@@ -302,7 +302,7 @@ CooltrainermBlakeAfterBattleText:
 	line "きっと　なにか<GA>わかるはず"
 
 	para "ごめん　なんとなく"
-	line "かっこいいこと　い<TTE>みただけ"
+	line "かっこいいこと　いってみただけ"
 	done
 
 CooltrainermBrianSeenText:
@@ -348,7 +348,7 @@ CooltrainerfMeganAfterBattleText:
 	cont "みきわめようと　してるの"
 
 	para "しんか　させると　つよくなるけど"
-	line "わざ<WO>おぼえるの<WA>おそくなるわね"
+	line "わざを　おぼえるの<WA>おそくなるわね"
 	done
 
 PsychicGilbertSeenText:
@@ -356,7 +356,7 @@ PsychicGilbertSeenText:
 
 	para "<⋯>　んんん"
 
-	para "わかっ<TA!>"
+	para "わかった！"
 	line "#リーグ　ちょうせん　だろ！"
 	done
 
@@ -405,9 +405,9 @@ Route27_MapEvents:
 	bg_event 25,  7, BGEVENT_READ, TohjoFallsSign
 
 	def_object_events
-	object_event 49,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainermBlake, -1
+	object_event 49,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainermBlake, -1
 	object_event 58,  6, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainermBrian, -1
-	object_event 72, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainerfReena, -1
+	object_event 72, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerCooltrainerfReena, -1
 	object_event 37,  6, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfMegan, -1
 	object_event 64,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerPsychicGilbert, -1
 	object_event 58, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperJose2, -1

@@ -46,12 +46,10 @@ MACRO drc
 ENDM
 
 
-EXPORT DEF DummyPredef2F     EQU $4000
 EXPORT DEF Predef42          EQU $54ff
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
-EXPORT DEF SCENE_NEWBARKTOWN_NOOP                EQU 1
-EXPORT DEF SCENE_ROUTE29_CATCH_TUTORIAL          EQU 1
+EXPORT DEF SCENE_NEWBARKTOWN_NOOP EQU 1
 
 INCLUDE "main.asm"
 
@@ -60,24 +58,6 @@ SECTION "rom37", ROMX[$4000], BANK[37]
 
 	dr MapScenes, $4000
 	dr MapGroupPointers, $40e5
-
-
-SECTION "rom51", ROMX[$4000], BANK[51]
-; ROM $33 : $CC000 - $CFFFF
-ClearBattleAnims::
-BattleAnimCommands::
-	dr DummyPredef38, $4000
-	dr DummyPredef39, $4000
-	dr PlayBattleAnim, $4001
-	dr BattleAnimCmd_RaiseSub, $44cc
-	dr BattleAnimCmd_MinimizeOpp, $4551
-	dr QueueBattleAnimation, $47c3
-	dr BattleAnim_Sine_e, $6561
-	dr BattleAnim_Cosine_e, $6567
-
-
-;SECTION "rom52", ROMX[$4000], BANK[52]
-; ROM $34 : $D0000 - $D3FFF
 
 
 ;SECTION "rom53", ROMX[$4000], BANK[53]
@@ -214,6 +194,7 @@ LoadMusicByte::
 	dr _PlayMusic, $4b43
 	dr _PlayCry, $4b80
 	dr _PlaySFX, $4c0b
+	dr PlayStereoSFX, $4ca6
 	dr ClearChannels, $4fd2
 	dr PlayTrainerEncounterMusic, $4ff3
 

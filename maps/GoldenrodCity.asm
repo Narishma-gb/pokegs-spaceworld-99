@@ -135,26 +135,26 @@ GoldenrodCityPokecenterSign:
 	jumpstd PokecenterSignScript
 
 GoldenrodCityPokefanMText:
-	text "<KOKO_WA>とう<GA>ふるくな<TTE>"
-	line "たおれそう<NI>なったのを"
-	cont "さいしん<NO>ラジオきょく<NI>したんだ"
+	text "<KOKO_WA>とう<GA>ふるくなって"
+	line "たおれそうに　なったのを"
+	cont "さいしん<NO>ラジオきょくに　したんだ"
 	done
 
 GoldenrodCityYoungster1Text:
 	text "じてんしゃや<GA>あたらしく　できたが"
-	line "どこ<NI>あるの？"
+	line "どこに　あるの？"
 	cont "ぜんぜん　みあたらないよ"
 	done
 
 GoldenrodCityCooltrainerF1Text:
-	text "あ<NO>くろずくめ<NO>ひと<TTE>"
+	text "あ<NO>くろずくめ<NO>ひとって"
 	line "<ROCKET><NO>まねしてるのかしら？"
 	cont "おかしな　ひと！"
 	done
 
 GoldenrodCityCooltrainerF1Text_ClearedRadioTower:
-	text "あ<NO>くろずくめ<NO>ひと<TTE>"
-	line "ほんと<NI><ROCKET>　だったの？"
+	text "あ<NO>くろずくめ<NO>ひとって"
+	line "ほんとに　<ROCKET>　だったの？"
 	cont "いまでも　しんじられないわ"
 	done
 
@@ -163,7 +163,7 @@ GoldenrodCityCooltrainerF2Text:
 
 	para "いまなら　キャンペーンで"
 	line "ポケギアで　ラジオ<GA>きけるように"
-	cont "してもらえるんです<TTE>！"
+	cont "してもらえるんですって！"
 	done
 
 GoldenrodCityCooltrainerF2Text_GotRadioCard:
@@ -180,15 +180,15 @@ GoldenrodCityYoungster2Text:
 GoldenrodCityLassText:
 	text "そこ<NO>いえで"
 	line "#<NO>ニックネームを"
-	cont "うらな<TTE>　もらえるわ"
+	cont "うらなって　もらえるわ"
 
-	para "#<NI>いい　なまえを"
-	line "つけなおす　ことだ<TTE>　できるのよ"
+	para "#に　いい　なまえを"
+	line "つけなおす　ことだって　できるのよ"
 	done
 
 GoldenrodCityGrampsText:
 	text "しかしまあ　でっかい　まち　だな！"
-	line "ひろすぎて　どこ<NI>なにがあるか"
+	line "ひろすぎて　どこに　なにがあるか"
 	cont "ぜんぜん　わからんわい"
 	done
 
@@ -206,7 +206,7 @@ GoldenrodCityRocket1Text:
 	done
 
 GoldenrodCityRocket2Text:
-	text "ラジオとう<WO>のっと<TTE><⋯>"
+	text "ラジオとうを　のっとって<⋯>"
 
 	para "なんだ！"
 	line "こどもに<WA>かんけい　ない！"
@@ -230,7 +230,7 @@ GoldenrodCityRocket5Text:
 
 GoldenrodCityRocket6Text:
 	text "おまえも　<ROCKET>の"
-	line "おそろしさ<WO>おもいしる<GA>いい"
+	line "おそろしさを　おもいしる<GA>いい"
 	done
 
 GoldenrodCityStationSignText:
@@ -247,9 +247,9 @@ GoldenrodDeptStoreSignText:
 	done
 
 GoldenrodGymSignText:
-	text "コガネ　シティ　#ジム"
+	text "コガネ　#ジム"
 	line "リーダー　アカネ"
-	cont "ダイナマイト　プリティ　ギャル！"
+	cont "ダイナマイト　プリティ　ギャル"
 	done
 
 GoldenrodCitySignText:
@@ -291,7 +291,7 @@ GoldenrodCity_MapEvents:
 	warp_event 29, 29, GOLDENROD_BIKE_SHOP, 1
 	warp_event 31, 21, GOLDENROD_HAPPINESS_RATER, 1
 	warp_event  5, 25, BILLS_FAMILYS_HOUSE, 1
-	warp_event  9, 13, GOLDENROD_MAGNET_TRAIN_STATION, 2
+	warp_event  9, 13, GOLDENROD_MAGNET_TRAIN_STATION, 1
 	warp_event 33,  5, GOLDENROD_FLOWER_SHOP, 1
 	warp_event 15, 27, GOLDENROD_POKECENTER_1F, 1
 	warp_event 33,  9, GOLDENROD_PP_SPEECH_HOUSE, 1

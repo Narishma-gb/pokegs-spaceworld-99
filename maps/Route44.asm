@@ -7,8 +7,7 @@
 	const ROUTE44_COOLTRAINER_M
 	const ROUTE44_COOLTRAINER_F
 	const ROUTE44_FRUIT_TREE
-	const ROUTE44_POKE_BALL1
-	const ROUTE44_POKE_BALL2
+	const ROUTE44_POKE_BALL
 
 Route44_MapScripts:
 	def_scene_scripts
@@ -217,18 +216,21 @@ Route44Sign2:
 Route44FruitTree:
 	fruittree FRUITTREE_ROUTE_44
 
-Route44MaxRevive:
-	itemball MAX_REVIVE
+Route44XSpeed:
+	itemball X_SPEED
 
-Route44UltraBall:
-	itemball ULTRA_BALL
+Route44HiddenRevive:
+	hiddenitem REVIVE, EVENT_ROUTE_44_HIDDEN_REVIVE
 
-Route44HiddenElixer:
-	hiddenitem ELIXER, EVENT_ROUTE_44_HIDDEN_ELIXER
+Route44HiddenXSpecial:
+	hiddenitem X_SPECIAL, EVENT_ROUTE_44_HIDDEN_X_SPECIAL
+
+Route44HiddenFullHeal:
+	hiddenitem FULL_HEAL, EVENT_ROUTE_44_HIDDEN_FULL_HEAL
 
 FisherWilton1SeenText:
 	text "ああ！　きみ<NO>せいで"
-	line "ニョロモ<GA>にげた　じゃないか！"
+	line "ニョロゾ<GA>にげた　じゃないか！"
 	cont "どうして　くれるのかね！"
 	done
 
@@ -237,14 +239,14 @@ FisherWilton1BeatenText:
 	done
 
 FisherWiltonHugePoliwagText:
-	text "にげた　ニョロモ<⋯>"
+	text "にげた　ニョロゾ<⋯>"
 	line "あれ<WA>でかかった"
 	cont "５メートルくらい　あったね！"
 	done
 
 FisherEdgarSeenText:
-	text "つ<TTE>　つ<TTE>　つりまくり"
-	line "か<TTE>　か<TTE>　かちまくる！"
+	text "つって　つって　つりまくり"
+	line "かって　かって　かちまくる！"
 	cont "それ<GA>わしと　#<NO>かんけい"
 	done
 
@@ -261,7 +263,7 @@ FisherEdgarAfterBattleText:
 
 BirdKeeperVance1SeenText:
 	text "でんせつ<NO>とり#　について"
-	line "なにか　し<TTE>るかい？"
+	line "なにか　しってるかい？"
 	done
 
 BirdKeeperVance1BeatenText:
@@ -272,15 +274,15 @@ BirdKeeperVanceLegendaryBirdsText:
 	text "でんせつ<NO>とり#は"
 	line "３しゅるい　いて　ファイヤー"
 	cont "　"
-	line "サンダー　フリーザー　<TTE>いうんだ"
+	line "サンダー　フリーザー　っていうんだ"
 
 	para "でも　ほかにも　でんせつの"
 	line "とり#　いるらしいんだよ"
 	done
 
 PsychicPhilSeenText:
-	text "かつぞ！"
-	line "ぜったい<NI>かつぞ！"
+	text "かつぞ！　かつぞ！　かつぞ！"
+	line "きもちで　ぜったいに　まけないぞ！"
 	done
 
 PsychicPhilBeatenText:
@@ -289,13 +291,13 @@ PsychicPhilBeatenText:
 	done
 
 PsychicPhilAfterBattleText:
-	text "なにか<WO>やるとき"
-	line "つよく　おもうこと<TTE>　だいじだ！"
+	text "なにかを　やるとき"
+	line "つよく　おもうことって　だいじだ！"
 	done
 
 PokemaniacZachSeenText:
 	text "めずらしい　#は"
-	line "どんなこと　した<TTE>　ほしいよー！"
+	line "どんなこと　したって　ほしいよー！"
 	done
 
 PokemaniacZachBeatenText:
@@ -311,7 +313,7 @@ PokemaniacZachAfterBattleText:
 
 CooltrainermAllenSeenText:
 	text "そ<NO>つらがまえ　みのこなし"
-	line "なかなか　できる　<TTE>　かんじだ！"
+	line "なかなか　できる　って　かんじだ！"
 
 	para "ぼくも　#　つよいからね"
 	line "みただけで　じつりょく<GA>わかる！"
@@ -319,11 +321,11 @@ CooltrainermAllenSeenText:
 
 CooltrainermAllenBeatenText:
 	text "<⋯>！"
-	line "かんぜん<NI>ぼく<NO>まけだよ"
+	line "かんぜんに　ぼく<NO>まけだよ"
 	done
 
 CooltrainermAllenAfterBattleText:
-	text "そんな<NI>バッジ<WO>も<TTE>いるのか！"
+	text "そんなに　バッジを　もっているのか！"
 	line "どうりで　つよい　わけ　だよ！"
 
 	para "そういえば　エンジュジム<NO>マツバ"
@@ -334,7 +336,7 @@ CooltrainermAllenAfterBattleText:
 CooltrainerfCybilSeenText:
 	text "あなた　つよそうね<⋯>"
 
-	para "つよい　あいて<WO>もとめるのは"
+	para "つよい　あいてを　もとめるのは"
 	line "<TRAINER><NO>ほんのう　よ！"
 	done
 
@@ -343,10 +345,10 @@ CooltrainerfCybilBeatenText:
 	done
 
 CooltrainerfCybilAfterBattleText:
-	text "いろんな　たたかい<WO>けいけんして"
-	line "みんな　つよくな<TTE>　いくのよ"
+	text "いろんな　たたかいを　けいけんして"
+	line "みんな　つよくなって　いくのよ"
 
-	para "エリート<TRAINER><NI>なるまで"
+	para "エリート<TRAINER>に　なるまで"
 	line "あたしも　たくさん　たたかったわ"
 	done
 
@@ -371,16 +373,17 @@ Route44_MapEvents:
 	def_bg_events
 	bg_event 53,  7, BGEVENT_READ, Route44Sign1
 	bg_event  6, 10, BGEVENT_READ, Route44Sign2
-	bg_event 32,  9, BGEVENT_ITEM, Route44HiddenElixer
+	bg_event 58, 11, BGEVENT_ITEM, Route44HiddenRevive
+	bg_event 42,  8, BGEVENT_ITEM, Route44HiddenXSpecial
+	bg_event 32,  9, BGEVENT_ITEM, Route44HiddenFullHeal
 
 	def_object_events
-	object_event 42,  5, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherWilton1, -1
+	object_event 35,  2, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerFisherWilton1, -1
 	object_event 19, 13, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherEdgar, -1
 	object_event 10,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicPhil, -1
-	object_event 35,  2, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerPokemaniacZach, -1
+	object_event 44,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerPokemaniacZach, -1
 	object_event 50,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperVance1, -1
 	object_event 41, 15, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainermAllen, -1
 	object_event 31, 14, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainerfCybil, -1
 	object_event  9,  5, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route44FruitTree, -1
-	object_event 30,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44MaxRevive, EVENT_ROUTE_44_MAX_REVIVE
-	object_event 43,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44UltraBall, EVENT_ROUTE_44_ULTRA_BALL
+	object_event 42,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route44XSpeed, EVENT_ROUTE_44_X_SPEED

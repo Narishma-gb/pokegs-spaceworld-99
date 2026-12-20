@@ -28,12 +28,6 @@ INCBIN "gfx/title/logo_silver.tilemap"
 ENDC
 
 
-SECTION "The End", ROMX
-
-TheEndGFX::
-INCBIN "gfx/credits/theend.2bpp"
-
-
 SECTION "Font Inversed", ROMX
 
 FontInversed::

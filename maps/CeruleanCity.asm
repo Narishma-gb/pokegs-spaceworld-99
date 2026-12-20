@@ -37,33 +37,16 @@ CeruleanCitySuperNerdScript:
 
 CeruleanCitySlowbro:
 	opentext
-	writetext CeruleanCitySlowbroText
+	writetext CeruleanCitySlowbroText1
 	cry SLOWBRO
+	promptbutton
+	writetext CeruleanCitySlowbroText2
 	waitbutton
 	closetext
 	end
 
 CeruleanCityCooltrainerFScript:
-	faceplayer
-	opentext
-	writetext CeruleanCityCooltrainerFText1
-	waitbutton
-	closetext
-	turnobject CERULEANCITY_COOLTRAINER_F, LEFT
-	opentext
-	writetext CeruleanCityCooltrainerFText2
-	waitbutton
-	closetext
-	opentext
-	writetext CeruleanCitySlowbroText
-	cry SLOWBRO
-	waitbutton
-	closetext
-	opentext
-	writetext CeruleanCityCooltrainerFText3
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer CeruleanCityCooltrainerFText
 
 CeruleanCityFisherScript:
 	faceplayer
@@ -155,35 +138,37 @@ CeruleanCityCooltrainerMText1:
 
 CeruleanCityCooltrainerMText2:
 	text "ほほう！"
-	line "すべて<NO>#<WO>あつめてる？"
+	line "すべて<NO>#を　あつめてる？"
 
 	para "たいへん　だろうが"
 	line "やりがいも　あるんだろうな"
 	done
 
 CeruleanCitySuperNerdText:
-	text "きた<NI>ある　みさきは"
-	line "おんなのこ<NI>にんきの"
+	text "きたに　ある　みさきは"
+	line "おんなのこに　にんきの"
 	cont "デートスポットさ！"
 	done
 
-CeruleanCitySlowbroText:
+CeruleanCitySlowbroText1:
 	text "ヤドラン『やーあ？"
 	done
 
-CeruleanCityCooltrainerFText1:
+CeruleanCitySlowbroText2:
+	text "ヤドラン<WA>やるき　まんまん！"
+	done
+
+CeruleanCityCooltrainerFText:
 	text "<WATASHI>と　ヤドラン<NO>コンビ"
 	line "すごいんだから！"
-	done
 
-CeruleanCityCooltrainerFText2:
-	text "さあ　ヤドラン"
-	line "ねんりき　だすのよ！"
-	done
+	para "さあ　ヤドラン"
+	line "ソニックブーム　だすのよ！"
 
-CeruleanCityCooltrainerFText3:
-	text "<⋯>　<⋯>　<⋯>　<⋯>"
-	line "　<⋯>　<⋯>　<⋯>　<⋯>"
+	para "<⋯>　<⋯>　<⋯>！！"
+
+	para "ヤドランの"
+	line "ソニックブーム　さくれつ！"
 	done
 
 CeruleanCityFisherText:
@@ -220,7 +205,7 @@ CeruleanGymSignText:
 	done
 
 CeruleanBikeShopSignText:
-	text "<⋯>チラシ<GA>は<TTE>ある！"
+	text "<⋯>チラシ<GA>はってある！"
 
 	para "<⋯>ミラクル　サイクルは"
 	line "ジョウト　コガネ　シティへ"
@@ -228,7 +213,7 @@ CeruleanBikeShopSignText:
 	done
 
 CeruleanPoliceSignText:
-	text "<⋯>チラシ<GA>は<TTE>ある！"
+	text "<⋯>チラシ<GA>はってある！"
 
 	para "ドロボー<WA>やめましょう"
 	line "みんな　なかよく　あかるい　まち"
@@ -240,7 +225,7 @@ CeruleanCapeSignText:
 	done
 
 CeruleanLockedDoorText:
-	text "<⋯>　カギ<GA>かか<TTE>いる！"
+	text "<⋯>　カギ<GA>かかっている！"
 	done
 
 CeruleanCity_MapEvents:
@@ -268,9 +253,9 @@ CeruleanCity_MapEvents:
 	bg_event  2, 12, BGEVENT_ITEM, CeruleanCityHiddenBerserkGene
 
 	def_object_events
-	object_event 15, 23, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerMScript, -1
-	object_event 23, 15, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanCitySuperNerdScript, -1
+	object_event 15, 23, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerMScript, -1
+	object_event 23, 15, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCitySuperNerdScript, -1
 	object_event 20, 24, SPRITE_SLOWPOKE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCitySlowbro, -1
-	object_event 21, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerFScript, -1
-	object_event 30, 26, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityFisherScript, -1
-	object_event  6, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityYoungsterScript, -1
+	object_event 21, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerFScript, -1
+	object_event 30, 26, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCityFisherScript, -1
+	object_event  6, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanCityYoungsterScript, -1
