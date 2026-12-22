@@ -389,17 +389,10 @@ INCLUDE "maps/CinnabarPokecenter2FBeta.asm"
 INCLUDE "maps/Route19FuchsiaGate.asm"
 INCLUDE "maps/SeafoamGym.asm"
 
-/*
-INCLUDE "maps/SilverCaveOutside.asm"
-INCLUDE "maps/Route4.asm"
-INCLUDE "maps/Route10North.asm"
-INCLUDE "maps/Route6.asm"
-INCLUDE "maps/Route11.asm"
-INCLUDE "maps/Route16.asm"
-
 
 SECTION "Map Scripts 12", ROMX
 
+INCLUDE "maps/SilverCaveOutside.asm"
 INCLUDE "maps/Route33.asm"
 INCLUDE "maps/Route1.asm"
 INCLUDE "maps/PalletTown.asm"
@@ -408,11 +401,16 @@ INCLUDE "maps/Route20.asm"
 INCLUDE "maps/FuchsiaCity.asm"
 INCLUDE "maps/Route18.asm"
 INCLUDE "maps/Route17.asm"
+INCLUDE "maps/Route16.asm"
 INCLUDE "maps/Route14.asm"
+INCLUDE "maps/Route11.asm"
 INCLUDE "maps/LavenderTown.asm"
+INCLUDE "maps/Route6.asm"
 INCLUDE "maps/Route5.asm"
 INCLUDE "maps/Route3.asm"
+INCLUDE "maps/Route4.asm"
+INCLUDE "maps/Route10North.asm"
 INCLUDE "maps/Route10South.asm"
 INCLUDE "maps/Route23.asm"
-*/
+
 ENDSECTION

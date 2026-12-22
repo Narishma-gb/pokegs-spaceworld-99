@@ -3,7 +3,6 @@
 	const ROUTE11_YOUNGSTER2
 	const ROUTE11_YOUNGSTER3
 	const ROUTE11_YOUNGSTER4
-	const ROUTE11_FRUIT_TREE
 
 Route11_MapScripts:
 	def_scene_scripts
@@ -55,16 +54,13 @@ TrainerPsychicFidel:
 	end
 
 Route11Sign:
-	jumptext Route11SignText
-
-Route11FruitTree:
-	fruittree FRUITTREE_ROUTE_11
+	jumptextfaceplayer Route11SignText
 
 Route11HiddenRevive:
 	hiddenitem REVIVE, EVENT_ROUTE_11_HIDDEN_REVIVE
 
 YoungsterOwenSeenText:
-	text "#<NI>ずる<WA>なし　だよ！"
+	text "#で　ずる<WA>なし　だよ！"
 	line "せいせい　どうどう　やろう！"
 	done
 
@@ -74,7 +70,7 @@ YoungsterOwenBeatenText:
 	done
 
 YoungsterOwenAfterBattleText:
-	text "せいせい　どうどう　たたかっ<TA!>"
+	text "せいせい　どうどう　たたかった！"
 	line "だから　ぼく　こうかい　しないよ！"
 	done
 
@@ -104,7 +100,7 @@ PsychicHermanBeatenText:
 PsychicHermanAfterBattleText:
 	text "<⋯>　<⋯>　<⋯>"
 
-	para "め<WO>とじてる　あいだに"
+	para "めを　とじてる　あいだに"
 	line "まけちゃった<⋯>"
 	done
 
@@ -121,7 +117,7 @@ PsychicFidelBeatenText:
 PsychicFidelAfterBattleText:
 	text "しんじる　ちから<⋯>"
 
-	para "#たち<WO>しんじてるから"
+	para "#たちを　しんじてるから"
 	line "キミ<WA>つよいんだね<⋯>"
 	done
 
@@ -145,4 +141,3 @@ Route11_MapEvents:
 	object_event 15,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerYoungsterJason, -1
 	object_event 29,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerPsychicHerman, -1
 	object_event  7,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerPsychicFidel, -1
-	object_event 32,  2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route11FruitTree, -1

@@ -25,8 +25,6 @@ DarkCaveVioletEntranceRock:
 	jumpstd SmashRockScript
 
 DarkCaveVioletEntranceHiddenFullHeal:
-; bug: overload
-DEF EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_FULL_HEAL EQU EVENT_ICE_PATH_B2F_BLACKTHORN_SIDE_HIDDEN_DIRE_HIT
 	hiddenitem FULL_HEAL, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_FULL_HEAL
 
 DarkCaveVioletEntrance_MapEvents:

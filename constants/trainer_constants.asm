@@ -67,12 +67,12 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RIVAL1_6_CHIKORITA
 	const RIVAL1_6_CYNDAQUIL
 	const RIVAL1_6_TOTODILE
-	const RIVAL1_7_CHIKORITA
-	const RIVAL1_7_CYNDAQUIL
-	const RIVAL1_7_TOTODILE
-	const RIVAL1_8_CHIKORITA
-	const RIVAL1_8_CYNDAQUIL
-	const RIVAL1_8_TOTODILE
+	const RIVAL1_7_CHIKORITA ; unused
+	const RIVAL1_7_CYNDAQUIL ; unused
+	const RIVAL1_7_TOTODILE ; unused
+	const RIVAL1_8_CHIKORITA ; unused
+	const RIVAL1_8_CYNDAQUIL ; unused
+	const RIVAL1_8_TOTODILE ; unused
 
 	trainerclass POKEMON_PROF ; a
 
@@ -155,7 +155,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const HANK
 	const ROY
 	const BORIS
-	const BOB
+	const BOB ; unused
 	const JOSE1
 	const PETER
 	const JOSE2
@@ -273,7 +273,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GRUNTM_9
 	const GRUNTM_10
 	const GRUNTM_11
-	const GRUNTM_12 ; unused
+	const GRUNTM_12
 	const GRUNTM_13
 	const GRUNTM_14
 	const GRUNTM_15
@@ -281,10 +281,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GRUNTM_17
 	const GRUNTM_18
 	const GRUNTM_19
-	const GRUNTM_20
-	const GRUNTM_21
-	const GRUNTM_22 ; unused
-	const GRUNTM_23 ; unused
+	const GRUNTM_20 ; unused
+	const GRUNTM_21 ; unused
+	const GRUNTM_22
+	const GRUNTM_23
 	const GRUNTM_24
 	const GRUNTM_25
 	const GRUNTM_26 ; unused
@@ -302,7 +302,7 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const ALFRED
 
 	trainerclass TEACHERM ; 21
-	const YUTAKA
+	const YUTAKA ; unused
 
 	trainerclass TEACHERF ; 22
 	const COLETTE
@@ -361,10 +361,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const BERKE
 	const KIRK
 	const MATHEW
-	const HAL ; unused
-	const PATON ; unused
-	const DARYL ; unused
-	const WALTER ; unused
+	const HAL
+	const PATON
+	const DARYL
+	const WALTER
 	const TONY ; unused
 	const JEROME
 	const TUCKER
@@ -383,9 +383,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const DENISE
 	const KARA
 	const WENDY
-	const LISA ; unused
-	const JILL ; unused
-	const MARY ; unused
+	const LISA
+	const JILL
+	const MARY
 	const KATIE ; unused
 	const DAWN
 	const TARA ; unused
@@ -413,16 +413,16 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	trainerclass SUPER_NERD ; 29
 	const ERIC_UNUSED
 	const ERIC
-	const GREGG ; unused
-	const JAY ; unused
-	const DAVE ; unused
+	const GREGG
+	const JAY
+	const DAVE
 	const SAM
 	const TOM
 	const PAT
 	const SHAWN
 	const TERU
-	const RUSS ; unused
-	const NORTON ; unused
+	const RUSS
+	const NORTON
 
 	trainerclass RIVAL2 ; 2a
 
@@ -618,11 +618,11 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	trainerclass POKEFANF ; 3e
 	const BEVERLY1
 	const RUTH
-	const MISAKO
+	const MISAKO ; unused
 	const BEVERLY2
 	const CHIEKO
 	const BEVERLY3
-	const GEORGIA
+	const GEORGIA ; unused
 
 	trainerclass RED ; 3f
 	const RED1
@@ -639,10 +639,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const GRUNTF_2
 	const GRUNTF_3
 	const GRUNTF_4
-	const GRUNTF_5
+	const GRUNTF_5 ; unused
 	const GRUNTF_6
-	const GRUNTF_7
-	const GRUNTF_8
+	const GRUNTF_7 ; unused
+	const GRUNTF_8 ; unused
 	const GRUNTF_9
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

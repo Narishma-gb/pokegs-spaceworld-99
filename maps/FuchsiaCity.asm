@@ -2,7 +2,6 @@
 	const FUCHSIACITY_YOUNGSTER
 	const FUCHSIACITY_POKEFAN_M
 	const FUCHSIACITY_TEACHER
-	const FUCHSIACITY_FRUIT_TREE
 
 FuchsiaCity_MapScripts:
 	def_scene_scripts
@@ -47,9 +46,6 @@ FuchsiaCityPokecenterSign:
 FuchsiaCityMartSign:
 	jumpstd MartSignScript
 
-FuchsiaCityFruitTree:
-	fruittree FRUITTREE_FUCHSIA_CITY
-
 FuchsiaCityYoungsterText:
 	text "いま<NO>してんのう<NO>ひとりは"
 	line "セキチク　ジムの"
@@ -58,14 +54,14 @@ FuchsiaCityYoungsterText:
 
 FuchsiaCityPokefanMText:
 	text "げんざい<NO>ジムリーダーは"
-	line "してんのう<NI>なった"
+	line "してんのうに　なった"
 	cont "キョウさん<NO>むすめさんだよ！"
 	done
 
 FuchsiaCityTeacherText:
-	text "サファリゾーン<WA>おやすみちゅう"
-	line "セキチク　シティ<NO>めいしょ　だから"
-	cont "すこし　さみしいわね<⋯>"
+	text "セキチク　シティ<NO>めいしょ"
+	line "サファリゾーン<GA>なくなったのは"
+	cont "やっぱり　さみしいわね<⋯>"
 	done
 
 FuchsiaCitySignText:
@@ -80,10 +76,10 @@ FuchsiaGymSignText:
 	done
 
 SafariZoneOfficeSignText:
-	text "<⋯>　チラシ<GA>は<TTE>ある"
+	text "<⋯>　チラシ<GA>はってある"
 
 	para "サファリゾーン　じむきょくは"
-	line "きゅうぎょうちゅう　です"
+	line "へいさ　されました"
 	done
 
 WardensHomeSignText:
@@ -92,14 +88,16 @@ WardensHomeSignText:
 	done
 
 SafariZoneClosedSignText:
-	text "サファリゾーン<NO>えんちょうさんが"
-	line "とおい　くにへ　たび<NI>いったので"
-	cont "おやすみ　しています"
+	text "<⋯>　よう<⋯>"
+	line "サフ<⋯>　ーンへ<⋯>"
+
+	para "もじ<GA>かすれて"
+	line "よく　よめない<⋯>！"
 	done
 
 NoLitteringSignText:
 	text "ゴミ<NO>ポイすて　きんし"
-	line "ゴミ<WA>もちかえ<TTE>　ください"
+	line "ゴミ<WA>もちかえって　ください"
 	done
 
 FuchsiaCity_MapEvents:
@@ -131,7 +129,6 @@ FuchsiaCity_MapEvents:
 	bg_event  6, 13, BGEVENT_READ, FuchsiaCityMartSign
 
 	def_object_events
-	object_event 23, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityYoungster, -1
-	object_event 13,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityPokefanM, -1
-	object_event 16, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaCityTeacher, -1
-	object_event  8,  1, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityFruitTree, -1
+	object_event 23, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityYoungster, -1
+	object_event 13,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityPokefanM, -1
+	object_event 16, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityTeacher, -1

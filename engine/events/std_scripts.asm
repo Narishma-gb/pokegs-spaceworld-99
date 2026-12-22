@@ -49,7 +49,6 @@ StdScripts::
 	add_stdscript ReceiveTogepiEggScript
 	add_stdscript PCScript
 	add_stdscript GameCornerCoinVendorScript
-	add_stdscript HappinessCheckScript
 
 PokecenterNurseScript:
 	opentext
@@ -110,7 +109,6 @@ PokecenterNurseScript:
 	turnobject LAST_TALKED, UP
 	pause 10
 	turnobject LAST_TALKED, DOWN
-	pause 10
 
 	waitbutton
 	closetext
@@ -340,7 +338,6 @@ BugContestResults_CleanUp:
 	setevent EVENT_BUG_CATCHING_CONTESTANT_9B
 	setevent EVENT_BUG_CATCHING_CONTESTANT_10B
 	setflag ENGINE_DAILY_BUG_CONTEST
-	special PlayMapMusic
 	end
 
 BugContestResults_FirstPlace:
@@ -519,7 +516,6 @@ InitializeEventsScript:
 	setevent EVENT_DRAGONS_DEN_CLAIR
 	setevent EVENT_RIVAL_OLIVINE_CITY
 	setevent EVENT_RIVAL_VICTORY_ROAD
-	setevent EVENT_RIVAL_DRAGONS_DEN
 	setevent EVENT_LANCES_ROOM_OAK_AND_MARY
 	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
 	setevent EVENT_BURNED_TOWER_B1F_BEASTS_1
@@ -530,10 +526,7 @@ InitializeEventsScript:
 	setevent EVENT_OLIVINE_PORT_PASSAGE_POKEFAN_M
 	setevent EVENT_KURTS_HOUSE_KURT_2
 	setevent EVENT_BURNED_TOWER_FIREBREATHER_DICK_ASHES
-	setevent EVENT_ECRUTEAK_TIN_TOWER_ENTRANCE_SAGE_LEFT
 	setevent EVENT_PLAYERS_HOUSE_MOM_2
-	setflag ENGINE_ROCKET_SIGNAL_ON_CH20
-	setflag ENGINE_ROCKETS_IN_MAHOGANY
 	variablesprite SPRITE_WEIRD_TREE, SPRITE_SUDOWOODO
 	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_RIVAL
 	variablesprite SPRITE_AZALEA_ROCKET, SPRITE_ROCKET
@@ -552,8 +545,6 @@ InitializeEventsScript:
 	setevent EVENT_VIRIDIAN_GYM_BLUE
 	setevent EVENT_SEAFOAM_GYM_GYM_GUIDE
 	setevent EVENT_MT_MOON_SQUARE_CLEFAIRY
-	setevent EVENT_SAFFRON_TRAIN_STATION_POPULATION
-	setevent EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	setevent EVENT_INITIALIZED_EVENTS
 	endcallback
 
@@ -747,29 +738,6 @@ CoinVendor_IntroScript:
 	db "　５０まい　　１０００円@"
 	db "５００まい　１００００円@"
 	db "やめる@"
-
-HappinessCheckScript:
-	faceplayer
-	opentext
-	special GetFirstPokemonHappiness
-	ifless 50, .Unhappy
-	ifless 150, .KindaHappy
-	writetext HappinessText3
-	waitbutton
-	closetext
-	end
-
-.KindaHappy:
-	writetext HappinessText2
-	waitbutton
-	closetext
-	end
-
-.Unhappy:
-	writetext HappinessText1
-	waitbutton
-	closetext
-	end
 
 Movement_ContestResults_WalkAfterWarp:
 	step RIGHT

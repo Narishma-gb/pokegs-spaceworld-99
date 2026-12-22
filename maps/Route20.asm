@@ -50,7 +50,7 @@ CinnabarGymSign:
 	jumptext CinnabarGymSignText
 
 SwimmerfNicoleSeenText:
-	text "みず<NO>なか<NI>はいると"
+	text "みず<NO>なかに　はいると"
 	line "からだ<GA>かるくなった　き<GA>するわ"
 	done
 
@@ -59,8 +59,8 @@ SwimmerfNicoleBeatenText:
 	done
 
 SwimmerfNicoleAfterBattleText:
-	text "すいえい<WA>ぜんしん<WO>つかうから"
-	line "と<TTE>も　けんこう<NI>いいのよ！"
+	text "すいえい<WA>ぜんしんを　つかうから"
+	line "とっても　けんこうに　いいのよ！"
 	done
 
 SwimmerfLoriSeenText:
@@ -74,7 +74,7 @@ SwimmerfLoriBeatenText:
 
 SwimmerfLoriAfterBattleText:
 	text "みずで　つかう　ひでんわざは"
-	line "なみのり　だけじゃ　ないのよね"
+	line "なみのり　だけじゃ　ないのよ！"
 	done
 
 SwimmermCameronSeenText:
@@ -87,15 +87,16 @@ SwimmermCameronBeatenText:
 	done
 
 SwimmermCameronAfterBattleText:
-	text "うみ<NO>ほかにも　いけや　かわ<TTE>"
-	line "あちこち<NI>あるよなあ<⋯>"
+	text "うみ<NO>ほかにも　いけや　かわって"
+	line "あちこちに　あるよなあ<⋯>"
 	done
 
 CinnabarGymSignText:
-	text "<⋯>　はりがみ<GA>は<TTE>　ある！"
+	text "<⋯>　はりがみ<GA>はって　ある！"
 
-	para "グレンタウン<NO>ジム<WA>ここ！"
-	line "ジムリーダー　カツラ"
+	para "グレン　タウン<NO>ジムは"
+	line "ここに　あります"
+	cont "ジムリーダー　カツラ"
 	done
 
 Route20_MapEvents:

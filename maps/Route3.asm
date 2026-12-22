@@ -101,7 +101,7 @@ YoungsterJimmyAfterBattleText:
 	done
 
 FirebreatherBurtSeenText:
-	text "よ<TTE>らっしゃい"
+	text "よってらっしゃい"
 	line "みてらっしゃい！"
 	done
 
@@ -117,7 +117,7 @@ FirebreatherBurtAfterBattleText:
 
 Route3MtMoonSquareSignText:
 	text "おつきみやま　ひろば"
-	line "<⋯>かいだん<WO>のぼ<TTE>　すぐ！"
+	line "<⋯>かいだんを　のぼって　すぐ！"
 	done
 
 Route3_MapEvents:
@@ -133,6 +133,6 @@ Route3_MapEvents:
 
 	def_object_events
 	object_event 26, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerFirebreatherOtis, -1
-	object_event 11,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerYoungsterWarren, -1
-	object_event 20,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterJimmy, -1
+	object_event  6,  4, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerYoungsterWarren, -1
+	object_event 18,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerYoungsterJimmy, -1
 	object_event 49,  5, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerFirebreatherBurt, -1

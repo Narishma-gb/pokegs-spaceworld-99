@@ -32,15 +32,15 @@ BluesHouseSign:
 
 PalletTownTeacherText:
 	text "<WATASHI>も"
-	line "#<WO>そだててるの！"
+	line "#を　そだててるの！"
 	cont "いまじゃ　ガードマン<NO>かわりよ！"
 	done
 
 PalletTownFisherText:
-	text "かがく<NO>ちから<TTE>　すげー！"
+	text "かがく<NO>ちからって　すげー！"
 
 	para "いま<NO><PC>つうしんは"
-	line "じだい<WO>こえて"
+	line "じだいを　こえて"
 	cont "#<NO>やりとり<GA>できるんだと"
 	done
 
@@ -80,4 +80,4 @@ PalletTown_MapEvents:
 
 	def_object_events
 	object_event  3,  8, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PalletTownTeacherScript, -1
-	object_event 12, 14, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PalletTownFisherScript, -1
+	object_event 12, 14, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PalletTownFisherScript, -1

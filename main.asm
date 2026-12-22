@@ -271,6 +271,26 @@ INCLUDE "engine/battle_anims/core.asm"
 INCLUDE "engine/battle_anims/functions.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
 
+
+SECTION "Standard Scripts", ROMX
+
+INCLUDE "engine/events/std_scripts.asm"
+
+
+SECTION "Phone Scripts", ROMX
+
+INCLUDE "engine/phone/scripts/unused.asm"
+INCLUDE "engine/phone/scripts/mom.asm"
+INCLUDE "engine/phone/scripts/bill.asm"
+INCLUDE "engine/phone/scripts/elm.asm"
+INCLUDE "engine/phone/scripts/trainers.asm"
+INCLUDE "engine/phone/scripts/bike_shop.asm"
+INCLUDE "data/phone/text/mom.asm"
+INCLUDE "data/phone/text/bill.asm"
+INCLUDE "data/phone/text/elm.asm"
+INCLUDE "data/phone/text/trainers.asm"
+INCLUDE "data/phone/text/bike_shop.asm"
+
 /*
 SECTION "bank38", ROMX
 
@@ -328,24 +348,4 @@ INCLUDE "engine/events/npc_trade.asm"
 INCLUDE "engine/events/mom_phone.asm"
 INCLUDE "engine/link/mystery_gift_3.asm"
 INCLUDE "engine/debug/color_picker.asm"
-
-
-SECTION "Standard Scripts", ROMX
-
-INCLUDE "engine/events/std_scripts.asm"
-
-
-SECTION "Phone Scripts", ROMX
-
-INCLUDE "engine/phone/scripts/unused.asm"
-INCLUDE "engine/phone/scripts/mom.asm"
-INCLUDE "engine/phone/scripts/bill.asm"
-INCLUDE "engine/phone/scripts/elm.asm"
-INCLUDE "engine/phone/scripts/trainers.asm"
-INCLUDE "engine/phone/scripts/bike_shop.asm"
-INCLUDE "data/phone/text/mom.asm"
-INCLUDE "data/phone/text/bill.asm"
-INCLUDE "data/phone/text/elm.asm"
-INCLUDE "data/phone/text/trainers.asm"
-INCLUDE "data/phone/text/bike_shop.asm"
 */

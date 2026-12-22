@@ -41,11 +41,11 @@ CinnabarIslandBlueTeleport:
 
 CinnabarIslandBlueText:
 	text "だれだ　おまえ？"
-	line "#　<TRAINER><TTE>　ことは"
-	cont "みれば　すぐ<NI>わかるけどな<⋯>"
+	line "#　<TRAINER>って　ことは"
+	cont "みれば　すぐに　わかるけどな<⋯>"
 
 	para "オレ<NO>なまえ<WA>グリーン！"
-	line "チャンピオン<NI>なった　おとこさ！"
+	line "チャンピオンに　なった　おとこさ！"
 	cont "まあ　すこしだけ　だったけどな<⋯>"
 	cont "レッドのヤローに"
 	cont "ジャマされちまった　からな<⋯>！"
@@ -62,7 +62,7 @@ CinnabarIslandBlueText:
 	line "まち　ひとつ　なくなっちまった"
 
 	para "#　しょうぶで"
-	line "かった　まけた　い<TTE>も"
+	line "かった　まけた　いっても"
 	cont "しぜん<NO>みぶるい　ひとつで"
 	cont "オレたち<WA>まけちまうんだ<⋯>"
 
@@ -74,15 +74,15 @@ CinnabarIslandBlueText:
 	cont "たたかいたく　なるんだけどな"
 
 	para "おまえ　オレと　たたかいたければ"
-	line "トキワ<NO>ジム<NI>こいよ"
+	line "トキワ<NO>ジムに　こいよ"
 	cont "そのとき　あいてして　やるぜ"
 	done
 
 CinnabarIslandGymSignText:
-	text "<⋯>はりがみ<GA>は<TTE>ある！"
+	text "<⋯>はりがみ<GA>はってある！"
 
 	para "グレン　タウン<NO>ジムは"
-	line "ふたごじま　<NI>うつりました"
+	line "ふたごじま　に　うつりました"
 	cont "<⋯>　カツラ"
 	done
 

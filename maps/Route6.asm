@@ -15,12 +15,12 @@ Route6UndergroundPathSign:
 Route6PokefanMText:
 	text "はつでんしょ<NO>じこが"
 	line "かいけつ　するまで"
-	cont "つうこうきんし　なんだ<TTE>！"
+	cont "つうこうきんし　なんだって！"
 	done
 
 Route6UndergroundPathSignText:
 	text "ここから　ちかつうろ"
-	line "ハナダシティ　<⋯>　クチバシティ"
+	line "ハナダ　シティ　<⋯>　クチバ　シティ"
 	done
 
 Route6_MapEvents:

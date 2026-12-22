@@ -15,7 +15,7 @@ NurseNiteText:
 
 NurseAskHealText:
 	text "ここで<WA>#の"
-	line "たいりょく　かいふく<WO>します！"
+	line "たいりょく　かいふくを　します！"
 
 	para "あなた<NO>#を"
 	line "やすませて　あげますか？"
@@ -27,30 +27,30 @@ NurseTakePokemonText:
 	done
 
 NurseReturnPokemonText:
-	text "おまちどおさま！"
+	text "おまちどうさま！"
 
 	para "おあずかり　した　#は"
-	line "みんな　げんき<NI>なりましたよ！"
+	line "みんな　げんきに　なりましたよ！"
 	done
 
 NurseGoodbyeText:
 	text "またの"
-	line "ごりよう<WO>おまち　してます！"
+	line "ごりようを　おまち　してます！"
 	done
 
 ; not used
 	text "またの"
-	line "ごりよう<WO>おまち　してます！"
+	line "ごりようを　おまち　してます！"
 	done
 
 NursePokerusText:
-	text "おあずかり　した　#に"
-	line "なんだか　ちいさな　せいめいたいが"
-	cont "くっついて　いるようです"
+	text "あのう<⋯>"
 
-	para "#<WA>げんき　ですし"
-	line "もんだい　なさそうですけど"
-	cont "#　センターでは"
+	para "おあずかり　した　#　なんだか"
+	line "とくしゅな　じょうたい<NO>ようです"
+
+	para "どなたか　はかせに　きかないと"
+	line "#　センターでは"
 	cont "これいじょう<NO>こと<WA>わかりません"
 	done
 
@@ -59,7 +59,7 @@ DifficultBookshelfText:
 	done
 
 PictureBookshelfText:
-	text "#えほん<GA>そろ<TTE>る！"
+	text "#えほん<GA>そろってる！"
 	done
 
 MagazineBookshelfText:
@@ -73,8 +73,8 @@ MagazineBookshelfText:
 TeamRocketOathText:
 	text "<ROCKET><NO>こころえ"
 
-	para "#<WO>うば<TTE>　かねもうけ！"
-	line "#<WO>つか<TTE>　かねもうけ！"
+	para "#を　うばって　かねもうけ！"
+	line "#を　つかって　かねもうけ！"
 
 	para "すべて<NO>#は"
 	line "<ROCKET><NO>ために！"
@@ -87,7 +87,7 @@ IncenseBurnerText:
 
 MerchandiseShelfText:
 	text "#　グッズが"
-	line "たくさん　そろ<TTE>る！"
+	line "たくさん　そろってる！"
 	done
 
 LookTownMapText:
@@ -96,7 +96,7 @@ LookTownMapText:
 
 WindowText:
 	text "ぴかぴか<NO>まどガラス！"
-	line "じぶん<NO>かお<GA>うつ<TTE>る！"
+	line "じぶん<NO>かお<GA>うつってる！"
 	done
 
 TVText:
@@ -105,7 +105,7 @@ TVText:
 
 HomepageText:
 	text "#ジャーナル　ホームページ"
-	line "<⋯>うーん　ないよう<GA>かわ<TTE>ない"
+	line "<⋯>うーん　ないよう<GA>かわってない"
 	done
 
 ; not used
@@ -139,7 +139,7 @@ MartSignText:
 
 ContestResults_ReadyToJudgeText:
 	text "みなさん<GA>つかまえた"
-	line "#<NO>しんさ<WO>いたします！"
+	line "#<NO>しんさを　いたします！"
 
 	para "<⋯>　<⋯>　<⋯>"
 	line "<⋯>　<⋯>　<⋯>"
@@ -166,7 +166,7 @@ RegisteredNumberMText:
 	text "<PLAYER><WA>@"
 	text_ram wStringBuffer3
 	text "の"
-	line "でんわばんごう<WO>とうろく　し<TA!>"
+	line "でんわばんごうを　とうろく　した！"
 	done
 
 NumberAcceptedMText:
@@ -181,12 +181,12 @@ NumberDeclinedMText:
 	done
 
 PhoneFullMText:
-	text "<TTE>　きみ<NO>でんわ"
+	text "って　きみ<NO>でんわ"
 	line "いっぱいで　とうろく　できないな！"
 	done
 
 RematchMText:
-	text "ま<TTE>たよ！"
+	text "まってたよ！"
 	line "それじゃあ　しょうぶ　しようか！"
 	done
 
@@ -208,7 +208,7 @@ RegisteredNumberFText:
 	text "<PLAYER><WA>@"
 	text_ram wStringBuffer3
 	text "の"
-	line "でんわばんごう<WO>とうろく　し<TA!>"
+	line "でんわばんごうを　とうろく　した！"
 	done
 
 NumberAcceptedFText:
@@ -222,45 +222,45 @@ NumberDeclinedFText:
 	done
 
 PhoneFullFText:
-	text "<TTE>　きみ<NO>でんわ"
+	text "って　きみ<NO>でんわ"
 	line "いっぱいで　とうろく　できないわ！"
 	done
 
 RematchFText:
-	text "ま<TTE>たわ"
+	text "まってたわ"
 	line "それじゃあ　しょうぶ　しましょう！"
 	done
 
 ContestResults_PlayerWonAPrizeText:
 	text "@"
 	text_ram wStringBuffer3
-	text "ばん<NO><PLAYER>さんには"
+	text "い<NO><PLAYER>さんには"
 	line "@"
 	text_ram wStringBuffer4
-	text "<WO>さしあげます"
+	text "を　さしあげます"
 	done
 
 ReceivedItemText:
 	text "<PLAYER>は"
 	line "@"
 	text_ram wStringBuffer4
-	text "<WO>もらっ<TA!>"
+	text "を　もらった！"
 	done
 
 ContestResults_JoinUsNextTimeText:
 	text "つぎ<NO>たいかいも"
-	line "がんば<TTE>　くださいね"
+	line "がんばって　くださいね"
 	done
 
 ContestResults_ConsolationPrizeText:
 	text "おしくも"
 	line "にゅうしょう　できなかった"
-	cont "ひとに<WA>きのみ<WO>さしあげます"
+	cont "ひとに<WA>きのみを　さしあげます"
 	done
 
 ContestResults_DidNotWinText:
 	text "つぎ<NO>たいかいは"
-	line "がんば<TTE>　くださいね"
+	line "がんばって　くださいね"
 	done
 
 ContestResults_ReturnPartyText:
@@ -270,7 +270,7 @@ ContestResults_ReturnPartyText:
 
 ContestResults_PartyFullText:
 	text "てもちが　いっぱいなので"
-	line "ボックス<NI>てんそうされた"
+	line "ボックスに　てんそうされた"
 	done
 
 GymStatue_CityGymText:
@@ -294,15 +294,15 @@ CoinVendor_WelcomeText:
 CoinVendor_NoCoinCaseText:
 	text "ゲームよう　コイン　ですか？"
 
-	para "あれ？　コイン<WO>いれる"
+	para "あれ？　コインを　いれる"
 	line "コインケース<GA>ないよ！"
 	done
 
 CoinVendor_IntroText:
 	text "ゲームよう　コイン　ですか？"
 
-	para "５０まい　１０００円<NI>なります！"
-	line "コイン<WO>かいますか？"
+	para "５０まい　１０００円に　なります！"
+	line "コインを　かいますか？"
 	done
 
 CoinVendor_Buy50CoinsText:
@@ -321,7 +321,7 @@ CoinVendor_NotEnoughMoneyText:
 
 CoinVendor_CoinCaseFullText:
 	text "おっと<⋯>！"
-	line "コインケースから　あふれちゃうよ！"
+	line "コインケース<GA>まんたん　だよ！"
 	done
 
 CoinVendor_CancelText:
@@ -335,20 +335,5 @@ BugContestPrizeNoRoomText:
 
 	para "きょういっぱい　なら"
 	line "とりおきして　おきますので"
-	cont "にもつ<WO>せいりして　きてください"
-	done
-
-HappinessText3:
-	text "おおっ！！　きみと　#<TTE>"
-	line "なかのよい　きょうだい　みたいだな！"
-	done
-
-HappinessText2:
-	text "#と　いっしょ<NI>いれば"
-	line "だんだん　なついて　もらえる<TTE>よ"
-	done
-
-HappinessText1:
-	text "むむ！　#<GA>なついてない！"
-	line "やさしくしないと　#　すねるよ"
+	cont "にもつを　せいりして　きてください"
 	done

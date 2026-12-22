@@ -1,16 +1,14 @@
 JackPhoneCalleeScript:
 	gettrainername STRING_BUFFER_3, SCHOOLBOY, JACK1
 	scall PhoneScript_AnswerPhone_Male
-	sjump Phone_GenericCall_Male
+	sjump Phone_GenericCall_Male_SkipMon
 
 JackPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, SCHOOLBOY, JACK1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
-	sjump Phone_GenericCall_Male
+	sjump Phone_GenericCall_Male_SkipMon
 
 .WantsBattle:
 	getstring STRING_BUFFER_5, PhoneNationalParkText
@@ -20,16 +18,14 @@ JackPhoneCallerScript:
 BeverlyPhoneCalleeScript:
 	gettrainername STRING_BUFFER_3, POKEFANF, BEVERLY1
 	scall PhoneScript_AnswerPhone_Female
-	sjump Phone_GenericCall_Female
+	sjump Phone_GenericCall_Female_SkipMon
 
 BeverlyPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, POKEFANF, BEVERLY1
 	scall PhoneScript_GreetPhone_Female
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Female
-	sjump Phone_GenericCall_Female
+	sjump Phone_GenericCall_Female_SkipMon
 
 .WantsBattle:
 	getstring STRING_BUFFER_5, PhoneNationalParkText
@@ -62,9 +58,9 @@ GavenPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, COOLTRAINERM, GAVEN3
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -81,9 +77,9 @@ BethPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, COOLTRAINERF, BETH1
 	scall PhoneScript_GreetPhone_Female
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Female
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:
@@ -102,9 +98,9 @@ JosePhoneCallerScript:
 	ifequal 0, Phone_WrongNumber_JoseBrent
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -121,9 +117,9 @@ ReenaPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, COOLTRAINERF, REENA1
 	scall PhoneScript_GreetPhone_Female
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Female
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:
@@ -139,14 +135,14 @@ JoeyPhoneCalleeScript:
 JoeyPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, YOUNGSTER, JOEY1
 	scall PhoneScript_GreetPhone_Male
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
 
 .NoBattle:
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -182,14 +178,14 @@ WadePhoneCallerScript:
 	ifequal SATURDAY, PhoneScript_BugCatchingContest
 
 .NoContest:
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
 
 .NoBattle:
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -205,6 +201,8 @@ RalphPhoneCalleeScript:
 RalphPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, FISHER, RALPH1
 	scall PhoneScript_GreetPhone_Male
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
@@ -213,8 +211,6 @@ RalphPhoneCallerScript:
 .NoBattle:
 	scall PhoneScript_Random2
 	ifequal 0, .QwilfishSwarm
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -239,14 +235,14 @@ LizPhoneCalleeScript:
 LizPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, PICNICKER, LIZ1
 	scall PhoneScript_GreetPhone_Female
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Female
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
 
 .NoBattle:
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Female
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:
@@ -262,6 +258,8 @@ AnthonyPhoneCalleeScript:
 AnthonyPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, HIKER, ANTHONY2
 	scall PhoneScript_GreetPhone_Male
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
@@ -270,8 +268,6 @@ AnthonyPhoneCallerScript:
 .NoBattle:
 	scall PhoneScript_Random2
 	ifequal 0, .DunsparceSwarm
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -295,14 +291,14 @@ ToddPhoneCalleeScript:
 ToddPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, CAMPER, TODD1
 	scall PhoneScript_GreetPhone_Male
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
 
 .NoBattle:
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -322,14 +318,14 @@ GinaPhoneCallerScript:
 	scall PhoneScript_GreetPhone_Female
 	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
 	iftrue GinaRocketRumorScript
+	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Female
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .NoBattle
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
 
 .NoBattle:
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Female
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:
@@ -350,9 +346,9 @@ IrwinPhoneCallerScript:
 	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
 	iftrue IrwinRocketRumorScript
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -369,11 +365,11 @@ ArniePhoneCallerScript:
 	gettrainername STRING_BUFFER_3, BUG_CATCHER, ARNIE1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
 	scall PhoneScript_Random2
 	ifequal 0, .YanmaSwarm
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -398,9 +394,9 @@ AlanPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, SCHOOLBOY, ALAN1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -417,9 +413,9 @@ DanaPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, LASS, DANA1
 	scall PhoneScript_GreetPhone_Female
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Female
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:
@@ -436,11 +432,11 @@ ChadPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, SCHOOLBOY, CHAD1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
 	ifequal 0, .SnubbullSwarm
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .SnubbullSwarm:
@@ -485,9 +481,9 @@ DerekPhoneCallerScript:
 
 .NoContest:
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -504,9 +500,9 @@ ChrisPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, FISHER, CHRIS1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -525,9 +521,9 @@ BrentPhoneCallerScript:
 	ifequal 0, Phone_WrongNumber_JoseBrent
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -546,9 +542,9 @@ TiffanyPhoneCallerScript:
 	ifequal 0, Phone_WrongNumber_Tiffany
 	scall PhoneScript_GreetPhone_Female
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Female
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:
@@ -565,9 +561,9 @@ VancePhoneCallerScript:
 	gettrainername STRING_BUFFER_3, BIRD_KEEPER, VANCE1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -584,17 +580,17 @@ WiltonPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, FISHER, WILTON1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
 	ifequal 0, .RemoraidSwarm
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .RemoraidSwarm:
 	checkflag ENGINE_SWARM
 	iftrue Phone_GenericCall_Male
-	getmonname STRING_BUFFER_4, REMORAID
+	getmonname STRING_BUFFER_4, GOLDEEN
 	getstring STRING_BUFFER_5, PhoneRoute44Text
 	setval FISHSWARM_REMORAID
 	special ActivateFishingSwarm
@@ -614,9 +610,9 @@ KenjiPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, BLACKBELT_T, KENJI3
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Male
 
 .WantsBattle:
@@ -633,11 +629,11 @@ ParryPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, HIKER, PARRY1
 	scall PhoneScript_GreetPhone_Male
 	scall PhoneScript_Random2
+	ifequal 0, Phone_CheckIfUnseenRare_Male
+	scall PhoneScript_Random2
 	ifequal 0, .MarillSwarm
 	scall PhoneScript_Random2
 	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
-	ifequal 0, Phone_CheckIfUnseenRare_Male
 	sjump Phone_GenericCall_Male
 
 .MarillSwarm:
@@ -662,9 +658,9 @@ ErinPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, PICNICKER, ERIN1
 	scall PhoneScript_GreetPhone_Female
 	scall PhoneScript_Random2
-	ifequal 0, .WantsBattle
-	scall PhoneScript_Random2
 	ifequal 0, Phone_CheckIfUnseenRare_Female
+	scall PhoneScript_Random2
+	ifequal 0, .WantsBattle
 	sjump Phone_GenericCall_Female
 
 .WantsBattle:

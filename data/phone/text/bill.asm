@@ -23,7 +23,7 @@ BillPhoneGenericText:
 	text "なまえ<WA>なんて　ゆーんや？"
 
 	para "そうか　<PLAYER>くんか"
-	line "ちょっと　まった<TTE>なー！"
+	line "ちょっと　まったってなー！"
 
 	para "<⋯>　<⋯>　<⋯>　<⋯>　<⋯>"
 	line "　<⋯>　<⋯>　<⋯>　<⋯>"
@@ -37,7 +37,7 @@ BillPhoneNotFullText:
 	text_ram wStringBuffer3
 	text "ひき　あいてるで"
 
-	para "どんどん　あずけた<TTE>な！"
+	para "どんどん　あずけたってな！"
 	done
 
 BillPhoneNearlyFullText:
@@ -69,7 +69,7 @@ BillPhoneNewlyFullText:
 	line "いつも　ごりよう　ありがとな"
 
 	para "いま　おくられた　#で"
-	line "ボックス　いっぱい<NI>なったんや！"
+	line "ボックス　いっぱいに　なったんや！"
 
 	para "<PC>　せいり　せえへんと"
 	line "もう　あずかれへんで！"

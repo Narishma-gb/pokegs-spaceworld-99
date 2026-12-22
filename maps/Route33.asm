@@ -107,8 +107,8 @@ HikerAnthony2BeatenText:
 	done
 
 HikerAnthony2AfterText:
-	text "やまおとこ<WA>やま<NI>いれば"
-	line "げんき　１００ばい　<TTE>な　もんだ！"
+	text "やまおとこ<WA>やまに　いれば"
+	line "げんき　１００ばい　ってな　もんだ！"
 	done
 
 Route33SignText:

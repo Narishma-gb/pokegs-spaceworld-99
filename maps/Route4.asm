@@ -2,7 +2,6 @@
 	const ROUTE4_YOUNGSTER
 	const ROUTE4_LASS1
 	const ROUTE4_LASS2
-	const ROUTE4_POKE_BALL
 
 Route4_MapScripts:
 	def_scene_scripts
@@ -45,11 +44,11 @@ TrainerPicnickerSharon:
 MtMoonSquareSign:
 	jumptext MtMoonSquareSignText
 
-Route4HPUp:
-	itemball HP_UP
+Route4HiddenProtein:
+	hiddenitem PROTEIN, EVENT_ROUTE_4_HIDDEN_PROTEIN
 
-Route4HiddenUltraBall:
-	hiddenitem ULTRA_BALL, EVENT_ROUTE_4_HIDDEN_ULTRA_BALL
+Route4HiddenIron:
+	hiddenitem IRON, EVENT_ROUTE_4_HIDDEN_IRON
 
 BirdKeeperHankSeenText:
 	text "はつでんしょで"
@@ -57,13 +56,12 @@ BirdKeeperHankSeenText:
 	done
 
 BirdKeeperHankBeatenText:
-	text "おれ<GA>まけるなんて<⋯>"
-	line "これも　じけん　だ！"
+	text "ただ<NO>ヤジウマ　っす！"
 	done
 
 BirdKeeperHankAfterBattleText:
 	text "はつでんしょに"
-	line "いこうと　おも<TTE>るんだけど"
+	line "いこうと　おもってるんだけど"
 	cont "イワヤマ　トンネル<NO>ちかく"
 	cont "だったっけ？"
 	done
@@ -78,9 +76,9 @@ PicnickerHopeBeatenText:
 	done
 
 PicnickerHopeAfterBattleText:
-	text "おつきみやま<NI>ピッピが"
-	line "すがた<WO>みせる<TTE>　きいたけど"
-	cont "どこ<NI>いるのかしら？"
+	text "おつきみやまに　ピッピが"
+	line "すがたを　みせるって　きいたけど"
+	cont "どこに　いるのかしら？"
 	done
 
 PicnickerSharonSeenText:
@@ -101,7 +99,7 @@ PicnickerSharonAfterBattleText:
 
 MtMoonSquareSignText:
 	text "おつきみやま　ひろば"
-	line "<⋯>かいだん<WO>のぼ<TTE>　すぐ！"
+	line "<⋯>かいだんを　のぼって　すぐ！"
 	done
 
 Route4_MapEvents:
@@ -114,10 +112,10 @@ Route4_MapEvents:
 
 	def_bg_events
 	bg_event  3,  7, BGEVENT_READ, MtMoonSquareSign
-	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenUltraBall
+	bg_event 10,  3, BGEVENT_ITEM, Route4HiddenProtein
+	bg_event 37,  4, BGEVENT_ITEM, Route4HiddenIron
 
 	def_object_events
-	object_event 17,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperHank, -1
-	object_event 10,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 5, TrainerPicnickerHope, -1
-	object_event 21,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerPicnickerSharon, -1
-	object_event 26,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route4HPUp, EVENT_ROUTE_4_HP_UP
+	object_event 17,  9, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperHank, -1
+	object_event  7,  7, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerHope, -1
+	object_event 34, 15, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerSharon, -1

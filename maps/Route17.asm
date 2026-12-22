@@ -59,11 +59,11 @@ TrainerBikerGlenn:
 	closetext
 	end
 
-Route17HiddenMaxEther:
-	hiddenitem MAX_ETHER, EVENT_ROUTE_17_HIDDEN_MAX_ETHER
+Route17HiddenCalcium:
+	hiddenitem CALCIUM, EVENT_ROUTE_17_HIDDEN_CALCIUM
 
-Route17HiddenMaxElixer:
-	hiddenitem MAX_ELIXER, EVENT_ROUTE_17_HIDDEN_MAX_ELIXER
+Route17HiddenPPUp:
+	hiddenitem PP_UP, EVENT_ROUTE_17_HIDDEN_PP_UP
 
 BikerRileySeenText:
 	text "おまえ！"
@@ -96,7 +96,7 @@ BikerJoelAfterBattleText:
 
 BikerGlennSeenText:
 	text "オレさまと　スピードしょうぶ"
-	line "や<TTE>みる　かい？"
+	line "やってみる　かい？"
 	done
 
 BikerGlennBeatenText:
@@ -132,8 +132,8 @@ Route17_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 12,  5, BGEVENT_ITEM, Route17HiddenMaxEther
-	bg_event  8, 77, BGEVENT_ITEM, Route17HiddenMaxElixer
+	bg_event 12,  5, BGEVENT_ITEM, Route17HiddenCalcium
+	bg_event  8, 77, BGEVENT_ITEM, Route17HiddenPPUp
 
 	def_object_events
 	object_event  4, 17, SPRITE_BIKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerBikerRiley, -1

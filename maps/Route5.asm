@@ -18,16 +18,16 @@ HouseForSaleSign:
 Route5PokefanMText:
 	text "はつでんしょ<NO>じこが"
 	line "かいけつ　するまで"
-	cont "つうこうきんし　なんだ<TTE>！"
+	cont "つうこうきんし　なんだって！"
 	done
 
 Route5UndergroundPathSignText:
-	text "ここから　ちかつうろ"
-	line "ハナダシティ　<⋯>　クチバシティ"
+	text "ここから　ちか　つうろ"
+	line "ハナダ　シティ　<⋯>　クチバ　シティ"
 	done
 
 HouseForSaleSignText:
-	text "<⋯>かみ<GA>は<TTE>　ある！"
+	text "<⋯>かみ<GA>はって　ある！"
 	cont "うりや<⋯>"
 	cont "だれも　すんでない　みたい<⋯>"
 	done

@@ -18,13 +18,14 @@ TrainerBirdKeeperBoris:
 	closetext
 	end
 
-TrainerBirdKeeperBob:
-	trainer BIRD_KEEPER, BOB, EVENT_BEAT_BIRD_KEEPER_BOB, BirdKeeperBobSeenText, BirdKeeperBobBeatenText, 0, .Script
+TrainerBirdKeeperJose1:
+; bug: this is likely an oversight, as JOSE is already met on Route 27, and BOB is the opponent here in final G/S
+	trainer BIRD_KEEPER, JOSE1, EVENT_BEAT_BIRD_KEEPER_JOSE, BirdKeeperJose1SeenText, BirdKeeperJose1BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	opentext
-	writetext BirdKeeperBobAfterBattleText
+	writetext BirdKeeperJose1AfterBattleText
 	waitbutton
 	closetext
 	end
@@ -35,7 +36,7 @@ Route18Sign:
 BirdKeeperBorisSeenText:
 	text "#　さがし<NO>コツは"
 	line "くさむら　みつけたら"
-	cont "まず　はい<TTE>みる　ことだね！"
+	cont "まず　はいってみる　ことだね！"
 	done
 
 BirdKeeperBorisBeatenText:
@@ -47,23 +48,23 @@ BirdKeeperBorisAfterBattleText:
 	line "たいせん　するのも　たのしいでしょ"
 	done
 
-BirdKeeperBobSeenText:
+BirdKeeperJose1SeenText:
 	text "サイクリング　ロードが"
 	line "タマムシへ<NO>ちかみち　だよね！"
 	done
 
-BirdKeeperBobBeatenText:
+BirdKeeperJose1BeatenText:
 	text "<⋯>　<⋯>ふう！"
 	done
 
-BirdKeeperBobAfterBattleText:
-	text "じてんしゃ　も<TTE>ないから"
+BirdKeeperJose1AfterBattleText:
+	text "じてんしゃ　もってないから"
 	line "ちかみち　つかえないんだけどね"
 	done
 
 Route18SignText:
 	text "<KOKO_WA>１８<ROUTE>"
-	line "タマムシシティ　<⋯>　セキチクシティ"
+	line "タマムシ　<⋯>　セキチク"
 	done
 
 Route18_MapEvents:
@@ -80,4 +81,4 @@ Route18_MapEvents:
 
 	def_object_events
 	object_event  9, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperBoris, -1
-	object_event 13,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperBob, -1
+	object_event  6,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerBirdKeeperJose1, -1

@@ -14,6 +14,9 @@ MtSilverPokecenterSign:
 MtSilverSign:
 	jumptext MtSilverSignText
 
+SilverCaveOutsideHiddenRareCandy:
+	hiddenitem RARE_CANDY, EVENT_SILVER_CAVE_OUTSIDE_HIDDEN_RARE_CANDY
+
 SilverCaveOutsideHiddenFullRestore:
 	hiddenitem FULL_RESTORE, EVENT_SILVER_CAVE_OUTSIDE_HIDDEN_FULL_RESTORE
 
@@ -33,6 +36,7 @@ SilverCaveOutside_MapEvents:
 	def_bg_events
 	bg_event 24, 19, BGEVENT_READ, MtSilverPokecenterSign
 	bg_event 17, 13, BGEVENT_READ, MtSilverSign
-	bg_event  9, 25, BGEVENT_ITEM, SilverCaveOutsideHiddenFullRestore
+	bg_event  9, 25, BGEVENT_ITEM, SilverCaveOutsideHiddenRareCandy
+	bg_event 32, 29, BGEVENT_ITEM, SilverCaveOutsideHiddenFullRestore
 
 	def_object_events

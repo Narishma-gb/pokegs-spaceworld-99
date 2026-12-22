@@ -9,22 +9,22 @@ ElmPhoneHealYourMonText:
 ElmPhoneSawMrPokemonText:
 	text "もしもし　<PLAYER>くん　かい？"
 
-	para "#じいさん<NI>あったの？"
+	para "#じいさんに　あったの？"
 	line "それじゃあ　きをつけて"
-	cont "かえ<TTE>　きてね"
+	cont "かえって　きてね"
 	done
 
 ElmPhonePokemonStolenText:
 	text "ああ　<PLAYER>くん<⋯>"
 
-	para "#　とられちゃったんだ<⋯>"
-	line "なんて　ことだろう<⋯>"
+	para "なんて　ぼく<WA>ついてないんだろう"
+	line "めずらしい　#　だったのに<⋯>"
 	done
 
 ElmPhoneCheckingTheEggText:
 	text "もしもし　<PLAYER>くん　かい？"
 
-	para "いま　タマゴ<WO>しらべてるけど"
+	para "いま　タマゴを　しらべてるけど"
 	line "やっぱり　#<NO>タマゴみたい"
 	done
 
@@ -32,7 +32,7 @@ ElmPhoneAssistantText:
 	text "やあ　<PLAYER>くん"
 
 	para "キキョウ<NO>ポケセンにいる"
-	line "じょしゅに<WA>あ<TTE>　くれたかい？"
+	line "じょしゅに<WA>あって　くれたかい？"
 	done
 
 ElmPhoneHowIsTheEggText:
@@ -51,45 +51,60 @@ ElmPhoneEggHatchedText:
 
 	para "えっ　#　うまれたの！"
 	line "ど　どんな　#かな"
-	cont "ちょっと　もど<TTE>きてよ！"
+	cont "ちょっと　もどってきてよ！"
 	done
 
 ElmPhoneDiscoveredHatchTimeText:
 	text "もしもし　<PLAYER>くん　かい？"
 
-	para "#<NO>しゅるい<NI>よ<TTE>"
+	para "#<NO>しゅるいに　よって"
 	line "タマゴ<GA>かえるまでの"
-	cont "じかん<NI>ちがい<GA>あるみたい"
+	cont "じかんに　ちがい<GA>あるみたい"
 	done
 
 ElmPhoneInvestigatingEggMovesText:
 	text "もしもし　<PLAYER>くん　かい？"
 
 	para "うまれてきた　#が"
-	line "どんな　わざ<WO>おぼえているか"
+	line "どんな　わざを　おぼえているか"
 	cont "なにか　ひみつ<GA>あるみたいだね！"
-	cont "それ<WO>いま　しらべてるんだよ"
+	cont "それを　いま　しらべてるんだよ"
 	done
 
-ElmPhoneDiscoveredPokerusText:
+ElmPhoneDiscoveredPokerusText1:
 	text "あっ　<PLAYER>くん！？"
 
 	para "さいきん　わかったこと　なんだけど"
-	line "#<NI>くっつく"
-	cont "ポケルス<TTE>　やつ<GA>いるらしいよ"
+	line "#に　ウイルスが"
+	cont "つくこと<GA>あるらしいんだよ"
 
-	para "うん　ウイルス　みたいだから"
-	line "ポケルス<TTE>　いうんだ<TTE>"
-
-	para "でね　そ<NO>ポケルス<TTE>"
-	line "どんどん　ふえて　いっしょにいる"
-	cont "ほか<NO>#にも　くっつくけど"
-	cont "ただ　それだけ　なんだ<TTE>"
+	para "でね　どんどん　ふえて"
+	line "ほか<NO>#にも　つくんだけど"
+	cont "とくに　もんだい　ないみたいだから"
+	cont "あんしん　してね"
 
 	para "しばらく　じかん<GA>たてば"
-	line "しぜん<NI>きえる　らしいしね"
+	line "しぜんに　なおる　みたいだしね"
 
-	para "じゃあ　がんば<TTE>ね！"
+	para "じゃ　がんばってね！"
+	done
+
+ElmPhoneDiscoveredPokerusText2:
+	text "あっ　<PLAYER>くん！？"
+
+	para "さいきん　わかったことなんだけど"
+	line "#に　ウイルスが"
+	cont "つくこと<GA>あるらしいんだ"
+
+	para "でね　どんどん　ふえて"
+	line "ほか<NO>#にも　つくんだけど"
+	cont "いい　ウイルス<NO>ようだから"
+	cont "あんしん　してよ"
+
+	para "しばらく　じかん<GA>たてば"
+	line "しぜんに　なおるみたいだしね"
+
+	para "じゃ　がんばってね！"
 	done
 
 ElmPhoneDisasterText:
@@ -100,40 +115,37 @@ ElmPhoneDisasterText:
 
 	para "どうしよう<⋯>"
 	line "とにかく　たいへん　なんだよ！"
-	cont "すぐ　もど<TTE>きてよ！！"
+	cont "すぐ　もどってきてよ！！"
 	done
 
 ElmPhoneEggAssistantText:
 	text "もしもし　<PLAYER>くん！"
-	line "#<NO>タマゴ<NI>ついて"
+	line "#<NO>タマゴに　ついて"
 	cont "わかったこと<GA>あるんだ！"
 
 	para "キキョウ<NO>#センターに"
 	line "ぼく<NO>じょしゅ<GA>いるはずだから"
-	cont "はなし<WO>きいてよ！"
+	cont "はなしを　きいてよ！"
 	done
 
 ElmPhoneRadioTowerRocketTakeoverText:
-	text "<PLAYER>くん"
-	line "さいきん　ちょうし<WA>どう？"
+	text "<PLAYER>くん　げんき？"
+	line "#　そだってるかい"
 
-	para "いやね　なんだか"
-	line "ラジオほうそう<GA>おかしいからね"
-	cont "きにな<TTE>　でんわ　したんだ"
+	para "ぼく<NO>タマゴ<NO>けんきゅう"
+	line "じゅんちょうに　すすんでるよ"
 
-	para "うん　ラジオ<WO>きくと"
-	line "<ROCKET>が<⋯>"
-	cont "とか　い<TTE>るんだよ"
+	para "あっ　そうそう"
+	line "さきほどね　オーキドはかせ　から"
+	cont "でんわ<GA>あってね"
+	cont "なんでも　ラジオとうと"
+	cont "れんらく<GA>つかないらしいんだって"
 
-	para "<PLAYER>くん"
-	line "なにか　しらない？"
+	para "さいきん　ラジオ<NO>ほうそうも"
+	line "おかしい　らしいしね"
+	cont "いったい　どうしたんだろね"
 
-	para "それとも　ひょっとして"
-	line "<ROCKET><TTE>　ふっかつしたとか？"
-	cont "そんなこと　ないか<⋯>"
-
-	para "へんな　でんわして　ごめんね"
-	line "じゃあ　きをつけて！"
+	para "じゃ　がんばってね！"
 	done
 
 ElmPhoneGiftText:
@@ -141,7 +153,7 @@ ElmPhoneGiftText:
 	line "<WATASHI>たい　もの<GA>あるんだ"
 
 	para "ちょっと"
-	line "けんきゅうしょ<NI>きてくれないかな"
+	line "けんきゅうしょに　きてくれないかな"
 	cont "じゃ　よろしくね！"
 	done
 
@@ -150,8 +162,8 @@ ElmPhoneGotAholdOfSomethingNeatText:
 	line "ちょうし<WA>どう？"
 
 	para "あのね"
-	line "いいもの<GA>て<NI>はいったんだ"
-	cont "よかったら　とり<NI>おいでよ！"
+	line "いいもの<GA>てに　はいったんだ"
+	cont "よかったら　とりに　おいでよ！"
 
 	para "じゃね！"
 	done

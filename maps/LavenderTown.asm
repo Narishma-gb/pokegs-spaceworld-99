@@ -45,28 +45,28 @@ LavenderMartSignText:
 	jumpstd MartSignScript
 
 LavenderTownPokefanMText:
-	text "おおきな　たても<NO>だろう？"
+	text "おおきな　たてものだろう？"
 	line "カントー<NO>ラジオとう　だよ！"
 	done
 
 LavenderTownTeacherText:
 	text "カントーでも　おもしろい"
-	line "ラジオばんぐみ<WO>や<TTE>るのよ"
+	line "ラジオばんぐみを　やってるのよ"
 	done
 
 LavenderTownGrampsText:
 	text "いろんな　まち<NO>ひとたちが"
-	line "おはかまいり<NI>きてるのじゃ"
+	line "おはかまいりに　きてるのじゃ"
 	done
 
 LavenderTownYoungsterText:
-	text "ねむ<TTE>る　#　おこすには"
+	text "ねむってる　#　おこすには"
 	line "#のふえ　<GA>いちばん！"
 	cont "<TRAINER><NO>じょうしき　だぜ！"
 	done
 
 LavenderTownSignText:
-	text "<KOKO_WA>シオン　タウン"
+	text "<KOKO_WA>シオン　シティ"
 	line "シオン<WA>むらさき　とうとい　いろ"
 	done
 
@@ -82,7 +82,7 @@ VolunteerPokemonHouseSignText:
 
 SoulHouseSignText:
 	text "<KOKO_WA>たましい<NO>いえ"
-	line "#　ここ<NI>ねむる"
+	line "#　ここに　ねむる"
 	done
 
 LavenderTown_MapEvents:
@@ -108,7 +108,7 @@ LavenderTown_MapEvents:
 	bg_event  2,  5, BGEVENT_READ, LavenderMartSignText
 
 	def_object_events
-	object_event 12,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, LavenderTownPokefanMScript, -1
-	object_event  2, 15, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LavenderTownTeacherScript, -1
+	object_event 12,  7, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownPokefanMScript, -1
+	object_event  2, 15, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownTeacherScript, -1
 	object_event 14, 12, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LavenderTownGrampsScript, -1
-	object_event  6, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1
+	object_event  6, 11, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 1, LavenderTownYoungsterScript, -1

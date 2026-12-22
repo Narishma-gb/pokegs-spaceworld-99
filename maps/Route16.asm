@@ -20,7 +20,7 @@ CyclingRoadSign:
 	jumptext CyclingRoadSignText
 
 CyclingRoadSignText:
-	text "さかみち<WO>たのしもう！"
+	text "さかみちを　たのしもう！"
 	line "サイクリング　ロード！"
 	done
 

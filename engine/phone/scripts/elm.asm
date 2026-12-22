@@ -1,13 +1,12 @@
 ElmPhoneCalleeScript:
 	readvar VAR_SPECIALPHONECALL
 	ifequal SPECIALCALL_POKERUS, .pokerus
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .discovery
 	checkevent EVENT_SHOWED_TOGEPI_TO_ELM
 	iftrue .discovery
-	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
-	iffalse .next
 	checkevent EVENT_TOGEPI_HATCHED
 	iftrue .egghatched
-.next
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
 	iftrue .eggunhatched
 	checkevent EVENT_ELMS_AIDE_IN_LAB
@@ -57,7 +56,7 @@ ElmPhoneCalleeScript:
 	end
 
 .pokerus
-	writetext ElmPhoneDiscoveredPokerusText
+	writetext ElmPhoneDiscoveredPokerusText1
 	specialphonecall SPECIALCALL_NONE
 	end
 
@@ -68,7 +67,7 @@ ElmPhoneCallerScript:
 	ifequal SPECIALCALL_WEIRDBROADCAST, .rocket
 	ifequal SPECIALCALL_SSTICKET, .gift
 	ifequal SPECIALCALL_MASTERBALL, .gift
-	writetext ElmPhoneDiscoveredPokerusText
+	writetext ElmPhoneDiscoveredPokerusText2
 	specialphonecall SPECIALCALL_NONE
 	end
 

@@ -39,7 +39,7 @@ HikerJimSeenText:
 HikerJimBeatenText:
 	text "はーっ　はっはっはっ！"
 	line "ひーっ　ひっひっひっ！"
-	cont "わらいキノコ<WO>たべて　しまっ<TA!>"
+	cont "わらいキノコを　たべて　しまった！"
 	done
 
 HikerJimAfterBattleText:
@@ -49,22 +49,22 @@ HikerJimAfterBattleText:
 
 PokefanmRobertSeenText:
 	text "おたく　#　すきでしょ？"
-	line "わしも　だいすき　なんだ！"
+	line "ボクも　だいすき　なんだ！"
 	done
 
 PokefanmRobertBeatenText:
 	text "これ<WA>いわゆる"
-	line "わし<NO>まけ　みたいなー！"
+	line "ボク<NO>まけ　みたいなー！"
 	done
 
 PokefanmRobertAfterBattleText:
 	text "だいじな　#ちゃんを<⋯>"
-	line "きみのこと　わすれないよ<⋯>"
+	line "おたくのこと　わすれないよ<⋯>"
 	done
 
 Route10SignText:
 	text "<KOKO_WA>１０<ROUTE>"
-	line "ハナダシティ　<⋯>　シオンタウン"
+	line "ハナダ　シティ　<⋯>　シオン　タウン"
 	done
 
 Route10South_MapEvents:
@@ -79,5 +79,5 @@ Route10South_MapEvents:
 	bg_event  5,  3, BGEVENT_READ, Route10Sign
 
 	def_object_events
-	object_event 17,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerHikerJim, -1
+	object_event 15,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerHikerJim, -1
 	object_event  4, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerPokefanmRobert, -1

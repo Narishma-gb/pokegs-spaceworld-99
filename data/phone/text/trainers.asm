@@ -107,7 +107,7 @@ PhoneFemaleTopShapeText:
 	para "<WATASHI><NO>@"
 	text_ram wStringBuffer4
 	text "<WA>いつも"
-	line "#センター　い<TTE>るから"
+	line "#センター　いってるから"
 	cont "ちょうし<WA>バッチリよ！"
 	done
 
@@ -124,14 +124,14 @@ PhoneFemaleDressedUpText:
 	text_ram wStringBuffer4
 	text "ちゃん"
 	line "おしゃれ　したら　ますます"
-	cont "キュート<NI>なったのよ"
+	cont "キュートに　なったのよ"
 	done
 
 PhoneMaleManagedToBeatText:
 	text "そうそう"
 	line "このまえ　@"
 	text_ram wStringBuffer4
-	text "<WO>なんとか"
+	text "を　なんとか"
 	cont "たおしたよ"
 
 	para "まだまだ　そだて<GA>たりないかな？"
@@ -142,7 +142,7 @@ PhoneFemaleTypeAdvantageText:
 	line "このまえ　@"
 	text_ram wStringBuffer4
 	text "と　たたかったら"
-	cont "かんたん<NI>たおせたのよ！"
+	cont "かんたんに　たおせたのよ！"
 
 	para "あいしょう<GA>よかったのかな？"
 	done
@@ -152,7 +152,7 @@ PhoneMaleAlmostCaughtText:
 	line "このまえ　もうすこしのところで"
 	cont "@"
 	text_ram wStringBuffer4
-	text "<NI>にげられたよ"
+	text "に　にげられたよ"
 
 	para "あれ<WA>もったいなかったなぁ"
 	done
@@ -173,7 +173,7 @@ PhoneMaleWantsToBattleText:
 
 	para "@"
 	text_ram wStringBuffer5
-	text "<NI>いるから"
+	text "に　いるから"
 	line "ちかくにきたら　こえかけてくれ！"
 	done
 
@@ -183,7 +183,7 @@ PhoneFemaleWantsToBattleText:
 
 	para "@"
 	text_ram wStringBuffer5
-	text "<NI>いるから"
+	text "に　いるから"
 	line "ちかくをとおったら　こえかけてね！"
 	done
 
@@ -235,7 +235,7 @@ PhoneSwarmFishText:
 	line "@"
 	text_ram wStringBuffer4
 	text "<GA>つれて　つれて！"
-	cont "<PLAYER>くんも　つり<NI>こない？"
+	cont "<PLAYER>くんも　つりに　こない？"
 	done
 
 PhoneSwarmCaveText:
@@ -244,18 +244,18 @@ PhoneSwarmCaveText:
 
 	para "@"
 	text_ram wStringBuffer5
-	text "で　たくさん"
+	text "で　めずらしく"
 	line "@"
 	text_ram wStringBuffer4
-	text "<WO>みかけた"
-	cont "らしいんだ<TTE>"
+	text "を　みかけた"
+	cont "らしいんだって"
 
-	para "<PLAYER>くん　い<TTE>みたら"
+	para "<PLAYER>くん　いってみたら"
 	line "どうだい？"
 	done
 
 PhoneBugCatchingContestText:
-	text "きょう<TTE>　たしか"
+	text "きょうって　たしか"
 	line "こうえんで　むしとりたいかいが"
 	cont "ひらかれる　ひ　だよね？"
 
@@ -263,19 +263,19 @@ PhoneBugCatchingContestText:
 	done
 
 IrwinRocketTakeoverRumorText:
-	text "<PLAYER>くん　し<TTE>る？"
+	text "<PLAYER>くん　しってる？"
 
 	para "コガネ<NO>ラジオとうが"
-	line "<ROCKET><NI>のっとられた<TTE>"
+	line "<ROCKET>に　のっとられたって"
 
-	para "で　<ROCKET><TTE>　なに？"
+	para "で　<ROCKET>って　なに？"
 	done
 
 GinaRocketTakeoverRumorText:
 	text "<PLAYER>くん　きいた？"
 
 	para "コガネ<NO>ラジオとうが"
-	line "<ROCKET><NI>うばわれた<TTE>！"
+	line "<ROCKET>に　うばわれたって！"
 
 	para "なかのひと　だいじょうぶかな？"
 	done

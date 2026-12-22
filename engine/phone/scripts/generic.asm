@@ -75,7 +75,6 @@ PhoneScript_GreetPhone_Female:
 	end
 
 Phone_GenericCall_Male_SkipMon:
-; only used by HueyPhoneCalleeScript and HueyPhoneCallerScript
 	special RandomPhoneMon
 	scall PhoneScript_Random2
 	ifequal 0, Phone_LookingAwesome_Male_SkipMon
@@ -83,7 +82,8 @@ Phone_GenericCall_Male_SkipMon:
 	promptbutton
 	sjump PhoneScript_SeeYouLater
 
-Phone_GenericCall_Female_SkipMon: ; unreferenced
+Phone_GenericCall_Female_SkipMon:
+; only used by BeverlyPhoneCalleeScript and BeverlyPhoneCallerScript
 	special RandomPhoneMon
 	scall PhoneScript_Random2
 	ifequal 0, Phone_DressedUp_Female_SkipMon

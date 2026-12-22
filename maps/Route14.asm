@@ -50,9 +50,12 @@ TrainerPokefanmTrevor:
 	closetext
 	end
 
+Route14HiddenMaxElixer:
+	hiddenitem MAX_ELIXER, EVENT_ROUTE_14_HIDDEN_MAX_ELIXER
+
 PokefanmCarterSeenText:
 	text "くろうして　てにいれた"
-	line "じまん<NO>#と　しょうぶだ！"
+	line "ぼく<NO>#と　しょうぶだ！"
 	done
 
 PokefanmCarterBeatenText:
@@ -61,13 +64,13 @@ PokefanmCarterBeatenText:
 
 PokefanmCarterAfterBattleText:
 	text "ゼニガメ　ヒトカゲ　フシギダネ"
-	line "こ<NO>くみあわせ<TTE>　けっこう"
+	line "こ<NO>くみあわせって　けっこう"
 	cont "バランス　いいと　おもうんだ！"
 	done
 
 BirdKeeperRoySeenText:
-	text "だいすきな　とり#と"
-	line "おおぞら　とぶの<GA>ボクのゆめ！"
+	text "ピジョットと　いっしょに"
+	line "そらを　とぶの<GA>ボクのゆめ！"
 	done
 
 BirdKeeperRoyBeatenText:
@@ -77,7 +80,7 @@ BirdKeeperRoyBeatenText:
 
 BirdKeeperRoyAfterBattleText:
 	text "きみ<NO>#"
-	line "ひでんワザ<NO>そらをとぶ　<TTE>"
+	line "ひでんワザ<NO>そらをとぶ　って"
 	cont "もちろん　おぼえてるんでしょ"
 	cont "うらやましいーなあ<⋯>"
 	done
@@ -93,8 +96,8 @@ PokefanmTrevorBeatenText:
 	done
 
 PokefanmTrevorAfterBattleText:
-	text "カントーバッジ<WO>も<TTE>ると"
-	line "たいせんで　ゆうり<NI>なるよ！"
+	text "カントーバッジを　もってると"
+	line "たいせんで　ゆうりに　なるよ！"
 	done
 
 Route14_MapEvents:
@@ -105,9 +108,10 @@ Route14_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  5,  6, BGEVENT_ITEM, Route14HiddenMaxElixer
 
 	def_object_events
-	object_event 12, 14, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmCarter, -1
+	object_event 16, 14, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmCarter, -1
 	object_event 11, 27, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperRoy, -1
 	object_event  5,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerPokefanmTrevor, -1
 	object_event  7,  5, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 4, Kim, -1
