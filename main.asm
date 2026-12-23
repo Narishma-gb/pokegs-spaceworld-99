@@ -291,7 +291,7 @@ INCLUDE "data/phone/text/elm.asm"
 INCLUDE "data/phone/text/trainers.asm"
 INCLUDE "data/phone/text/bike_shop.asm"
 
-/*
+
 SECTION "bank38", ROMX
 
 INCLUDE "engine/events/diploma.asm"
@@ -301,7 +301,7 @@ INCLUDE "engine/games/unown_puzzle.asm"
 INCLUDE "engine/games/memory_game.asm"
 INCLUDE "engine/pokemon/bills_pc.asm"
 
-
+/*
 SECTION "Options", ROMX
 
 INCLUDE "engine/menus/options_menu.asm"

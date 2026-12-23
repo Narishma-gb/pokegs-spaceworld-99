@@ -6,8 +6,8 @@
 	const MUSIC_ROUTE_1                      ; 02
 	const MUSIC_ROUTE_3                      ; 03
 	const MUSIC_ROUTE_12                     ; 04
-	const MUSIC_MAGNET_TRAIN                 ; 05
-	const MUSIC_KANTO_GYM_LEADER_BATTLE      ; 06
+	const MUSIC_INDIGO_PLATEAU_RED           ; 05
+	const MUSIC_KANTO_GYM_LEADER_BATTLE_RED  ; 06
 	const MUSIC_KANTO_TRAINER_BATTLE         ; 07
 	const MUSIC_KANTO_WILD_BATTLE            ; 08
 	const MUSIC_POKEMON_CENTER               ; 09
@@ -15,8 +15,8 @@
 	const MUSIC_LASS_ENCOUNTER               ; 0b
 	const MUSIC_OFFICER_ENCOUNTER            ; 0c
 	const MUSIC_HEAL                         ; 0d
-	const MUSIC_LAVENDER_TOWN                ; 0e
-	const MUSIC_ROUTE_2                      ; 0f
+	const MUSIC_ROCKET_HIDEOUT_RED           ; 0e
+	const MUSIC_VIRIDIAN_FOREST_RED          ; 0f
 	const MUSIC_MT_MOON                      ; 10
 	const MUSIC_SHOW_ME_AROUND               ; 11
 	const MUSIC_GAME_CORNER                  ; 12
@@ -36,11 +36,11 @@
 	const MUSIC_RIVAL_AFTER                  ; 20
 	const MUSIC_SURF                         ; 21
 	const MUSIC_EVOLUTION                    ; 22
-	const MUSIC_NATIONAL_PARK                ; 23
-	const MUSIC_CREDITS                      ; 24
+	const MUSIC_POKEMON_TOWER_RED            ; 23
+	const MUSIC_CREDITS_RED                  ; 24
 	const MUSIC_AZALEA_TOWN                  ; 25
 	const MUSIC_CHERRYGROVE_CITY             ; 26
-	const MUSIC_KIMONO_ENCOUNTER             ; 27
+	const MUSIC_BICYCLE_2                    ; 27
 	const MUSIC_UNION_CAVE                   ; 28
 	const MUSIC_JOHTO_WILD_BATTLE            ; 29
 	const MUSIC_JOHTO_TRAINER_BATTLE         ; 2a

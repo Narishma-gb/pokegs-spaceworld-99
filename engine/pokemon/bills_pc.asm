@@ -1839,11 +1839,9 @@ ReleasePKMN_ByePKMN:
 	call WaitBGMap
 	ld a, [wCurPartySpecies]
 	call GetCryIndex
-	jr c, .skip_cry
 	ld e, c
 	ld d, b
 	call PlayCry
-.skip_cry
 
 	ld a, [wCurPartySpecies]
 	ld [wTempSpecies], a
@@ -1880,22 +1878,6 @@ DEF MOVE_MON_FROM_PARTY_F EQU 0
 DEF MOVE_MON_TO_PARTY_F   EQU 1
 
 MovePKMNWithoutMail_InsertMon:
-	push hl
-	push de
-	push bc
-	push af
-	hlcoord 0, 14
-	lb bc, 2, 18
-	call Textbox
-	hlcoord 1, 16
-	ld de, .Saving_LeaveOn
-	call PlaceString
-	ld c, 20
-	call DelayFrames
-	pop af
-	pop bc
-	pop de
-	pop hl
 	ld a, [wCurBox]
 	push af
 	ld bc, 0
@@ -1922,6 +1904,13 @@ MovePKMNWithoutMail_InsertMon:
 	jp hl
 
 .dw_return
+	hlcoord 0, 14
+	lb bc, 2, 18
+	call Textbox
+	hlcoord 1, 16
+	ld de, .Saving_LeaveOn
+	call PlaceString
+	call WaitBGMap
 	pop af
 	ld e, a
 	farcall MoveMonWOMail_InsertMon_SaveGame
@@ -1953,11 +1942,6 @@ MovePKMNWithoutMail_InsertMon:
 
 .PartyToBox:
 	call .CopyFromParty
-	ld a, $1
-	ld [wGameLogicPaused], a
-	farcall SaveGameData
-	xor a
-	ld [wGameLogicPaused], a
 	call .CopyToBox
 	ret
 
@@ -1983,17 +1967,6 @@ MovePKMNWithoutMail_InsertMon:
 	cp e
 	ret nc
 	ld hl, wBillsPC_CursorPosition
-	ld a, [hl]
-	and a
-	jr z, .top_of_screen
-	dec [hl]
-	ret
-
-.top_of_screen
-	ld hl, wBillsPC_ScrollPosition
-	ld a, [hl]
-	and a
-	ret z
 	dec [hl]
 	ret
 
@@ -2180,19 +2153,22 @@ PCString_NoReleasingEGGS: db "タマゴを　にがすことは　できませ�
 
 _ChangeBox:
 	call LoadStandardMenuHeader
-	call BillsPC_ClearTilemap
 .loop
 	xor a
 	ldh [hBGMapMode], a
+	hlcoord 0, 0
+	ld bc, SCREEN_AREA
+	ld a, '　'
+	call ByteFill
 	call BillsPC_PrintBoxName
 	call BillsPC_PlaceChooseABoxString
 	ld hl, _ChangeBox_MenuHeader
 	call CopyMenuHeader
-	xor a
-	ld [wMenuScrollPosition], a
 	hlcoord 0, 4
 	lb bc, 8, 9
 	call Textbox
+	ld a, $1
+	ldh [hBGMapMode], a
 	call ScrollingMenu
 	ld a, [wMenuJoypad]
 	cp PAD_B
@@ -2202,15 +2178,6 @@ _ChangeBox:
 	jr .loop
 .done
 	call CloseWindow
-	ret
-
-BillsPC_ClearTilemap:
-	xor a
-	ldh [hBGMapMode], a
-	hlcoord 0, 0
-	ld bc, SCREEN_AREA
-	ld a, '　'
-	call ByteFill
 	ret
 
 _ChangeBox_MenuHeader:
@@ -2370,7 +2337,6 @@ BillsPC_ChangeBoxSubmenu:
 	dec a
 	ld c, a
 	farcall PrintPCBox
-	call BillsPC_ClearTilemap
 	and a
 	ret
 
@@ -2395,7 +2361,6 @@ BillsPC_ChangeBoxSubmenu:
 	farcall NamingScreen
 	call ClearTilemap
 	call LoadStandardFont
-	call LoadFontsBattleExtra
 	ld a, [wMenuSelection]
 	dec a
 	call GetBoxName

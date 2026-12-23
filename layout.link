@@ -116,8 +116,7 @@ ROMX $23
 ROMX $24
 	"bank24"
 ROMX $25
-; 	"Maps"
-	org $65f1
+	"Maps"
 	"Events"
 ROMX $26
 	"Map Scripts 3"
@@ -160,8 +159,8 @@ ROMX $36
 ROMX $37
 	"Map Blocks 3"
 	"Tileset Data 5"
-; ROMX $38
-; 	"bank38"
+ROMX $38
+	"bank38"
 ; ROMX $39
 ; 	"Copyright"
 ; 	"Title Screen"

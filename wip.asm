@@ -53,33 +53,6 @@ EXPORT DEF SCENE_NEWBARKTOWN_NOOP EQU 1
 
 INCLUDE "main.asm"
 
-SECTION "rom37", ROMX[$4000], BANK[37]
-; ROM $25 : $94000 - $97FFF
-
-	dr MapScenes, $4000
-	dr MapGroupPointers, $40e5
-
-
-SECTION "rom56", ROMX[$4000], BANK[56]
-; ROM $38 : $E0000 - $E3FFF
-
-	dr AnimateUnusedPikachu, $4000
-	dr _Diploma, $4002
-	dr PlaceDiplomaOnScreen, $4009
-	dr PrintDiplomaPage2, $40e1
-	dr RotateUnownFrontpic, $46b9
-	dr UnusedCursor_InterpretJoypad_AnimateCursor, $47a6
-	dr _CardFlip, $47a7
-	dr _UnownPuzzle, $587f
-	dr _MemoryGame, $6564
-	dr MemoryGame_InterpretJoypad_AnimateCursor, $68b0
-	dr _DepositPKMN, $6aa0
-	dr _WithdrawPKMN, $6c6b
-	dr _MovePKMNWithoutMail, $6e38
-	dr StatsScreenDPad, $7645
-	dr _ChangeBox, $7ba6
-
-
 SECTION "rom57", ROMX[$4000], BANK[57]
 ; ROM $39 : $E4000 - $E7FFF
 
