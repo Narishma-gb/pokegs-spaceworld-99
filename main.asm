@@ -301,7 +301,7 @@ INCLUDE "engine/games/unown_puzzle.asm"
 INCLUDE "engine/games/memory_game.asm"
 INCLUDE "engine/pokemon/bills_pc.asm"
 
-/*
+
 SECTION "Options", ROMX
 
 INCLUDE "engine/menus/options_menu.asm"
@@ -317,24 +317,21 @@ SECTION "bank3E", ROMX
 
 INCLUDE "engine/gfx/load_font.asm"
 INCLUDE "data/collision/collision_permissions.asm"
-IF DEF(_DEBUG)
-INCLUDE "engine/debug/debug_font.asm"
-ENDC
 
 
 SECTION "bank3E_2", ROMX
 
-INCLUDE "engine/link/time_capsule.asm"
+INCLUDE "data/pokemon/gen1_base_special.asm"
 INCLUDE "engine/events/name_rater.asm"
 INCLUDE "engine/events/play_slow_cry.asm"
 INCLUDE "engine/pokedex/new_pokedex_entry.asm"
 INCLUDE "engine/link/time_capsule_2.asm"
 INCLUDE "engine/pokedex/unown_dex.asm"
 INCLUDE "engine/events/magikarp.asm"
-INCLUDE "engine/battle/hidden_power.asm"
+INCLUDE "engine/events/happiness.asm"
 INCLUDE "engine/battle/misc.asm"
 
-
+/*
 SECTION "bank3F", ROMX
 
 IF DEF(_DEBUG)

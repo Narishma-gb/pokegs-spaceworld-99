@@ -3,7 +3,7 @@ SECTION "Egg Pic", ROMX
 EggPic::
 INCBIN "gfx/pokemon/egg/egg.2bpp.lz"
 
-/*
+
 SECTION "Title Screen", ROMX
 
 IF DEF(_GOLD)
@@ -28,12 +28,6 @@ INCBIN "gfx/title/logo_silver.tilemap"
 ENDC
 
 
-SECTION "Font Inversed", ROMX
-
-FontInversed::
-INCBIN "gfx/font/font_inversed.1bpp"
-
-
 SECTION "Copyright", ROMX
 
 CopyrightGFX::
@@ -46,4 +40,3 @@ Shrink1Pic::
 INCBIN "gfx/new_game/shrink1.2bpp.lz"
 Shrink2Pic::
 INCBIN "gfx/new_game/shrink2.2bpp.lz"
-*/

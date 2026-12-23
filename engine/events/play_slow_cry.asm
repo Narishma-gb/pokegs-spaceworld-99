@@ -1,8 +1,6 @@
 PlaySlowCry:
 	ld a, [wScriptVar]
 	call LoadCry
-	jr c, .done
-
 	ld hl, wCryPitch
 	ld a, [hli]
 	ld h, [hl]
@@ -25,6 +23,4 @@ PlaySlowCry:
 	ld [wCryLength + 1], a
 	farcall _PlayCry
 	call WaitSFX
-
-.done
 	ret

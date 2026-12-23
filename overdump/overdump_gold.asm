@@ -155,3 +155,8 @@ SECTION "Bank 35 Overdump", ROMX[$7fd8], BANK[53]
 	db 2
 	dw $7dd0 ; TrainerSupernerdTom
 	dw -1
+
+
+SECTION "Bank 3e Overdump", ROMX[$7d1d], BANK[62]
+
+INCLUDE "overdump/bank_3e.asm"

@@ -286,22 +286,15 @@ Options_Sound:
 
 .NonePressed:
 	bit STEREO, [hl]
-	jr nz, .ToggleStereo
-	jr .ToggleMono
+	jr nz, .SetStereo
 
 .SetMono:
 	res STEREO, [hl]
-	call RestartMapMusic
-
-.ToggleMono:
 	ld de, .Mono
 	jr .Display
 
 .SetStereo:
 	set STEREO, [hl]
-	call RestartMapMusic
-
-.ToggleStereo:
 	ld de, .Stereo
 
 .Display:

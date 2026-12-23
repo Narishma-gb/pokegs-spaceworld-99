@@ -53,24 +53,6 @@ EXPORT DEF SCENE_NEWBARKTOWN_NOOP EQU 1
 
 INCLUDE "main.asm"
 
-SECTION "rom57", ROMX[$4000], BANK[57]
-; ROM $39 : $E4000 - $E7FFF
-
-	dr CopyrightGFX, $4000
-	dr TitleScreenGFX2, $41a0
-	set_gs_diff $40
-	drd TitleScreenGFX3, $41e0
-	set_gs_diff $1b8
-	drd TitleScreenGFX1, $4410
-	set_gs_diff $180
-	drd TitleScreenTilemap, $497c
-	set_gs_diff $17a
-	drd _Option, $4a35
-	drd SplashScreen, $4d8e
-	drd GameFreakPresents_UpdateLogoPal, $4f06
-	drd GoldSilverIntro, $5097
-
-
 SECTION "rom58", ROMX[$4000], BANK[58]
 ; ROM $3a : $E8000 - $EBFFF
 LoadMusicByte::
@@ -97,43 +79,6 @@ SECTION "rom60", ROMX[$4000], BANK[60]
 
 ;SECTION "rom61", ROMX[$4000], BANK[61]
 ; ROM $3d : $F4000 - $F7FFF
-
-
-SECTION "rom62", ROMX[$4000], BANK[62]
-; ROM $3e : $F8000 - $FBFFF
-
-	dr _LoadStandardFont, $4000
-	dr _LoadFontsExtra, $400c
-	dr _LoadFontsBattleExtra, $4032
-	dr LoadBattleFontsHPBar, $4066
-	dr LoadHPBar, $4081
-	dr StatsScreen_LoadFont, $40a6
-	dr LoadStatsScreenPageTilesGFX, $40d9
-	dr FontExtra, $40f2
-	dr StatsScreenPageTilesGFX, $4aa2
-	dr EnemyHPBarBorderGFX, $4bb2
-	dr HPExpBarBorderGFX, $4bd2
-	dr ExpBarGFX, $4c02
-	dr TownMapGFX, $4c92
-	dr Footprints, $519a
-	dr UnownFont, $719a
-	dr CollisionPermissionTable, $734a
-	dr Shrink1Pic, $744a
-	dr Shrink2Pic, $74da
-	dr KantoMonSpecials, $751a
-	dr _NameRater, $75b1
-	dr PlaySlowCry, $7861
-	dr NewPokedexEntry, $7895
-	dr ConvertMon_2to1, $78ba
-	dr ConvertMon_1to2, $78d1
-	dr UpdateUnownDex, $79e1
-	dr PrintUnownWord, $79f7
-	dr CheckMagikarpLength, $7afb
-	dr CalcMagikarpLength, $7bc9
-	dr MagikarpHouseSign, $7c84
-	dr GetFirstPokemonHappiness, $7cb3
-	dr _DisappearUser, $7cdb
-	dr _AppearUser, $7cf0
 
 
 SECTION "rom63", ROMX[$4000], BANK[63]

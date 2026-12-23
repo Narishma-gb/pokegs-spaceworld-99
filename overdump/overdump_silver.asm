@@ -42,7 +42,6 @@ INCLUDE "overdump/bank_01.asm"
 
 Overdump2_YoungerHaircutBrother:
 	ld hl, Overdump2_HappinessData_YoungerHaircutBrother
-	; fallthrough
 
 Overdump2_HaircutOrGrooming:
 	push hl
@@ -304,7 +303,7 @@ Overdump_EggHatch_AnimationSequence:
 	call $04e7 ; EnableLCD
 	hlcoord 7, 4
 	ld b, HIGH(vBGMap0)
-	ld c, $31 ; Egg tiles start here
+	ld c, $31
 	ld a, EGG
 	call Overdump_Hatch_UpdateFrontpicBGMapCenter
 	ld c, 80
@@ -706,3 +705,182 @@ SECTION "Bank 35 Overdump", ROMX[$7fd8], BANK[53]
 	db 0
 	dw $7df1 ; SeafoamGymGuideScript
 	dw EVENT_SEAFOAM_GYM_GYM_GUIDE
+
+
+SECTION "Bank 39 Overdump", ROMX[$7a5e], BANK[57]
+
+; partial overdump of Intro_FireGFX3
+INCBIN "gfx/intro/fire3.2bpp.lz", 822
+
+
+SECTION "Bank 3e Overdump", ROMX[$7d1d], BANK[62]
+
+INCLUDE "overdump/bank_3e.asm"
+
+; partial overdump of CalcMagikarpLength
+Overdump2_CalcMagikarpLength_partial:
+	ldh [hDividend + 1], a
+	ld a, [hl]
+	ldh [hDivisor], a
+	ld b, 2
+	call $31e3 ; Divide
+	ldh a, [hQuotient + 3]
+	ld c, a
+
+	xor a
+	ldh [hMultiplicand + 0], a
+	ldh [hMultiplicand + 1], a
+	ld a, 100
+	ldh [hMultiplicand + 2], a
+	ld a, [wTempByteValue]
+	ldh [hMultiplier], a
+	call $31d8 ; Multiply
+	ld b, 0
+	ldh a, [hProduct + 3]
+	add c
+	ld e, a
+	ldh a, [hProduct + 2]
+	adc b
+	ld d, a
+	jr .done
+
+.next
+	inc hl
+	ld a, [wTempByteValue]
+	inc a
+	ld [wTempByteValue], a
+	cp 16
+	jr c, @ - 68 ; .read
+
+	call .BCMinusDE
+	ld hl, 1600
+	add hl, bc
+	ld d, h
+	ld e, l
+
+.done
+	ld hl, wMagikarpLength
+	ld [hl], d
+	inc hl
+	ld [hl], e
+	ret
+
+.BCLessThanDE:
+	ld a, b
+	cp d
+	ret c
+	ret nc
+	ld a, c
+	cp e
+	ret
+
+.BCMinusDE:
+	ld a, c
+	sub e
+	ld c, a
+	ld a, b
+	sbc d
+	ld b, a
+	ret
+
+Overdump2_MagikarpLengths:
+	dwb   110, 1
+	dwb   310, 2
+	dwb   710, 4
+	dwb  2710, 20
+	dwb  7710, 50
+	dwb 17710, 100
+	dwb 32710, 150
+	dwb 47710, 150
+	dwb 57710, 100
+	dwb 62710, 50
+	dwb 64710, 20
+	dwb 65210, 5
+	dwb 65410, 2
+	dwb 65510, 1
+
+Overdump2_MagikarpHouseSign:
+	ld a, [wBestMagikarpLength]
+	ld [wMagikarpLength], a
+	ld a, [wBestMagikarpLength + 1]
+	ld [wMagikarpLength + 1], a
+	call $7d02 ; PrintMagikarpLength
+	ld hl, .KarpGuruRecordText
+	call $0f84 ; PrintText
+	ret
+
+.KarpGuruRecordText:
+	text "ただいま<NO>きろく"
+	line "@"
+	text_ram wStringBuffer1
+	text "センチ　@"
+	text_ram wMagikarpRecordHoldersName
+	text_promptbutton
+	text_end
+
+Overdump2_GetFirstPokemonHappiness:
+	ld hl, wPartyMon1Happiness
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld de, wPartySpecies
+.loop
+	ld a, [de]
+	cp EGG
+	jr nz, .done
+	inc de
+	add hl, bc
+	jr .loop
+
+.done
+	ld [wNamedObjectIndex], a
+	ld a, [hl]
+	ld [wScriptVar], a
+	call $35d0 ; GetPokemonName
+	ld hl, wStringBuffer1
+	ld de, wStringBuffer3
+	ld bc, NAME_LENGTH
+	jp $3134 ; CopyBytes
+
+Overdump2__DisappearUser:
+	xor a
+	ldh [hBGMapMode], a
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .player
+	call Overdump2_GetEnemyFrontpicCoords
+	jr .okay
+.player
+	call Overdump2_GetPlayerBackpicCoords
+.okay
+	call $0ee3 ; ClearBox
+	jr Overdump2_FinishAppearDisappearUser
+
+Overdump2__AppearUser:
+	xor a
+	ldh [hBGMapMode], a
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .player
+	call Overdump2_GetEnemyFrontpicCoords
+	xor a
+	jr .okay
+.player
+	call Overdump2_GetPlayerBackpicCoords
+	ld a, $31
+.okay
+	ldh [hGraphicStartTile], a
+	ld a, $13 ; PlaceGraphic
+	call $2e70 ; Predef
+Overdump2_FinishAppearDisappearUser:
+	ld a, $1
+	ldh [hBGMapMode], a
+	ret
+
+Overdump2_GetEnemyFrontpicCoords:
+	hlcoord 12, 0
+	lb bc, 7, 7
+	ret
+
+Overdump2_GetPlayerBackpicCoords:
+	hlcoord 2, 6
+	lb bc, 6, 6
+	ret
