@@ -5,7 +5,7 @@ Music_ChampionBattle:
 	channel 3, Music_ChampionBattle_Ch3
 
 Music_ChampionBattle_Ch1:
-	tempo 98
+	tempo 100
 	volume 7, 7
 	duty_cycle 3
 	pitch_offset 2
@@ -541,7 +541,7 @@ Music_ChampionBattle_Ch2:
 	sound_ret
 
 Music_ChampionBattle_Ch3:
-	note_type 12, 1, 4
+	note_type 12, 2, 4
 .loop1:
 	octave 3
 	note D#, 1

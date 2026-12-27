@@ -536,18 +536,19 @@ Music_RivalBattle_Ch2:
 	sound_ret
 
 Music_RivalBattle_Ch3:
-	note_type 12, 1, 9
+	note_type 12, 2, 8
+	octave 3
+	note D_, 2
 	octave 3
 	note F#, 2
+	rest 2
+	note F#, 10
+	octave 3
+	note D_, 2
+	octave 3
 	note A#, 2
 	rest 2
-	note A#, 10
-	octave 3
-	note F#, 2
-	octave 4
-	note C#, 2
-	rest 2
-	note C#, 6
+	note A#, 6
 	octave 3
 	note C#, 2
 	note D_, 2

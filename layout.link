@@ -166,9 +166,10 @@ ROMX $39
 	"Title Screen"
 	"Options"
 	"Intro"
-; ROMX $3a
-; 	"Audio"
-; 	"Songs 1"
+ROMX $3a
+	"Audio"
+	org $545a
+	"Songs 1"
 ; ROMX $3b
 ; 	"Songs 2"
 ; ROMX $3c

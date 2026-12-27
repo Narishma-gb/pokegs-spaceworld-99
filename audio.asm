@@ -4,8 +4,8 @@ INCLUDE "audio/engine.asm"
 INCLUDE "data/trainers/encounter_music.asm"
 INCLUDE "audio/music_pointers.asm"
 INCLUDE "audio/music/nothing.asm"
-INCLUDE "audio/cry_pointers.asm"
-INCLUDE "audio/sfx_pointers.asm"
+;INCLUDE "audio/cry_pointers.asm"
+;INCLUDE "audio/sfx_pointers.asm"
 
 
 SECTION "Songs 1", ROMX
@@ -23,10 +23,9 @@ INCLUDE "audio/music/goldenrodcity.asm"
 INCLUDE "audio/music/vermilioncity.asm"
 INCLUDE "audio/music/titlescreen.asm"
 INCLUDE "audio/music/ruinsofalphinterior.asm"
-INCLUDE "audio/music/lookpokemaniac.asm"
 INCLUDE "audio/music/trainervictory.asm"
 
-
+/*
 SECTION "Songs 2", ROMX
 
 INCLUDE "audio/music/route1.asm"
@@ -43,6 +42,7 @@ INCLUDE "audio/music/mtmoon.asm"
 INCLUDE "audio/music/showmearound.asm"
 INCLUDE "audio/music/gamecorner.asm"
 INCLUDE "audio/music/bicycle.asm"
+INCLUDE "audio/music/lookpokemaniac.asm"
 INCLUDE "audio/music/looksage.asm"
 INCLUDE "audio/music/pokemonchannel.asm"
 INCLUDE "audio/music/lighthouse.asm"
@@ -146,3 +146,4 @@ SECTION "Cries", ROMX
 INCLUDE "data/pokemon/cries.asm"
 
 INCLUDE "audio/cries.asm"
+*/

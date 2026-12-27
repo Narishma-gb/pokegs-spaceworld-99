@@ -58,17 +58,53 @@ _InitSound::
 	pop hl
 	ret
 
-MusicFadeRestart:
+MusicFadeRestart::
 ; restart but keep the music id to fade in to
-	ld a, [wMusicFadeID + 1]
+	push hl
+	push de
+	push bc
 	push af
-	ld a, [wMusicFadeID]
-	push af
-	call _InitSound
+	call MusicOff
+
+	ld hl, rAUDVOL ; channel control registers
+	xor a
+	ld [hli], a ; rAUDVOL  ; volume/vin
+	ld [hli], a ; rAUDTERM ; sfx channels
+	ld a, $80 ; all channels on
+	ld [hli], a ; rAUDENA  ; music channels
+
+	ld hl, AUD1RAM ; sound channel registers
+	ld e, NUM_MUSIC_CHANS
+.clearsound
+	; channel     AUD1RAM,    AUD2RAM,   AUD3RAM,    AUD4RAM
+	xor a
+	ld [hli], a ; rAUD1SWEEP, unused,    rAUD3ENA,   unused    ; sweep = 0
+
+	ld [hli], a ; rAUD1LEN,   rAUD2LEN,  rAUD3LEN,   rAUD4LEN  ; length/wavepattern = 0
+	ld a, $8
+	ld [hli], a ; rAUD1ENV,   rAUD2ENV,  rAUD3LEVEL, rAUD4ENV  ; envelope = 0
+	xor a
+	ld [hli], a ; rAUD1LOW,   rAUD2LOW,  rAUD3LOW,   rAUD4POLY ; frequency lo = 0
+	ld a, $80
+	ld [hli], a ; rAUD1HIGH,  rAUD2HIGH, rAUD3HIGH,  rAUD4GO   ; restart sound (freq hi = 0)
+	dec e
+	jr nz, .clearsound
+
+	ld hl, wAudio
+	ld de, wMusicFadeRestartEnd - wAudio
+.clearaudio
+	xor a
+	ld [hli], a
+	dec de
+	ld a, e
+	or d
+	jr nz, .clearaudio
+
+	call MusicOn
 	pop af
-	ld [wMusicFadeID], a
-	pop af
-	ld [wMusicFadeID + 1], a
+	pop bc
+	pop de
+	pop hl
 	ret
 
 MusicOn:
@@ -122,7 +158,6 @@ _UpdateSound::
 	; get next note
 	call ParseMusic
 .continue_sound_update
-	call ApplyPitchSlide
 	; duty cycle
 	ld hl, CHANNEL_DUTY_CYCLE
 	add hl, bc
@@ -257,11 +292,10 @@ UpdateChannels:
 	jr nz, .ch1_rest
 	bit NOTE_NOISE_SAMPLING, [hl]
 	jr nz, .ch1_noise_sampling
-	bit NOTE_FREQ_OVERRIDE, [hl]
-	jr nz, .ch1_frequency_override
 	bit NOTE_VIBRATO_OVERRIDE, [hl]
 	jr nz, .ch1_vibrato_override
-	jr .ch1_check_duty_override
+	bit NOTE_FREQ_OVERRIDE, [hl]
+	jr z, .ch1_check_duty_override
 
 .ch1_frequency_override
 	ld a, [wCurTrackFrequency]
@@ -280,12 +314,6 @@ UpdateChannels:
 	ret
 
 .ch1_vibrato_override
-	ld a, [wCurTrackDuty]
-	ld d, a
-	ldh a, [rAUD1LEN]
-	and $3f ; sound length
-	or d
-	ldh [rAUD1LEN], a
 	ld a, [wCurTrackFrequency]
 	ldh [rAUD1LOW], a
 	ret
@@ -322,6 +350,16 @@ UpdateChannels:
 	jr nz, .ch2_noise_sampling
 	bit NOTE_VIBRATO_OVERRIDE, [hl]
 	jr nz, .ch2_vibrato_override
+	bit NOTE_FREQ_OVERRIDE, [hl]
+	jr z, .ch2_check_duty_override
+
+.ch2_frequency_override
+	ld a, [wCurTrackFrequency]
+	ldh [rAUD2LOW], a
+	ld a, [wCurTrackFrequency + 1]
+	ldh [rAUD2HIGH], a
+
+.ch2_check_duty_override
 	bit NOTE_DUTY_OVERRIDE, [hl]
 	ret z
 	ld a, [wCurTrackDuty]
@@ -332,20 +370,7 @@ UpdateChannels:
 	ldh [rAUD2LEN], a
 	ret
 
-.ch2_frequency_override ; unreferenced
-	ld a, [wCurTrackFrequency]
-	ldh [rAUD2LOW], a
-	ld a, [wCurTrackFrequency + 1]
-	ldh [rAUD2HIGH], a
-	ret
-
 .ch2_vibrato_override
-	ld a, [wCurTrackDuty]
-	ld d, a
-	ldh a, [rAUD2LEN]
-	and $3f ; sound length
-	or d
-	ldh [rAUD2LEN], a
 	ld a, [wCurTrackFrequency]
 	ldh [rAUD2LOW], a
 	ret
@@ -382,13 +407,15 @@ UpdateChannels:
 	jr nz, .ch3_noise_sampling
 	bit NOTE_VIBRATO_OVERRIDE, [hl]
 	jr nz, .ch3_vibrato_override
-	ret
+	bit NOTE_FREQ_OVERRIDE, [hl]
+	jr z, .ch3_done
 
-.ch3_frequency_override ; unreferenced
+.ch3_frequency_override
 	ld a, [wCurTrackFrequency]
 	ldh [rAUD3LOW], a
 	ld a, [wCurTrackFrequency + 1]
 	ldh [rAUD3HIGH], a
+.ch3_done
 	ret
 
 .ch3_vibrato_override
@@ -434,38 +461,14 @@ endr
 	ld de, WaveSamples
 	add hl, de
 	; load wavepattern into rAUD3WAVE_0-rAUD3WAVE_F
+	ld de, rAUD3WAVE_0
+rept 15
 	ld a, [hli]
-	ldh [rAUD3WAVE_0], a
+	ld [de], a
+	inc de
+endr
 	ld a, [hli]
-	ldh [rAUD3WAVE_1], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_2], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_3], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_4], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_5], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_6], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_7], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_8], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_9], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_A], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_B], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_C], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_D], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_E], a
-	ld a, [hli]
-	ldh [rAUD3WAVE_F], a
+	ld [de], a
 	pop hl
 	ld a, [wCurTrackVolumeEnvelope]
 	and $f0
@@ -481,11 +484,13 @@ endr
 	jr nz, .ch4_rest
 	bit NOTE_NOISE_SAMPLING, [hl]
 	jr nz, .ch4_noise_sampling
-	ret
+	bit NOTE_FREQ_OVERRIDE, [hl]
+	jr z, .ch4_done
 
-.ch4_frequency_override ; unreferenced
+.ch4_frequency_override
 	ld a, [wCurTrackFrequency]
 	ldh [rAUD4POLY], a
+.ch4_done
 	ret
 
 .ch4_rest
@@ -642,9 +647,6 @@ FadeMusic:
 	jr .updatevolume
 
 .novolume
-	; make sure volume is off
-	xor a
-	ld [wVolume], a
 	; did we just get on a bike?
 	ld a, [wPlayerState]
 	cp PLAYER_BIKE
@@ -652,16 +654,15 @@ FadeMusic:
 	push bc
 	; restart sound
 	call MusicFadeRestart
+	ld a, MAX_VOLUME
+	ld [wVolume], a
 	; get new song id
 	ld a, [wMusicFadeID]
-	and a
-	jr z, .quit ; this assumes there are fewer than 256 songs!
 	ld e, a
 	ld a, [wMusicFadeID + 1]
 	ld d, a
 	; load new song
 	call _PlayMusic
-.quit
 	; cleanup
 	pop bc
 	; stop fading
@@ -852,7 +853,7 @@ HandleTrackVibrato:
 	ld hl, CHANNEL_FLAGS2
 	add hl, bc
 	bit SOUND_PITCH_OFFSET, [hl]
-	jr z, .vibrato
+	jr z, .pitch_slide
 	ld hl, CHANNEL_PITCH_OFFSET
 	add hl, bc
 	ld e, [hl]
@@ -869,91 +870,11 @@ HandleTrackVibrato:
 	ld [hl], e
 	inc hl
 	ld [hl], d
-.vibrato
-	; is vibrato on?
-	ld hl, CHANNEL_FLAGS2
-	add hl, bc
-	bit SOUND_VIBRATO, [hl] ; vibrato
-	jr z, .quit
-	; is vibrato active for this note yet?
-	; is the delay over?
-	ld hl, CHANNEL_VIBRATO_DELAY_COUNT
-	add hl, bc
-	ld a, [hl]
-	and a
-	jr nz, .subexit
-	; is the extent nonzero?
-	ld hl, CHANNEL_VIBRATO_EXTENT
-	add hl, bc
-	ld a, [hl]
-	and a
-	jr z, .quit
-	; save it for later
-	ld d, a
-	; is it time to toggle vibrato up/down?
-	ld hl, CHANNEL_VIBRATO_RATE
-	add hl, bc
-	ld a, [hl]
-	and $f ; count
-	jr z, .toggle
-.subexit
-	dec [hl]
-	jr .quit
-
-.toggle
-	; refresh count
-	ld a, [hl]
-	swap [hl]
-	or [hl]
-	ld [hl], a
-	; get the frequency
-	ld a, [wCurTrackFrequency]
-	ld e, a
-	; toggle vibrato up/down
-	ld hl, CHANNEL_FLAGS3
-	add hl, bc
-	bit SOUND_VIBRATO_DIR, [hl] ; vibrato up/down
-	jr z, .down
-; up
-	; vibrato down
-	res SOUND_VIBRATO_DIR, [hl]
-	; get the delay
-	ld a, d
-	and $f ; lo
-	;
-	ld d, a
-	ld a, e
-	sub d
-	jr nc, .no_carry
-	ld a, 0
-	jr .no_carry
-
-.down
-	; vibrato up
-	set SOUND_VIBRATO_DIR, [hl]
-	; get the delay
-	ld a, d
-	and $f0 ; hi
-	swap a ; move it to lo
-	;
-	add e
-	jr nc, .no_carry
-	ld a, $ff
-.no_carry
-	ld [wCurTrackFrequency], a
-	;
-	ld hl, CHANNEL_NOTE_FLAGS
-	add hl, bc
-	set NOTE_VIBRATO_OVERRIDE, [hl]
-.quit
-	ret
-
-ApplyPitchSlide:
-	; quit if pitch slide inactive
+.pitch_slide
 	ld hl, CHANNEL_FLAGS2
 	add hl, bc
 	bit SOUND_PITCH_SLIDE, [hl]
-	ret z
+	jp z, .vibrato
 	; de = Frequency
 	ld hl, CHANNEL_FREQUENCY
 	add hl, bc
@@ -1044,6 +965,7 @@ ApplyPitchSlide:
 	ld a, e
 	cp [hl]
 	jr nc, .continue_pitch_slide
+
 .finished_pitch_slide
 	ld hl, CHANNEL_FLAGS2
 	add hl, bc
@@ -1051,7 +973,11 @@ ApplyPitchSlide:
 	ld hl, CHANNEL_FLAGS3
 	add hl, bc
 	res SOUND_PITCH_SLIDE_DIR, [hl]
-	ret
+	ld hl, CHANNEL_PITCH_SLIDE_TARGET + 1
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 
 .continue_pitch_slide
 	ld hl, CHANNEL_FREQUENCY
@@ -1062,7 +988,84 @@ ApplyPitchSlide:
 	ld hl, CHANNEL_NOTE_FLAGS
 	add hl, bc
 	set NOTE_FREQ_OVERRIDE, [hl]
-	set NOTE_DUTY_OVERRIDE, [hl]
+
+.vibrato
+	ld hl, CHANNEL_FLAGS2
+	add hl, bc
+	; is vibrato on?
+	bit SOUND_VIBRATO, [hl] ; vibrato
+	jr z, .quit
+	; is vibrato active for this note yet?
+	; is the delay over?
+	ld hl, CHANNEL_VIBRATO_DELAY_COUNT
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr nz, .subexit
+	; is the extent nonzero?
+	ld hl, CHANNEL_VIBRATO_EXTENT
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .quit
+	; save it for later
+	ld d, a
+	; is it time to toggle vibrato up/down?
+	ld hl, CHANNEL_VIBRATO_RATE
+	add hl, bc
+	ld a, [hl]
+	and $f ; count
+	jr z, .toggle
+.subexit
+	dec [hl]
+	jr .quit
+
+.toggle
+	; refresh count
+	ld a, [hl]
+	swap [hl]
+	or [hl]
+	ld [hl], a
+	; get the frequency
+	ld a, [wCurTrackFrequency]
+	ld e, a
+	; toggle vibrato up/down
+	ld hl, CHANNEL_FLAGS3
+	add hl, bc
+	bit SOUND_VIBRATO_DIR, [hl] ; vibrato up/down
+	jr z, .down
+; up
+	; vibrato down
+	res SOUND_VIBRATO_DIR, [hl]
+	; get the delay
+	ld a, d
+	and $f ; lo
+	;
+	ld d, a
+	ld a, e
+	sub d
+	jr nc, .no_carry
+	ld a, 0
+	jr .no_carry
+
+.down
+	; vibrato up
+	set SOUND_VIBRATO_DIR, [hl]
+	; get the delay
+	ld a, d
+	and $f0 ; hi
+	swap a ; move it to lo
+	;
+	add e
+	jr nc, .no_carry
+	ld a, $ff
+.no_carry
+	ld [wCurTrackFrequency], a
+	;
+	ld hl, CHANNEL_NOTE_FLAGS
+	add hl, bc
+	set NOTE_VIBRATO_OVERRIDE, [hl]
+.quit
 	ret
 
 HandleNoise:
@@ -1104,11 +1107,6 @@ ReadNoiseSample:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-
-	; is it empty?
-	ld a, e
-	or d
-	jr z, .quit
 
 	ld a, [de]
 	inc de
@@ -2351,10 +2349,6 @@ _PlayMusic::
 	ld [wChannel2JumpCondition], a
 	ld [wChannel3JumpCondition], a
 	ld [wChannel4JumpCondition], a
-	ld [wNoiseSampleAddress], a
-	ld [wNoiseSampleAddress + 1], a
-	ld [wNoiseSampleDelay], a
-	ld [wMusicNoiseSampleSet], a
 	call MusicOn
 	ret
 
@@ -2527,9 +2521,6 @@ _PlaySFX::
 	ldh [rAUD4POLY], a ; frequency lo = 0
 	ld a, $80
 	ldh [rAUD4GO], a ; restart sound (freq hi = 0)
-	xor a
-	ld [wNoiseSampleAddress], a
-	ld [wNoiseSampleAddress + 1], a
 .chscleared
 ; start reading sfx header for # chs
 	ld hl, wMusicID

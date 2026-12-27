@@ -54,42 +54,35 @@ Drumkit3:
 	dw Snare13
 	dw Snare14
 	dw Kick1
-	dw Triangle5
+	dw Drum26
 	dw Drum20
-	dw Drum27
 	dw Drum28
 	dw Drum29
-	dw Drum21
+	dw Drum30
 	dw Kick2
+	dw Drum21
 	dw Crash2
+	dw Drum21
+	dw Drum21
+	dw Drum21
 Drumkit4:
+Drumkit5:
 	dw Drum21
 	dw Drum20
 	dw Snare13
 	dw Snare14
 	dw Kick1
-	dw Drum33
+	dw Drum34
 	dw Triangle5
-	dw Drum35
-	dw Drum31
-	dw Drum32
 	dw Drum36
+	dw Drum32
+	dw Drum33
+	dw Drum37
 	dw Kick2
 	dw Crash1
-Drumkit5:
-	dw Drum00
-	dw Snare9
-	dw Snare10
-	dw Snare11
-	dw Drum27
-	dw Drum28
-	dw Drum29
-	dw Drum05
-	dw Triangle1
-	dw Crash1
-	dw Snare14
-	dw Snare13
-	dw Kick2
+	dw Drum21
+	dw Drum21
+	dw Drum21
 
 Drum00:
 	noise_note 32, 1, 1, 0
@@ -203,20 +196,25 @@ Kick1:
 	noise_note 32, 7, 1, 0
 	sound_ret
 
+Drum26:
+	noise_note 48, 8, 2, 76
+	noise_note 34, 6, 1, 32
+	sound_ret
+
 Triangle5:
 	noise_note 48, 9, 1, 24
 	sound_ret
 
-Drum27:
+Drum28:
 	noise_note 39, 9, 2, 16
 	sound_ret
 
-Drum28:
+Drum29:
 	noise_note 51, 9, 1, 0
 	noise_note 51, 1, 1, 0
 	sound_ret
 
-Drum29:
+Drum30:
 	noise_note 51, 9, 1, 17
 	noise_note 51, 1, 1, 0
 	sound_ret
@@ -226,17 +224,17 @@ Crash1:
 	noise_note 32, 6, 5, 18
 	sound_ret
 
-Drum31:
+Drum32:
 	noise_note 51, 5, 1, 33
 	noise_note 51, 1, 1, 17
 	sound_ret
 
-Drum32:
+Drum33:
 	noise_note 51, 5, 1, 80
 	noise_note 51, 1, 1, 17
 	sound_ret
 
-Drum33:
+Drum34:
 	noise_note 32, 10, 1, 49
 	sound_ret
 
@@ -244,12 +242,12 @@ Crash2:
 	noise_note 32, 8, 4, 18
 	sound_ret
 
-Drum35:
+Drum36:
 	noise_note 51, 8, 1, 0
 	noise_note 51, 1, 1, 0
 	sound_ret
 
-Drum36:
+Drum37:
 	noise_note 51, 8, 1, 33
 	noise_note 51, 1, 1, 17
 	sound_ret

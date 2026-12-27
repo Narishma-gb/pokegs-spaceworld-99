@@ -9,7 +9,6 @@ Music_NewBarkTown:
 Music_NewBarkTown_Ch1:
 	tempo 187
 	volume 7, 7
-	stereo_panning FALSE, TRUE
 	vibrato 18, 2, 3
 	note_type 12, 8, 7
 	rest 4
@@ -159,7 +158,6 @@ Music_NewBarkTown_Ch1:
 	sound_ret
 
 Music_NewBarkTown_Ch2:
-	stereo_panning TRUE, TRUE
 	vibrato 18, 2, 3
 	note_type 6, 10, 7
 	rest 8
@@ -253,7 +251,6 @@ Music_NewBarkTown_Ch2:
 	sound_ret
 
 Music_NewBarkTown_Ch3:
-	stereo_panning TRUE, FALSE
 	note_type 12, 1, 0
 	octave 5
 	note D_, 2

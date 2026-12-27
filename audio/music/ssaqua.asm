@@ -8,7 +8,6 @@ Music_SSAqua:
 Music_SSAqua_Ch1:
 	tempo 117
 	volume 7, 7
-	stereo_panning FALSE, TRUE
 	pitch_offset 1
 	vibrato 18, 3, 3
 	duty_cycle 2
@@ -250,7 +249,6 @@ Music_SSAqua_Ch1:
 	sound_loop 0, .mainloop
 
 Music_SSAqua_Ch2:
-	stereo_panning TRUE, FALSE
 	duty_cycle 2
 	vibrato 8, 3, 3
 	note_type 12, 11, 7
@@ -603,7 +601,6 @@ Music_SSAqua_Ch2:
 	sound_ret
 
 Music_SSAqua_Ch3:
-	stereo_panning TRUE, TRUE
 	vibrato 8, 3, 4
 	note_type 6, 1, 5
 	octave 2

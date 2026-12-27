@@ -17,6 +17,8 @@ sBackupChecksum:: dw
 sBackupCheckValue2:: db
 ENDU
 
+wMusicFadeRestartEnd::
+
 	ds 1
 
 wCurTrackDuty:: db

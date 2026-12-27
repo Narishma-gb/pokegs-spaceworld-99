@@ -7,7 +7,6 @@ Music_VermilionCity:
 	db $3 ; unused, leftover from a channel 4
 
 Music_VermilionCity_Ch1:
-	stereo_panning FALSE, TRUE
 	tempo 176
 	volume 7, 7
 	duty_cycle 2
@@ -139,7 +138,6 @@ Music_VermilionCity_Ch1:
 	sound_ret
 
 Music_VermilionCity_Ch2:
-	stereo_panning TRUE, TRUE
 	duty_cycle 3
 	note_type 12, 7, 7
 	vibrato 16, 2, 3
@@ -222,7 +220,6 @@ Music_VermilionCity_Ch2:
 	sound_ret
 
 Music_VermilionCity_Ch3:
-	stereo_panning TRUE, FALSE
 	vibrato 34, 2, 3
 	note_type 12, 2, 5
 	octave 2
@@ -245,9 +242,10 @@ Music_VermilionCity_Ch3:
 .mainloop:
 	note_type 12, 2, 2
 	sound_call .sub1
-	octave 5
+	octave 4
 	note A_, 6
 	volume_envelope 2, 4
+	octave 5
 	note E_, 1
 	note G#, 1
 	sound_call .sub1

@@ -9,7 +9,7 @@ Music_TrainerVictory_Ch1:
 	volume 7, 7
 	duty_cycle 2
 	pitch_offset 1
-	note_type 8, 11, 1
+	note_type 8, 10, 1
 	octave 4
 	note E_, 2
 	note E_, 2
@@ -17,14 +17,13 @@ Music_TrainerVictory_Ch1:
 	note E_, 2
 	note F#, 2
 	note G_, 2
-	volume_envelope 11, 6
+	volume_envelope 10, 6
 	note A_, 12
-	stereo_panning FALSE, TRUE
 .mainloop:
 .loop1:
-	volume_envelope 7, 2
+	volume_envelope 10, 2
 	sound_call .sub1
-	volume_envelope 5, 1
+	volume_envelope 8, 1
 	note C#, 2
 	note E_, 2
 	note F#, 2
@@ -32,7 +31,7 @@ Music_TrainerVictory_Ch1:
 	note B_, 2
 	octave 4
 	note C#, 2
-	volume_envelope 7, 2
+	volume_envelope 10, 2
 	octave 3
 	note A_, 2
 	rest 2
@@ -50,7 +49,7 @@ Music_TrainerVictory_Ch1:
 	note G_, 2
 	note A#, 6
 .loop2:
-	volume_envelope 7, 2
+	volume_envelope 9, 2
 	octave 4
 	note D_, 2
 	note C#, 2
@@ -88,7 +87,7 @@ Music_TrainerVictory_Ch1:
 Music_TrainerVictory_Ch2:
 	vibrato 18, 3, 4
 	duty_cycle 3
-	note_type 8, 13, 1
+	note_type 8, 12, 1
 	octave 4
 	note A_, 2
 	note A_, 2
@@ -97,12 +96,11 @@ Music_TrainerVictory_Ch2:
 	note B_, 2
 	octave 5
 	note C#, 2
-	volume_envelope 13, 6
+	volume_envelope 12, 6
 	note D_, 12
-	stereo_panning TRUE, FALSE
 .mainloop:
 .loop1:
-	note_type 8, 8, 2
+	note_type 8, 12, 2
 	sound_call .sub1
 	note F#, 2
 	rest 2
@@ -122,7 +120,7 @@ Music_TrainerVictory_Ch2:
 	rest 2
 	note D_, 2
 	note G_, 6
-	note_type 12, 8, 8
+	note_type 12, 11, 8
 	note F#, 16
 	note E_, 16
 	sound_loop 0, .mainloop

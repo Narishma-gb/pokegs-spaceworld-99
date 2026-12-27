@@ -7,6 +7,7 @@ roms_h := \
 	pokesilver_sw99_h.gbc
 
 rom_obj := \
+	audio.o \
 	home.o \
 	ram.o \
 	data/maps/map_data.o \
@@ -18,7 +19,6 @@ rom_obj := \
 	gfx/sprites.o \
 	gfx/tilesets.o \
 	wip.o
-# 	audio.o \
 # 	main.o \
 
 # Distinguish asm files which are game-exclusive for building (*_[gold|silver].asm)

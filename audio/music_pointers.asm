@@ -8,8 +8,8 @@ Music:
 	dba Music_Route1
 	dba Music_Route3
 	dba Music_Route12
-	dba Music_MagnetTrain
-	dba Music_KantoGymBattle
+	dba Music_IndigoPlateau_Red
+	dba Music_KantoGymLeaderBattle_Red
 	dba Music_KantoTrainerBattle
 	dba Music_KantoWildBattle
 	dba Music_PokemonCenter
@@ -17,8 +17,8 @@ Music:
 	dba Music_LookLass
 	dba Music_LookOfficer
 	dba Music_HealPokemon
-	dba Music_LavenderTown
-	dba Music_Route2
+	dba Music_RocketHideout_Red
+	dba Music_ViridianForest_Red
 	dba Music_MtMoon
 	dba Music_ShowMeAround
 	dba Music_GameCorner
@@ -38,11 +38,11 @@ Music:
 	dba Music_AfterTheRivalFight
 	dba Music_Surf
 	dba Music_Evolution
-	dba Music_NationalPark
-	dba Music_Credits
+	dba Music_PokemonTower_Red
+	dba Music_Credits_Red
 	dba Music_AzaleaTown
 	dba Music_CherrygroveCity
-	dba Music_LookKimonoGirl
+	dba Music_Bicycle2
 	dba Music_UnionCave
 	dba Music_JohtoWildBattle
 	dba Music_JohtoTrainerBattle
@@ -90,10 +90,4 @@ Music:
 	dba Music_MainMenu
 	dba Music_RuinsOfAlphInterior
 	dba Music_RocketTheme
-	dba Music_DancingHall
-	dba Music_ContestResults
-	dba Music_BugCatchingContest
-	dba Music_LakeOfRageRocketRadio
-	dba Music_Printer
-	dba Music_PostCredits
 	assert_table_length NUM_MUSIC_SONGS
