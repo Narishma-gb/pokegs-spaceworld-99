@@ -88,12 +88,6 @@ Cry_Wooper:
 	channel 6, Cry_Wooper_Ch6
 	channel 8, Cry_Wooper_Ch8
 
-Cry_Donphan:
-	channel_count 3
-	channel 5, Cry_Donphan_Ch5
-	channel 6, Cry_Donphan_Ch6
-	channel 8, Cry_Donphan_Ch8
-
 Cry_Typhlosion:
 	channel_count 3
 	channel 5, Cry_Typhlosion_Ch5
@@ -160,41 +154,98 @@ Cry_Magcargo:
 	channel 6, Cry_Magcargo_Ch6
 	channel 8, Cry_Magcargo_Ch8
 
-Cry_Entei:
+Cry_Unused37:
 	channel_count 3
-	channel 5, Cry_Entei_Ch5
-	channel 6, Cry_Entei_Ch6
-	channel 8, Cry_Entei_Ch8
+	channel 5, Cry_Unused37_Ch5
+	channel 6, Cry_Unused37_Ch6
+	channel 8, Cry_Unused37_Ch8
 
-Cry_Mantine:
-	channel_count 3
-	channel 5, Cry_Mantine_Ch5
-	channel 6, Cry_Mantine_Ch6
-	channel 8, Cry_Mantine_Ch8
-
-Cry_Entei_Ch5:
+Cry_Unused37_Ch5:
 	pitch_sweep 15, -7
-	duty_cycle_pattern 1, 2, 0, 3
-	square_note 1, 15, 8, 1528
-	square_note 8, 9, -7, 1240
-	square_note 6, 15, 8, 1476
-	square_note 20, 15, 2, 1396
-	pitch_sweep 8, 8
+	duty_cycle_pattern 0, 1, 0, 2
+	square_note 1, 15, 8, 1544
+	square_note 6, 9, -7, 1256
+	square_note 4, 15, 8, 1492
+	square_note 32, 15, 3, 1156
 	sound_ret
 
-Cry_Entei_Ch6:
-	duty_cycle_pattern 0, 3, 0, 3
-	square_note 1, 12, 8, 1600
-	square_note 6, 15, -7, 1640
-	square_note 7, 10, 8, 1332
-	square_note 20, 10, 2, 1188
+Cry_Unused37_Ch6:
+	duty_cycle_pattern 3, 3, 0, 1
+	square_note 1, 15, 8, 1280
+	square_note 5, 9, -7, 1224
+	square_note 4, 15, 8, 1460
+	square_note 32, 15, 3, 1124
 	sound_ret
 
-Cry_Entei_Ch8:
-	noise_note 10, 13, 6, 106
-	noise_note 6, 11, -4, 108
-	noise_note 6, 14, 2, 92
-	noise_note 32, 11, 4, 108
+Cry_Unused37_Ch8:
+	noise_note 2, 6, -7, 87
+	noise_note 4, 10, -4, 92
+	noise_note 4, 15, 8, 94
+	noise_note 32, 15, 3, 110
+	sound_ret
+
+Cry_Unused37_Copy_Ch5: ; unreferenced
+	pitch_sweep 15, -7
+	duty_cycle_pattern 0, 1, 0, 2
+	square_note 1, 15, 8, 1544
+	square_note 6, 9, -7, 1256
+	square_note 4, 15, 8, 1492
+	square_note 32, 15, 3, 1156
+	sound_ret
+
+Cry_Unused37_Copy_Ch6: ; unreferenced
+	duty_cycle_pattern 3, 3, 0, 1
+	square_note 1, 15, 8, 1280
+	square_note 5, 9, -7, 1224
+	square_note 4, 15, 8, 1460
+	square_note 32, 15, 3, 1124
+	sound_ret
+
+Cry_Unused37_Copy_Ch8: ; unreferenced
+	noise_note 2, 6, -7, 87
+	noise_note 4, 10, -4, 92
+	noise_note 4, 15, 8, 94
+	noise_note 32, 15, 3, 110
+	sound_ret
+
+Cry_Typhlosion_Copy_Ch5: ; unreferenced
+	duty_cycle_pattern 0, 1, 0, 2
+.loop1:
+	square_note 3, 12, 1, 1937
+	sound_loop 3, .loop1
+.loop2:
+	square_note 3, 13, 1, 1201
+	sound_loop 6, .loop2
+.loop3:
+	square_note 1, 13, 1, 1169
+	square_note 1, 11, 1, 1105
+	sound_loop 6, .loop3
+.loop4:
+	square_note 1, 10, 3, 1137
+	square_note 1, 8, 1, 1089
+	sound_loop 6, .loop4
+.loop5:
+	square_note 1, 4, 1, 1057
+	square_note 1, 2, 1, 1025
+	sound_loop 4, .loop5
+	sound_ret
+
+Cry_Typhlosion_Copy_Ch6: ; unreferenced
+	duty_cycle_pattern 1, 3, 2, 0
+	square_note 8, 9, -1, 1856
+	square_note 8, 7, -1, 1862
+	square_note 16, 15, 6, 1933
+	square_note 8, 15, 8, 1937
+	square_note 8, 15, 8, 1933
+	square_note 8, 15, 8, 1927
+	square_note 24, 14, 2, 1923
+	sound_ret
+
+Cry_Typhlosion_Copy_Ch8: ; unreferenced
+	noise_note 16, 10, 6, 22
+	noise_note 24, 9, 8, 61
+	noise_note 32, 9, 8, 92
+	noise_note 32, 7, 5, 95
 	sound_ret
 
 Cry_Magcargo_Ch5:
@@ -238,7 +289,6 @@ Cry_Dunsparce_Ch5:
 	square_note 8, 12, 8, 1152
 	pitch_sweep 15, -6
 	square_note 16, 12, 3, 1168
-	pitch_sweep 8, 8
 	sound_ret
 
 Cry_Dunsparce_Ch6:
@@ -295,7 +345,6 @@ Cry_Pichu_Ch5:
 	square_note 2, 15, 8, 1972
 	pitch_sweep 15, 7
 	square_note 2, 15, 8, 1976
-	pitch_sweep 8, 8
 	sound_ret
 
 Cry_Pichu_Ch6:
@@ -317,23 +366,23 @@ Cry_Pichu_Ch8:
 
 Cry_Marill_Ch5:
 	duty_cycle_pattern 0, 2, 0, 2
-	square_note 2, 8, 8, 1752
-	square_note 8, 14, 2, 1760
-	square_note 2, 6, 1, 1765
-	square_note 2, 14, 8, 1728
-	square_note 2, 14, 8, 1720
-	square_note 2, 13, 8, 1712
-	square_note 8, 12, 1, 1706
+	square_note 2, 9, 8, 1752
+	square_note 8, 15, 2, 1760
+	square_note 2, 7, 1, 1765
+	square_note 2, 15, 8, 1728
+	square_note 2, 15, 8, 1720
+	square_note 2, 15, 8, 1712
+	square_note 8, 15, 1, 1706
 	sound_ret
 
 Cry_Marill_Ch6:
-	duty_cycle_pattern 1, 2, 0, 3
+	duty_cycle_pattern 0, 3, 0, 2
 	square_note 2, 6, 8, 1713
 	square_note 5, 12, 1, 1721
 	square_note 5, 9, -1, 1888
 	square_note 2, 11, 8, 1676
-	square_note 2, 10, 8, 1668
-	square_note 10, 9, 2, 1659
+	square_note 2, 11, 8, 1668
+	square_note 10, 11, 2, 1659
 	sound_ret
 
 Cry_Marill_Ch8:
@@ -365,19 +414,17 @@ Cry_Togetic_Ch6:
 	sound_ret
 
 Cry_Spinarak_Ch5:
-	duty_cycle 1
-	square_note 3, 2, -4, 1988
-	square_note 1, 0, 0, 1
-	square_note 5, 5, -1, 1977
-	square_note 6, 11, 4, 1979
-	sound_ret
+	duty_cycle 0
+	pitch_offset 1
+	sound_jump Cry_Spinarak_Ch6.body
 
 Cry_Spinarak_Ch6:
 	duty_cycle_pattern 0, 2, 2, 2
-	square_note 3, 2, -4, 1991
+.body:
+	square_note 3, 3, -4, 1991
 	square_note 1, 0, 0, 0
-	square_note 5, 5, -1, 1982
-	square_note 6, 11, 4, 1981
+	square_note 5, 6, -1, 1982
+	square_note 6, 12, 4, 1981
 	sound_ret
 
 Cry_Spinarak_Ch8:
@@ -446,10 +493,10 @@ Cry_Hoothoot_Ch6:
 	sound_ret
 
 Cry_Hoothoot_Ch8:
-	noise_note 1, 6, 8, 54
-	noise_note 16, 8, 8, 106
-	noise_note 1, 9, 8, 94
-	noise_note 16, 10, 7, 110
+	noise_note 1, 5, 8, 85
+	noise_note 16, 4, 8, 51
+	noise_note 1, 8, 8, 87
+	noise_note 16, 8, 7, 55
 	sound_ret
 
 Cry_Sentret_Ch5:
@@ -588,20 +635,19 @@ Cry_Ledyba_Ch8:
 	noise_note 4, 8, 7, 0
 	sound_ret
 
+Cry_Ledyba_Alt_Ch5: ; unreferenced
+	pitch_offset 2
+	duty_cycle 0
+	sound_jump Cry_Ledyba_Ch6.body
+
 Cry_Wooper_Ch5:
-Cry_Donphan_Ch5:
+	pitch_offset 2
 	duty_cycle 2
-	square_note 2, 9, -1, 1816
-	square_note 4, 10, -3, 1826
-	square_note 8, 10, -3, 1844
-	square_note 4, 13, 6, 1814
-	square_note 8, 13, 1, 1810
-	square_note 8, 0, 0, 0
-	sound_ret
+	sound_jump Cry_Wooper_Ch6.body
 
 Cry_Wooper_Ch6:
-Cry_Donphan_Ch6:
 	duty_cycle_pattern 0, 0, 1, 3
+.body:
 	square_note 2, 11, -1, 1848
 	square_note 4, 12, -3, 1858
 	square_note 8, 12, -3, 1876
@@ -615,15 +661,8 @@ Cry_Wooper_Ch8:
 	noise_note 4, 6, 8, 19
 	noise_note 8, 6, 8, 32
 	noise_note 4, 6, 8, 19
-	noise_note 16, 5, 1, 4
-	sound_ret
-
-Cry_Donphan_Ch8:
-	noise_note 2, 8, -3, 89
-	noise_note 4, 10, 8, 106
-	noise_note 8, 10, 8, 112
-	noise_note 4, 10, 8, 105
-	noise_note 16, 9, 2, 108
+	noise_note 8, 5, 1, 4
+	noise_note 8, 0, 0, 0
 	sound_ret
 
 Cry_Teddiursa_Ch5:
@@ -674,7 +713,6 @@ Cry_Natu_Ch5:
 	square_note 4, 15, 8, 1969
 	square_note 4, 15, 8, 1968
 	square_note 4, 4, 8, 1967
-.body2:
 	square_note 4, 15, 8, 1970
 	square_note 4, 15, 8, 1971
 	square_note 4, 4, 8, 1972
@@ -682,12 +720,10 @@ Cry_Natu_Ch5:
 
 Cry_Natu_Ch6:
 Cry_Sunflora_Ch6:
-.body1:
 	duty_cycle_pattern 3, 3, 0, 2
 	square_note 4, 15, 8, 1970
 	square_note 4, 15, 8, 1969
 	square_note 4, 2, 8, 1968
-.body2:
 	square_note 4, 15, 8, 1972
 	square_note 4, 15, 8, 1974
 	square_note 4, 4, 8, 1976
@@ -695,11 +731,9 @@ Cry_Sunflora_Ch6:
 
 Cry_Natu_Ch8:
 Cry_Sunflora_Ch8:
-.body1:
 	noise_note 4, 8, 8, 5
 	noise_note 4, 8, 8, 4
 	noise_note 4, 3, 8, 3
-.body2:
 	noise_note 4, 8, 8, 5
 	noise_note 4, 8, 8, 4
 	noise_note 4, 8, 7, 4
@@ -713,22 +747,6 @@ Cry_Teddiursa_Ch8:
 Cry_Sunflora_Ch5:
 	duty_cycle 0
 	sound_jump Cry_Natu_Ch5.body1
-
-Cry_Mantine_Ch5:
-	duty_cycle 0
-	sound_call Cry_Natu_Ch5.body1
-	sound_call Cry_Natu_Ch5.body2
-	sound_ret
-
-Cry_Mantine_Ch6:
-	sound_call Cry_Sunflora_Ch6.body1
-	sound_call Cry_Sunflora_Ch6.body2
-	sound_ret
-
-Cry_Mantine_Ch8:
-	sound_call Cry_Sunflora_Ch8.body1
-	sound_call Cry_Sunflora_Ch8.body2
-	sound_ret
 
 Cry_Ampharos_Ch5:
 	duty_cycle_pattern 3, 1, 3, 2
@@ -797,7 +815,6 @@ Cry_Cleffa_Ch5:
 	square_note 4, 15, 8, 1852
 	pitch_sweep 15, -7
 	square_note 8, 15, 1, 1847
-	pitch_sweep 8, 8
 	sound_ret
 
 Cry_Cleffa_Ch6:

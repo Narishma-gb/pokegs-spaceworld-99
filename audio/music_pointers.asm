@@ -23,7 +23,7 @@ Music:
 	dba Music_ShowMeAround
 	dba Music_GameCorner_Red
 	dba Music_Bicycle
-	dba Music_HallOfFame
+	dba Music_HallOfFame_Red
 	dba Music_ViridianCity
 	dba Music_CeladonCity
 	dba Music_TrainerVictory

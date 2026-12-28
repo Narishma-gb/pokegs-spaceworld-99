@@ -42,24 +42,6 @@ EXPORT DEF SCENE_NEWBARKTOWN_NOOP EQU 1
 
 INCLUDE "main.asm"
 
-SECTION "rom58", ROMX[$5169], BANK[58]
-; ROM $3a : $E8000 - $EBFFF
-
-	dr Cries, $5169
-	dr SFX, $522f
-
-
-SECTION "rom60", ROMX[$4000], BANK[60]
-; ROM $3c : $F0000 - $F3FFF
-
-	dr Music_Route30, $4000
-	dr Music_VioletCity, $42f4
-	dr Music_Route29, $465c
-	dr Music_HallOfFame, $4895
-	dr Music_HealPokemon, $4915
-	dr PokemonCries, $66c5
-
-
 SECTION "rom61", ROMX[$4000], BANK[61]
 ; ROM $3d : $F4000 - $F7FFF
 

@@ -58,7 +58,7 @@ AnimateHallOfFame:
 	ld de, MUSIC_NONE
 	call PlayMusic
 	call DelayFrame
-	ld de, MUSIC_HALL_OF_FAME
+	ld de, MUSIC_HALL_OF_FAME_RED
 	call PlayMusic
 	xor a
 	ld [wHallOfFameMonCounter], a

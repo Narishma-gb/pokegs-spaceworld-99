@@ -185,7 +185,4 @@
 	const SFX_HIT_END_OF_EXP_BAR          ; b6
 	const SFX_GIVE_TRADEMON               ; b7
 	const SFX_GET_TRADEMON                ; b8
-	const SFX_TRAIN_ARRIVED               ; b9
-	const SFX_STOP_SLOT                   ; ba
-	const SFX_2_BOOPS                     ; bb
 DEF NUM_SFX EQU const_value

@@ -4,8 +4,8 @@ INCLUDE "audio/engine.asm"
 INCLUDE "data/trainers/encounter_music.asm"
 INCLUDE "audio/music_pointers.asm"
 INCLUDE "audio/music/nothing.asm"
-;INCLUDE "audio/cry_pointers.asm"
-;INCLUDE "audio/sfx_pointers.asm"
+INCLUDE "audio/cry_pointers.asm"
+INCLUDE "audio/sfx_pointers.asm"
 
 
 SECTION "Songs 1", ROMX
@@ -59,17 +59,16 @@ INCLUDE "audio/music/route26.asm"
 INCLUDE "audio/music/ecruteakcity.asm"
 INCLUDE "audio/music/evolutionred.asm"
 
-/*
+
 SECTION "Songs 3", ROMX
 
 INCLUDE "audio/music/route30.asm"
 INCLUDE "audio/music/violetcity.asm"
 INCLUDE "audio/music/route29.asm"
-INCLUDE "audio/music/halloffame.asm"
+INCLUDE "audio/music/halloffamered.asm"
 INCLUDE "audio/music/healpokemon.asm"
-INCLUDE "audio/music/printer.asm"
 
-
+/*
 SECTION "Songs 4", ROMX
 
 INCLUDE "audio/music/viridiancity.asm"
@@ -131,7 +130,7 @@ INCLUDE "audio/music/credits.asm"
 SECTION "Extra Songs 2", ROMX
 
 INCLUDE "audio/music/postcredits.asm"
-
+*/
 
 SECTION "Sound Effects", ROMX
 
@@ -143,4 +142,3 @@ SECTION "Cries", ROMX
 INCLUDE "data/pokemon/cries.asm"
 
 INCLUDE "audio/cries.asm"
-*/

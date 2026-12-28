@@ -21,7 +21,7 @@
 	const MUSIC_SHOW_ME_AROUND               ; 11
 	const MUSIC_GAME_CORNER_RED              ; 12
 	const MUSIC_BICYCLE                      ; 13
-	const MUSIC_HALL_OF_FAME                 ; 14
+	const MUSIC_HALL_OF_FAME_RED             ; 14
 	const MUSIC_VIRIDIAN_CITY                ; 15
 	const MUSIC_CELADON_CITY                 ; 16
 	const MUSIC_TRAINER_VICTORY              ; 17

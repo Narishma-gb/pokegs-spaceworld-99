@@ -549,7 +549,7 @@ Sfx_DexFanfare5079_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
 	drum_speed 12
-	drum_note 1, 12
+	rest 12
 	sound_ret
 
 Sfx_KeyItem:
@@ -615,7 +615,7 @@ Sfx_KeyItem_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
 	drum_speed 12
-	drum_note 1, 16
+	rest 16
 	sound_ret
 
 Sfx_DexFanfare2049:
@@ -694,7 +694,7 @@ Sfx_DexFanfare2049_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
 	drum_speed 12
-	drum_note 1, 16
+	rest 16
 	rest 16
 	sound_ret
 
@@ -769,7 +769,7 @@ Sfx_Item_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
 	drum_speed 12
-	drum_note 1, 16
+	rest 16
 	rest 16
 	sound_ret
 
@@ -847,7 +847,7 @@ Sfx_CaughtMon_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
 	drum_speed 12
-	drum_note 1, 16
+	rest 16
 	rest 16
 	sound_ret
 
@@ -1045,7 +1045,6 @@ Sfx_RegisterPhoneNumber_Ch5:
 	volume 7, 7
 	duty_cycle 3
 	note_type 12, 10, 2
-	rest 2
 	octave 3
 	note C_, 4
 	note G#, 4
@@ -1069,7 +1068,6 @@ Sfx_RegisterPhoneNumber_Ch6:
 	toggle_sfx
 	duty_cycle 3
 	note_type 12, 12, 2
-	rest 2
 	octave 4
 	note D#, 2
 	note C#, 2
@@ -1092,7 +1090,6 @@ Sfx_RegisterPhoneNumber_Ch6:
 Sfx_RegisterPhoneNumber_Ch7:
 	toggle_sfx
 	note_type 12, 2, 5
-	rest 2
 	octave 3
 	note D#, 7
 	rest 1
@@ -1114,8 +1111,7 @@ Sfx_RegisterPhoneNumber_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
 	drum_speed 12
-	drum_note 1, 2
-	rest 16
+	drum_note 1, 16
 	rest 16
 	sound_ret
 
@@ -1194,7 +1190,6 @@ Sfx_GetEgg_Ch5:
 	vibrato 18, 3, 4
 	duty_cycle 2
 	note_type 8, 10, 1
-	rest 2
 	octave 3
 	note C_, 2
 	note F_, 2
@@ -1224,7 +1219,6 @@ Sfx_GetEgg_Ch6:
 	vibrato 18, 3, 4
 	duty_cycle 3
 	note_type 8, 12, 2
-	rest 2
 	octave 4
 	note F_, 2
 	rest 2
@@ -1251,7 +1245,6 @@ Sfx_GetEgg_Ch6:
 Sfx_GetEgg_Ch7:
 	toggle_sfx
 	note_type 8, 2, 5
-	rest 2
 	octave 3
 	note C_, 6
 	octave 2
@@ -1270,8 +1263,6 @@ Sfx_GetEgg_Ch7:
 Sfx_GetEgg_Ch8:
 	toggle_sfx
 	sfx_toggle_noise 4
-	drum_speed 8
-	rest 2
 	drum_speed 12
 	rest 16
 	rest 12
@@ -2222,7 +2213,6 @@ Sfx_Sketch_Ch5:
 	square_note 4, 0, 0, 0
 	square_note 9, 15, 4, 1816
 	sound_loop 3, .loop1
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_RainDance:
@@ -2250,7 +2240,7 @@ Sfx_Aeroblast_Ch5:
 	duty_cycle_pattern 3, 3, 0, 2
 	pitch_sweep 15, 5
 	square_note 28, 15, 8, 1408
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	sound_ret
 
 Sfx_Aeroblast_Ch8:
@@ -2355,7 +2345,6 @@ Sfx_SpiderWeb_Ch5:
 	square_note 4, 9, 5, 1568
 	square_note 4, 7, 3, 1584
 	square_note 4, 5, 1, 1600
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_SpiderWeb_Ch8:
@@ -2410,7 +2399,6 @@ Sfx_Nightmare_Ch5:
 	square_note 3, 14, 8, 1521
 	square_note 2, 0, 0, 0
 	sound_loop 2, .loop1
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_Snore:
@@ -2453,7 +2441,6 @@ Sfx_SweetKiss2_Ch5:
 	square_note 2, 11, 4, 1906
 	square_note 4, 0, 0, 0
 	square_note 2, 10, 1, 1906
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_BellyDrum:
@@ -2465,7 +2452,6 @@ Sfx_BellyDrum_Ch5:
 	duty_cycle 2
 	pitch_sweep 10, -4
 	square_note 12, 15, 1, 1443
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_BellyDrum_Ch8:
@@ -2482,7 +2468,6 @@ Sfx_Toxic_Ch5:
 	square_note 2, 12, -1, 947
 	square_note 5, 15, 8, 1123
 	square_note 4, 13, 1, 1347
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_SludgeBomb:
@@ -2497,7 +2482,6 @@ Sfx_SludgeBomb_Ch5:
 	square_note 1, 0, 0, 0
 	pitch_sweep 12, -3
 	square_note 16, 15, 2, 1489
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_SludgeBomb_Ch8:
@@ -2546,7 +2530,7 @@ Sfx_Spite_Ch5:
 	volume_envelope 2, -7
 	note F_, 3
 	note G#, 3
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	toggle_sfx
 	sound_ret
 
@@ -2607,7 +2591,6 @@ Sfx_GigaDrain_Ch5:
 	square_note 20, 12, 8, 1345
 	square_note 20, 10, 8, 1313
 	square_note 20, 8, 8, 1297
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_GigaDrain_Ch8:
@@ -2630,7 +2613,6 @@ Sfx_Attract_Ch5:
 	square_note 12, 15, 8, 1824
 	pitch_sweep 7, -7
 	square_note 8, 15, 1, 1856
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_Kinesis2:
@@ -2673,7 +2655,6 @@ Sfx_MeanLook_Ch5:
 	square_note 12, 7, 8, 1824
 	square_note 12, 4, 8, 1792
 	square_note 12, 2, 8, 1824
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_HealBell:
@@ -2701,7 +2682,6 @@ Sfx_Return_Ch5:
 	square_note 8, 15, 1, 1881
 	square_note 16, 0, 0, 0
 	sound_loop 2, .loop1
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_ExpBar:
@@ -2720,7 +2700,7 @@ Sfx_ExpBar_Ch5:
 	square_note 8, 8, 8, 1856
 	square_note 8, 9, 8, 1880
 	square_note 16, 10, 8, 1904
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	sound_ret
 
 Sfx_MilkDrink:
@@ -2737,7 +2717,6 @@ Sfx_MilkDrink_Ch5:
 	square_note 4, 12, -1, 1505
 	square_note 2, 0, 0, 0
 	sound_loop 6, .loop1
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_Present:
@@ -2752,7 +2731,6 @@ Sfx_Present_Ch5:
 	square_note 1, 0, 0, 0
 	sound_loop 3, .loop1
 	square_note 16, 15, 1, 1920
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_MorningSun:
@@ -2800,7 +2778,6 @@ Sfx_Encore_Ch5:
 	square_note 2, 15, 8, 1908
 	square_note 36, 0, 0, 0
 	sound_loop 2, .loop1
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_Encore_Ch8:
@@ -2831,7 +2808,7 @@ Sfx_SweetScent_Ch5:
 	square_note 6, 14, 8, 1824
 	pitch_sweep 13, -7
 	square_note 22, 15, 1, 1840
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	sound_ret
 
 Sfx_BatonPass:
@@ -2848,7 +2825,6 @@ Sfx_BatonPass_Ch5:
 	square_note 1, 15, 1, 1888
 	square_note 26, 0, 0, 0
 	square_note 1, 15, 1, 1888
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_BatonPass_Ch8:
@@ -2942,12 +2918,11 @@ Sfx_EggHatch_Ch5:
 	rest 1
 	note G_, 1
 	note D_, 1
-	volume_envelope 14, 2
-	note B_, 7
-	volume_envelope 8, 2
-	note B_, 7
-	volume_envelope 4, 2
-	note B_, 7
+	note B_, 5
+	volume_envelope 8, 1
+	note B_, 5
+	volume_envelope 4, 1
+	note B_, 5
 	sound_ret
 
 Sfx_GsIntroCharizardFireball:
@@ -2999,7 +2974,7 @@ Sfx_Flash_Ch5:
 	square_note 8, 6, 0, 2024
 	square_note 9, 3, 0, 2024
 	square_note 15, 1, 2, 2024
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	sound_ret
 
 Sfx_GameFreakLogoGs:
@@ -3019,7 +2994,7 @@ Sfx_GameFreakLogoGs_Ch5:
 	square_note 10, 5, 3, 2018
 	square_note 10, 3, 4, 2018
 	square_note 10, 1, 5, 2018
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	sound_ret
 
 Sfx_DexFanfareLessThan20:
@@ -3714,7 +3689,7 @@ Sfx_SweetScent2_Ch5:
 	square_note 6, 15, 8, 1520
 	square_note 2, 15, 1, 1568
 	square_note 16, 15, 1, 1616
-	pitch_sweep 0, 8
+	pitch_sweep 8, 8
 	sound_ret
 
 Sfx_SweetScent2_Ch8:
@@ -3766,7 +3741,6 @@ Sfx_GiveTrademon_Ch5:
 	square_note 27, 5, 4, 1872
 	square_note 27, 3, 4, 1872
 	square_note 27, 1, 4, 1872
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_GetTrademon:
@@ -3785,54 +3759,6 @@ Sfx_GetTrademon_Ch5:
 	square_note 27, 11, 4, 1980
 	square_note 27, 13, 4, 1980
 	square_note 27, 15, 4, 1980
-	pitch_sweep 0, 8
-	sound_ret
-
-Sfx_TrainArrived:
-	channel_count 3
-	channel 5, Sfx_TrainArrived_Ch5
-	channel 6, Sfx_TrainArrived_Ch6
-	channel 8, Sfx_TrainArrived_Ch8
-
-Sfx_TrainArrived_Ch6:
-	pitch_offset 8
-	square_note 8, 0, 0, 0
-Sfx_TrainArrived_Ch5:
-	duty_cycle 2
-	square_note 4, 5, -7, 1681
-	square_note 4, 6, -7, 1684
-	square_note 4, 7, 8, 1687
-	square_note 4, 7, -7, 1690
-	square_note 4, 6, 8, 1710
-	square_note 16, 6, -7, 1707
-	square_note 104, 6, 5, 1704
-	sound_ret
-
-Sfx_TrainArrived_Ch8:
-	noise_note 5, 10, -7, 16
-	noise_note 4, 9, -7, 32
-	noise_note 4, 8, -7, 33
-	noise_note 4, 7, -7, 34
-	noise_note 4, 8, -7, 33
-	noise_note 4, 9, -7, 32
-	noise_note 4, 9, -7, 16
-	noise_note 104, 10, 3, 0
-	sound_ret
-
-Sfx_2Boops:
-	channel_count 1
-	channel 5, Sfx_2Boops_Ch5
-
-Sfx_2Boops_Ch5:
-	duty_cycle 2
-.loop1:
-	pitch_sweep 7, -1
-	square_note 1, 9, -1, 1379
-	square_note 4, 15, 2, 1205
-	pitch_sweep 4, 3
-	square_note 16, 15, 8, 1485
-	sound_loop 2, .loop1
-	pitch_sweep 0, 8
 	sound_ret
 
 Sfx_Menu_Ch8:
@@ -5171,14 +5097,4 @@ Sfx_Elevator_Ch7:
 Sfx_Elevator_Ch8:
 	noise_note 96, 0, 0, 0
 	noise_note 83, 0, 0, 0
-	sound_ret
-
-Sfx_StopSlot:
-	channel_count 1
-	channel 5, Sfx_StopSlot_Ch5
-
-Sfx_StopSlot_Ch5:
-	duty_cycle 2
-	square_note 1, 15, 8, 1888
-	square_note 4, 8, 2, 1888
 	sound_ret

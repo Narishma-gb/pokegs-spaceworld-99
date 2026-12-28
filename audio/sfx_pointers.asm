@@ -186,7 +186,4 @@ SFX:
 	dba Sfx_HitEndOfExpBar
 	dba Sfx_GiveTrademon
 	dba Sfx_GetTrademon
-	dba Sfx_TrainArrived
-	dba Sfx_StopSlot
-	dba Sfx_2Boops
 	assert_table_length NUM_SFX

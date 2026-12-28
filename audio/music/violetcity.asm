@@ -12,12 +12,10 @@ Music_VioletCity_Ch1:
 	duty_cycle 2
 	note_type 12, 9, 5
 	rest 16
-	stereo_panning TRUE, FALSE
 	octave 2
 	note E_, 1
 	note G#, 1
 	note B_, 1
-	stereo_panning TRUE, TRUE
 	octave 3
 	note D#, 1
 	note G#, 1
@@ -26,12 +24,10 @@ Music_VioletCity_Ch1:
 	note G#, 2
 	note F#, 2
 	note C#, 2
-	stereo_panning FALSE, TRUE
 	octave 2
 	note D#, 1
 	note F#, 1
 	note A#, 1
-	stereo_panning TRUE, TRUE
 	octave 3
 	note C#, 1
 	note F#, 1
@@ -83,7 +79,6 @@ Music_VioletCity_Ch1:
 	rest 2
 	note B_, 2
 	rest 2
-	stereo_panning TRUE, FALSE
 	octave 4
 	note C#, 2
 	octave 3
@@ -91,21 +86,18 @@ Music_VioletCity_Ch1:
 	note E_, 2
 	octave 4
 	note C#, 2
-	stereo_panning TRUE, TRUE
 	note C_, 2
 	octave 3
 	note G#, 2
 	note E_, 2
 	octave 4
 	note C_, 2
-	stereo_panning FALSE, TRUE
 	octave 3
 	note B_, 2
 	rest 2
 	note B_, 2
 	rest 2
 	note A#, 8
-	stereo_panning TRUE, TRUE
 	rest 4
 	note C#, 2
 	note E_, 2
@@ -122,11 +114,8 @@ Music_VioletCity_Ch1:
 	rest 2
 	note C#, 2
 	rest 2
-	stereo_panning FALSE, TRUE
 	note D#, 8
-	stereo_panning TRUE, TRUE
 	note E_, 8
-	stereo_panning TRUE, FALSE
 	note F_, 2
 	rest 2
 	note F_, 2
@@ -134,7 +123,6 @@ Music_VioletCity_Ch1:
 	note F#, 2
 	rest 2
 	note G_, 4
-	stereo_panning TRUE, TRUE
 	note G#, 2
 	note D#, 1
 	rest 1
@@ -168,7 +156,6 @@ Music_VioletCity_Ch1:
 	duty_cycle 2
 	rest 16
 	note_type 6, 9, 1
-	stereo_panning TRUE, FALSE
 	octave 3
 	note E_, 2
 	octave 2
@@ -176,7 +163,6 @@ Music_VioletCity_Ch1:
 	note G#, 2
 	octave 3
 	note E_, 2
-	stereo_panning FALSE, TRUE
 	octave 2
 	note B_, 2
 	note G#, 2
@@ -184,7 +170,6 @@ Music_VioletCity_Ch1:
 	octave 3
 	note E_, 2
 	volume_envelope 10, 4
-	stereo_panning TRUE, TRUE
 	note D#, 8
 	rest 8
 	duty_cycle 3

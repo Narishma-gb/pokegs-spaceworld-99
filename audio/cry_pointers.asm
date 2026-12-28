@@ -56,9 +56,8 @@ Cries:
 	dba Cry_Cleffa
 	dba Cry_Slugma
 	dba Cry_Ledyba
-	dba Cry_Entei
+	dba Cry_Unused37
 	dba Cry_Wooper
-	dba Cry_Mantine
 	dba Cry_Typhlosion
 	dba Cry_Natu
 	dba Cry_Teddiursa
@@ -68,5 +67,4 @@ Cries:
 	dba Cry_Pichu
 	dba Cry_Aipom
 	dba Cry_Dunsparce
-	dba Cry_Donphan
 	assert_table_length NUM_CRIES
