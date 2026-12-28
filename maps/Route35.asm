@@ -227,7 +227,7 @@ TrainerOfficerDirk:
 	iffalse .NotNight
 	checkevent EVENT_BEAT_OFFICER_DIRK
 	iftrue .AfterBattle
-	playmusic MUSIC_OFFICER_ENCOUNTER
+	playmusic MUSIC_MALE_TRAINER_ENCOUNTER_RED
 	writetext OfficerDirkSeenText
 	waitbutton
 	closetext

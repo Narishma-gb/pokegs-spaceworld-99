@@ -7,10 +7,9 @@ Music_Route1:
 	db $3 ; unused, leftover from a channel 4
 
 Music_Route1_Ch1:
-	stereo_panning FALSE, TRUE
 	tempo 184
 	volume 7, 7
-	vibrato 22, 1, 1
+	vibrato 22, 2, 2
 	duty_cycle 3
 	note_type 12, 8, 3
 	octave 4
@@ -183,8 +182,7 @@ Music_Route1_Ch1:
 	octave 3
 	note A_, 1
 	note G_, 1
-	duty_cycle 2
-	volume_envelope 8, 7
+	volume_envelope 3, 7
 	octave 6
 	note F#, 4
 	note A_, 4
@@ -205,7 +203,6 @@ Music_Route1_Ch1:
 	sound_loop 0, .mainloop
 
 Music_Route1_Ch2:
-	stereo_panning TRUE, FALSE
 	vibrato 18, 2, 2
 	duty_cycle 2
 	note_type 12, 9, 2
@@ -378,7 +375,6 @@ Music_Route1_Ch2:
 	sound_ret
 
 Music_Route1_Ch3:
-	stereo_panning TRUE, TRUE
 	vibrato 16, 2, 3
 	note_type 12, 2, 5
 	rest 2

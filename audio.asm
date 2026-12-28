@@ -25,22 +25,24 @@ INCLUDE "audio/music/titlescreen.asm"
 INCLUDE "audio/music/ruinsofalphinterior.asm"
 INCLUDE "audio/music/trainervictory.asm"
 
-/*
+
 SECTION "Songs 2", ROMX
 
 INCLUDE "audio/music/route1.asm"
 INCLUDE "audio/music/route3.asm"
-INCLUDE "audio/music/route12.asm"
-INCLUDE "audio/music/kantogymbattle.asm"
-INCLUDE "audio/music/kantotrainerbattle.asm"
-INCLUDE "audio/music/kantowildbattle.asm"
+INCLUDE "audio/music/route12red.asm"
+INCLUDE "audio/music/indigoplateaured.asm"
+INCLUDE "audio/music/kantogymbattlered.asm"
+INCLUDE "audio/music/kantotrainerbattlered.asm"
+INCLUDE "audio/music/kantowildbattlered.asm"
 INCLUDE "audio/music/pokemoncenter.asm"
-INCLUDE "audio/music/looklass.asm"
-INCLUDE "audio/music/lookofficer.asm"
-INCLUDE "audio/music/route2.asm"
-INCLUDE "audio/music/mtmoon.asm"
+INCLUDE "audio/music/looklassred.asm"
+INCLUDE "audio/music/lookmaletrainerred.asm"
+INCLUDE "audio/music/rockethideoutred.asm"
+INCLUDE "audio/music/viridianforestred.asm"
+INCLUDE "audio/music/mtmoonred.asm"
 INCLUDE "audio/music/showmearound.asm"
-INCLUDE "audio/music/gamecorner.asm"
+INCLUDE "audio/music/gamecornerred.asm"
 INCLUDE "audio/music/bicycle.asm"
 INCLUDE "audio/music/lookpokemaniac.asm"
 INCLUDE "audio/music/looksage.asm"
@@ -55,21 +57,16 @@ INCLUDE "audio/music/ruinsofalphradio.asm"
 INCLUDE "audio/music/lookbeauty.asm"
 INCLUDE "audio/music/route26.asm"
 INCLUDE "audio/music/ecruteakcity.asm"
-INCLUDE "audio/music/lakeofragerocketradio.asm"
-INCLUDE "audio/music/magnettrain.asm"
-INCLUDE "audio/music/lavendertown.asm"
-INCLUDE "audio/music/dancinghall.asm"
-INCLUDE "audio/music/contestresults.asm"
-INCLUDE "audio/music/route30.asm"
+INCLUDE "audio/music/evolutionred.asm"
 
-
+/*
 SECTION "Songs 3", ROMX
 
+INCLUDE "audio/music/route30.asm"
 INCLUDE "audio/music/violetcity.asm"
 INCLUDE "audio/music/route29.asm"
 INCLUDE "audio/music/halloffame.asm"
 INCLUDE "audio/music/healpokemon.asm"
-INCLUDE "audio/music/evolution.asm"
 INCLUDE "audio/music/printer.asm"
 
 

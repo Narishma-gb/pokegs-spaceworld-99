@@ -7,21 +7,21 @@ Music:
 	dba Music_TitleScreen
 	dba Music_Route1
 	dba Music_Route3
-	dba Music_Route12
+	dba Music_Route12_Red
 	dba Music_IndigoPlateau_Red
 	dba Music_KantoGymLeaderBattle_Red
-	dba Music_KantoTrainerBattle
-	dba Music_KantoWildBattle
+	dba Music_KantoTrainerBattle_Red
+	dba Music_KantoWildBattle_Red
 	dba Music_PokemonCenter
 	dba Music_LookHiker
-	dba Music_LookLass
-	dba Music_LookOfficer
+	dba Music_LookLass_Red
+	dba Music_LookMaleTrainer_Red
 	dba Music_HealPokemon
 	dba Music_RocketHideout_Red
 	dba Music_ViridianForest_Red
-	dba Music_MtMoon
+	dba Music_MtMoon_Red
 	dba Music_ShowMeAround
-	dba Music_GameCorner
+	dba Music_GameCorner_Red
 	dba Music_Bicycle
 	dba Music_HallOfFame
 	dba Music_ViridianCity
@@ -37,7 +37,7 @@ Music:
 	dba Music_LookRival
 	dba Music_AfterTheRivalFight
 	dba Music_Surf
-	dba Music_Evolution
+	dba Music_Evolution_Red
 	dba Music_PokemonTower_Red
 	dba Music_Credits_Red
 	dba Music_AzaleaTown

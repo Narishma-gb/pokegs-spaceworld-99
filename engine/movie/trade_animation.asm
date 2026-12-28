@@ -131,7 +131,7 @@ RunTradeAnimScript:
 	ld de, MUSIC_NONE
 	call PlayMusic
 	call DelayFrame
-	ld de, MUSIC_EVOLUTION
+	ld de, MUSIC_EVOLUTION_RED
 	call PlayMusic
 .anim_loop
 	call DoTradeAnimation

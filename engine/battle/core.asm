@@ -8328,7 +8328,7 @@ PlayBattleMusic:
 	jr .done
 
 .kantowild
-	ld de, MUSIC_KANTO_WILD_BATTLE
+	ld de, MUSIC_KANTO_WILD_BATTLE_RED
 	jr .done
 
 .trainermusic
@@ -8365,7 +8365,7 @@ PlayBattleMusic:
 	jr .done
 
 .kantotrainer
-	ld de, MUSIC_KANTO_TRAINER_BATTLE
+	ld de, MUSIC_KANTO_TRAINER_BATTLE_RED
 
 .done
 	call PlayMusic

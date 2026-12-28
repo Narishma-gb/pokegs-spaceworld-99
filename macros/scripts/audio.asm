@@ -161,6 +161,11 @@ MACRO force_stereo_panning
 	dn %1111 * (1 && \1), %1111 * (1 && \2) ; left enable, right enable
 ENDM
 
+MACRO force_stereo_panning_red
+	db force_stereo_panning_cmd
+	dn \1, \2 ; left mask, right mask
+ENDM
+
 	const volume_cmd ; $e5
 MACRO volume
 	db volume_cmd

@@ -170,8 +170,8 @@ ROMX $3a
 	"Audio"
 	org $545a
 	"Songs 1"
-; ROMX $3b
-; 	"Songs 2"
+ROMX $3b
+	"Songs 2"
 ; ROMX $3c
 ; 	"Songs 3"
 ; 	"Sound Effects"

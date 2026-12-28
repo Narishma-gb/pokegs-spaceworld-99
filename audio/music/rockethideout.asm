@@ -12,7 +12,6 @@ Music_RocketHideout_Ch1:
 	pitch_offset 4
 	vibrato 16, 4, 4
 	note_type 12, 11, 3
-	stereo_panning TRUE, FALSE
 .mainloop:
 .loop1
 	rest 16
@@ -125,7 +124,6 @@ Music_RocketHideout_Ch2:
 	pitch_offset 2
 	vibrato 0, 15, 0
 	note_type 12, 12, 4
-	stereo_panning FALSE, TRUE
 .mainloop:
 	octave 2
 	note D#, 2
@@ -223,7 +221,7 @@ Music_RocketHideout_Ch2:
 	sound_loop 0, .mainloop
 
 Music_RocketHideout_Ch3:
-	note_type 12, 1, 9
+	note_type 12, 1, 8
 .mainloop:
 .loop1:
 	octave 2
@@ -278,7 +276,6 @@ Music_RocketHideout_Ch3:
 Music_RocketHideout_Ch4:
 	toggle_noise 0
 	drum_speed 12
-	stereo_panning FALSE, TRUE
 	rest 16
 	rest 16
 	drum_note 3, 1
@@ -298,13 +295,10 @@ Music_RocketHideout_Ch4:
 	sound_loop 0, .mainloop
 
 .sub1:
-	stereo_panning TRUE, FALSE
 	drum_note 4, 1
 	drum_note 4, 1
-	stereo_panning FALSE, TRUE
 	drum_note 10, 4
 	drum_note 4, 1
 	drum_note 4, 1
-	stereo_panning TRUE, FALSE
 	drum_note 10, 4
 	sound_ret

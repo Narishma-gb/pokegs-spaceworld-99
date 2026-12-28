@@ -255,7 +255,7 @@ OfficerKeithScript:
 	iffalse .NoFight
 	checkevent EVENT_BEAT_OFFICER_KEITH
 	iftrue .AfterScript
-	playmusic MUSIC_OFFICER_ENCOUNTER
+	playmusic MUSIC_MALE_TRAINER_ENCOUNTER_RED
 	writetext OfficerKeithSeenText
 	waitbutton
 	closetext

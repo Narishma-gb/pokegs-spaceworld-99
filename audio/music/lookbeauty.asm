@@ -6,7 +6,6 @@ Music_LookBeauty:
 	channel 4, Music_LookBeauty_Ch4
 
 Music_LookBeauty_Ch1:
-	stereo_panning FALSE, TRUE
 	vibrato 18, 2, 5
 	duty_cycle 2
 	tempo 128
@@ -78,10 +77,9 @@ Music_LookBeauty_Ch1:
 	sound_loop 0, .mainloop
 
 Music_LookBeauty_Ch2:
-	stereo_panning TRUE, FALSE
 	vibrato 16, 2, 3
 	duty_cycle 2
-	note_type 12, 12, 7
+	note_type 12, 11, 7
 	octave 3
 	note D_, 1
 	rest 1
@@ -113,7 +111,7 @@ Music_LookBeauty_Ch2:
 	rest 1
 	duty_cycle 3
 .mainloop:
-	note_type 12, 12, 7
+	note_type 12, 11, 7
 	note G_, 16
 	note A_, 8
 	note B_, 8
@@ -128,12 +126,12 @@ Music_LookBeauty_Ch2:
 	note F_, 2
 	rest 2
 	note E_, 2
-	volume_envelope 11, 7
+	volume_envelope 10, 7
 	vibrato 16, 2, 4
 	octave 5
 	note C_, 15
-	note_type 6, 12, 7
-	volume_envelope 12, 5
+	note_type 6, 11, 7
+	volume_envelope 11, 5
 	vibrato 16, 2, 3
 	rest 1
 	note C#, 1
@@ -155,7 +153,6 @@ Music_LookBeauty_Ch2:
 	sound_loop 0, .mainloop
 
 Music_LookBeauty_Ch3:
-	stereo_panning TRUE, TRUE
 	vibrato 8, 1, 2
 	note_type 12, 1, 5
 	rest 16

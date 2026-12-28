@@ -34,17 +34,6 @@ MACRO drd
 	dr \1, (\2) + gs_diff
 ENDM
 
-; StdScripts
-MACRO drs
-	dr \1StdScript, (\2) * 3 + $4000
-ENDM
-
-; Phone scripts
-MACRO drc
-	dr \1CalleeScript, \2
-	dr \1CallerScript, \3
-ENDM
-
 
 EXPORT DEF Predef42          EQU $54ff
 EXPORT DEF HiddenPowerDamage EQU $7bf5
@@ -58,41 +47,6 @@ SECTION "rom58", ROMX[$5169], BANK[58]
 
 	dr Cries, $5169
 	dr SFX, $522f
-
-
-SECTION "rom59", ROMX[$4000], BANK[59]
-; ROM $3b : $EC000 - $EFFFF
-
-	dr Music_Route1, $4000
-	dr Music_Route3, $42c2
-	dr Music_Route12, $44f8
-	dr Music_IndigoPlateau_Red, $4816
-	dr Music_KantoGymLeaderBattle_Red, $49d7
-	dr Music_KantoTrainerBattle, $4fb0
-	dr Music_KantoWildBattle, $5773
-	dr Music_PokemonCenter, $5aae
-	dr Music_LookLass, $5c83
-	dr Music_LookOfficer, $5d16
-	dr Music_RocketHideout_Red, $5df0
-	dr Music_ViridianForest_Red, $6132
-	dr Music_MtMoon, $62aa
-	dr Music_ShowMeAround, $65de
-	dr Music_GameCorner, $676d
-	dr Music_Bicycle, $6a4e
-	dr Music_LookPokemaniac, $6c83
-	dr Music_LookSage, $6d47
-	dr Music_PokemonChannel, $6e44
-	dr Music_Lighthouse, $6f37
-	dr Music_LakeOfRage, $708b
-	dr Music_IndigoPlateau, $7218
-	dr Music_Route37, $7311
-	dr Music_RocketHideout, $753b
-	dr Music_DragonsDen, $76a2
-	dr Music_RuinsOfAlphRadio, $777b
-	dr Music_LookBeauty, $77ee
-	dr Music_Route26, $795c
-	dr Music_EcruteakCity, $7c6e
-	dr Music_Evolution, $7f41
 
 
 SECTION "rom60", ROMX[$4000], BANK[60]

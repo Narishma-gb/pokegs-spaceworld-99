@@ -11,7 +11,6 @@ Music_Lighthouse_Ch1:
 	duty_cycle 3
 	pitch_offset 4
 	vibrato 8, 4, 5
-	stereo_panning FALSE, TRUE
 .mainloop:
 	note_type 12, 11, 3
 	octave 3
@@ -212,8 +211,7 @@ Music_Lighthouse_Ch2:
 	sound_loop 0, .mainloop
 
 Music_Lighthouse_Ch3:
-	note_type 12, 1, 9
-	stereo_panning TRUE, FALSE
+	note_type 12, 1, 8
 .mainloop:
 	octave 2
 	note G#, 2
@@ -293,14 +291,12 @@ Music_Lighthouse_Ch4:
 	toggle_noise 0
 	drum_speed 12
 .mainloop:
-	stereo_panning FALSE, TRUE
 	drum_note 9, 4
 	drum_note 6, 2
 	drum_note 9, 4
 	drum_note 6, 2
 	drum_note 10, 2
 	drum_note 11, 2
-	stereo_panning TRUE, TRUE
 	drum_note 9, 2
 	drum_note 6, 4
 	drum_note 9, 2

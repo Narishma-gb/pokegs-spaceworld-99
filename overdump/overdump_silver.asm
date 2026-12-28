@@ -298,7 +298,7 @@ Overdump_EggHatch_AnimationSequence:
 	ld de, vTiles2 tile $31
 	ld a, EGG
 	call Overdump_GetEggFrontpic
-	ld de, MUSIC_EVOLUTION
+	ld de, MUSIC_EVOLUTION_RED
 	call $3c42 ; PlayMusic
 	call $04e7 ; EnableLCD
 	hlcoord 7, 4

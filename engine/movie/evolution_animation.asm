@@ -56,7 +56,7 @@ EvolutionAnimation:
 	ld a, [wEvolutionOldSpecies]
 	call PlayMonCry
 
-	ld de, MUSIC_EVOLUTION
+	ld de, MUSIC_EVOLUTION_RED
 	call PlayMusic
 
 	ld c, 80

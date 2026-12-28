@@ -10,7 +10,6 @@ Music_DragonsDen_Ch1:
 	volume 7, 7
 	duty_cycle 0
 	pitch_offset 4
-	stereo_panning TRUE, FALSE
 	note_type 12, 8, 0
 .mainloop:
 	sound_call .sub1
@@ -62,7 +61,6 @@ Music_DragonsDen_Ch1:
 Music_DragonsDen_Ch2:
 	duty_cycle 0
 	pitch_offset 4
-	stereo_panning FALSE, TRUE
 	note_type 12, 9, 0
 .mainloop:
 	sound_call .sub1
@@ -130,30 +128,30 @@ Music_DragonsDen_Ch3:
 	note C#, 1
 	sound_loop 15, .loop1
 	rest 16
-	note_type 6, 2, 7
+	note_type 12, 2, 7
 .loop2:
 	octave 3
-	note C#, 4
+	note C#, 2
+	octave 2
+	note G#, 1
+	octave 3
+	note C#, 1
 	octave 2
 	note G#, 2
 	octave 3
 	note C#, 2
 	octave 2
-	note G#, 4
+	note G#, 1
 	octave 3
-	note C#, 4
+	note C#, 1
 	octave 2
 	note G#, 2
 	octave 3
 	note C#, 2
 	octave 2
-	note G#, 4
+	note G#, 1
 	octave 3
-	note C#, 4
-	octave 2
-	note G#, 2
-	octave 3
-	note C#, 2
+	note C#, 1
 	sound_loop 16, .loop2
 	sound_loop 0, .mainloop
 
@@ -163,11 +161,8 @@ Music_DragonsDen_Ch4:
 	rest 16
 	rest 16
 .mainloop:
-	stereo_panning TRUE, FALSE
 	drum_note 6, 4
-	stereo_panning FALSE, TRUE
 	drum_note 7, 4
 	drum_note 7, 4
-	stereo_panning TRUE, FALSE
 	drum_note 7, 4
 	sound_loop 0, .mainloop
