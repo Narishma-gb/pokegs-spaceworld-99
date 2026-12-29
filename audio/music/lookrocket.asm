@@ -6,10 +6,8 @@ Music_LookRocket:
 	channel 4, Music_LookRocket_Ch4
 
 Music_LookRocket_Ch1:
-	tempo 123
+	tempo 128
 	volume 7, 7
-	transpose 0, 2
-	stereo_panning FALSE, TRUE
 	duty_cycle 3
 	vibrato 5, 6, 4
 	note_type 12, 10, 8
@@ -87,11 +85,9 @@ Music_LookRocket_Ch1:
 	sound_ret
 
 Music_LookRocket_Ch2:
-	transpose 0, 2
 	vibrato 4, 6, 4
 	duty_cycle 3
 	note_type 12, 11, 7
-	stereo_panning TRUE, TRUE
 	octave 5
 	note C_, 1
 	note D_, 1
@@ -198,10 +194,8 @@ Music_LookRocket_Ch2:
 	sound_ret
 
 Music_LookRocket_Ch3:
-	transpose 0, 2
 	vibrato 4, 2, 2
 	note_type 12, 1, 4
-	stereo_panning TRUE, FALSE
 	rest 2
 	sound_call .sub1
 .mainloop:

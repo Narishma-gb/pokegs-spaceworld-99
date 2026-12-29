@@ -9,7 +9,6 @@ Music_RocketTheme_Ch1:
 	tempo 128
 	volume 7, 7
 	duty_cycle 3
-	stereo_panning FALSE, TRUE
 	vibrato 5, 6, 4
 	note_type 12, 10, 8
 	octave 4
@@ -155,7 +154,6 @@ Music_RocketTheme_Ch1:
 	sound_ret
 
 Music_RocketTheme_Ch2:
-	stereo_panning TRUE, TRUE
 	vibrato 4, 6, 4
 	duty_cycle 3
 	note_type 12, 11, 7
@@ -331,7 +329,6 @@ Music_RocketTheme_Ch2:
 	sound_ret
 
 Music_RocketTheme_Ch3:
-	stereo_panning TRUE, FALSE
 	vibrato 4, 2, 2
 	note_type 12, 1, 4
 	rest 2

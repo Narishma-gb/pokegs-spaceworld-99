@@ -5,7 +5,7 @@ Music_SuccessfulCapture:
 	channel 3, Music_SuccessfulCapture_Ch3
 
 Music_SuccessfulCapture_Ch1:
-	tempo 126
+	tempo 128
 	volume 7, 7
 	duty_cycle 3
 	pitch_offset 1

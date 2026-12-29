@@ -82,7 +82,7 @@ MrPokemonsHouse_MrPokemonScript:
 	end
 
 MrPokemonsHouse_OakScript:
-	playmusic MUSIC_PROF_OAK
+	playmusic MUSIC_PROF_OAK_RED
 	applymovement MRPOKEMONSHOUSE_OAK, MrPokemonsHouse_OakWalksToPlayer
 	turnobject PLAYER, RIGHT
 	opentext

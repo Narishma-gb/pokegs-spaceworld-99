@@ -10,10 +10,9 @@ Music_Surf_Ch1:
 	tempo 108
 	volume 7, 7
 	note_type 12, 10, 7
-	stereo_panning FALSE, TRUE
 .mainloop:
 	duty_cycle 2
-	vibrato 16, 2, 4
+	vibrato 16, 2, 3
 	volume_envelope 7, 3
 	octave 3
 	note F_, 1
@@ -103,7 +102,7 @@ Music_Surf_Ch1:
 	note G#, 8
 	note D#, 8
 	duty_cycle 3
-	note_type 8, 9, 8
+	note_type 8, 9, 2
 	sound_call .sub3
 	note_type 12, 10, 7
 	octave 3
@@ -342,7 +341,6 @@ Music_Surf_Ch1:
 Music_Surf_Ch2:
 .mainloop:
 	note_type 12, 12, 2
-	stereo_panning TRUE, FALSE
 	duty_cycle 2
 	vibrato 20, 2, 3
 .loop1:
@@ -545,7 +543,6 @@ Music_Surf_Ch2:
 
 Music_Surf_Ch3:
 .mainloop:
-	stereo_panning TRUE, TRUE
 	note_type 12, 1, 5
 	vibrato 22, 2, 3
 	octave 4

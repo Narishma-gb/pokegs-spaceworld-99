@@ -7,7 +7,6 @@ Music_Mom:
 Music_Mom_Ch2:
 	tempo 144
 	volume 7, 7
-	stereo_panning FALSE, TRUE
 	duty_cycle 2
 	note_type 6, 11, 3
 	octave 3
@@ -33,7 +32,6 @@ Music_Mom_Ch2:
 	sound_loop 0, .mainloop
 
 Music_Mom_Ch3:
-	stereo_panning TRUE, FALSE
 	note_type 6, 2, 5
 	octave 3
 	note E_, 1

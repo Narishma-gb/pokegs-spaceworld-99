@@ -174,11 +174,11 @@ Music_CherrygroveCity_Ch2:
 	sound_loop 0, .mainloop
 
 Music_CherrygroveCity_Ch3:
-	note_type 12, 1, 6
+	note_type 12, 2, 5
 	rest 4
-	octave 4
-	note C_, 2
 	octave 3
+	note C_, 2
+	octave 2
 	note A#, 2
 	note A_, 2
 	note G_, 2
@@ -188,34 +188,34 @@ Music_CherrygroveCity_Ch3:
 	note A_, 2
 	note F_, 2
 	note A_, 2
-	octave 4
-	note C_, 4
 	octave 3
+	note C_, 4
+	octave 2
 	note F_, 2
 	note G_, 2
 	note A_, 2
 	note A_, 2
 	note F_, 2
 	note A_, 2
-	octave 4
-	note C_, 4
 	octave 3
+	note C_, 4
+	octave 2
 	note F_, 2
 	note G_, 2
 	note A_, 2
 	note A#, 2
 	note G_, 2
 	note A#, 2
-	octave 4
-	note C_, 4
 	octave 3
+	note C_, 4
+	octave 2
 	note F_, 2
 	note G_, 2
 	note A_, 2
 	note A#, 4
-	octave 4
-	note C_, 2
 	octave 3
+	note C_, 2
+	octave 2
 	note A#, 2
 	note A_, 2
 	note G_, 2
@@ -245,9 +245,9 @@ Music_CherrygroveCity_Ch3:
 	note E_, 2
 	note G_, 2
 	note A#, 2
-	octave 4
-	note C_, 2
 	octave 3
+	note C_, 2
+	octave 2
 	note A#, 2
 	note A_, 2
 	note G_, 2

@@ -88,7 +88,7 @@ BurnedTower1FRivalBattleScript:
 	end
 
 FirebreatherDickFight:
-	playmusic MUSIC_HIKER_ENCOUNTER
+	playmusic MUSIC_EVIL_TRAINER_ENCOUNTER_RED
 	showemote EMOTE_SHOCK, BURNEDTOWER1F_FIREBREATHER_DICK, 30
 	applymovement BURNEDTOWER1F_FIREBREATHER_DICK, FirebreatherDickMovement
 	turnobject PLAYER, DOWN

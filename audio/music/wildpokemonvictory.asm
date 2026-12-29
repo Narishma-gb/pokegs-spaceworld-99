@@ -5,20 +5,19 @@ Music_WildPokemonVictory:
 	channel 3, Music_WildPokemonVictory_Ch3
 
 Music_WildPokemonVictory_Ch1:
-	tempo 126
+	tempo 128
 	volume 7, 7
 	duty_cycle 3
 	pitch_offset 1
-	note_type 12, 11, 1
+	note_type 12, 10, 1
 	octave 3
 	note B_, 1
 	note A_, 1
 	note G#, 1
 	note F#, 1
-	volume_envelope 11, 6
+	volume_envelope 10, 6
 	note E_, 12
 .body:
-	stereo_panning FALSE, TRUE
 .mainloop:
 	sound_call .sub1
 	note F#, 2
@@ -26,7 +25,7 @@ Music_WildPokemonVictory_Ch1:
 	note F#, 4
 	sound_call .sub1
 	note G#, 4
-	volume_envelope 7, 8
+	volume_envelope 9, 8
 	octave 3
 	note G_, 4
 	transpose 0, 1
@@ -37,13 +36,13 @@ Music_WildPokemonVictory_Ch1:
 	sound_call .sub1
 	note G#, 4
 	transpose 0, 0
-	volume_envelope 7, 8
+	volume_envelope 9, 8
 	octave 3
 	note F#, 4
 	sound_loop 0, .mainloop
 
 .sub1:
-	volume_envelope 7, 1
+	volume_envelope 10, 1
 	octave 3
 	note G#, 1
 	note B_, 1
@@ -71,16 +70,15 @@ Music_WildPokemonVictory_Ch1:
 Music_WildPokemonVictory_Ch2:
 	vibrato 18, 2, 4
 	duty_cycle 2
-	note_type 12, 13, 1
+	note_type 12, 12, 1
 	octave 4
 	note E_, 1
 	note F#, 1
 	note G#, 1
 	note A_, 1
-	volume_envelope 13, 6
+	volume_envelope 12, 6
 	note B_, 12
 .body:
-	stereo_panning TRUE, FALSE
 .mainloop:
 	sound_call .sub1
 	octave 4
@@ -90,7 +88,7 @@ Music_WildPokemonVictory_Ch2:
 	sound_call .sub1
 	octave 4
 	note B_, 4
-	volume_envelope 8, 1
+	volume_envelope 10, 1
 	note C_, 1
 	note E_, 1
 	note G_, 1
@@ -105,7 +103,7 @@ Music_WildPokemonVictory_Ch2:
 	octave 4
 	note B_, 4
 	transpose 0, 0
-	volume_envelope 8, 1
+	volume_envelope 10, 1
 	octave 3
 	note B_, 1
 	octave 4
@@ -115,7 +113,7 @@ Music_WildPokemonVictory_Ch2:
 	sound_loop 0, .mainloop
 
 .sub1:
-	volume_envelope 8, 1
+	volume_envelope 12, 1
 	octave 4
 	note B_, 2
 	note A_, 2

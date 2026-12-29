@@ -621,7 +621,7 @@ OaksPKMNTalk14:
 	ld hl, wRadioTextDelay
 	dec [hl]
 	ret nz
-	ld de, MUSIC_POKEMON_TALK
+	ld de, MUSIC_OAKS_LAB_RED
 	callfar RadioMusicRestartDE
 	ld hl, .terminator
 	call PrintText

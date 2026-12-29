@@ -713,6 +713,80 @@ SECTION "Bank 39 Overdump", ROMX[$7a5e], BANK[57]
 INCBIN "gfx/intro/fire3.2bpp.lz", 822
 
 
+SECTION "Bank 3c Overdump", ROMX[$7f38], BANK[60]
+
+INCLUDE "overdump/bank_3c.asm"
+
+
+SECTION "Bank 3d Overdump", ROMX[$7f35], BANK[61]
+
+; partial overdump of Music_PokeFluteChannel_Ch3.sub1
+	note C_, 2
+	octave 5
+	note G_, 2
+	note A_, 2
+	note F_, 2
+	note G_, 4
+	sound_ret
+
+; another partial overdump of Music_PokeFluteChannel_Ch3
+Overdump_Music_PokeFluteChannel_Ch3_partial:
+	note_type 12, 1, 0
+	sound_call .sub1
+	sound_call .sub1
+.mainloop:
+	rest 4
+	octave 4
+	note C_, 2
+	octave 5
+	note F_, 2
+	note E_, 2
+	note F_, 2
+	octave 6
+	note C_, 4
+	rest 4
+	octave 4
+	note C_, 2
+	octave 5
+	note G_, 2
+	note F#, 2
+	note G_, 2
+	octave 6
+	note C_, 4
+	octave 5
+	note B_, 2
+	note A_, 2
+	note B_, 4
+	note A_, 2
+	note G_, 2
+	note A_, 4
+	note G_, 2
+	note F#, 2
+	note G_, 8
+	rest 4
+	sound_call .sub1
+	sound_loop 0, .mainloop
+
+.sub1:
+	octave 5
+	note E_, 2
+	note F_, 2
+	note G_, 4
+	note A_, 2
+	note G_, 2
+	octave 6
+	note C_, 4
+	note C_, 2
+	note D_, 2
+	note C_, 2
+	octave 5
+	note G_, 2
+	note A_, 2
+	note F_, 2
+	note G_, 4
+	sound_ret
+
+
 SECTION "Bank 3e Overdump", ROMX[$7d1d], BANK[62]
 
 INCLUDE "overdump/bank_3e.asm"

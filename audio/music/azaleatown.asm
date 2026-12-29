@@ -9,7 +9,6 @@ Music_AzaleaTown_Ch1:
 	tempo 160
 	volume 7, 7
 	duty_cycle 2
-	stereo_panning FALSE, TRUE
 	note_type 12, 10, 1
 	rest 2
 .introloop:
@@ -29,7 +28,6 @@ Music_AzaleaTown_Ch1:
 	sound_loop 2, .introloop
 .mainloop:
 	sound_call .sub1
-	stereo_panning TRUE, FALSE
 	volume_envelope 10, 4
 	note G#, 2
 	note A#, 1
@@ -42,9 +40,7 @@ Music_AzaleaTown_Ch1:
 	note F#, 4
 	note D#, 2
 	rest 2
-	stereo_panning FALSE, TRUE
 	sound_call .sub1
-	stereo_panning TRUE, FALSE
 	note_type 6, 10, 4
 	note D#, 4
 	note C_, 4
@@ -55,7 +51,6 @@ Music_AzaleaTown_Ch1:
 	octave 3
 	note A#, 4
 	note F#, 4
-	stereo_panning FALSE, TRUE
 	sound_call .sub2
 	volume_envelope 10, 3
 	note A#, 4
@@ -230,9 +225,8 @@ Music_AzaleaTown_Ch1:
 	sound_ret
 
 Music_AzaleaTown_Ch2:
-	vibrato 18, 2, 3
+	vibrato 18, 2, 5
 	duty_cycle 2
-	stereo_panning TRUE, FALSE
 	note_type 12, 6, 2
 	rest 1
 	octave 4
@@ -262,7 +256,6 @@ Music_AzaleaTown_Ch2:
 	note C#, 2
 	note_type 6, 11, 4
 	note F_, 7
-	duty_cycle 1
 	octave 5
 	note C_, 1
 .mainloop:
@@ -274,7 +267,6 @@ Music_AzaleaTown_Ch2:
 	note_type 6, 11, 4
 	note D#, 11
 	rest 8
-	duty_cycle 1
 	octave 5
 	note C_, 1
 	sound_call .sub1
@@ -290,7 +282,6 @@ Music_AzaleaTown_Ch2:
 	note G#, 12
 	note F#, 4
 	note F_, 4
-	duty_cycle 0
 	note D_, 1
 	note D#, 3
 	note C#, 4
@@ -333,7 +324,6 @@ Music_AzaleaTown_Ch2:
 	note D#, 4
 	rest 4
 	note C#, 4
-	duty_cycle 2
 	note F_, 4
 	note D#, 4
 	note C#, 4
@@ -358,7 +348,6 @@ Music_AzaleaTown_Ch2:
 	volume_envelope 1, -7
 	note C_, 14
 	note_type 6, 11, 4
-	duty_cycle 1
 	note G#, 2
 	octave 5
 	note C_, 2
@@ -385,14 +374,11 @@ Music_AzaleaTown_Ch2:
 	rest 1
 	note C_, 1
 	note_type 12, 10, 8
-	vibrato 0, 0, 0
-	note C#, 8
-	volume_envelope 10, 7
-	vibrato 18, 2, 3
 	note C#, 16
+	volume_envelope 10, 3
+	note C#, 8
 	rest 4
 	volume_envelope 11, 4
-	duty_cycle 2
 	octave 3
 	note A#, 2
 	octave 4
@@ -418,8 +404,6 @@ Music_AzaleaTown_Ch2:
 	sound_ret
 
 Music_AzaleaTown_Ch3:
-	stereo_panning TRUE, TRUE
-	vibrato 6, 2, 6
 	note_type 12, 2, 5
 	octave 2
 	note G#, 1
@@ -548,10 +532,8 @@ Music_AzaleaTown_Ch3:
 	rest 1
 	note F_, 4
 	note A_, 2
-	volume_envelope 1, 5
 	note A#, 1
 	rest 1
-	volume_envelope 2, 5
 	octave 4
 	note C#, 1
 	rest 1

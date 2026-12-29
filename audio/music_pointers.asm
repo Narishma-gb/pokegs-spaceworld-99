@@ -13,7 +13,7 @@ Music:
 	dba Music_KantoTrainerBattle_Red
 	dba Music_KantoWildBattle_Red
 	dba Music_PokemonCenter
-	dba Music_LookHiker
+	dba Music_LookEvilTrainer_Red
 	dba Music_LookLass_Red
 	dba Music_LookMaleTrainer_Red
 	dba Music_HealPokemon
@@ -24,16 +24,16 @@ Music:
 	dba Music_GameCorner_Red
 	dba Music_Bicycle
 	dba Music_HallOfFame_Red
-	dba Music_ViridianCity
-	dba Music_CeladonCity
+	dba Music_ViridianCity_Red
+	dba Music_CeladonCity_Red
 	dba Music_TrainerVictory
 	dba Music_WildPokemonVictory
 	dba Music_GymLeaderVictory
 	dba Music_MtMoonSquare
-	dba Music_Gym
-	dba Music_PalletTown
-	dba Music_ProfOaksPokemonTalk
-	dba Music_ProfOak
+	dba Music_Gym_Red
+	dba Music_PalletTown_Red
+	dba Music_OaksLab_Red
+	dba Music_ProfOak_Red
 	dba Music_LookRival
 	dba Music_AfterTheRivalFight
 	dba Music_Surf

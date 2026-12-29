@@ -68,11 +68,11 @@ INCLUDE "audio/music/route29.asm"
 INCLUDE "audio/music/halloffamered.asm"
 INCLUDE "audio/music/healpokemon.asm"
 
-/*
+
 SECTION "Songs 4", ROMX
 
-INCLUDE "audio/music/viridiancity.asm"
-INCLUDE "audio/music/celadoncity.asm"
+INCLUDE "audio/music/viridiancityred.asm"
+INCLUDE "audio/music/celadoncityred.asm"
 
 INCLUDE "audio/music/wildpokemonvictory.asm"
 INCLUDE "audio/music/successfulcapture.asm"
@@ -80,19 +80,21 @@ assert BANK(Music_WildPokemonVictory) == BANK(Music_SuccessfulCapture)
 
 INCLUDE "audio/music/gymleadervictory.asm"
 INCLUDE "audio/music/mtmoonsquare.asm"
-INCLUDE "audio/music/gym.asm"
-INCLUDE "audio/music/pallettown.asm"
-INCLUDE "audio/music/profoakspokemontalk.asm"
-INCLUDE "audio/music/profoak.asm"
+INCLUDE "audio/music/gymred.asm"
+INCLUDE "audio/music/pallettownred.asm"
+INCLUDE "audio/music/oakslabred.asm"
+INCLUDE "audio/music/profoakred.asm"
 
 INCLUDE "audio/music/lookrival.asm"
 INCLUDE "audio/music/aftertherivalfight.asm"
 assert BANK(Music_LookRival) == BANK(Music_AfterTheRivalFight)
 
 INCLUDE "audio/music/surf.asm"
-INCLUDE "audio/music/nationalpark.asm"
+INCLUDE "audio/music/pokemontowerred.asm"
+INCLUDE "audio/music/creditsred.asm"
 INCLUDE "audio/music/azaleatown.asm"
 INCLUDE "audio/music/cherrygrovecity.asm"
+INCLUDE "audio/music/bicycle2.asm"
 INCLUDE "audio/music/unioncave.asm"
 
 INCLUDE "audio/music/johtowildbattle.asm"
@@ -110,27 +112,15 @@ INCLUDE "audio/music/pokemonlullaby.asm"
 INCLUDE "audio/music/pokemonmarch.asm"
 INCLUDE "audio/music/goldsilveropening.asm"
 INCLUDE "audio/music/goldsilveropening2.asm"
-INCLUDE "audio/music/lookhiker.asm"
+INCLUDE "audio/music/lookeviltrainerred.asm"
 
 INCLUDE "audio/music/lookrocket.asm"
 INCLUDE "audio/music/rockettheme.asm"
 assert BANK(Music_LookRocket) == BANK(Music_RocketTheme)
 
 INCLUDE "audio/music/mainmenu.asm"
-INCLUDE "audio/music/lookkimonogirl.asm"
 INCLUDE "audio/music/pokeflutechannel.asm"
-INCLUDE "audio/music/bugcatchingcontest.asm"
 
-
-SECTION "Extra Songs 1", ROMX
-
-INCLUDE "audio/music/credits.asm"
-
-
-SECTION "Extra Songs 2", ROMX
-
-INCLUDE "audio/music/postcredits.asm"
-*/
 
 SECTION "Sound Effects", ROMX
 

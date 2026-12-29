@@ -11,7 +11,7 @@
 	const MUSIC_KANTO_TRAINER_BATTLE_RED     ; 07
 	const MUSIC_KANTO_WILD_BATTLE_RED        ; 08
 	const MUSIC_POKEMON_CENTER               ; 09
-	const MUSIC_HIKER_ENCOUNTER              ; 0a
+	const MUSIC_EVIL_TRAINER_ENCOUNTER_RED   ; 0a
 	const MUSIC_LASS_ENCOUNTER_RED           ; 0b
 	const MUSIC_MALE_TRAINER_ENCOUNTER_RED   ; 0c
 	const MUSIC_HEAL                         ; 0d
@@ -22,16 +22,16 @@
 	const MUSIC_GAME_CORNER_RED              ; 12
 	const MUSIC_BICYCLE                      ; 13
 	const MUSIC_HALL_OF_FAME_RED             ; 14
-	const MUSIC_VIRIDIAN_CITY                ; 15
-	const MUSIC_CELADON_CITY                 ; 16
+	const MUSIC_VIRIDIAN_CITY_RED            ; 15
+	const MUSIC_CELADON_CITY_RED             ; 16
 	const MUSIC_TRAINER_VICTORY              ; 17
 	const MUSIC_WILD_VICTORY                 ; 18
 	const MUSIC_GYM_VICTORY                  ; 19
 	const MUSIC_MT_MOON_SQUARE               ; 1a
-	const MUSIC_GYM                          ; 1b
-	const MUSIC_PALLET_TOWN                  ; 1c
-	const MUSIC_POKEMON_TALK                 ; 1d
-	const MUSIC_PROF_OAK                     ; 1e
+	const MUSIC_GYM_RED                      ; 1b
+	const MUSIC_PALLET_TOWN_RED              ; 1c
+	const MUSIC_OAKS_LAB_RED                 ; 1d
+	const MUSIC_PROF_OAK_RED                 ; 1e
 	const MUSIC_RIVAL_ENCOUNTER              ; 1f
 	const MUSIC_RIVAL_AFTER                  ; 20
 	const MUSIC_SURF                         ; 21

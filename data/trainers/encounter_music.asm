@@ -3,7 +3,7 @@
 TrainerEncounterMusic::
 ; entries correspond to trainer classes (see constants/trainer_constants.asm)
 	table_width 1
-	db MUSIC_HIKER_ENCOUNTER            ; none
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; none
 	db MUSIC_YOUNGSTER_ENCOUNTER        ; falkner
 	db MUSIC_LASS_ENCOUNTER_RED         ; whitney
 	db MUSIC_YOUNGSTER_ENCOUNTER        ; bugsy
@@ -13,9 +13,9 @@ TrainerEncounterMusic::
 	db MUSIC_MALE_TRAINER_ENCOUNTER_RED ; chuck
 	db MUSIC_BEAUTY_ENCOUNTER           ; clair
 	db MUSIC_RIVAL_ENCOUNTER            ; rival1
-	db MUSIC_HIKER_ENCOUNTER            ; pokemon_prof
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; pokemon_prof
 	db MUSIC_ROCKET_ENCOUNTER           ; will
-	db MUSIC_HIKER_ENCOUNTER            ; cal
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; cal
 	db MUSIC_MALE_TRAINER_ENCOUNTER_RED ; bruno
 	db MUSIC_BEAUTY_ENCOUNTER           ; karen
 	db MUSIC_SAGE_ENCOUNTER             ; koga
@@ -30,48 +30,48 @@ TrainerEncounterMusic::
 	db MUSIC_YOUNGSTER_ENCOUNTER        ; bird_keeper
 	db MUSIC_LASS_ENCOUNTER_RED         ; lass
 	db MUSIC_LASS_ENCOUNTER_RED         ; janine
-	db MUSIC_HIKER_ENCOUNTER            ; cooltrainerm
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; cooltrainerm
 	db MUSIC_BEAUTY_ENCOUNTER           ; cooltrainerf
 	db MUSIC_BEAUTY_ENCOUNTER           ; beauty
 	db MUSIC_POKEMANIAC_ENCOUNTER       ; pokemaniac
 	db MUSIC_ROCKET_ENCOUNTER           ; gruntm
-	db MUSIC_HIKER_ENCOUNTER            ; gentleman
-	db MUSIC_HIKER_ENCOUNTER            ; teacherm
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; gentleman
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; teacherm
 	db MUSIC_BEAUTY_ENCOUNTER           ; teacherf
 	db MUSIC_BEAUTY_ENCOUNTER           ; sabrina
 	db MUSIC_YOUNGSTER_ENCOUNTER        ; bug_catcher
-	db MUSIC_HIKER_ENCOUNTER            ; fisher
-	db MUSIC_HIKER_ENCOUNTER            ; swimmerm
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; fisher
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; swimmerm
 	db MUSIC_BEAUTY_ENCOUNTER           ; swimmerf
-	db MUSIC_HIKER_ENCOUNTER            ; sailor
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; sailor
 	db MUSIC_POKEMANIAC_ENCOUNTER       ; super_nerd
-	db MUSIC_HIKER_ENCOUNTER            ; rival2
-	db MUSIC_HIKER_ENCOUNTER            ; guitarist
-	db MUSIC_HIKER_ENCOUNTER            ; hiker
-	db MUSIC_HIKER_ENCOUNTER            ; biker
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; rival2
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; guitarist
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; hiker
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; biker
 	db MUSIC_MALE_TRAINER_ENCOUNTER_RED ; blaine
 	db MUSIC_POKEMANIAC_ENCOUNTER       ; burglar
-	db MUSIC_HIKER_ENCOUNTER            ; firebreather
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; firebreather
 	db MUSIC_POKEMANIAC_ENCOUNTER       ; juggler
-	db MUSIC_HIKER_ENCOUNTER            ; blackbelt_t
-	db MUSIC_HIKER_ENCOUNTER            ; sportsman
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; blackbelt_t
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; sportsman
 	db MUSIC_YOUNGSTER_ENCOUNTER        ; psychic_t
 	db MUSIC_LASS_ENCOUNTER_RED         ; picnicker
 	db MUSIC_YOUNGSTER_ENCOUNTER        ; camper
-	db MUSIC_HIKER_ENCOUNTER            ; executivef
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; executivef
 	db MUSIC_SAGE_ENCOUNTER             ; sage
 	db MUSIC_SAGE_ENCOUNTER             ; medium
-	db MUSIC_HIKER_ENCOUNTER            ; boarder
-	db MUSIC_HIKER_ENCOUNTER            ; pokefanm
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; boarder
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; pokefanm
 	db MUSIC_BEAUTY_ENCOUNTER           ; kimono_girl
 	db MUSIC_LASS_ENCOUNTER_RED         ; twins
 	db MUSIC_BEAUTY_ENCOUNTER           ; pokefanf
-	db MUSIC_HIKER_ENCOUNTER            ; red
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; red
 	db MUSIC_RIVAL_ENCOUNTER            ; blue
-	db MUSIC_HIKER_ENCOUNTER            ; officer
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; officer
 	db MUSIC_ROCKET_ENCOUNTER           ; gruntf
 	assert_table_length NUM_TRAINER_CLASSES + 1
-	db MUSIC_HIKER_ENCOUNTER            ; unused
-	db MUSIC_HIKER_ENCOUNTER            ; unused
-	db MUSIC_HIKER_ENCOUNTER            ; unused
-	db MUSIC_HIKER_ENCOUNTER            ; unused
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; unused
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; unused
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; unused
+	db MUSIC_EVIL_TRAINER_ENCOUNTER_RED ; unused
