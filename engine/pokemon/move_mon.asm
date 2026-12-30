@@ -1189,7 +1189,7 @@ GiveEgg::
 	and a
 	ret
 
-RemoveMonFromPartyOrBox:
+RemoveMonFromPartyOrBox::
 	ld hl, wPartyCount
 
 	ld a, [wPokemonWithdrawDepositParameter]

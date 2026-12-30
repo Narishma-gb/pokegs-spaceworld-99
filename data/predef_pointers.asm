@@ -78,4 +78,4 @@ PredefPointers::
 	add_predef CheckTypeMatchup
 	add_predef ConvertMon_1to2
 	add_predef NewPokedexEntry
-	add_predef Predef42, $2d ; wrong bank?
+	dbw -1, DummyEndPredef ; pointless

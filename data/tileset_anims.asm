@@ -53,7 +53,7 @@ UnusedTilesetAnim1: ; unreferenced
 	tileframe WaitTileAnimation
 	tileframe DoneTileAnimation
 
-UnusedTilesetAnim2: ; unreferenced
+TilesetPortAnim:
 ; Scrolls tile $14 like cave water.
 	tileframe ReadTileToAnimBuffer,    vTiles2 tile $14
 	tileframe ScrollTileRightLeft,     wTileAnimBuffer
@@ -65,20 +65,6 @@ UnusedTilesetAnim2: ; unreferenced
 	tileframe WaitTileAnimation
 	tileframe WaitTileAnimation
 	tileframe WaitTileAnimation
-	tileframe DoneTileAnimation
-
-TilesetPortAnim:
-	tileframe AnimateWaterTile,        vTiles2 tile $14
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
-	tileframe AnimateWaterPalette
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
-	tileframe StandingTileFrame8
 	tileframe DoneTileAnimation
 
 TilesetEliteFourRoomAnim:

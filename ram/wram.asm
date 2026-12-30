@@ -1261,11 +1261,9 @@ wcebd:: db
 
 	ds 30
 
-IF DEF(_DEBUG)
 NEXTU
+; used only in Overdump
 wDebugToolgearBuffer:: ds TILEMAP_WIDTH * 2
-
-ENDC
 ENDU
 
 wMenuMetadata::
@@ -1545,15 +1543,14 @@ wTempRestorePPItem::
 NEXTU
 ; debug color picker
 wDebugColorIsTrainer:: db
-wDebugColorIsShiny:: db
+	ds 1
 wDebugColorCurTMHM:: db
 
-IF DEF(_DEBUG)
 NEXTU
+; used only in Overdump
 wcf21:: db
-	ds 2
+wcf22:: dw
 wcf24:: db
-ENDC
 
 NEXTU
 ; Every previous NEXTU takes up 60 or fewer bytes,
@@ -1712,11 +1709,7 @@ wStringBuffer5:: ds STRING_BUFFER_LENGTH
 
 wBattleMenuCursorPosition:: db
 
-IF DEF(_DEBUG)
-wcfbf:: db
-ELSE
 	ds 1
-ENDC
 
 wCurBattleMon::
 ; index of the player's mon currently in battle (0-5)
@@ -2072,18 +2065,6 @@ wBuySellItemPrice::
 wTempMysteryGiftTimer::
 wMagikarpLength:: dw
 
-IF DEF(_DEBUG)
-NEXTU
-wd0c5:: db
-wd0c6:: db
-	ds 1
-wd0c8:: db
-wd0c9:: db
-wd0ca:: db
-wd0cb:: db
-wd0cc::
-ENDC
-
 ENDU
 
 wTempEnemyMonSpecies::  db
@@ -2373,12 +2354,8 @@ wVariableSprites:: ds $100 - SPRITE_VARS
 wUnusedReanchorBGMapFlags:: db
 	ds 2
 wTimeOfDayPal:: db
-IF DEF(_DEBUG)
-wd55c:: db
+wd55c:: db ; used only in Overdump
 	ds 3
-ELSE
-	ds 4
-ENDC
 wTimeOfDayPalFlags:: db
 wTimeOfDayPalset:: db
 wCurTimeOfDay:: db
@@ -2555,11 +2532,7 @@ wCurMapSceneScriptsPointer:: dw
 wCurMapCallbackCount:: db
 wCurMapCallbacksPointer:: dw
 
-IF DEF(_DEBUG)
-wd91d:: dw
-ELSE
 	ds 2
-ENDC
 
 ; Sprite id of each decoration
 wDecoBed::           db
@@ -2748,12 +2721,6 @@ wPokedexShowPointerBank:: db
 NEXTU
 wUnusedEggHatchFlag:: db
 
-IF DEF(_DEBUG)
-NEXTU
-	ds 2
-wdcb3:: db
-ENDC
-
 NEXTU
 ; enemy party
 wOTPartyData::
@@ -2796,14 +2763,6 @@ wDudeKeyItems:: ds 18 + 1
 
 wDudeNumBalls:: db
 wDudeBalls:: ds 2 * 4 + 1
-
-IF DEF(_DEBUG)
-NEXTU
-	ds 288
-
-wddee:: dw
-wddf0:: ds NUM_EXP_STATS * 2
-ENDC
 
 ENDU
 

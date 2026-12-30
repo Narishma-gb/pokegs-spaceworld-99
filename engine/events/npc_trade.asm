@@ -224,23 +224,6 @@ DoNPCTrade:
 	pop hl
 	ld a, [hl]
 	ld [de], a
-
-	push af
-	push bc
-	push de
-	push hl
-	ld a, [wCurPartyMon]
-	push af
-	ld a, [wPartyCount]
-	dec a
-	ld [wCurPartyMon], a
-	farcall ComputeNPCTrademonStats
-	pop af
-	ld [wCurPartyMon], a
-	pop hl
-	pop de
-	pop bc
-	pop af
 	ret
 
 GetTradeAttr:

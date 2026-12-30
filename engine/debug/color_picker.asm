@@ -47,19 +47,7 @@ DebugColorPicker: ; unreferenced
 	ld a, TRUE
 	ldh [hInMenu], a
 
-	call DisableLCD
-	call DebugColor_InitVRAM
-	call DebugColor_LoadGFX
-	call DebugColor_InitPalettes
-	call DebugColor_InitMonOrTrainerColor
-	call EnableLCD
-	ld de, MUSIC_NONE
-	call PlayMusic
-
-	xor a ; DEBUGCOLORMAIN_INITSCREEN
-	ld [wJumptableIndex], a
-	ld [wDebugColorCurMon], a
-	ld [wDebugColorIsShiny], a
+	call DebugColor_InitWindow
 .loop
 	ld a, [wJumptableIndex]
 	bit JUMPTABLE_EXIT_F, a
@@ -74,11 +62,26 @@ DebugColorPicker: ; unreferenced
 	ldh [hInMenu], a
 	ret
 
+DebugColor_InitWindow:
+	call DisableLCD
+	call DebugColor_InitVRAM
+	call DebugColor_LoadGFX
+	call DebugColor_InitPalettes
+	call DebugColor_InitMonOrTrainerColor
+	call EnableLCD
+	ld de, MUSIC_NONE
+	call PlayMusic
+
+	xor a ; DEBUGCOLORMAIN_INITSCREEN
+	ld [wJumptableIndex], a
+	ld [wDebugColorCurMon], a
+	ret
+
 DebugColor_InitMonOrTrainerColor:
 	ld a, [wDebugColorIsTrainer]
 	and a
 	jr nz, DebugColor_InitTrainerColor
-	ld hl, PokemonPalettes
+	ld hl, PokemonPalettes + COLOR_SIZE * 2 ; display shiny palettes
 	; fallthrough
 
 DebugColor_InitMonColor:
@@ -227,9 +230,6 @@ INCLUDE "gfx/debug/ob.pal"
 
 DebugColorMain:
 	call JoyTextDelay
-	ld a, [wJumptableIndex]
-	cp DEBUGCOLORMAIN_INITTMHM
-	jr nc, .no_start_select
 	ld hl, hJoyLast
 	ld a, [hl]
 	and PAD_SELECT
@@ -237,8 +237,6 @@ DebugColorMain:
 	ld a, [hl]
 	and PAD_START
 	jr nz, .PreviousMon
-
-.no_start_select
 	jumptable .Jumptable, wJumptableIndex
 
 .NextMon:
@@ -338,21 +336,6 @@ DebugColor_InitScreen:
 	hlcoord 12, 4
 	lb bc, 6, 6
 	predef PlaceGraphic
-
-	ld a, [wDebugColorIsShiny]
-	and a
-	jr z, .normal
-; shiny
-	ld de, .ShinyText
-	jr .place_text
-.normal
-	ld de, .NormalText
-.place_text
-	hlcoord 7, 17
-	call PlaceString
-	hlcoord 0, 17
-	ld de, .SwitchText
-	call PlaceString
 	jr .done
 
 .trainer
@@ -375,15 +358,6 @@ DebugColor_InitScreen:
 	ld a, DEBUGCOLORMAIN_UPDATESCREEN
 	ld [wJumptableIndex], a
 	ret
-
-.ShinyText:
-	db "レア", DEBUGTEST_BLACK, DEBUGTEST_BLACK, "@" ; Rare (shiny)
-
-.NormalText:
-	db "ノーマル@" ; Normal
-
-.SwitchText:
-	db DEBUGTEST_A, "きりかえ▶@" ; (A) Switches
 
 DebugColor_LoadRGBMeter:
 	decoord 0, 11, wAttrmap
@@ -532,9 +506,6 @@ DebugColor_Joypad:
 	ldh a, [hJoyLast]
 	and PAD_B
 	jr nz, .tmhm
-	ldh a, [hJoyLast]
-	and PAD_A
-	jr nz, .toggle_shiny
 
 	ld a, [wDebugColorRGBJumptableIndex]
 	maskbits 4 ; .PointerTable length
@@ -551,25 +522,6 @@ DebugColor_Joypad:
 .tmhm
 ; Enter the TM/HM checker.
 	ld a, DEBUGCOLORMAIN_INITTMHM
-	ld [wJumptableIndex], a
-	ret
-
-.toggle_shiny
-; Toggle between the normal and shiny mon colors.
-	ld a, [wDebugColorIsTrainer]
-	and a
-	ret nz
-
-	ld a, [wDebugColorIsShiny]
-	xor %00000100
-	ld [wDebugColorIsShiny], a
-	ld c, a
-	ld b, 0
-	ld hl, PokemonPalettes
-	add hl, bc
-	call DebugColor_InitMonColor
-
-	ld a, DEBUGCOLORMAIN_INITSCREEN
 	ld [wJumptableIndex], a
 	ret
 
@@ -682,9 +634,6 @@ DebugColor_InitTMHM:
 	hlcoord 2, 12
 	ld de, DebugColor_AreYouFinishedString
 	call PlaceString
-	xor a
-	ld [wDebugColorCurTMHM], a
-	call DebugColor_PrintTMHMMove
 	ld a, DEBUGCOLORMAIN_TMHMJOYPAD
 	ld [wJumptableIndex], a
 	ret
@@ -694,7 +643,9 @@ DebugColor_TMHMJoypad:
 	ld a, [hl]
 	and PAD_B
 	jr nz, .cancel
-	call .scroll
+	ld a, [hl]
+	and PAD_A
+	jr nz, .exit
 	ret
 
 .cancel
@@ -702,101 +653,9 @@ DebugColor_TMHMJoypad:
 	ld [wJumptableIndex], a
 	ret
 
-.exit ; unreferenced
+.exit
 	ld hl, wJumptableIndex
 	set JUMPTABLE_EXIT_F, [hl]
-	ret
-
-.scroll:
-	ld hl, hJoyLast
-	ld a, [hl]
-	and PAD_UP
-	jr nz, .up
-	ld a, [hl]
-	and PAD_DOWN
-	jr nz, .down
-	ret
-
-.up
-	ld a, [wDebugColorCurTMHM]
-	cp NUM_TM_HM - 1
-	jr z, .wrap_down
-	inc a
-	jr .done
-
-.wrap_down
-	xor a
-	jr .done
-
-.down
-	ld a, [wDebugColorCurTMHM]
-	and a
-	jr z, .wrap_up
-	dec a
-	jr .done
-
-.wrap_up
-	ld a, NUM_TM_HM - 1
-
-.done
-	ld [wDebugColorCurTMHM], a
-	call DebugColor_PrintTMHMMove
-	ret
-
-DebugColor_PrintTMHMMove:
-	hlcoord 10, 11
-	call .ClearRow
-	hlcoord 10, 12
-	call .ClearRow
-	hlcoord 10, 13
-	call .ClearRow
-	hlcoord 10, 14
-	call .ClearRow
-
-	ld a, [wDebugColorCurTMHM]
-	inc a
-	ld [wTempTMHM], a
-	predef GetTMHMMove
-	ld a, [wTempTMHM]
-	ld [wPutativeTMHMMove], a
-	call GetMoveName
-	hlcoord 10, 12
-	call PlaceString
-
-	ld a, [wDebugColorCurTMHM]
-	call .GetNumberedTMHM
-	ld [wCurItem], a
-	predef CanLearnTMHMMove
-	ld a, c
-	and a
-	ld de, .AbleText
-	jr nz, .place_string
-	ld de, .NotAbleText
-.place_string
-	hlcoord 10, 14
-	call PlaceString
-	ret
-
-.AbleText:
-	db "おぼえられる@" ; Learnable
-
-.NotAbleText:
-	db "おぼえられない@" ; Not learnable
-
-.GetNumberedTMHM:
-	cp NUM_TMS
-	jr c, .tm
-; hm - skip two gap items
-	inc a
-	inc a
-.tm
-	add TM01
-	ret
-
-.ClearRow:
-	ld bc, 10
-	ld a, DEBUGTEST_BLACK
-	call ByteFill
 	ret
 
 DebugColor_CalculatePalette:
@@ -1055,9 +914,33 @@ INCBIN "gfx/debug/color_test.2bpp"
 
 TilesetColorPicker: ; unreferenced
 ; A debug menu to test tileset palettes at runtime.
-; dummied out
+	ldh a, [hCGB]
+	and a
+	ret z
+	ldh a, [hInMenu]
+	push af
+	ld a, $1
+	ldh [hInMenu], a
+	call .InitMenu
+.loop
+	call JoyTextDelay
+	ldh a, [hJoyLast]
+	and PAD_START
+	jr nz, .quit
+	call DebugColorMain2
+	ldh a, [hWY]
+	cp $90
+	call nz, DebugTileset_PlaceCursor
+	call DelayFrame
+	jr .loop
+.quit
+	ld a, $90
+	ldh [hWY], a
+	pop af
+	ldh [hInMenu], a
 	ret
 
+.InitMenu:
 	xor a
 	ld [wJumptableIndex], a
 	ld [wDebugTilesetCurPalette], a
@@ -1161,7 +1044,7 @@ DebugTileset_LoadPalettes:
 	call DebugColor_CalculateRGB
 	ret
 
-DebugColorMain2: ; unreferenced
+DebugColorMain2:
 	ld hl, hJoyLast
 	ld a, [hl]
 	and PAD_SELECT
@@ -1395,7 +1278,7 @@ DebugTileset_CalculatePalette:
 	ld [hl], d
 	ret
 
-DebugTileset_PlaceCursor: ; unreferenced
+DebugTileset_PlaceCursor:
 	ld a, DEBUGTEST_BLACK
 	hlcoord 0, 4
 	ld [hl], a

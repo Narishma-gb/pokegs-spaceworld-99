@@ -331,18 +331,13 @@ INCLUDE "engine/events/magikarp.asm"
 INCLUDE "engine/events/happiness.asm"
 INCLUDE "engine/battle/misc.asm"
 
-/*
+
 SECTION "bank3F", ROMX
 
-IF DEF(_DEBUG)
-INCLUDE "engine/debug/debug_room.asm"
-ELSE
 INCLUDE "engine/debug/debug_dummy.asm"
-ENDC
 INCLUDE "engine/tilesets/tileset_anims.asm"
 INCLUDE "engine/debug/debug_toolgear.asm"
 INCLUDE "engine/events/npc_trade.asm"
 INCLUDE "engine/events/mom_phone.asm"
-INCLUDE "engine/link/mystery_gift_3.asm"
+INCLUDE "engine/debug/music_dancinghall.asm"
 INCLUDE "engine/debug/color_picker.asm"
-*/

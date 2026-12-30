@@ -349,9 +349,8 @@ pushc
 	charmap "@", $ff ; string terminator
 popc
 
-; Debug charmap, for Toolgear (see engine/debug/toolgear.asm)
+; Debug charmap, for Overdump Toolgear (see overdump/bank3f.asm)
 ; gfx/debug/weekday_kanji.png
-IF DEF(_DEBUG)
 pushc
 	newcharmap toolgear
 	charmap "０", $66
@@ -394,4 +393,3 @@ pushc
 	charmap "┘", $7e
 	charmap "　", $7f
 popc
-ENDC

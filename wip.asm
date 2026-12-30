@@ -35,45 +35,6 @@ MACRO drd
 ENDM
 
 
-EXPORT DEF Predef42          EQU $54ff
 EXPORT DEF HiddenPowerDamage EQU $7bf5
 
-EXPORT DEF SCENE_NEWBARKTOWN_NOOP EQU 1
-
 INCLUDE "main.asm"
-
-SECTION "rom63", ROMX[$4000], BANK[63]
-; ROM $3f : $FC000 - $FFFFF
-
-	dr FightDebugMenu, $4001
-	dr _AnimateTileset, $4003
-	dr Tileset0Anim, $401e
-TilesetJohtoModernAnim::
-TilesetKantoAnim::
-TilesetParkAnim::
-	dr TilesetJohtoAnim, $404a
-	dr TilesetPortAnim, $40aa
-	dr TilesetEliteFourRoomAnim, $40d6
-	dr TilesetCaveAnim, $415e
-TilesetDarkCaveAnim::
-	dr TilesetIcePathAnim, $41aa
-	dr TilesetTowerAnim, $41f6
-	dr TilesetHouseAnim, $425e
-TilesetPlayersHouseAnim::
-TilesetPokecenterAnim::
-TilesetGateAnim::
-TilesetLabAnim::
-TilesetFacilityAnim::
-TilesetMartAnim::
-TilesetMansionAnim::
-TilesetGameCornerAnim::
-TilesetTraditionalHouseAnim::
-TilesetTrainStationAnim::
-TilesetChampionsRoomAnim::
-TilesetLighthouseAnim::
-TilesetPlayersRoomAnim::
-TilesetRuinsOfAlphAnim::
-TilesetRadioTowerAnim::
-TilesetUndergroundAnim::
-	dr NPCTrade, $497e
-	dr MomTriesToBuySomething, $4eca

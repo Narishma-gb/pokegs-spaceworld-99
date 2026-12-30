@@ -35,7 +35,7 @@ INCBIN "gfx/battle/expbar.2bpp"
 TownMapGFX:
 INCBIN "gfx/pokegear/town_map.2bpp.lz"
 
-WeekdayKanjiGFX: ; unreferenced except in _DEBUG builds
+WeekdayKanjiGFX: ; unreferenced
 INCBIN "gfx/debug/weekday_kanji.2bpp"
 
 PokegearPhoneIconGFX:

@@ -39,9 +39,6 @@ DoneTileAnimation:
 ; Reset the animation command loop.
 	xor a
 	ldh [hTileAnimFrame], a
-IF DEF(_DEBUG)
-	jp Function15ef
-ENDC
 
 WaitTileAnimation:
 ; Do nothing this frame.

@@ -209,7 +209,7 @@ Intro_GetMonFrontpic:
 	call FarDecompress
 	ret
 
-GetTrainerPic:
+GetTrainerPic::
 	call WaitBGMap
 	xor a
 	ldh [hBGMapMode], a

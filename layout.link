@@ -181,9 +181,8 @@ ROMX $3e
 	"bank3E"
 	"Shrink Pics"
 	"bank3E_2"
-; ROMX $3f
-; 	"bank3F"
-; 	; "Garbage 63"
+ROMX $3f
+	"bank3F"
 WRAM0
 	"Audio RAM"
 	"WRAM"
