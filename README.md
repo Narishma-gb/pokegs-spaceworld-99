@@ -1,6 +1,6 @@
 # Japanese Pokémon Gold and Silver - Spaceworld 1999 Demo
 
-This is a WIP disassembly of the prototype of ポケットモンスター　金・銀, shown at Spaceworld 1999.
+This is a disassembly of the prototype of ポケットモンスター　金・銀, shown at Spaceworld 1999.
 
 It builds the following ROMs:
 
@@ -17,10 +17,6 @@ To set up the repository, see [INSTALL.md](INSTALL.md).
 - The whole repository structure, most ASM files, tools and build scripts originate from pret [**pokegold**][pokegold].
 - [**Emulicious**][emulicious] debugger features have been invaluable, navigating the ROM to look for differences in the code.
 - The prototype's documentation at [**The Cutting Room Floor**][tcrf] provided a great insight into ROM structure and helped locating differences with the final build.
-
-## Note
-
-The base ROMs of Gold & Silver are required to build, these should be placed at the top-level directory: `baserom_sw99_g.bin` and `baserom_sw99_s.bin`.
 
 [pokegold]: https://github.com/pret/pokegold
 [emulicious]: https://www.emulicious.net

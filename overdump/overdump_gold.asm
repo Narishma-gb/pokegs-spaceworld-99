@@ -7,6 +7,30 @@ SECTION "Bank 01 Overdump", ROMX[$7efb], BANK[1]
 
 INCLUDE "overdump/bank_01.asm"
 
+; another partial overdump of HaircutOrGrooming
+Overdump2_HaircutOrGrooming_partial:
+	ret
+
+.nope
+	xor a
+	ld [wScriptVar], a
+	ret
+
+.egg
+	ld a, 1
+	ld [wScriptVar], a
+	ret
+
+Overdump2_HappinessData_OlderHaircutBrother:
+	db 30 percent,     2, HAPPINESS_OLDERCUT1
+	db 50 percent + 1, 3, HAPPINESS_OLDERCUT2
+	db -1,             4, HAPPINESS_OLDERCUT3
+
+Overdump2_HappinessData_YoungerHaircutBrother:
+	db 60 percent + 1, 2, HAPPINESS_YOUNGCUT1
+	db 30 percent,     3, HAPPINESS_YOUNGCUT2
+	db -1,             4, HAPPINESS_YOUNGCUT3
+
 
 SECTION "Bank 02 Overdump", ROMX[$7b5d], BANK[2]
 
@@ -110,6 +134,22 @@ INCLUDE "overdump/bank_27.asm"
 SECTION "Bank 2c Overdump", ROMX[$7ff4], BANK[44]
 
 INCLUDE "overdump/bank_2c.asm"
+
+
+SECTION "Bank 2e Overdump", ROMX[$56ed], BANK[46]
+
+; partial overdump of Silver's "Pics 14"
+INCBIN "gfx/pokemon/unown_x/front.2bpp.lz", 91
+INCBIN "gfx/pokemon/unown_q/back.2bpp.lz"
+INCBIN "gfx/pokemon/unown_u/front.2bpp.lz"
+INCBIN "gfx/pokemon/unown_q/front.2bpp.lz"
+INCBIN "gfx/pokemon/unown_p/front.2bpp.lz"
+INCBIN "gfx/pokemon/unown_y/back.2bpp.lz"
+INCBIN "gfx/pokemon/unown_p/back.2bpp.lz"
+INCBIN "gfx/pokemon/unown_i/back.2bpp.lz"
+INCBIN "gfx/pokemon/unown_i/front.2bpp.lz"
+INCBIN "gfx/pokemon/unown_r/back.2bpp.lz"
+INCBIN "gfx/pokemon/unown_r/front.2bpp.lz"
 
 
 SECTION "Bank 2f Overdump", ROMX[$7fed], BANK[47]

@@ -740,7 +740,9 @@ EnemyUsedXItem:
 	ld a, $af ; was XSTATITEM_DUPLICATE_ANIM
 	ld [hli], a
 	ld [hl], b
-	callfar MoveSelectionScreen.harcoded_jp ; bug: this will not return
+	ld hl, BattleCommand_StatUp
+	ld a, BANK("Battle Core")
+	rst FarCall ; bug: wrong bank, this will not return
 	pop hl
 	pop af
 	ld [hli], a

@@ -9,6 +9,7 @@ roms_h := \
 rom_obj := \
 	audio.o \
 	home.o \
+	main.o \
 	ram.o \
 	data/maps/map_data.o \
 	data/pokemon/egg_moves.o \
@@ -17,9 +18,7 @@ rom_obj := \
 	engine/overworld/events.o \
 	gfx/misc.o \
 	gfx/sprites.o \
-	gfx/tilesets.o \
-	wip.o
-# 	main.o \
+	gfx/tilesets.o
 
 # Distinguish asm files which are game-exclusive for building (*_[gold|silver].asm)
 gs_excl_asm := \
@@ -145,11 +144,8 @@ $(roms_h): RGBFIXFLAGS += -csv -k 01 -l 0x33 -m MBC3+TIMER+RAM+BATTERY -r 3 -p 0
 pokegold_sw99_h.gbc:   RGBFIXFLAGS += -n 0 -t POKEMON2GOLD
 pokesilver_sw99_h.gbc: RGBFIXFLAGS += -n 0 -t POKEMON2SILVER
 
-pokegold_sw99_h.gbc:   BASEROM = baserom_sw99_g.bin
-pokesilver_sw99_h.gbc: BASEROM = baserom_sw99_s.bin
-
 %.gbc: $$(%_obj) layout.link
-	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n $*.sym -m $*.map -O $(BASEROM) -o $@ $(filter %.o,$^)
+	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n $*.sym -m $*.map -o $@ $(filter %.o,$^)
 	$(RGBFIX) $(RGBFIXFLAGS) $@
 
 
@@ -250,9 +246,6 @@ gfx/pokedex/slowpoke.2bpp: tools/gfx += --trim-whitespace
 
 gfx/pokegear/pokegear.2bpp: tools/gfx += --trim-whitespace
 gfx/pokegear/pokegear_sprites.2bpp: tools/gfx += --trim-whitespace
-
-gfx/mystery_gift/mystery_gift.2bpp: tools/gfx += --trim-whitespace
-gfx/mystery_gift/question_mark.1bpp: tools/gfx += --remove-whitespace
 
 gfx/title/logo_gold.2bpp: tools/gfx += --trim-whitespace
 gfx/title/logo_silver.2bpp: tools/gfx += --trim-whitespace

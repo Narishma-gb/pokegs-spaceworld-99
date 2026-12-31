@@ -5077,7 +5077,7 @@ MoveSelectionScreen:
 	ld c, a
 	ld b, 0
 	add hl, bc
-.harcoded_jp ; EnemyUsedXItem bugged farcall jumps here
+; EnemyUsedXItem bugged farcall jumps here
 	ld d, h
 	ld e, l
 	pop hl

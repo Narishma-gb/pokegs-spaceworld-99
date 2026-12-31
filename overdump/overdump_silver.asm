@@ -96,6 +96,11 @@ Overdump2_HappinessData_YoungerHaircutBrother:
 	db -1,             4, HAPPINESS_YOUNGCUT3
 
 
+SECTION "Bank 02 Overdump", ROMX[$7b5d], BANK[2]
+
+INCLUDE "overdump/bank_02.asm"
+
+
 SECTION "Bank 03 Overdump", ROMX[$7f60], BANK[3]
 
 INCLUDE "overdump/bank_03.asm"
@@ -545,6 +550,12 @@ INCBIN "gfx/pokemon/electabuzz/front_gold.2bpp.lz", 403
 SECTION "Bank 13 Overdump", ROMX[$7ffd], BANK[19]
 
 	db $2f, $07
+
+
+SECTION "Bank 14 Overdump", ROMX[$7eb2], BANK[20]
+
+; partial overdump of EggPic
+INCBIN "gfx/pokemon/egg/egg.2bpp.lz", 114
 
 
 SECTION "Bank 15 Overdump", ROMX[$7fb8], BANK[21]

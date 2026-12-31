@@ -3,6 +3,7 @@ BattleCommand_HiddenPower::
 	and a
 	ret nz
 
+HiddenPowerDamage:
 	push bc
 
 	ld hl, wBattleMonDVs
